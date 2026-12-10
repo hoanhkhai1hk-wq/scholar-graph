@@ -1,0 +1,1948 @@
+{
+  "scope": "Local saved records and metadata overlays; not a cloud deployment check",
+  "source_library": "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records",
+  "isolated_runtime": "C:\\Users\\1234\\AppData\\Local\\Temp\\scholar-graph-metadata-comparison-s9b326i4",
+  "summary": {
+    "review_titles_recovered": 40,
+    "review_remaining_missing": 0,
+    "abstracts_cleaned": 2,
+    "runtime_missing_before": 112,
+    "runtime_missing_after": 0
+  },
+  "examples": [
+    {
+      "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "paper_title": "Attention Is All You Need",
+      "before_abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.* Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and implemented the first Transformer models and has been crucially involved in every aspect of this work. Noam proposed scaled dot-product attention, multi-head attention and the parameter-free position representation and became the other person involved in nearly every detail. Niki designed, implemented, tuned and evaluated countless model variants in our original codebase and tensor2tensor. Llion also experimented with novel model variants, was responsible for our initial codebase, and efficient inference and visualizations. Lukasz and Aidan spent countless long days designing various parts of and implementing tensor2tensor, replacing our earlier codebase, greatly improving results and massively accelerating our research.† Work performed while at Google Brain.",
+      "after_abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+      "reference_changes": [
+        {
+          "number": 1,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-1",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-1",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 1,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-1",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 1,
+            "authors": [
+              "Jimmy Lei Ba",
+              "Jamie Ryan Kiros",
+              "Geoffrey E Hinton"
+            ],
+            "year": 2016,
+            "title": "Layer normalization",
+            "venue": "arXiv preprint arXiv:1607.06450 , 2016",
+            "doi": null,
+            "arxiv_id": "1607.06450"
+          }
+        },
+        {
+          "number": 2,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-2",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-2",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 2,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-2",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 2,
+            "authors": [
+              "Dzmitry Bahdanau",
+              "Kyunghyun Cho",
+              "Yoshua Bengio"
+            ],
+            "year": 2014,
+            "title": "Neural machine translation by jointly learning to align and translate",
+            "venue": "CoRR, abs/1409.0473, 2014",
+            "doi": null,
+            "arxiv_id": "1409.0473"
+          }
+        },
+        {
+          "number": 3,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-3",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-3",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 3,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-3",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 3,
+            "authors": [
+              "Denny Britz",
+              "Anna Goldie",
+              "Minh-Thang Luong",
+              "Quoc V. Le"
+            ],
+            "year": 2017,
+            "title": "Massive exploration of neural machine translation architectures",
+            "venue": "CoRR, abs/1703.03906, 2017",
+            "doi": null,
+            "arxiv_id": "1703.03906"
+          }
+        },
+        {
+          "number": 4,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-4",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-4",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 4,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-4",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 4,
+            "authors": [
+              "Jianpeng Cheng",
+              "Li Dong",
+              "Mirella Lapata"
+            ],
+            "year": 2016,
+            "title": "Long short-term memory-networks for machine reading",
+            "venue": "arXiv preprint arXiv:1601.06733 , 2016. 10",
+            "doi": null,
+            "arxiv_id": "1601.06733"
+          }
+        },
+        {
+          "number": 5,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-5",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-5",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 5,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-5",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 5,
+            "authors": [
+              "Kyunghyun Cho",
+              "Bart van Merrienboer",
+              "Caglar Gulcehre",
+              "Fethi Bougares",
+              "Holger Schwenk",
+              "Yoshua Bengio"
+            ],
+            "year": 2014,
+            "title": "Learning phrase representations using rnn encoder-decoder for statistical machine translation",
+            "venue": "CoRR, abs/1406.1078, 2014",
+            "doi": null,
+            "arxiv_id": "1406.1078"
+          }
+        },
+        {
+          "number": 6,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-6",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-6",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 6,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-6",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 6,
+            "authors": [
+              "Francois Chollet"
+            ],
+            "year": 2016,
+            "title": "Xception: Deep learning with depthwise separable convolutions",
+            "venue": "arXiv preprint arXiv:1610.02357 , 2016",
+            "doi": null,
+            "arxiv_id": "1610.02357"
+          }
+        },
+        {
+          "number": 7,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-7",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-7",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 7,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-7",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 7,
+            "authors": [
+              "Junyoung Chung",
+              "Çaglar Gülçehre",
+              "Kyunghyun Cho",
+              "Yoshua Bengio"
+            ],
+            "year": 2014,
+            "title": "Empirical evaluation of gated recurrent neural networks on sequence modeling",
+            "venue": "CoRR, abs/1412.3555, 2014",
+            "doi": null,
+            "arxiv_id": "1412.3555"
+          }
+        },
+        {
+          "number": 8,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-8",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-8",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 8,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-8",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 8,
+            "authors": [
+              "Chris Dyer",
+              "Adhiguna Kuncoro",
+              "Miguel Ballesteros",
+              "Noah A. Smith"
+            ],
+            "year": 2016,
+            "title": "Recurrent neural network grammars",
+            "venue": "In Proc. of NAACL, 2016",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 9,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-9",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-9",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 9,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-9",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 9,
+            "authors": [
+              "Jonas Gehring",
+              "Michael Auli",
+              "David Grangier",
+              "Denis Yarats",
+              "Yann N. Dauphin"
+            ],
+            "year": 2017,
+            "title": "Convolutional sequence to sequence learning",
+            "venue": "arXiv preprint arXiv:1705.03122 v2, 2017",
+            "doi": null,
+            "arxiv_id": "1705.03122"
+          }
+        },
+        {
+          "number": 10,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-10",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-10",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 10,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-10",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 10,
+            "authors": [
+              "Alex Graves"
+            ],
+            "year": 2013,
+            "title": "Generating sequences with recurrent neural networks",
+            "venue": "arXiv preprint arXiv:1308.0850 , 2013",
+            "doi": null,
+            "arxiv_id": "1308.0850"
+          }
+        },
+        {
+          "number": 11,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-11",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-11",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 11,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-11",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 11,
+            "authors": [
+              "Kaiming He",
+              "Xiangyu Zhang",
+              "Shaoqing Ren",
+              "Jian Sun"
+            ],
+            "year": 2016,
+            "title": "Deep residual learning for image recognition",
+            "venue": "In Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition, pages 770–778, 2016",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 12,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-12",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-12",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 12,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-12",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 12,
+            "authors": [
+              "Sepp Hochreiter",
+              "Yoshua Bengio",
+              "Paolo Frasconi",
+              "Jürgen Schmidhuber"
+            ],
+            "year": 2001,
+            "title": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies",
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 13,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-13",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-13",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 13,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-13",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 13,
+            "authors": [
+              "Sepp Hochreiter",
+              "Jürgen Schmidhuber"
+            ],
+            "year": 1997,
+            "title": "Long short-term memory",
+            "venue": "Neural computation, 9(8):1735–1780, 1997",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 14,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-14",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-14",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 14,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-14",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 14,
+            "authors": [
+              "Zhongqiang Huang",
+              "Mary Harper"
+            ],
+            "year": 2009,
+            "title": "Self-training PCFG grammars with latent annotations across languages",
+            "venue": "In Proceedings of the 2009 Conference on Empirical Methods in Natural Language Processing, pages 832–841. ACL, August 2009",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 15,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-15",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-15",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 15,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-15",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 15,
+            "authors": [
+              "Rafal Jozefowicz",
+              "Oriol Vinyals",
+              "Mike Schuster",
+              "Noam Shazeer",
+              "Yonghui Wu"
+            ],
+            "year": 2016,
+            "title": "Exploring the limits of language modeling",
+            "venue": "arXiv preprint arXiv:1602.02410 , 2016",
+            "doi": null,
+            "arxiv_id": "1602.02410"
+          }
+        },
+        {
+          "number": 16,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-16",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-16",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 16,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-16",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 16,
+            "authors": [
+              "Łukasz Kaiser",
+              "Samy Bengio"
+            ],
+            "year": 2016,
+            "title": "Can active memory replace attention?",
+            "venue": "In Advances in Neural Information Processing Systems, (NIPS)",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 17,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-17",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-17",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 17,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-17",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 17,
+            "authors": [
+              "Łukasz Kaiser",
+              "Ilya Sutskever"
+            ],
+            "year": 2016,
+            "title": "Neural GPUs learn algorithms",
+            "venue": "In International Conference on Learning Representations (ICLR), 2016",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 18,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-18",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-18",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 18,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-18",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 18,
+            "authors": [
+              "Nal Kalchbrenner",
+              "Lasse Espeholt",
+              "Karen Simonyan",
+              "Aaron van den Oord",
+              "Alex Graves",
+              "Koray Kavukcuoglu"
+            ],
+            "year": 2017,
+            "title": "Neural machine translation in linear time",
+            "venue": "arXiv preprint arXiv:1610.10099 v2, 2017",
+            "doi": null,
+            "arxiv_id": "1610.10099"
+          }
+        },
+        {
+          "number": 19,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-19",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-19",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 19,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-19",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 19,
+            "authors": [
+              "Yoon Kim",
+              "Carl Denton",
+              "Luong Hoang",
+              "Alexander M. Rush"
+            ],
+            "year": 2017,
+            "title": "Structured attention networks",
+            "venue": "In International Conference on Learning Representations, 2017",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 20,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-20",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-20",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 20,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-20",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 20,
+            "authors": [
+              "Diederik Kingma",
+              "Jimmy Ba"
+            ],
+            "year": 2015,
+            "title": "Adam: A method for stochastic optimization",
+            "venue": "In ICLR, 2015",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 21,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-21",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-21",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 21,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-21",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 21,
+            "authors": [
+              "Oleksii Kuchaiev",
+              "Boris Ginsburg"
+            ],
+            "year": 2017,
+            "title": "Factorization tricks for LSTM networks",
+            "venue": "arXiv preprint arXiv:1703.10722 , 2017",
+            "doi": null,
+            "arxiv_id": "1703.10722"
+          }
+        },
+        {
+          "number": 22,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-22",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-22",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 22,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-22",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 22,
+            "authors": [
+              "Zhouhan Lin",
+              "Minwei Feng",
+              "Cicero Nogueira dos Santos",
+              "Mo Yu",
+              "Bing Xiang",
+              "Bowen Zhou",
+              "Yoshua Bengio"
+            ],
+            "year": 2017,
+            "title": "A structured self-attentive sentence embedding",
+            "venue": "arXiv preprint arXiv:1703.03130 , 2017",
+            "doi": null,
+            "arxiv_id": "1703.03130"
+          }
+        },
+        {
+          "number": 23,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-23",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-23",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 23,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-23",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 23,
+            "authors": [
+              "Minh-Thang Luong",
+              "Quoc V. Le",
+              "Ilya Sutskever",
+              "Oriol Vinyals",
+              "Lukasz Kaiser"
+            ],
+            "year": 2015,
+            "title": "Multi-task sequence to sequence learning",
+            "venue": "arXiv preprint arXiv:1511.06114 , 2015",
+            "doi": null,
+            "arxiv_id": "1511.06114"
+          }
+        },
+        {
+          "number": 24,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-24",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-24",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 24,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-24",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 24,
+            "authors": [
+              "Minh-Thang Luong",
+              "Hieu Pham",
+              "Christopher D Manning"
+            ],
+            "year": 2015,
+            "title": "Effective approaches to attentionbased neural machine translation",
+            "venue": "arXiv preprint arXiv:1508.04025 , 2015. 11",
+            "doi": null,
+            "arxiv_id": "1508.04025"
+          }
+        },
+        {
+          "number": 25,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-25",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-25",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 25,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-25",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 25,
+            "authors": [
+              "Mitchell P Marcus",
+              "Mary Ann Marcinkiewicz",
+              "Beatrice Santorini"
+            ],
+            "year": 1993,
+            "title": "Building a large annotated corpus of english: The penn treebank",
+            "venue": "Computational linguistics, 19(2):313–330, 1993",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 26,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-26",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-26",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 26,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-26",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 26,
+            "authors": [
+              "David McClosky",
+              "Eugene Charniak",
+              "Mark Johnson"
+            ],
+            "year": 2006,
+            "title": "Effective self-training for parsing",
+            "venue": "In Proceedings of the Human Language Technology Conference of the NAACL, Main Conference, pages 152–159. ACL, June 2006",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 27,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-27",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-27",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 27,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-27",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 27,
+            "authors": [
+              "Ankur Parikh",
+              "Oscar Täckström",
+              "Dipanjan Das",
+              "Jakob Uszkoreit"
+            ],
+            "year": 2016,
+            "title": "A decomposable attention model",
+            "venue": "In Empirical Methods in Natural Language Processing, 2016",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 28,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-28",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-28",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 28,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-28",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 28,
+            "authors": [
+              "Romain Paulus",
+              "Caiming Xiong",
+              "Richard Socher"
+            ],
+            "year": 2017,
+            "title": "A deep reinforced model for abstractive summarization",
+            "venue": "arXiv preprint arXiv:1705.04304 , 2017",
+            "doi": null,
+            "arxiv_id": "1705.04304"
+          }
+        },
+        {
+          "number": 29,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-29",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-29",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 29,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-29",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 29,
+            "authors": [
+              "Slav Petrov",
+              "Leon Barrett",
+              "Romain Thibaux",
+              "Dan Klein"
+            ],
+            "year": 2006,
+            "title": "Learning accurate, compact, and interpretable tree annotation",
+            "venue": "In Proceedings of the 21st International Conference on Computational Linguistics and 44th Annual Meeting of the ACL, pages 433–440. ACL, July 2006",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 30,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-30",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-30",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 30,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-30",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 30,
+            "authors": [
+              "Ofir Press",
+              "Lior Wolf"
+            ],
+            "year": 2016,
+            "title": "Using the output embedding to improve language models",
+            "venue": "arXiv preprint arXiv:1608.05859 , 2016",
+            "doi": null,
+            "arxiv_id": "1608.05859"
+          }
+        },
+        {
+          "number": 31,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-31",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-31",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 31,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-31",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 31,
+            "authors": [
+              "Rico Sennrich",
+              "Barry Haddow",
+              "Alexandra Birch"
+            ],
+            "year": 2015,
+            "title": "Neural machine translation of rare words with subword units",
+            "venue": "arXiv preprint arXiv:1508.07909 , 2015",
+            "doi": null,
+            "arxiv_id": "1508.07909"
+          }
+        },
+        {
+          "number": 32,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-32",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-32",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 32,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-32",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 32,
+            "authors": [
+              "Noam Shazeer",
+              "Azalia Mirhoseini",
+              "Krzysztof Maziarz",
+              "Andy Davis",
+              "Quoc Le",
+              "Geoffrey Hinton",
+              "Jeff Dean"
+            ],
+            "year": 2017,
+            "title": "Outrageously large neural networks: The sparsely-gated mixture-of-experts layer",
+            "venue": "arXiv preprint arXiv:1701.06538 , 2017",
+            "doi": null,
+            "arxiv_id": "1701.06538"
+          }
+        },
+        {
+          "number": 33,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-33",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-33",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 33,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-33",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 33,
+            "authors": [
+              "Nitish Srivastava",
+              "Geoffrey E Hinton",
+              "Alex Krizhevsky",
+              "Ilya Sutskever",
+              "Ruslan Salakhutdinov"
+            ],
+            "year": 2014,
+            "title": "Dropout: a simple way to prevent neural networks from overfitting",
+            "venue": "Journal of Machine Learning Research, 15(1):1929–1958, 2014",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 34,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-34",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-34",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 34,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-34",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 34,
+            "authors": [
+              "Sainbayar Sukhbaatar",
+              "Arthur Szlam",
+              "Jason Weston",
+              "Rob Fergus"
+            ],
+            "year": 2015,
+            "title": "End-to-end memory networks",
+            "venue": "In C. Cortes, N. D. Lawrence, D. D. Lee, M. Sugiyama, and R. Garnett, editors, Advances in Neural Information Processing Systems 28, pages 2440–2448. Curran Associates, Inc., 2015",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 35,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-35",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-35",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 35,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-35",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 35,
+            "authors": [
+              "Ilya Sutskever",
+              "Oriol Vinyals",
+              "Quoc VV Le"
+            ],
+            "year": 2014,
+            "title": "Sequence to sequence learning with neural networks",
+            "venue": "In Advances in Neural Information Processing Systems, pages 3104–3112, 2014",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 36,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-36",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-36",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 36,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-36",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 36,
+            "authors": [
+              "Christian Szegedy",
+              "Vincent Vanhoucke",
+              "Sergey Ioffe",
+              "Jonathon Shlens",
+              "Zbigniew Wojna"
+            ],
+            "year": 2015,
+            "title": "Rethinking the inception architecture for computer vision",
+            "venue": "CoRR, abs/1512.00567, 2015",
+            "doi": null,
+            "arxiv_id": "1512.00567"
+          }
+        },
+        {
+          "number": 37,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-37",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-37",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 37,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-37",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 37,
+            "authors": [
+              "Vinyals & Kaiser",
+              "Koo",
+              "Petrov",
+              "Sutskever",
+              "Hinton"
+            ],
+            "year": 2015,
+            "title": "Grammar as a foreign language",
+            "venue": "In Advances in Neural Information Processing Systems, 2015",
+            "doi": null,
+            "arxiv_id": null
+          }
+        },
+        {
+          "number": 38,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-38",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-38",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 38,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-38",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 38,
+            "authors": [
+              "Yonghui Wu",
+              "Mike Schuster",
+              "Zhifeng Chen",
+              "Quoc V Le",
+              "Mohammad Norouzi",
+              "Wolfgang Macherey",
+              "Maxim Krikun",
+              "Yuan Cao",
+              "Qin Gao",
+              "Klaus Macherey",
+              "et al"
+            ],
+            "year": 2016,
+            "title": "Google’s neural machine translation system: Bridging the gap between human and machine translation",
+            "venue": "arXiv preprint arXiv:1609.08144 , 2016",
+            "doi": null,
+            "arxiv_id": "1609.08144"
+          }
+        },
+        {
+          "number": 39,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-39",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-39",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 39,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-39",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 39,
+            "authors": [
+              "Jie Zhou",
+              "Ying Cao",
+              "Xuguang Wang",
+              "Peng Li",
+              "Wei Xu"
+            ],
+            "year": 2016,
+            "title": "Deep recurrent models with fast-forward connections for neural machine translation",
+            "venue": "CoRR, abs/1606.04199, 2016",
+            "doi": null,
+            "arxiv_id": "1606.04199"
+          }
+        },
+        {
+          "number": 40,
+          "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-40",
+          "before": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-40",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 40,
+            "authors": [],
+            "year": null,
+            "title": null,
+            "venue": null,
+            "doi": null,
+            "arxiv_id": null
+          },
+          "after": {
+            "schema_version": "1.0.0",
+            "ref_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-ref-40",
+            "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+            "number": 40,
+            "authors": [
+              "Muhua Zhu",
+              "Yue Zhang",
+              "Wenliang Chen",
+              "Min Zhang",
+              "Jingbo Zhu"
+            ],
+            "year": 2009,
+            "title": "Fast and accurate shift-reduce constituent parsing",
+            "venue": "In Proceedings of the 51st Annual Meeting of the ACL (Volume 1: Long Papers), pages 434–443. ACL, August 2013. 12 Attention Visualizations governments registration American majority process <EOS> making passed difficult <pad> <pad> <pad> <pad> <pad> <pad> voting since more 2009 have spirit laws new that Itisinthis the or of a . of or It that difficult spirit new majority this is process laws governments the more since have a 2009 <EOS> <pad> <pad> <pad> <pad> <pad> <pad> voting making in American registration passed . Figure 3: An example of the attention mechanism following long-distance dependencies in the encoder self-attention in layer 5 of 6. Many of the attention heads attend to a distant dependency of the verb ‘making’, completing the phrase ‘making...more difficult’. Attentions here shown only for the word ‘making’. Different colors represent different heads. Best viewed in color. 13 application missing <EOS> opinion beperfect should <pad> never what Law The just this are but my will we be its in is - . , , never perfect but just what Law my - its this is The be be are we <EOS> <pad> missing in opinion application will should . , , application missing <EOS> opinion beperfect should <pad> never what Law The just this are but my will we be its in is - . , , never perfect but just what Law my - its this is The be be are we <EOS> <pad> missing in opinion application will should . , , Figure 4: Two attention heads, also in layer 5 of 6, apparently involved in anaphora resolution. Top: Full attentions for head 5. Bottom: Isolated attentions from just the word ‘its’ for attention heads 5 and 6. Note that the attentions are very sharp for this word. 14 application missing <EOS> opinion beperfect should <pad> never what Law The just this are but my will we be its in is - . , , never perfect but just what Law my - its this is The be be are we <EOS> <pad> missing in opinion application will should . , , application missing <EOS> opinion beperfect should <pad> never what Law The just this are but my will we be its in is - . , , never perfect but just what Law my - its this is The be be are we <EOS> <pad> missing in opinion application will should . , , Figure 5: Many of the attention heads exhibit behaviour that seems related to the structure of the sentence. We give two such examples above, from two different heads from the encoder self-attention at layer 5 of 6. The heads clearly learned to perform different tasks. 15",
+            "doi": null,
+            "arxiv_id": null
+          }
+        }
+      ],
+      "remaining_missing_titles": 0
+    },
+    {
+      "paper_id": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+      "paper_title": "LORA: LOW-RANK ADAPTATION OF LARGE LAN-GUAGE MODELS",
+      "before_abstract": "An important paradigm of natural language processing consists of large-scale pretraining on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than finetuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.* Equal contribution. 0 Compared to V1, this draft includes better baselines, experiments on GLUE, and more on adapter latency. 1 While GPT-3 175B achieves non-trivial performance with few-shot learning, fine-tuning boosts its performance significantly as shown in Appendix A.",
+      "after_abstract": "An important paradigm of natural language processing consists of large-scale pretraining on general domain data and adaptation to particular tasks or domains. As we pre-train larger models, full fine-tuning, which retrains all model parameters, becomes less feasible. Using GPT-3 175B as an example -deploying independent instances of fine-tuned models, each with 175B parameters, is prohibitively expensive. We propose Low-Rank Adaptation, or LoRA, which freezes the pretrained model weights and injects trainable rank decomposition matrices into each layer of the Transformer architecture, greatly reducing the number of trainable parameters for downstream tasks. Compared to GPT-3 175B fine-tuned with Adam, LoRA can reduce the number of trainable parameters by 10,000 times and the GPU memory requirement by 3 times. LoRA performs on-par or better than finetuning in model quality on RoBERTa, DeBERTa, GPT-2, and GPT-3, despite having fewer trainable parameters, a higher training throughput, and, unlike adapters, no additional inference latency. We also provide an empirical investigation into rank-deficiency in language model adaptation, which sheds light on the efficacy of LoRA. We release a package that facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.",
+      "reference_changes": [],
+      "remaining_missing_titles": 0
+    }
+  ],
+  "additional_local_corpus": [
+    {
+      "paper_id": "paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "missing_before": 36,
+      "missing_after": 0,
+      "changed": [
+        {
+          "number": 1,
+          "before": null,
+          "after": "Layer normalization"
+        },
+        {
+          "number": 2,
+          "before": null,
+          "after": "Neural machine translation by jointly learning to align and translate"
+        },
+        {
+          "number": 3,
+          "before": null,
+          "after": "Massive exploration of neural machine translation architectures"
+        },
+        {
+          "number": 4,
+          "before": null,
+          "after": "Long short-term memory-networks for machine reading"
+        },
+        {
+          "number": 5,
+          "before": null,
+          "after": "Learning phrase representations using rnn encoder-decoder for statistical machine translation"
+        },
+        {
+          "number": 6,
+          "before": null,
+          "after": "Xception: Deep learning with depthwise separable convolutions"
+        },
+        {
+          "number": 7,
+          "before": null,
+          "after": "Empirical evaluation of gated recurrent neural networks on sequence modeling"
+        },
+        {
+          "number": 8,
+          "before": null,
+          "after": "Recurrent neural network grammars"
+        },
+        {
+          "number": 9,
+          "before": null,
+          "after": "Convolutional sequence to sequence learning"
+        },
+        {
+          "number": 10,
+          "before": null,
+          "after": "Generating sequences with recurrent neural networks"
+        },
+        {
+          "number": 11,
+          "before": null,
+          "after": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies"
+        },
+        {
+          "number": 12,
+          "before": null,
+          "after": "Long short-term memory"
+        },
+        {
+          "number": 13,
+          "before": null,
+          "after": "Self-training PCFG grammars with latent annotations across languages"
+        },
+        {
+          "number": 14,
+          "before": null,
+          "after": "Exploring the limits of language modeling"
+        },
+        {
+          "number": 15,
+          "before": null,
+          "after": "Neural GPUs learn algorithms"
+        },
+        {
+          "number": 16,
+          "before": null,
+          "after": "Neural machine translation in linear time"
+        },
+        {
+          "number": 17,
+          "before": null,
+          "after": "Structured attention networks"
+        },
+        {
+          "number": 18,
+          "before": null,
+          "after": "Adam: A method for stochastic optimization"
+        },
+        {
+          "number": 19,
+          "before": null,
+          "after": "Factorization tricks for LSTM networks"
+        },
+        {
+          "number": 20,
+          "before": null,
+          "after": "A structured self-attentive sentence embedding"
+        },
+        {
+          "number": 21,
+          "before": null,
+          "after": "Can active memory replace attention?"
+        },
+        {
+          "number": 22,
+          "before": null,
+          "after": "Effective approaches to attentionbased neural machine translation"
+        },
+        {
+          "number": 23,
+          "before": null,
+          "after": "Building a large annotated corpus of english: The penn treebank"
+        },
+        {
+          "number": 24,
+          "before": null,
+          "after": "Effective self-training for parsing"
+        },
+        {
+          "number": 25,
+          "before": null,
+          "after": "A decomposable attention model"
+        },
+        {
+          "number": 26,
+          "before": null,
+          "after": "A deep reinforced model for abstractive summarization"
+        },
+        {
+          "number": 27,
+          "before": null,
+          "after": "Learning accurate, compact, and interpretable tree annotation"
+        },
+        {
+          "number": 28,
+          "before": null,
+          "after": "Neural machine translation of rare words with subword units"
+        },
+        {
+          "number": 29,
+          "before": null,
+          "after": "Outrageously large neural networks: The sparsely-gated mixture-of-experts layer"
+        },
+        {
+          "number": 30,
+          "before": null,
+          "after": "Dropout: a simple way to prevent neural networks from overfitting"
+        },
+        {
+          "number": 31,
+          "before": null,
+          "after": "Sequence to sequence learning with neural networks"
+        },
+        {
+          "number": 32,
+          "before": null,
+          "after": "Rethinking the inception architecture for computer vision"
+        },
+        {
+          "number": 33,
+          "before": null,
+          "after": "Grammar as a foreign language"
+        },
+        {
+          "number": 34,
+          "before": null,
+          "after": "Google’s neural machine translation system: Bridging the gap between human and machine translation"
+        },
+        {
+          "number": 35,
+          "before": null,
+          "after": "Deep recurrent models with fast-forward connections for neural machine translation"
+        },
+        {
+          "number": 36,
+          "before": null,
+          "after": "Fast and accurate shift-reduce constituent parsing"
+        }
+      ]
+    },
+    {
+      "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+      "missing_before": 36,
+      "missing_after": 0,
+      "changed": [
+        {
+          "number": 1,
+          "before": null,
+          "after": "Layer normalization"
+        },
+        {
+          "number": 2,
+          "before": null,
+          "after": "Neural machine translation by jointly learning to align and translate"
+        },
+        {
+          "number": 3,
+          "before": null,
+          "after": "Massive exploration of neural machine translation architectures"
+        },
+        {
+          "number": 4,
+          "before": null,
+          "after": "Long short-term memory-networks for machine reading"
+        },
+        {
+          "number": 5,
+          "before": null,
+          "after": "Learning phrase representations using rnn encoder-decoder for statistical machine translation"
+        },
+        {
+          "number": 6,
+          "before": null,
+          "after": "Xception: Deep learning with depthwise separable convolutions"
+        },
+        {
+          "number": 7,
+          "before": null,
+          "after": "Empirical evaluation of gated recurrent neural networks on sequence modeling"
+        },
+        {
+          "number": 8,
+          "before": null,
+          "after": "Recurrent neural network grammars"
+        },
+        {
+          "number": 9,
+          "before": null,
+          "after": "Convolu- tional sequence to sequence learning"
+        },
+        {
+          "number": 10,
+          "before": null,
+          "after": "Generating sequences with recurrent neural networks"
+        },
+        {
+          "number": 11,
+          "before": null,
+          "after": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies"
+        },
+        {
+          "number": 12,
+          "before": null,
+          "after": "Long short-term memory"
+        },
+        {
+          "number": 13,
+          "before": null,
+          "after": "Self-training PCFG grammars with latent annotations across languages"
+        },
+        {
+          "number": 14,
+          "before": null,
+          "after": "Exploring the limits of language modeling"
+        },
+        {
+          "number": 15,
+          "before": null,
+          "after": "Neural GPUs learn algorithms"
+        },
+        {
+          "number": 16,
+          "before": null,
+          "after": "Neural machine translation in linear time"
+        },
+        {
+          "number": 17,
+          "before": null,
+          "after": "Structured attention networks"
+        },
+        {
+          "number": 18,
+          "before": null,
+          "after": "Adam: A method for stochastic optimization"
+        },
+        {
+          "number": 19,
+          "before": null,
+          "after": "Factorization tricks for LSTM networks"
+        },
+        {
+          "number": 20,
+          "before": null,
+          "after": "A structured self-attentive sentence embedding"
+        },
+        {
+          "number": 21,
+          "before": null,
+          "after": "Can active memory replace attention?"
+        },
+        {
+          "number": 22,
+          "before": null,
+          "after": "Effective approaches to attention- based neural machine translation"
+        },
+        {
+          "number": 23,
+          "before": null,
+          "after": "Building a large annotated corpus of english: The penn treebank"
+        },
+        {
+          "number": 24,
+          "before": null,
+          "after": "Effective self-training for parsing"
+        },
+        {
+          "number": 25,
+          "before": null,
+          "after": "A decomposable attention model"
+        },
+        {
+          "number": 26,
+          "before": null,
+          "after": "A deep reinforced model for abstractive summarization"
+        },
+        {
+          "number": 27,
+          "before": null,
+          "after": "Learning accurate, compact, and interpretable tree annotation"
+        },
+        {
+          "number": 28,
+          "before": null,
+          "after": "Neural machine translation of rare words with subword units"
+        },
+        {
+          "number": 29,
+          "before": null,
+          "after": "Outrageously large neural networks: The sparsely-gated mixture-of-experts layer"
+        },
+        {
+          "number": 30,
+          "before": null,
+          "after": "Dropout: a simple way to prevent neural networks from overfitting"
+        },
+        {
+          "number": 31,
+          "before": null,
+          "after": "Sequence to sequence learning with neural networks"
+        },
+        {
+          "number": 32,
+          "before": null,
+          "after": "Rethinking the inception architecture for computer vision"
+        },
+        {
+          "number": 33,
+          "before": null,
+          "after": "Grammar as a foreign language"
+        },
+        {
+          "number": 34,
+          "before": null,
+          "after": "Google's neural machine translation system: Bridging the gap between human and machine translation"
+        },
+        {
+          "number": 35,
+          "before": null,
+          "after": "Deep recurrent models with fast-forward connections for neural machine translation"
+        },
+        {
+          "number": 36,
+          "before": null,
+          "after": "Fast and accurate shift-reduce constituent parsing"
+        }
+      ]
+    },
+    {
+      "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "missing_before": 40,
+      "missing_after": 0,
+      "changed": [
+        {
+          "number": 1,
+          "before": null,
+          "after": "Layer normalization"
+        },
+        {
+          "number": 2,
+          "before": null,
+          "after": "Neural machine translation by jointly learning to align and translate"
+        },
+        {
+          "number": 3,
+          "before": null,
+          "after": "Massive exploration of neural machine translation architectures"
+        },
+        {
+          "number": 4,
+          "before": null,
+          "after": "Long short-term memory-networks for machine reading"
+        },
+        {
+          "number": 5,
+          "before": null,
+          "after": "Learning phrase representations using rnn encoder-decoder for statistical machine translation"
+        },
+        {
+          "number": 6,
+          "before": null,
+          "after": "Xception: Deep learning with depthwise separable convolutions"
+        },
+        {
+          "number": 7,
+          "before": null,
+          "after": "Empirical evaluation of gated recurrent neural networks on sequence modeling"
+        },
+        {
+          "number": 8,
+          "before": null,
+          "after": "Recurrent neural network grammars"
+        },
+        {
+          "number": 9,
+          "before": null,
+          "after": "Convolutional sequence to sequence learning"
+        },
+        {
+          "number": 10,
+          "before": null,
+          "after": "Generating sequences with recurrent neural networks"
+        },
+        {
+          "number": 11,
+          "before": null,
+          "after": "Deep residual learning for image recognition"
+        },
+        {
+          "number": 12,
+          "before": null,
+          "after": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies"
+        },
+        {
+          "number": 13,
+          "before": null,
+          "after": "Long short-term memory"
+        },
+        {
+          "number": 14,
+          "before": null,
+          "after": "Self-training PCFG grammars with latent annotations across languages"
+        },
+        {
+          "number": 15,
+          "before": null,
+          "after": "Exploring the limits of language modeling"
+        },
+        {
+          "number": 16,
+          "before": null,
+          "after": "Can active memory replace attention?"
+        },
+        {
+          "number": 17,
+          "before": null,
+          "after": "Neural GPUs learn algorithms"
+        },
+        {
+          "number": 18,
+          "before": null,
+          "after": "Neural machine translation in linear time"
+        },
+        {
+          "number": 19,
+          "before": null,
+          "after": "Structured attention networks"
+        },
+        {
+          "number": 20,
+          "before": null,
+          "after": "Adam: A method for stochastic optimization"
+        },
+        {
+          "number": 21,
+          "before": null,
+          "after": "Factorization tricks for LSTM networks"
+        },
+        {
+          "number": 22,
+          "before": null,
+          "after": "A structured self-attentive sentence embedding"
+        },
+        {
+          "number": 23,
+          "before": null,
+          "after": "Multi-task sequence to sequence learning"
+        },
+        {
+          "number": 24,
+          "before": null,
+          "after": "Effective approaches to attentionbased neural machine translation"
+        },
+        {
+          "number": 25,
+          "before": null,
+          "after": "Building a large annotated corpus of english: The penn treebank"
+        },
+        {
+          "number": 26,
+          "before": null,
+          "after": "Effective self-training for parsing"
+        },
+        {
+          "number": 27,
+          "before": null,
+          "after": "A decomposable attention model"
+        },
+        {
+          "number": 28,
+          "before": null,
+          "after": "A deep reinforced model for abstractive summarization"
+        },
+        {
+          "number": 29,
+          "before": null,
+          "after": "Learning accurate, compact, and interpretable tree annotation"
+        },
+        {
+          "number": 30,
+          "before": null,
+          "after": "Using the output embedding to improve language models"
+        },
+        {
+          "number": 31,
+          "before": null,
+          "after": "Neural machine translation of rare words with subword units"
+        },
+        {
+          "number": 32,
+          "before": null,
+          "after": "Outrageously large neural networks: The sparsely-gated mixture-of-experts layer"
+        },
+        {
+          "number": 33,
+          "before": null,
+          "after": "Dropout: a simple way to prevent neural networks from overfitting"
+        },
+        {
+          "number": 34,
+          "before": null,
+          "after": "End-to-end memory networks"
+        },
+        {
+          "number": 35,
+          "before": null,
+          "after": "Sequence to sequence learning with neural networks"
+        },
+        {
+          "number": 36,
+          "before": null,
+          "after": "Rethinking the inception architecture for computer vision"
+        },
+        {
+          "number": 37,
+          "before": null,
+          "after": "Grammar as a foreign language"
+        },
+        {
+          "number": 38,
+          "before": null,
+          "after": "Google’s neural machine translation system: Bridging the gap between human and machine translation"
+        },
+        {
+          "number": 39,
+          "before": null,
+          "after": "Deep recurrent models with fast-forward connections for neural machine translation"
+        },
+        {
+          "number": 40,
+          "before": null,
+          "after": "Fast and accurate shift-reduce constituent parsing"
+        }
+      ]
+    }
+  ],
+  "original_files_unchanged": true,
+  "source_sha256": {
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\workspace.sqlite3": "15fa3b683b6b6f49f7b30016184e7f41cf652fef100b1db42d3dc6f65b7d7ba1",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697\\paper-meta.json": "73e30b50e368877aeabbf7c2b63f666b34a86d2fd55eeb4c5a5551e89e6a5fd0",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697\\chunks.json": "a79170139c84898a74faa12f8ee2bacbbecec100297f5d996a1367d59b2cf01b",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697\\reference-entries.json": "529c118422684657bbeac128a01a9a74ff9d2072e1d555d2e5aec9232b232e93",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697\\citation-links.json": "b5a041ab3359e01657e2f9204fd16110077d4263bc5f59030f9e88a45d234718",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a\\paper-meta.json": "26ab2edda59805c8b2ebc095b0eb5cec9a3965fc791cc06ce879fcbbe122e9fd",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a\\chunks.json": "a3259db78dc3fc7f03085f542ed15186066cea9a6e810346de18fe119a733735",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a\\reference-entries.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-review\\records\\papers\\paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a\\citation-links.json": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-runtime\\records\\papers\\paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476\\reference-entries.json": "81d33a22070abf7993a4b59cd4f80fb366bccbfb75f67ccda30af88d3080409e",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-runtime\\records\\papers\\paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476\\chunks.json": "4023065bdac815ba1f701ad27059d8f2e49b966f8a26ea66ed90a62fba744beb",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-runtime\\records\\papers\\paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d\\reference-entries.json": "101dc144be062bceb56a048e566ffd0f0e9e2379009f03d164196d32843ae024",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-runtime\\records\\papers\\paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d\\chunks.json": "199202d491fe84144e00af965008ada15808e529fac0570eab4a97cd543bba7c",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-runtime\\records\\papers\\paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697\\reference-entries.json": "529c118422684657bbeac128a01a9a74ff9d2072e1d555d2e5aec9232b232e93",
+    "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\workbench-runtime\\records\\papers\\paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697\\chunks.json": "a79170139c84898a74faa12f8ee2bacbbecec100297f5d996a1367d59b2cf01b"
+  }
+}

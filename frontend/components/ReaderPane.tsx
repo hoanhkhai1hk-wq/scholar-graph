@@ -2,6 +2,7 @@
 
 import { useMemo, useRef, useState } from "react";
 import type { Chunk, CitationLink, ReferenceEntry } from "@/lib/types";
+import { referenceLabel } from "@/lib/reference-label";
 
 interface ChapterGroup {
   key: string;
@@ -197,7 +198,7 @@ export default function ReaderPane({
                 onClick={() => jumpToCitation(ref.number)}
               >
                 <span className="sg-nav-item__title">
-                  [{ref.number}] {ref.title ?? "（标题未提取）"}
+                  [{ref.number}] {referenceLabel(ref)}
                 </span>
                 <span className="sg-mono">
                   {ref.authors.join("; ")} · {ref.year ?? "—"} ·{" "}

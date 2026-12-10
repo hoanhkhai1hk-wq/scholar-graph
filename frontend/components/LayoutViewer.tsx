@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Chunk, CitationLink, ReferenceEntry } from "@/lib/types";
+import { referenceLabel } from "@/lib/reference-label";
 import AsyncStatus from "./AsyncStatus";
 import { regionFromBox } from "@/lib/evidence-location";
 
@@ -731,7 +732,7 @@ export default function LayoutViewer({
                   onClick={() => jumpToCitation(ref.ref_id)}
                 >
                   <span className="sg-nav-item__title">
-                    [{ref.number}] {ref.title ?? "（标题未提取）"}
+                    [{ref.number}] {referenceLabel(ref)}
                   </span>
                   <span className="sg-mono">
                     {pages.length > 0

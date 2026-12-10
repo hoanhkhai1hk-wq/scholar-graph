@@ -1,6 +1,7 @@
 """Conservative missing-field recovery from actual first-page text and coordinates."""
 import re
 from .author_metadata import source_author_profiles, ORG, EMAIL
+from .grobid import clean_abstract
 
 
 def local_front_matter(bundle):
@@ -27,7 +28,7 @@ def local_front_matter(bundle):
         for chunk in chunks:
             if abstract['bbox'][3] <= chunk['bbox'][1] < bottom and len(chunk['text']) >= 15 and not chunk['text'].startswith(('*', '†', '‡', '∗')):
                 lines.append(chunk)
-        text = ' '.join(c['text'] for c in lines)
+        text = clean_abstract(' '.join(c['text'] for c in lines))
         if len(text) >= 100:
             patch['abstract'] = text; proofs['abstract'] = [c['chunk_id'] for c in lines]
     profiles = source_author_profiles({**bundle, 'paper_meta': meta}, meta['authors'])

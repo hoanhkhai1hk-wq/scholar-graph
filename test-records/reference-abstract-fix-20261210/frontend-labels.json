@@ -1,0 +1,285 @@
+{
+  "real_labels_checked": 40,
+  "fallback_cases_checked": 5,
+  "examples": [
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 1,
+      "before": "（标题未提取）",
+      "after": "Layer normalization"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 2,
+      "before": "（标题未提取）",
+      "after": "Neural machine translation by jointly learning to align and translate"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 3,
+      "before": "（标题未提取）",
+      "after": "Massive exploration of neural machine translation architectures"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 4,
+      "before": "（标题未提取）",
+      "after": "Long short-term memory-networks for machine reading"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 5,
+      "before": "（标题未提取）",
+      "after": "Learning phrase representations using rnn encoder-decoder for statistical machine translation"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 6,
+      "before": "（标题未提取）",
+      "after": "Xception: Deep learning with depthwise separable convolutions"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 7,
+      "before": "（标题未提取）",
+      "after": "Empirical evaluation of gated recurrent neural networks on sequence modeling"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 8,
+      "before": "（标题未提取）",
+      "after": "Recurrent neural network grammars"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 9,
+      "before": "（标题未提取）",
+      "after": "Convolutional sequence to sequence learning"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 10,
+      "before": "（标题未提取）",
+      "after": "Generating sequences with recurrent neural networks"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 11,
+      "before": "（标题未提取）",
+      "after": "Deep residual learning for image recognition"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 12,
+      "before": "（标题未提取）",
+      "after": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 13,
+      "before": "（标题未提取）",
+      "after": "Long short-term memory"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 14,
+      "before": "（标题未提取）",
+      "after": "Self-training PCFG grammars with latent annotations across languages"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 15,
+      "before": "（标题未提取）",
+      "after": "Exploring the limits of language modeling"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 16,
+      "before": "（标题未提取）",
+      "after": "Can active memory replace attention?"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 17,
+      "before": "（标题未提取）",
+      "after": "Neural GPUs learn algorithms"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 18,
+      "before": "（标题未提取）",
+      "after": "Neural machine translation in linear time"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 19,
+      "before": "（标题未提取）",
+      "after": "Structured attention networks"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 20,
+      "before": "（标题未提取）",
+      "after": "Adam: A method for stochastic optimization"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 21,
+      "before": "（标题未提取）",
+      "after": "Factorization tricks for LSTM networks"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 22,
+      "before": "（标题未提取）",
+      "after": "A structured self-attentive sentence embedding"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 23,
+      "before": "（标题未提取）",
+      "after": "Multi-task sequence to sequence learning"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 24,
+      "before": "（标题未提取）",
+      "after": "Effective approaches to attentionbased neural machine translation"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 25,
+      "before": "（标题未提取）",
+      "after": "Building a large annotated corpus of english: The penn treebank"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 26,
+      "before": "（标题未提取）",
+      "after": "Effective self-training for parsing"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 27,
+      "before": "（标题未提取）",
+      "after": "A decomposable attention model"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 28,
+      "before": "（标题未提取）",
+      "after": "A deep reinforced model for abstractive summarization"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 29,
+      "before": "（标题未提取）",
+      "after": "Learning accurate, compact, and interpretable tree annotation"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 30,
+      "before": "（标题未提取）",
+      "after": "Using the output embedding to improve language models"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 31,
+      "before": "（标题未提取）",
+      "after": "Neural machine translation of rare words with subword units"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 32,
+      "before": "（标题未提取）",
+      "after": "Outrageously large neural networks: The sparsely-gated mixture-of-experts layer"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 33,
+      "before": "（标题未提取）",
+      "after": "Dropout: a simple way to prevent neural networks from overfitting"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 34,
+      "before": "（标题未提取）",
+      "after": "End-to-end memory networks"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 35,
+      "before": "（标题未提取）",
+      "after": "Sequence to sequence learning with neural networks"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 36,
+      "before": "（标题未提取）",
+      "after": "Rethinking the inception architecture for computer vision"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 37,
+      "before": "（标题未提取）",
+      "after": "Grammar as a foreign language"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 38,
+      "before": "（标题未提取）",
+      "after": "Google’s neural machine translation system: Bridging the gap between human and machine translation"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 39,
+      "before": "（标题未提取）",
+      "after": "Deep recurrent models with fast-forward connections for neural machine translation"
+    },
+    {
+      "source": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "number": 40,
+      "before": "（标题未提取）",
+      "after": "Fast and accurate shift-reduce constituent parsing"
+    }
+  ],
+  "fallback_cases": [
+    {
+      "reference": {
+        "title": null,
+        "arxiv_id": "1706.03762v7"
+      },
+      "after": "arXiv: 1706.03762v7"
+    },
+    {
+      "reference": {
+        "title": "",
+        "doi": "10.5555/method"
+      },
+      "after": "DOI: 10.5555/method"
+    },
+    {
+      "reference": {
+        "title": " ",
+        "authors": [
+          "Alice Smith"
+        ],
+        "year": 2024
+      },
+      "after": "Alice Smith · 2024（题名待核对）"
+    },
+    {
+      "reference": {
+        "title": null,
+        "venue": "Example Journal"
+      },
+      "after": "Example Journal（题名待核对）"
+    },
+    {
+      "reference": {
+        "title": null
+      },
+      "after": "参考文献信息待核对"
+    }
+  ]
+}

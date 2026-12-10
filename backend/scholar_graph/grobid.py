@@ -18,7 +18,13 @@ def clean_abstract(value):
         return value
     # Explicit author-note markers are occasionally merged into TEI abstracts.
     # Keep the original scientific prose; never trim arbitrary mathematical stars.
-    return re.split(r'\s*[*∗†‡]+\s*(?=Equal contribution|These authors contributed|Corresponding author|Work performed)', value, maxsplit=1, flags=re.I)[0].strip()
+    note = (r'Equal contribution\b|These authors contributed\b|Corresponding authors?\b|'
+            r'Work (?:was )?(?:performed|done)\b|共同第一作者|通讯作者')
+    value = re.split(r'\s*(?:[*∗†‡]+|\[\^[\w-]+\]|[¹²³⁴⁵⁶⁷⁸⁹]+)\s*(?=' + note + ')',
+                     value, maxsplit=1, flags=re.I)[0]
+    # Markdown footnote syntax is explicit; plain [1], powers and math stars stay.
+    value = re.split(r'(?m)^\s*\[\^[\w-]+\]:', value, maxsplit=1)[0]
+    return re.sub(r'\[\^[\w-]+\]', '', value).strip()
 
 
 def text(node):

@@ -1,0 +1,11 @@
+{
+  "current_source_matches_verified_source": true,
+  "fast_regression": {
+    "tests": 223,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "real_sample_comparison": "before-after.json",
+  "frontend_labels": "frontend-labels.json"
+}

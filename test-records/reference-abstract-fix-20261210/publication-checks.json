@@ -1,0 +1,103 @@
+{
+  "task": "P1-4 标题与摘要修复",
+  "base_commit": "2109ce41c9e639e2ccf53c553e58b20f9f8c64bb",
+  "tests": {
+    "prepush-fast-223": {
+      "tests": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "prepush-targeted-40": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "frontend_typecheck_exit_code": 0,
+  "tested_source_export": "C:\\Users\\1234\\AppData\\Local\\Temp\\scholar-graph-p1-4-publish-crb2k1oo\\checkout",
+  "source_files": [
+    {
+      "path": "backend/scholar_graph/reference_identity.py",
+      "working_copy_sha256": "b010ecb3081573da8a97ce18fe5cbf8d3ac5359655feb14934d89ae430aa5581",
+      "tested_export_sha256": "4aca2b643a11a8d69a73e1c57b5c354d99013759ef81885a6b12c1b7a3d35806",
+      "index_blob": "ce8d9fd07aa41025a53b64801a2620b46562293c",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "backend/scholar_graph/workspace.py",
+      "working_copy_sha256": "2d8ba5003182cf039d272064f64631bf3f2cd80fd99b7e8ceba42014a2c2dc56",
+      "tested_export_sha256": "2d8ba5003182cf039d272064f64631bf3f2cd80fd99b7e8ceba42014a2c2dc56",
+      "index_blob": "1351e3edcd75557afadfe9a78125547fe08c7968",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "backend/scholar_graph/grobid.py",
+      "working_copy_sha256": "1e2b28220ab4c278d7e62ca4c2a301bb6ca62f7792a73b15af3312b8a95d620b",
+      "tested_export_sha256": "fbff166507b35affa95eb350fdfbb4033126d1e525db437bdbdc251eb03101f5",
+      "index_blob": "5d7935cd2f324887c82c146e81075608d17a2e80",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "backend/scholar_graph/front_matter.py",
+      "working_copy_sha256": "c49206ce9d9a396a02d2c6980dea0360bc440d8f6d718f1ded030a36f115bd88",
+      "tested_export_sha256": "375ccaaa28e27634fe95995a6cf477442d9a604abcc17f24bef328e00269b1d9",
+      "index_blob": "9b4ceb1a253a0f14d0f27b7b71e14f68393f8104",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "frontend/lib/reference-label.ts",
+      "working_copy_sha256": "9a0bad174ef209205d90ce8ab904fc33189b029563159d9c642d0da68a066cd3",
+      "tested_export_sha256": "5a9e4af6c1a1c75aac35c0580d79fb78f30e5061bf51aa7e922bdee87704c2ed",
+      "index_blob": "f142ea3f0c4b2d1ed8a3a15cd5b198e94dc4982d",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "tests/test_reference_abstract_display.py",
+      "working_copy_sha256": "b3fdc2a098da4a2669029570abf1ae845cd949b910816d73ef0465deb984be59",
+      "tested_export_sha256": "feaea5ce8a17bc1bc067a4b486f249119ed836a682fea7d5a4db015b81b25ac9",
+      "index_blob": "dbb16a3a8f69a98e13de923b1a366c54f5b8d612",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "frontend/components/ReaderPane.tsx",
+      "working_copy_sha256": "5994ad46a49cb30394bf2459401f2d0be6a131fd4381f3bf5ac82494ad5d10fa",
+      "tested_export_sha256": "f3884f930104a7c6ea62dabcec3bc52d02a28ac6f755ff3737cc4d32bd1d741a",
+      "index_blob": "f2b6f15e487162c8e815e249f171a8e6d3720abe",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "frontend/components/LayoutViewer.tsx",
+      "working_copy_sha256": "ad51928988f63260a772601964dab18657e784f713aca113312007f5a9c95323",
+      "tested_export_sha256": "ad51928988f63260a772601964dab18657e784f713aca113312007f5a9c95323",
+      "index_blob": "4c94ce835b143885148cb447481badbb267a50ca",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "frontend/components/AcquisitionPanel.tsx",
+      "working_copy_sha256": "41ff3d8aa344672e1f49c7a1100b1d2943bfe8a94bbfc9bd2a4f3676f90b7073",
+      "tested_export_sha256": "41ff3d8aa344672e1f49c7a1100b1d2943bfe8a94bbfc9bd2a4f3676f90b7073",
+      "index_blob": "e85c850309e545c52dc6194a5cb83adaa7ed5be6",
+      "same_text_after_newline_normalization": true
+    },
+    {
+      "path": "frontend/components/GeneratedWriting.tsx",
+      "working_copy_sha256": "883cbf4976cfe9031e7965f02f1c3ae6d20f4f68cd854c177b138817d0ddd5bd",
+      "tested_export_sha256": "883cbf4976cfe9031e7965f02f1c3ae6d20f4f68cd854c177b138817d0ddd5bd",
+      "index_blob": "6992a7dec8848b0188130f2a62bee5870133d870",
+      "same_text_after_newline_normalization": true
+    }
+  ],
+  "protection": {
+    "data_unchanged": true,
+    "data_file_count": 376803,
+    "env_unchanged": true,
+    "pdf_sha256_unchanged": true,
+    "other_user_edits_unchanged": true,
+    "scan_seconds": 51.14
+  },
+  "evidence_line_endings": "Preserved byte-for-byte by local .gitattributes",
+  "source_line_endings": "Git normalization may change CRLF/LF; logical text matches; final tests run on staged export",
+  "deployment_updated": false
+}

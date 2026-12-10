@@ -16,7 +16,8 @@ from .api_transport import paginate
 from .errors import PipelineError
 from .pdf_files import PdfFiles
 from .heading_rules import heading_candidate
-from .reference_identity import bibliography_sources
+from .reference_identity import bibliography_sources, recover_reference_fields
+from .grobid import clean_abstract
 
 
 def now():
@@ -90,7 +91,7 @@ class Workspace:
                                'heading_1': headings[0], 'heading_2': headings[1], 'heading_3': headings[2]})
         return {**base, 'paper_meta': self.paper(paper_id)['paper'],
                 'chunks': chunks,
-                'reference_entries': enhanced.get('references', base['reference_entries']),
+                'reference_entries': recover_reference_fields(enhanced.get('references', base['reference_entries']), chunks),
                 'citation_links': enhanced.get('citation_links', base['citation_links'])}
 
     def _source_code_view(self, paper_id, bundle):
@@ -161,6 +162,7 @@ class Workspace:
         original = self.metadata(paper_id)
         changes = self.read('paper', paper_id, {})
         effective = {**original, **changes.get('metadata', {})}
+        effective['abstract'] = clean_abstract(effective.get('abstract'))
         year_source = 'metadata'
         if effective['year'] is None and 'year' not in changes.get('metadata', {}):
             effective['year'] = arxiv_submission_year(original['arxiv_id'])

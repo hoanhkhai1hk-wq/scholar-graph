@@ -121,6 +121,40 @@ def bibliography_sources(chunks):
     return result
 
 
+def recover_reference_fields(references, chunks):
+    """Fill missing legacy titles from unique source entries, without writing v1."""
+    if all((ref.get('title') or '').strip() for ref in references):
+        return references
+    sources = {}
+    for source in bibliography_sources(chunks):
+        sources.setdefault(source['number'], []).append(source['raw'])
+    recovered = []
+    for reference in references:
+        candidates = sources.get(reference['number'], [])
+        if (reference.get('title') or '').strip() or len(candidates) != 1:
+            recovered.append(reference)
+            continue
+        parsed = parse_reference(candidates[0])
+        # A question-mark title can run into a conference name without a period.
+        parts = re.split(r'(?<=[?!])\s+(?=In\s+(?:Proceedings\b|Advances in\b))',
+                         parsed['title'] or '', maxsplit=1)
+        if len(parts) == 2:
+            parsed['title'] = parts[0]
+            parsed['venue'] = ' '.join(filter(None, (parts[1], parsed['venue'])))
+        conflict = any(reference.get(key) and parsed.get(key) and
+                       normalize(reference[key]) != normalize(parsed[key])
+                       for key, normalize in (('doi', doi), ('arxiv_id', arxiv_key), ('year', int)))
+        if reference.get('authors') and parsed['authors']:
+            conflict |= not bool(surnames(reference['authors']) & surnames(parsed['authors']))
+        title = parsed['title']
+        if conflict or not title or not re.search(r'[A-Za-zÀ-ž\u4e00-\u9fff]{2}', title) or doi(title) or arxiv(title):
+            recovered.append(reference)
+            continue
+        recovered.append({**reference, **{key: value for key, value in parsed.items()
+                                        if not reference.get(key) or (key == 'title' and not reference[key].strip())}})
+    return recovered
+
+
 def surnames(names):
     result = set()
     for name in names:

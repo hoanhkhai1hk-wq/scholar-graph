@@ -1,0 +1,76 @@
+{
+  "base_commit": "2109ce41c9e639e2ccf53c553e58b20f9f8c64bb",
+  "tests": {
+    "fast-223": {
+      "tests": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "targeted": {
+      "tests": 40,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "frontend_typecheck": {
+    "command": "node frontend/node_modules/typescript/bin/tsc --project frontend/tsconfig.json --noEmit --incremental false",
+    "exit_code": 0,
+    "log": "typecheck.log"
+  },
+  "isolated_checkout": "C:\\Users\\1234\\AppData\\Local\\Temp\\scholar-graph-reference-abstract-9kl7035a\\checkout",
+  "current_source_matches_tested_copy": true,
+  "changed_source": [
+    {
+      "path": "backend/scholar_graph/reference_identity.py",
+      "sha256": "b010ecb3081573da8a97ce18fe5cbf8d3ac5359655feb14934d89ae430aa5581",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "backend/scholar_graph/workspace.py",
+      "sha256": "2d8ba5003182cf039d272064f64631bf3f2cd80fd99b7e8ceba42014a2c2dc56",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "backend/scholar_graph/grobid.py",
+      "sha256": "1e2b28220ab4c278d7e62ca4c2a301bb6ca62f7792a73b15af3312b8a95d620b",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "backend/scholar_graph/front_matter.py",
+      "sha256": "c49206ce9d9a396a02d2c6980dea0360bc440d8f6d718f1ded030a36f115bd88",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "frontend/lib/reference-label.ts",
+      "sha256": "9a0bad174ef209205d90ce8ab904fc33189b029563159d9c642d0da68a066cd3",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "tests/test_reference_abstract_display.py",
+      "sha256": "b3fdc2a098da4a2669029570abf1ae845cd949b910816d73ef0465deb984be59",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "frontend/components/ReaderPane.tsx",
+      "sha256": "5994ad46a49cb30394bf2459401f2d0be6a131fd4381f3bf5ac82494ad5d10fa",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "frontend/components/LayoutViewer.tsx",
+      "sha256": "ad51928988f63260a772601964dab18657e784f713aca113312007f5a9c95323",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "frontend/components/AcquisitionPanel.tsx",
+      "sha256": "41ff3d8aa344672e1f49c7a1100b1d2943bfe8a94bbfc9bd2a4f3676f90b7073",
+      "tested_copy_matches": true
+    },
+    {
+      "path": "frontend/components/GeneratedWriting.tsx",
+      "sha256": "883cbf4976cfe9031e7965f02f1c3ae6d20f4f68cd854c177b138817d0ddd5bd",
+      "tested_copy_matches": true
+    }
+  ]
+}

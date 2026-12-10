@@ -1,0 +1,50 @@
+{"review_titles_recovered": 40, "review_remaining_missing": 0, "abstracts_cleaned": 2, "runtime_missing_before": 112, "runtime_missing_after": 0}
+Original source JSON and SQLite hashes: unchanged
+Attention Is All You Need
+abstract chars: 2083 -> 1138
+after abstract tail:  the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.
+removed author-note start: * Equal contribution. Listing order is random. Jakob proposed replacing RNNs with self-attention and started the effort to evaluate this idea. Ashish, with Illia, designed and impl
+ref [1]: None -> Layer normalization
+ref [2]: None -> Neural machine translation by jointly learning to align and translate
+ref [3]: None -> Massive exploration of neural machine translation architectures
+ref [4]: None -> Long short-term memory-networks for machine reading
+ref [5]: None -> Learning phrase representations using rnn encoder-decoder for statistical machine translation
+ref [6]: None -> Xception: Deep learning with depthwise separable convolutions
+ref [7]: None -> Empirical evaluation of gated recurrent neural networks on sequence modeling
+ref [8]: None -> Recurrent neural network grammars
+ref [9]: None -> Convolutional sequence to sequence learning
+ref [10]: None -> Generating sequences with recurrent neural networks
+ref [11]: None -> Deep residual learning for image recognition
+ref [12]: None -> Gradient flow in recurrent nets: the difficulty of learning long-term dependencies
+ref [13]: None -> Long short-term memory
+ref [14]: None -> Self-training PCFG grammars with latent annotations across languages
+ref [15]: None -> Exploring the limits of language modeling
+ref [16]: None -> Can active memory replace attention?
+ref [17]: None -> Neural GPUs learn algorithms
+ref [18]: None -> Neural machine translation in linear time
+ref [19]: None -> Structured attention networks
+ref [20]: None -> Adam: A method for stochastic optimization
+ref [21]: None -> Factorization tricks for LSTM networks
+ref [22]: None -> A structured self-attentive sentence embedding
+ref [23]: None -> Multi-task sequence to sequence learning
+ref [24]: None -> Effective approaches to attentionbased neural machine translation
+ref [25]: None -> Building a large annotated corpus of english: The penn treebank
+ref [26]: None -> Effective self-training for parsing
+ref [27]: None -> A decomposable attention model
+ref [28]: None -> A deep reinforced model for abstractive summarization
+ref [29]: None -> Learning accurate, compact, and interpretable tree annotation
+ref [30]: None -> Using the output embedding to improve language models
+ref [31]: None -> Neural machine translation of rare words with subword units
+ref [32]: None -> Outrageously large neural networks: The sparsely-gated mixture-of-experts layer
+ref [33]: None -> Dropout: a simple way to prevent neural networks from overfitting
+ref [34]: None -> End-to-end memory networks
+ref [35]: None -> Sequence to sequence learning with neural networks
+ref [36]: None -> Rethinking the inception architecture for computer vision
+ref [37]: None -> Grammar as a foreign language
+ref [38]: None -> Google’s neural machine translation system: Bridging the gap between human and machine translation
+ref [39]: None -> Deep recurrent models with fast-forward connections for neural machine translation
+ref [40]: None -> Fast and accurate shift-reduce constituent parsing
+LORA: LOW-RANK ADAPTATION OF LARGE LAN-GUAGE MODELS
+abstract chars: 1670 -> 1394
+after abstract tail:  facilitates the integration of LoRA with PyTorch models and provide our implementations and model checkpoints for RoBERTa, DeBERTa, and GPT-2 at https://github.com/microsoft/LoRA.
+removed author-note start: * Equal contribution. 0 Compared to V1, this draft includes better baselines, experiments on GLUE, and more on adapter latency. 1 While GPT-3 175B achieves non-trivial performance 
