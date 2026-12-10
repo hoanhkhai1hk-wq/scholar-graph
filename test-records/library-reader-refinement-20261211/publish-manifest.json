@@ -1,0 +1,346 @@
+{
+  "date": "2026-12-11",
+  "baseline_head": "a39c2c84219e05751efae8a8a3fb1b76cf21d01a",
+  "target_branch": "main",
+  "commit_message": "升级第一批：论文库与阅读器精修",
+  "sources": [
+    {
+      "path": "frontend/components/PaperLibrary.tsx",
+      "worktree_sha256": "d37bbb63fab39380f96b7bce920f3a30fd647f038650e8fd190252c41d668c59",
+      "git_blob_content_sha256": "d37bbb63fab39380f96b7bce920f3a30fd647f038650e8fd190252c41d668c59",
+      "tested_checkout_sha256": "e480a59e215129a73a0427b3f92be7ae90b34a1e7739441207793912d330cfca",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "frontend/components/ReadingWorkbench.tsx",
+      "worktree_sha256": "0ae367ae300c4c4825279b1b9be1453b09061b39bb4f59f01355c90b80ab0831",
+      "git_blob_content_sha256": "0ae367ae300c4c4825279b1b9be1453b09061b39bb4f59f01355c90b80ab0831",
+      "tested_checkout_sha256": "153c76862fccd84957e1f290effd4b69c2a6d1012899ca47ce014922c6379ba9",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "frontend/components/LayoutViewer.tsx",
+      "worktree_sha256": "64bb28b7019960fb0b0539f4543a73392ba312f13b191d638216974287a7b8c0",
+      "git_blob_content_sha256": "64bb28b7019960fb0b0539f4543a73392ba312f13b191d638216974287a7b8c0",
+      "tested_checkout_sha256": "4a03031c9f04843d6f7b08543c2fd383a22fba8425005a5e4b4d1b6f9f04eb47",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "frontend/components/SiteNav.tsx",
+      "worktree_sha256": "55d9dc70a89a32bb43f7ff6557a39585a535e7116d32662bbd16a77ec97c781b",
+      "git_blob_content_sha256": "55d9dc70a89a32bb43f7ff6557a39585a535e7116d32662bbd16a77ec97c781b",
+      "tested_checkout_sha256": "d42f8125021182fde949ec3a3947754a0bbb4d28e8c757dfb84b587eaebf4f69",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "frontend/app/celadon.css",
+      "worktree_sha256": "e8ea9095e26145d1a00e7c1ae4052e268a7e22fa25fdedb31eb4fbe8e903f154",
+      "git_blob_content_sha256": "b5447bb13cfe810e6599a3ac5ca18af9f5f6b65d3d0fcb467cacd7a628840212",
+      "tested_checkout_sha256": "e8ea9095e26145d1a00e7c1ae4052e268a7e22fa25fdedb31eb4fbe8e903f154",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "frontend/lib/reading-preferences.ts",
+      "worktree_sha256": "397d04ca14a9183f1b6aa65f6654c8f9671a81854350c6af3f3b52555edf3d8c",
+      "git_blob_content_sha256": "397d04ca14a9183f1b6aa65f6654c8f9671a81854350c6af3f3b52555edf3d8c",
+      "tested_checkout_sha256": "c39c0843e5e895e99c928a7c796f6afc0aea28df8136a013eecdae116c36d5de",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "frontend/components/PanelResizeHandle.tsx",
+      "worktree_sha256": "7a5fa28c43bf51b53e48b327411b03b65717ae8196b46cbea84bf0f91304c856",
+      "git_blob_content_sha256": "7a5fa28c43bf51b53e48b327411b03b65717ae8196b46cbea84bf0f91304c856",
+      "tested_checkout_sha256": "5d498c6292ede5fa05d43ac07077c92e1817c8216241847626b92ffeb94cd52d",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "tests/test_reading_preferences.py",
+      "worktree_sha256": "46a17101b6a7842f7ecddbe5bcee0ebb5502e5db3d718d946c66cc8c04a2c4f0",
+      "git_blob_content_sha256": "46a17101b6a7842f7ecddbe5bcee0ebb5502e5db3d718d946c66cc8c04a2c4f0",
+      "tested_checkout_sha256": "2368213beeae91b0e99b890b14408118f1722f07be1e811bb560c4824b153640",
+      "normalized_content_identical": true
+    }
+  ],
+  "evidence_files_excluding_this_manifest": [
+    {
+      "path": "test-records/library-reader-refinement-20261211/.gitattributes",
+      "bytes": 20,
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-final/acceptance.json",
+      "bytes": 108,
+      "sha256": "6e30f589a55dd0ebb6f3c22d2acfb4cf3ce278a9a652b346d780c28edab86fd8"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-final/trace.zip",
+      "bytes": 2073,
+      "sha256": "6ff1f12e4ee308621a439213495cb5c76bc640074c49a37352583957261610d4"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-initial/acceptance.json",
+      "bytes": 1586,
+      "sha256": "91f50384560c4464ee91fe617887369c5ebf31a95f388bfffcbb49d4b15a8694"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-initial/failure.png",
+      "bytes": 125335,
+      "sha256": "500e7b1c24d59585be7031886b2613320e23785e9aaefb9644742c7363f06bd1"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-initial/library-1440-compact.png",
+      "bytes": 124258,
+      "sha256": "429e9ed41d73ad8a40002240c784ff8a546d39f3bb7866770391951394430a82"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-initial/library-comfortable.png",
+      "bytes": 37092,
+      "sha256": "d2983583ef93f2caa5783a109cabbcd4e2a310daa3ea6ad4cf959c9c3d976052"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-initial/library-long-title.png",
+      "bytes": 105600,
+      "sha256": "0ec927fc0c082b560fe5de957ed924e8c94096321111d67c3f9c4430e051b84f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-initial/trace.zip",
+      "bytes": 2369994,
+      "sha256": "e0426af69c4c06e54808a2bc3c3ccc4dccf99f1c5904a86ed0052f5c4402d78c"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/acceptance.json",
+      "bytes": 3329,
+      "sha256": "bf92e816c122a5f9fb37380046c5f2ea544d1e02b442344cb9e96872bbcac7bd"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/library-1440-compact.png",
+      "bytes": 124258,
+      "sha256": "429e9ed41d73ad8a40002240c784ff8a546d39f3bb7866770391951394430a82"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/library-comfortable.png",
+      "bytes": 34579,
+      "sha256": "b72e4d5b08e26a0d9ed36956781bd627f74717efecf0506673b47bf837e3ed1a"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/library-long-title.png",
+      "bytes": 105600,
+      "sha256": "0ec927fc0c082b560fe5de957ed924e8c94096321111d67c3f9c4430e051b84f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/library-mobile.png",
+      "bytes": 49110,
+      "sha256": "ce73e790856241183de5b7cc0d8cdf56ffa8b51b04dece638681e52b8b64318f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/native-1280-highlight.png",
+      "bytes": 143151,
+      "sha256": "554f8420d13aca9b5e7c41ce71f0db90fd6ac660cf2034c1ce8a1281c6087fa8"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/native-highlight.png",
+      "bytes": 145455,
+      "sha256": "2f469a9bfccc705071961a51e7d938194bbf2f672af2ccea974e5369ee35b99f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/reader-mobile-assistant.png",
+      "bytes": 39524,
+      "sha256": "0e3419c514e48f82a077116505666920a1070181482ab51d25b95c1210741c5f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/reader-mobile-source.png",
+      "bytes": 34744,
+      "sha256": "422b8dde00aa65cf0ab56cad377613ba7cd7490b2272c258d6c5e988703a1274"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/scan-1280-highlight.png",
+      "bytes": 141058,
+      "sha256": "91d7f6aadfdc2da96014fe1728e8e1453f5d5ab78334e38b45d9bff8ffe556ec"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/scan-highlight.png",
+      "bytes": 164196,
+      "sha256": "b2109a2227669354cb8c820bef8e3a561239a17535dbff39ee1a119a30e5af9d"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/trace.zip",
+      "bytes": 15443457,
+      "sha256": "3b04a049de3521c24e0bd19691f1f2db593e466ba3649e0f5b93261251cf81d6"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/acceptance.json",
+      "bytes": 3332,
+      "sha256": "dc9e041c7612c3215224a1d34f02dd3f79e1fd1fffdb7d1d48728ce18777c0a9"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/library-1440-compact.png",
+      "bytes": 124258,
+      "sha256": "429e9ed41d73ad8a40002240c784ff8a546d39f3bb7866770391951394430a82"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/library-comfortable.png",
+      "bytes": 37092,
+      "sha256": "d2983583ef93f2caa5783a109cabbcd4e2a310daa3ea6ad4cf959c9c3d976052"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/library-long-title.png",
+      "bytes": 105600,
+      "sha256": "0ec927fc0c082b560fe5de957ed924e8c94096321111d67c3f9c4430e051b84f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/library-mobile.png",
+      "bytes": 49177,
+      "sha256": "e0a26e2b8f57ddd337cc221aaf7743e2c7fc97267414f63074d0ce2c104a66d0"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/native-1280-highlight.png",
+      "bytes": 132496,
+      "sha256": "65d523e8054b9bb332743c3a8d09ffd871435a3d640351c9f658230d1d9f2c88"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/native-highlight.png",
+      "bytes": 143673,
+      "sha256": "12574cb87c37214de761cc2a32e01a1f77e77b430eeee156868d1e4faa2b6f3d"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/reader-mobile-assistant.png",
+      "bytes": 41288,
+      "sha256": "005258f8201c26ca120cd6d893105ac0f4b25ff26f158e392b0da242965c5e50"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/reader-mobile-source.png",
+      "bytes": 52535,
+      "sha256": "9e89d557293ada77bbc93a04d5fd23c79bc1b601cc0c548bab3b9e73e039618c"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/scan-1280-highlight.png",
+      "bytes": 133945,
+      "sha256": "69ce7966c140092d2b4077c2c42c0af09020d1334e64830df83c1ef3cebf9369"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/scan-highlight.png",
+      "bytes": 163200,
+      "sha256": "e2717a1f9028ad020a519cba8126744bbfaaa600bb101b5d1cb31d74e100f76e"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/trace.zip",
+      "bytes": 17345534,
+      "sha256": "0277349de5f54797d17b6da3b949c659e2be83e66c6505061824e32704c5c98e"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/design-detector.json",
+      "bytes": 4,
+      "sha256": "a5338d955b09046ec0b16f3a9625b7955c763aae07dc722e474e6078745f932f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/fast-223.log",
+      "bytes": 362,
+      "sha256": "c8eb83984b4838274a218c322602bd1a353b25cd53419fd91910e5571f6668f0"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/fast-223.xml",
+      "bytes": 30381,
+      "sha256": "b76615a34e3be8443397accd207525dfbd0da37d4ea859e646b6785579856b53"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/frontend-build.log",
+      "bytes": 2188,
+      "sha256": "f86dd8b0b2e91d90d1a40abb9653950aafcfa539b73c9ae3391ec8deabb02ba6"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/library-desktop-first.png",
+      "bytes": 151528,
+      "sha256": "0d71de2d7a92248d25e397857d8e0e8c27f293eb58a662aa11a7b175f04b9785"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/manifest.json",
+      "bytes": 8249,
+      "sha256": "a0cb59cd2b53d1a10ccdf02b8ed8aa5b1beb8560dd0be0e843066d74aafc0af5"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/preferences.log",
+      "bytes": 100,
+      "sha256": "15bd32aedc18f6ea426068a48d3fea5f4b497363947fc1f66d63f11c04c63bf1"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/preferences.xml",
+      "bytes": 843,
+      "sha256": "6c609af74a40b3c8f4bc4e267e755813a065aac081379ee81f638fdae9b0d61b"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/prepare_runtime.py",
+      "bytes": 3352,
+      "sha256": "3e3feadfef5781fe86cff637e3c51eeea628ffa27df098b6e0e2462744232b59"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/production-preview-not-verified.json",
+      "bytes": 568,
+      "sha256": "fe63d38bcb4ba4d2c687ee379ff139a1f0b7d6182e5db23be21ef8df0f090f59"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/publish-fast-223.log",
+      "bytes": 362,
+      "sha256": "c443ae8b468ad0b88a70ed46304c7f4bcce5fbc29e3589438fd4f2162bc872a8"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/publish-fast-223.xml",
+      "bytes": 30381,
+      "sha256": "33f743122e823a297321cfda1f5bab0283a508b94d69a94552a65db0d60a8922"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/publish-preferences.log",
+      "bytes": 100,
+      "sha256": "8586a4a5bbc3db3bd5ca67e86a19008533a10a17a12240bfb207626bf0cdb7fd"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/publish-preferences.xml",
+      "bytes": 843,
+      "sha256": "0654bad55c6e5ec96df5762889ac2a7e32fb465daf107e5de3ef00c532fb46bc"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/publish-preflight.json",
+      "bytes": 1252,
+      "sha256": "b7ac79da4fe21cc0c30f0c592ef464fab213890fd5f201a12fa7268f8c575676"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/reader-desktop-first.png",
+      "bytes": 183027,
+      "sha256": "7c24a454f679070bedf0daf3f1da1248386d05535453c04c79ae3adcea30e4b1"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/README.md",
+      "bytes": 11067,
+      "sha256": "e4114332d9d9938be27e99b7e6c8342dab5f302979c7ef80f65c0c848835a53f"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/verify_browser.cjs",
+      "bytes": 16176,
+      "sha256": "7ada6877888dd9c60b53aa7ae3b7f1eae2ab716c35cf1fdc81d6b51bfc327286"
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/verify_delivery.py",
+      "bytes": 5086,
+      "sha256": "7395a4a4ca0d82d48f0b7f94d7f88a85a0550f5478a0dde9c6d57b3ceae7f591"
+    }
+  ],
+  "regression": {
+    "tests": 223,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "previous_223_case_identities_match": true,
+  "preferences": {
+    "tests": 5,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "protected_files_unchanged": [
+    ".env",
+    "frontend/components/UploadForm.tsx",
+    "frontend/tsconfig.json"
+  ],
+  "original_data_used_as_test_output": false,
+  "existing_commit_hook": "services/git-hooks/pre-commit; retained; executes from external checkout"
+}

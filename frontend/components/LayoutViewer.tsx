@@ -1,8 +1,10 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Chunk, CitationLink, ReferenceEntry } from "@/lib/types";
 import { referenceLabel } from "@/lib/reference-label";
+import PanelResizeHandle from "./PanelResizeHandle";
+import { panelWidth, readPreference, savePreference } from "@/lib/reading-preferences";
 import AsyncStatus from "./AsyncStatus";
 import { regionFromBox } from "@/lib/evidence-location";
 
@@ -150,6 +152,23 @@ export default function LayoutViewer({
   const [activeRef, setActiveRef] = useState<string | null>(null);
   const [highlight, setHighlight] = useState<Highlight | null>(null);
   const [locateNote, setLocateNote] = useState<string | null>(null);
+  const [navigationTab, setNavigationTab] = useState<"outline" | "references">("outline");
+  const [outlineWidth, setOutlineWidth] = useState(190);
+  const [canReturn, setCanReturn] = useState(false);
+  const [locationPrecision, setLocationPrecision] = useState<"paragraph" | "page" | null>(null);
+  const previousPosition = useRef<{ page: number; top: number; highlight: Highlight | null } | null>(null);
+  const livePosition = useRef({ page: currentPage, highlight });
+  livePosition.current = { page: currentPage, highlight };
+  useEffect(() => {
+    setOutlineWidth(panelWidth(readPreference(localStorage, "sg.reader.outlineWidth"), 190, 150, 280));
+    setNavigationTab(readPreference(localStorage, "sg.reader.navigationTab") === "references" ? "references" : "outline");
+  }, []);
+  function changeNavigationTab(value: "outline" | "references") { setNavigationTab(value); savePreference(localStorage, "sg.reader.navigationTab", value); }
+  function rememberPosition() {
+    const container = canvasHostRef.current?.closest<HTMLElement>("[data-document-scroll]");
+    previousPosition.current = { page: livePosition.current.page, top: container?.scrollTop ?? window.scrollY, highlight: livePosition.current.highlight };
+    setCanReturn(true);
+  }
   const [timing, setTiming] = useState<{ load: number; first: number } | null>(null);
 
   const canvasHostRef = useRef<HTMLDivElement>(null);
@@ -441,6 +460,7 @@ export default function LayoutViewer({
   useEffect(() => {
     const locate = (event: Event) => {
       const anchor = (event as CustomEvent<{ chunk_id: string; page_number: number }>).detail;
+      rememberPosition();
       void fetch(`/api/workspace/papers/${paperId}/evidence/${encodeURIComponent(anchor.chunk_id)}`).then(async response => {
         if (!response.ok) throw new Error();
         const chunk = await response.json() as Chunk;
@@ -576,6 +596,7 @@ export default function LayoutViewer({
     const sequence = ++locateSequence.current;
     setLocateNote(null);
     setHighlight(null);
+    setLocationPrecision(null);
     const element = pageRefs.current.get(page);
     // Bring the target into the retained page window before drawing it.
     scrollToPageOffset(page, 0, restoreTop);
@@ -593,11 +614,13 @@ export default function LayoutViewer({
     const region = regionFromBox(bbox);
     if (region) {
       setHighlight({ page, ...region });
+      setLocationPrecision("paragraph");
       setLocateNote(`段落级定位：第 ${page} 页「${label}」，已按解析坐标滚动并高亮。`);
       scrollToPageOffset(page, region.y * (element?.querySelector("canvas")?.clientHeight ?? 0), restoreTop);
       return true;
     }
     if (!queries.length || hasTextLayer === false) {
+      setLocationPrecision(element ? "page" : null);
       setLocateNote(hasTextLayer === false ? `扫描件已定位到第 ${page} 页（页级定位）；该段没有保存可用的解析坐标。` : `已定位到第 ${page} 页（页级定位）。`);
       scrollToPageOffset(page, 0, restoreTop);
       return false;
@@ -606,15 +629,30 @@ export default function LayoutViewer({
     if (sequence !== locateSequence.current) return false;
     if (hit) {
       setHighlight({ page, ...hit });
+      setLocationPrecision("paragraph");
       setLocateNote(`段落级定位：第 ${page} 页文本层命中「${label}」，已滚动并高亮。`);
       scrollToPageOffset(page, hit.y * (element?.querySelector("canvas")?.clientHeight ?? 0), restoreTop);
     } else {
+      setLocationPrecision(element ? "page" : null);
       setLocateNote(
         `段落级定位未命中：第 ${page} 页文本层没找到「${label}」，已退回页首（页级定位）。`,
       );
       scrollToPageOffset(page, 0, restoreTop);
     }
     return !!hit;
+  }
+
+  async function returnToPreviousPosition() {
+    const origin = previousPosition.current;
+    if (!origin) return;
+    previousPosition.current = null; setCanReturn(false);
+    await locateAndJump(origin.page, [], "返回阅读位置", origin.top);
+    setHighlight(origin.highlight);
+    setLocationPrecision(origin.highlight ? "paragraph" : "page");
+    setLocateNote(`已返回第 ${origin.page} 页刚才的阅读位置。`);
+    const url = new URL(window.location.href);
+    url.searchParams.set("page", String(origin.page)); url.searchParams.delete("chunk");
+    window.history.replaceState(window.history.state, "", url.pathname + url.search);
   }
 
   async function citationQueries(refId: string, page: number) {
@@ -631,6 +669,7 @@ export default function LayoutViewer({
   }
 
   async function jumpToCitation(refId: string) {
+    rememberPosition();
     setActiveRef(refId);
     const entries = linksByRefId.get(refId) ?? [];
     const ref = references.find((item) => item.ref_id === refId);
@@ -656,6 +695,7 @@ export default function LayoutViewer({
   }
 
   function backToReference(refId: string, sourcePage = currentPage) {
+    rememberPosition();
     const container = canvasHostRef.current?.closest<HTMLElement>("[data-document-scroll]");
     citationOrigin.current.set(refId, { page: sourcePage, top: container?.scrollTop ?? window.scrollY });
     setActiveRef(refId);
@@ -670,8 +710,8 @@ export default function LayoutViewer({
         }).catch(() => { void locateAndJump(location.page_number, [snippetOf(location.text)], `参考文献 [${reference?.number}]`); });
       return;
     }
-    const element = refItemRefs.current.get(refId);
-    if (element) element.scrollIntoView({ behavior: "smooth", block: "center" });
+    changeNavigationTab("references");
+    requestAnimationFrame(() => refItemRefs.current.get(refId)?.scrollIntoView({ behavior: "smooth", block: "center" }));
     setLocateNote("文末物理位置未提取，已打开文献条目；原文位置已保存，可返回。");
   }
 
@@ -694,23 +734,25 @@ export default function LayoutViewer({
   const onPageRefs = refsOnPage.get(currentPage) ?? [];
 
   return (
-    <div className="sg-layout">
+    <div className="sg-layout sg-layout--refined" style={{ "--sg-outline-width": `${outlineWidth}px` } as CSSProperties}>
       <aside id="paper-outline" className="sg-layout__nav" aria-label="本篇目录与参考文献">
-        <h3 className="sg-qa__sub">标题树与原文定位</h3>
-        <p className="sg-mono">
-          点击答案引用可按解析坐标高亮原文；缺少坐标时搜索文字层，仍未命中则定位到物理页。
-        </p>
+        <div className="sg-outline-tabs" role="tablist" aria-label="论文导航"><button id="reader-outline-tab" role="tab" aria-controls="reader-outline-panel" aria-selected={navigationTab === "outline"} onClick={() => changeNavigationTab("outline")}>目录</button><button id="reader-references-tab" role="tab" aria-controls="reader-references-panel" aria-selected={navigationTab === "references"} onClick={() => changeNavigationTab("references")}>参考文献</button></div>
+        <div id="reader-outline-panel" role="tabpanel" aria-labelledby="reader-outline-tab" hidden={navigationTab !== "outline"}>
+        {!tree.length ? <p className="sg-help">尚未提取章节目录，可使用页码阅读原文。</p> : null}
         <ul className="sg-nav-list">
           {tree.map((node) => (
             <TreeItem
               key={node.path.join("/")}
               node={node}
-              onJump={(page, queries, label) => locateAndJump(page, queries, label)}
+              onJump={(page, queries, label) => { rememberPosition(); return locateAndJump(page, queries, label); }}
             />
           ))}
         </ul>
 
-        <h3 className="sg-qa__sub">参考文献（点条跳到引用处）</h3>
+        </div>
+        <div id="reader-references-panel" role="tabpanel" aria-labelledby="reader-references-tab" hidden={navigationTab !== "references"}>
+        <p className="sg-help">选择文献回到正文引用处。</p>
+        {!references.length ? <p className="sg-help">未提取参考文献条目。</p> : null}
         <ul className="sg-nav-list">
           {references.map((ref) => {
             const entries = linksByRefId.get(ref.ref_id) ?? [];
@@ -744,10 +786,12 @@ export default function LayoutViewer({
             );
           })}
         </ul>
+        </div>
       </aside>
-
+      <PanelResizeHandle label="调整目录宽度" value={outlineWidth} min={150} max={280} onChange={width => { setOutlineWidth(width); savePreference(localStorage, "sg.reader.outlineWidth", String(width)); }} />
       <div className="sg-layout__main">
         <div className="sg-layout__bar">
+          <button type="button" className="sg-btn sg-btn--ghost sg-return-position" disabled={!canReturn} onClick={() => void returnToPreviousPosition()}>返回刚才位置</button>
           <span className="sg-mono">
             共 {numPages} 页 · 当前第 {currentPage} 页
           </span>
@@ -778,11 +822,10 @@ export default function LayoutViewer({
           ) : (
             <span className="sg-mono">本页没有解析出的正文引用标记</span>
           )}
-        </div>
-
         {locateNote ? (
-          <p className="sg-mono sg-layout__note">{locateNote}</p>
+          <div className="sg-layout__evidence-feedback" role="status">{locationPrecision ? <span className="sg-evidence-source" data-evidence-kind="source">原文可定位 · {locationPrecision === "paragraph" ? "段落" : "页级"}</span> : null}<span className="sg-evidence-review" data-evidence-kind="human-review" title="来源定位不代表答案已经人工核对">人工核对：未记录</span><details className="sg-location-details" open={!locationPrecision}><summary>{locationPrecision ? "定位说明" : "定位未完成"}</summary><p className="sg-layout__note">{locateNote}</p></details></div>
         ) : null}
+        </div>
 
         <div className="sg-layout__pages" ref={canvasHostRef} onClick={event => {
           const button = (event.target as HTMLElement).closest<HTMLElement>("[data-reference-id]");

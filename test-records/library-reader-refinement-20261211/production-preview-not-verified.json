@@ -1,0 +1,11 @@
+{
+  "date": "2026-12-11",
+  "type": "observed_execution_limit_record",
+  "production_build": "passed",
+  "blocked_action": "npm run start -- --hostname 127.0.0.1 --port 13649",
+  "observed_tool_response": "rejected: blocked by policy",
+  "detailed_reason_returned": false,
+  "production_browser_result": "not_verified",
+  "subsequent_browser_attempt": "ERR_CONNECTION_REFUSED; browser-final/acceptance.json has zero results and must not count as a pass",
+  "completed_browser_acceptance": "browser-sticky-review/acceptance.json; local development server; 13 passed"
+}

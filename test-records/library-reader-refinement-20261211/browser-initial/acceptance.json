@@ -1,0 +1,45 @@
+{
+  "base": "http://127.0.0.1:13649",
+  "modelCallsPerformed": false,
+  "results": [
+    {
+      "name": "1440px紧凑首屏、单工具栏和加宽摘要",
+      "passed": true,
+      "seconds": 0.09,
+      "details": {
+        "visibleRows": 7,
+        "previewWidth": 400
+      }
+    },
+    {
+      "name": "舒适模式切换并跨刷新保存",
+      "passed": true,
+      "seconds": 0.896,
+      "details": {
+        "compactHeight": 88.75,
+        "comfortableHeight": 122.640625
+      }
+    },
+    {
+      "name": "摘要收起、恢复和状态保存",
+      "passed": true,
+      "seconds": 1.338
+    },
+    {
+      "name": "真实长英文标题与摘要完整可访问",
+      "passed": true,
+      "seconds": 1.815,
+      "details": {
+        "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+        "characters": 92,
+        "abstractCharacters": 1296
+      }
+    },
+    {
+      "name": "本机阅读筛选覆盖分页外材料，笔记入口真实预留",
+      "passed": false,
+      "error": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nfalse !== true\n\n    at D:\\AI_Workspace\\Tasks\\scholar-graph\\test-records\\library-reader-refinement-20261211\\verify_browser.cjs:113:14\n    at async check (D:\\AI_Workspace\\Tasks\\scholar-graph\\test-records\\library-reader-refinement-20261211\\verify_browser.cjs:18:25)\n    at async main (D:\\AI_Workspace\\Tasks\\scholar-graph\\test-records\\library-reader-refinement-20261211\\verify_browser.cjs:109:5)"
+    }
+  ],
+  "pageErrors": []
+}

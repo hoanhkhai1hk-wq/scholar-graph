@@ -5,30 +5,80 @@ import { useSearchParams } from "next/navigation";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { getPaperViews, workspacePost, workspaceRequest, type PaperView } from "@/lib/workspace";
 import type { Paged } from "@/lib/types";
+import { readingHistory, readPreference, savePreference, type ReadingHistory } from "@/lib/reading-preferences";
 import VersionResolution from "./VersionResolution";
 import EmptyState from "./EmptyState";
 import AsyncStatus from "./AsyncStatus";
 
+type ReadingFilter = "all" | "recent" | "unread";
 export default function PaperLibrary() {
   const searchQuery = useSearchParams().get("q") ?? "";
   const [focused, setFocused] = useState("");
   const previewTrigger = useRef<HTMLButtonElement | null>(null), previewScroll = useRef(0);
-  useEffect(() => { setQuery(searchQuery); setPage(1); }, [searchQuery]);
   const [data, setData] = useState<Paged<PaperView> | null>(null);
-  const [query, setQuery] = useState(""); const [page, setPage] = useState(1); const [trash, setTrash] = useState(false);
-  const [error, setError] = useState(""); const [loading, setLoading] = useState(true); const [busy, setBusy] = useState("");
-  const [editing, setEditing] = useState<PaperView | null>(null); const [deleting, setDeleting] = useState<PaperView | null>(null);
+  const [query, setQuery] = useState(searchQuery), [page, setPage] = useState(1), [trash, setTrash] = useState(false);
+  const [filter, setFilter] = useState<ReadingFilter>("all");
+  const [density, setDensity] = useState<"compact" | "comfortable">("compact");
+  const [previewOpen, setPreviewOpen] = useState(true);
+  const [history, setHistory] = useState<ReadingHistory>({});
+  const [error, setError] = useState(""), [loading, setLoading] = useState(true), [busy, setBusy] = useState("");
+  const [editing, setEditing] = useState<PaperView | null>(null), [deleting, setDeleting] = useState<PaperView | null>(null);
   const dialog = useRef<HTMLDialogElement>(null);
   const [notice, setNotice] = useState("");
   const generation = useRef(0);
+  useEffect(() => { setQuery(searchQuery); setPage(1); }, [searchQuery]);
+  useEffect(() => {
+    setDensity(readPreference(localStorage, "sg.library.density") === "comfortable" ? "comfortable" : "compact");
+    setPreviewOpen(readPreference(localStorage, "sg.library.preview") !== "closed");
+  }, []);
   const load = useCallback(async () => {
-    const current = ++generation.current; setLoading(true);
-    try { const value = await getPaperViews(`?page=${page}&page_size=20&archived=${trash}&title=${encodeURIComponent(query)}`); if (generation.current === current) { setData(value); setError(""); } }
-    catch (cause) { if (generation.current === current) setError(cause instanceof Error ? cause.message : "论文库加载失败。"); }
+    const current = ++generation.current;
+    setLoading(true);
+    try {
+      const size = filter === "all" ? 20 : 100;
+      const first = await getPaperViews(`?page=${filter === "all" ? page : 1}&page_size=${size}&archived=${trash}&title=${encodeURIComponent(query)}`);
+      let value = first;
+      if (filter !== "all") {
+        // Read-only metadata pagination: a local filter must cover the entire library.
+        const items = [...first.items];
+        for (let next = 2; items.length < first.total; next++) {
+          if (generation.current !== current) return;
+          const batch = await getPaperViews(`?page=${next}&page_size=100&archived=${trash}&title=${encodeURIComponent(query)}`);
+          if (!batch.items.length) break;
+          items.push(...batch.items);
+        }
+        const saved = readingHistory(localStorage, items.map(view => view.paper.id));
+        const selected = items.filter(view => filter === "recent" ? !!saved[view.paper.id] : !saved[view.paper.id]);
+        if (filter === "recent") selected.sort((a, b) => saved[b.paper.id].openedAt - saved[a.paper.id].openedAt);
+        const pages = Math.max(1, Math.ceil(selected.length / 20));
+        if (page > pages) { setPage(pages); return; }
+        value = { ...first, items: selected.slice((page - 1) * 20, page * 20), total: selected.length, page, page_size: 20, total_pages: pages, has_next: page < pages };
+      }
+      if (generation.current === current) {
+        setData(value);
+        setHistory(readingHistory(localStorage, value.items.map(view => view.paper.id)));
+        setError("");
+      }
+    } catch (cause) { if (generation.current === current) setError(cause instanceof Error ? cause.message : "论文库加载失败。"); }
     finally { if (generation.current === current) setLoading(false); }
-  }, [page, trash, query]);
+  }, [page, trash, query, filter]);
   useEffect(() => { const timer = setTimeout(() => void load(), 250); return () => clearTimeout(timer); }, [load]);
+  useEffect(() => {
+    const refresh = () => void load();
+    window.addEventListener("focus", refresh); window.addEventListener("storage", refresh);
+    return () => { window.removeEventListener("focus", refresh); window.removeEventListener("storage", refresh); };
+  }, [load]);
   useEffect(() => { if ((editing || deleting) && !dialog.current?.open) dialog.current?.showModal(); }, [editing, deleting]);
+  useEffect(() => {
+    function closeMenus(event: MouseEvent | KeyboardEvent) {
+      document.querySelectorAll<HTMLDetailsElement>("details.sg-paper-more[open]").forEach(menu => {
+        if (event instanceof KeyboardEvent && event.key === "Escape") { menu.open = false; menu.querySelector("summary")?.focus(); }
+        else if (event instanceof MouseEvent && !menu.contains(event.target as Node)) menu.open = false;
+      });
+    }
+    document.addEventListener("click", closeMenus); document.addEventListener("keydown", closeMenus);
+    return () => { document.removeEventListener("click", closeMenus); document.removeEventListener("keydown", closeMenus); };
+  }, []);
   async function action(view: PaperView, kind: "restore" | "delete" | "enrich") {
     setBusy(view.paper.id); setError(""); setNotice("");
     try {
@@ -39,19 +89,42 @@ export default function PaperLibrary() {
     finally { setBusy(""); }
   }
   const preview = data?.items.find(view => view.paper.id === focused) ?? data?.items[0];
+  function togglePreview() { const next = !previewOpen; setPreviewOpen(next); savePreference(localStorage, "sg.library.preview", next ? "open" : "closed"); }
   function showPreview(view: PaperView, button: HTMLButtonElement) {
-    previewTrigger.current = button; previewScroll.current = window.scrollY; setFocused(view.paper.id);
+    previewTrigger.current = button; previewScroll.current = window.scrollY; setFocused(view.paper.id); setPreviewOpen(true);
+    savePreference(localStorage, "sg.library.preview", "open");
     if (matchMedia("(max-width: 760px)").matches) requestAnimationFrame(() => {
       const pane = document.getElementById("paper-preview"); pane?.scrollIntoView({ block: "start" }); pane?.focus({ preventScroll: true });
     });
   }
-  return <main className="sg-shell"><div className="sg-page-head"><h1 className="sg-title">论文库</h1><p className="sg-lede">收藏研究材料，读懂原文，让每个问题都有可查的依据。</p><div className="sg-form"><Link href="/upload" className="sg-btn">上传论文</Link><Link href="/qa" className="sg-btn sg-btn--ghost">跨篇研究</Link></div></div>
-    <div className="sg-library-controls"><input id="library-search" className="sg-input" type="search" aria-label="搜索论文" placeholder="搜索论文标题" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} /><button className="sg-btn sg-btn--ghost" aria-pressed={trash} onClick={() => { setTrash(!trash); setPage(1); }}>{trash ? "返回论文库" : "回收站"}</button><button className="sg-btn sg-btn--ghost" disabled={loading} onClick={load}>刷新</button></div>
-    {error ? <div className="sg-error" role="alert"><p>{error}</p><div className="sg-form"><button className="sg-btn sg-btn--ghost" onClick={load}>重试读取论文库</button><Link href="/settings">检查服务状态</Link></div></div> : null}
+  function changeDensity(value: "compact" | "comfortable") { setDensity(value); savePreference(localStorage, "sg.library.density", value); }
+  const empty = data && !data.items.length;
+  return <main className="sg-shell sg-library--refined" data-density={density}>
+    <header className="sg-library-heading"><div><h1 className="sg-title">{trash ? "回收站" : "论文库"}</h1><p className="sg-library-caption">阅读材料与原文依据</p></div><Link href="/qa" className="sg-btn sg-btn--text">跨篇研究</Link></header>
+    <div className="sg-library-toolbar" role="region" aria-label="论文库工具栏">
+      <label className="sg-library-search"><span className="sg-sr-only">搜索论文</span><input id="library-search" className="sg-input" type="search" aria-label="搜索论文" placeholder="搜索论文标题" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} /></label>
+      <label className="sg-library-filter"><span className="sg-sr-only">阅读状态筛选</span><select aria-label="阅读状态筛选" className="sg-input" value={filter} title="最近阅读和待读依据本浏览器的阅读记录；笔记功能第二批开放" onChange={event => { setFilter(event.target.value as ReadingFilter); setPage(1); }}><option value="all">全部论文</option><option value="recent">最近阅读 · 本机</option><option value="unread">待读 · 本机</option><option value="notes" disabled>已做笔记 · 第二批开放</option></select></label>
+      <div className="sg-density-switch" role="group" aria-label="列表密度"><button type="button" aria-pressed={density === "compact"} onClick={() => changeDensity("compact")}>紧凑</button><button type="button" aria-pressed={density === "comfortable"} onClick={() => changeDensity("comfortable")}>舒适</button></div>
+      <Link href="/upload" className="sg-btn">上传论文</Link>
+    </div>
+    <div className="sg-library-meta"><span>{loading ? "处理中 · 正在读取论文" : `${data?.total ?? 0} 篇${filter !== "all" ? " · 按本机阅读记录筛选" : ""}`}</span><div><button className="sg-btn sg-btn--text" aria-expanded={previewOpen} aria-controls="paper-preview" onClick={togglePreview}>{previewOpen ? "收起摘要" : "展开摘要"}</button><button className="sg-btn sg-btn--text" aria-pressed={trash} onClick={() => { setTrash(!trash); setPage(1); }}>{trash ? "返回论文库" : "回收站"}</button><button className="sg-btn sg-btn--text" disabled={loading} onClick={() => void load()}>刷新</button></div></div>
+    {error ? <div className="sg-error" role="alert"><p>{error}</p><div className="sg-form"><button className="sg-btn sg-btn--ghost" onClick={() => void load()}>重试读取论文库</button><Link href="/settings">检查服务状态</Link></div></div> : null}
     {notice ? <p role="status" className="sg-note">{notice}</p> : null}
-    {loading && !data ? <AsyncStatus label="正在读取论文材料…" rows={6} /> : loading ? <p role="status">正在更新，暂时保留上一次结果。</p> : null}
-    {data ? <><div className="sg-library-workbench"><section className="sg-library-materials" aria-label="论文材料列表"><p className="sg-paper-card__meta">{trash ? "回收站" : "论文库"} · 共 {data.total} 篇</p><div className="sg-card-list">{data.items.map(view => <article className={`sg-paper-card${preview?.paper.id === view.paper.id ? " is-previewed" : ""}`} key={view.paper.id}><div className="sg-paper-card__body"><h2 className="sg-paper-card__title"><Link href={`/read/${view.paper.id}`}>{view.paper.title || view.paper.arxiv_id || `信息待补齐的论文 · ${view.paper.page_count} 页`}</Link></h2><p className="sg-paper-card__meta">{view.paper.authors.slice(0, 4).join("、") || "作者信息待补齐"}{view.paper.authors.length > 4 ? ` 等 ${view.paper.authors.length} 位作者` : ""}</p>{view.paper.authors.length > 4 ? <details className="sg-paper-authors"><summary>查看全部作者（原文顺序）</summary><p className="sg-paper-card__meta">{view.paper.authors.join("、")}</p></details> : null}<p className="sg-paper-card__meta">{view.paper.year ?? "年份待补齐"} · {view.paper.page_count} 页{view.paper.version ? ` · ${view.paper.version}` : ""} · {view.paper.has_text_layer ? "文本 PDF" : "扫描 PDF"}</p>{view.missing_fields.length ? <span className="sg-tag sg-tag--warning">基础信息待补齐</span> : <span className="sg-tag sg-tag--success">基础信息已提取</span>}</div><div className="sg-paper-card__actions">{trash ? <button className="sg-btn" disabled={busy === view.paper.id} onClick={() => void action(view, "restore")}>恢复论文</button> : <><Link href={`/read/${view.paper.id}`} className="sg-btn sg-btn--text">阅读原文</Link><Link href={`/qa?paper=${view.paper.id}`} className="sg-btn sg-btn--text">提问</Link><button className="sg-btn sg-btn--ghost" aria-pressed={preview?.paper.id === view.paper.id} aria-controls="paper-preview" onClick={event => showPreview(view, event.currentTarget)}>预览材料</button></>}</div>{!trash ? <details className="sg-paper-actions"><summary>管理论文</summary><div className="sg-paper-management"><button className="sg-btn sg-btn--ghost" onClick={() => setEditing(view)}>编辑信息</button>{(view.missing_fields.length || !view.author_profiles.length) ? <button className="sg-btn sg-btn--ghost" disabled={busy === view.paper.id} onClick={() => void action(view, "enrich")}>{busy === view.paper.id ? "原文提取中…" : "补齐信息"}</button> : null}<VersionResolution paperId={view.paper.id} onResolved={load} /><button className="sg-btn sg-btn--danger" onClick={() => setDeleting(view)}>移入回收站</button></div><details className="sg-diag"><summary>来源信息</summary><p>{view.paper.source}</p>{view.year_source === "arxiv_submission_identifier" ? <p>年份依据原文 arXiv 编号的首次提交月份，代表预印本年份。</p> : null}<p className="sg-mono">{view.paper.id}</p><p>信息来源：{view.source === "user_correction" ? "人工修正" : view.source === "grobid_enrichment" ? "原文结构提取" : "初始解析"}</p></details></details> : null}</article>)}</div>{!data.items.length && !loading ? <EmptyState variant={query ? "search" : "library"} title={trash ? "回收站为空" : query ? "没有匹配的论文" : "你的第一篇论文，从这里开始"} hint={trash ? "移入回收站的论文会显示在这里，可以恢复原件与历史。" : query ? "换一个标题关键词，或清除条件查看全部材料。" : "上传 PDF，即可阅读原文、翻译和围绕材料提问。也可从顶部检索入口查找公开论文。"} action={query ? <button className="sg-btn sg-btn--ghost" onClick={() => setQuery("")}>清除搜索条件</button> : !trash ? <Link href="/upload" className="sg-btn">上传第一篇论文</Link> : undefined} /> : null}<div className="sg-pagination"><button className="sg-btn sg-btn--ghost" disabled={page <= 1 || loading} onClick={() => setPage(page - 1)}>上一页</button><span>第 {data.total_pages ? data.page : 0} / {data.total_pages} 页</span><button className="sg-btn sg-btn--ghost" disabled={!data.has_next || loading} onClick={() => setPage(page + 1)}>下一页</button></div></section>
-    {preview ? <aside id="paper-preview" tabIndex={-1} className="sg-library-preview" aria-label="论文预览"><div className="sg-preview-sheet"><p className="sg-preview-label">当前材料 · 原文摘要</p><h3>{preview.paper.title ?? "标题信息待补齐"}</h3><p className="sg-paper-card__meta">{preview.paper.year ?? "年份待补齐"} · {preview.paper.page_count} 页</p><p className="sg-preview-abstract">{preview.paper.abstract ?? "这篇论文尚未提取摘要，可打开原文或补齐信息后查看。"}</p><div className="sg-form"><Link href={`/read/${preview.paper.id}`} className="sg-btn">打开阅读器</Link><Link href={`/papers/${preview.paper.id}`} className="sg-btn sg-btn--text">解析详情</Link></div><button className="sg-btn sg-btn--ghost sg-preview-return" onClick={() => { window.scrollTo({ top: previewScroll.current }); previewTrigger.current?.focus({ preventScroll: true }); }}>返回材料列表</button></div><p>这里显示论文元数据中的原文摘要，不是模型生成的总结。阅读位置与研究会话独立保留。</p></aside> : null}</div></> : null}
+    {loading && !data ? <AsyncStatus label="处理中 · 正在读取论文材料…" rows={6} /> : null}
+    {empty ? <EmptyState title={filter === "recent" ? "还没有本机阅读记录" : filter === "unread" ? "当前材料均有本机阅读记录" : trash ? "回收站为空" : query ? "没有匹配的论文" : "论文库为空"} hint={filter !== "all" ? "筛选仅依据本浏览器保存的阅读记录，不代表所有设备上的阅读情况。" : "可以调整搜索词，或导入论文后开始阅读。"} /> : null}
+    {data && !empty ? <div className={`sg-library-workbench${previewOpen ? "" : " is-preview-closed"}`}>
+      <section className="sg-library-materials" aria-label="论文材料列表" aria-busy={loading}>
+        <div className="sg-card-list">{data.items.map(view => <article className={`sg-paper-card${previewOpen && preview?.paper.id === view.paper.id ? " is-previewed" : ""}`} key={view.paper.id} data-paper-id={view.paper.id}>
+          <div className="sg-paper-card__body"><h2 className="sg-paper-card__title"><Link href={`/read/${view.paper.id}`} title={view.paper.title ?? undefined}>{view.paper.title || view.paper.arxiv_id || `信息待补齐的论文 · ${view.paper.page_count} 页`}</Link></h2>
+            <p className="sg-paper-card__meta sg-paper-authors-line" title={view.paper.authors.join("、")}>{view.paper.authors.slice(0, 3).join("、") || "作者信息待补齐"}{view.paper.authors.length > 3 ? ` 等 ${view.paper.authors.length} 位作者` : ""}</p>
+            <div className="sg-paper-row-meta"><span>{view.paper.year ?? "年份待补齐"}</span><span>{view.paper.page_count} 页{view.paper.version ? ` · ${view.paper.version}` : ""}</span><span className="sg-reading-status" data-reading-status={history[view.paper.id] ? "reading" : "unread"}>{history[view.paper.id] ? `读至第 ${history[view.paper.id].page} 页` : "本机未读"}</span>{view.missing_fields.length ? <span className="sg-tag sg-tag--warning">基础信息待补齐</span> : null}</div>
+          </div>
+          <div className="sg-paper-card__actions">{trash ? <button className="sg-btn" disabled={busy === view.paper.id} onClick={() => void action(view, "restore")}>恢复论文</button> : <><Link href={`/read/${view.paper.id}`} className="sg-btn sg-btn--text">阅读原文</Link><button type="button" className="sg-btn sg-btn--text" aria-label={`预览：${view.paper.title ?? view.paper.arxiv_id ?? "论文"}`} onClick={event => showPreview(view, event.currentTarget)}>预览</button><details className="sg-paper-more"><summary>更多</summary><div className="sg-paper-more__menu"><Link href={`/qa?paper=${view.paper.id}`}>针对本篇提问</Link><Link href={`/papers/${view.paper.id}`}>查看解析详情</Link><button disabled={!!busy} onClick={() => setEditing(view)}>编辑论文信息</button><button disabled={!!busy} onClick={() => void action(view, "enrich")}>{busy === view.paper.id ? "处理中…" : "补齐原文信息"}</button><VersionResolution paperId={view.paper.id} onResolved={load} /><details><summary>全部作者与材料信息</summary><p>{view.paper.authors.join("、") || "作者未识别"}</p><p>{view.paper.has_text_layer ? "文本 PDF" : "扫描 PDF"}</p></details><button className="sg-more-danger" disabled={!!busy} onClick={() => setDeleting(view)}>移入回收站</button></div></details></>}</div>
+        </article>)}</div>
+        <div className="sg-library-pagination"><button className="sg-btn sg-btn--ghost" disabled={loading || page <= 1} onClick={() => setPage(page - 1)}>上一页</button><span>第 {page} / {Math.max(1, Math.ceil(data.total / 20))} 页</span><button className="sg-btn sg-btn--ghost" disabled={loading || page * 20 >= data.total} onClick={() => setPage(page + 1)}>下一页</button></div>
+      </section>
+      {preview && previewOpen ? <aside id="paper-preview" tabIndex={-1} className="sg-library-preview" aria-label="论文预览"><div className="sg-preview-sheet"><div className="sg-preview-heading"><span>原文摘要</span><button className="sg-btn sg-btn--text" onClick={togglePreview}>收起</button></div><h3>{preview.paper.title ?? preview.paper.arxiv_id ?? "标题信息待补齐"}</h3><p className="sg-paper-card__meta">{preview.paper.year ?? "年份待补齐"} · {preview.paper.page_count} 页</p><p className="sg-preview-abstract">{preview.paper.abstract ?? "这篇论文尚未提取摘要，可打开原文或补齐信息后查看。"}</p><div className="sg-form"><Link href={`/read/${preview.paper.id}`} className="sg-btn">打开阅读器</Link><Link href={`/papers/${preview.paper.id}`} className="sg-btn sg-btn--text">解析详情</Link></div><button className="sg-btn sg-btn--ghost sg-preview-return" onClick={() => { window.scrollTo({ top: previewScroll.current }); previewTrigger.current?.focus({ preventScroll: true }); }}>返回材料列表</button></div><p>原文摘要，非模型生成总结。阅读状态仅来自本机记录。</p></aside> : null}
+    </div> : null}
     <dialog ref={dialog} className="sg-edit-dialog" onCancel={() => { setEditing(null); setDeleting(null); }}>{editing ? <form onSubmit={async event => {
       event.preventDefault(); const fields = new FormData(event.currentTarget); setBusy(editing.paper.id);
       try { await workspacePost(`/papers/${editing.paper.id}`, { title: String(fields.get("title")).trim() || null, authors: String(fields.get("authors")).split("\n").map(s => s.trim()).filter(Boolean), institutions: String(fields.get("institutions")).split("\n").map(s => s.trim()).filter(Boolean), abstract: String(fields.get("abstract")).trim() || null, year: fields.get("year") ? Number(fields.get("year")) : null }, "PATCH"); setEditing(null); dialog.current?.close(); await load(); }

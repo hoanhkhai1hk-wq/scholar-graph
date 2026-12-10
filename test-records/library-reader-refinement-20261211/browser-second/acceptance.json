@@ -1,0 +1,131 @@
+{
+  "base": "http://127.0.0.1:13649",
+  "modelCallsPerformed": false,
+  "results": [
+    {
+      "name": "1440px紧凑首屏、单工具栏和加宽摘要",
+      "passed": true,
+      "seconds": 0.11,
+      "details": {
+        "visibleRows": 7,
+        "previewWidth": 400
+      }
+    },
+    {
+      "name": "舒适模式切换并跨刷新保存",
+      "passed": true,
+      "seconds": 0.821,
+      "details": {
+        "compactHeight": 88.75,
+        "comfortableHeight": 122.640625
+      }
+    },
+    {
+      "name": "摘要收起、恢复和状态保存",
+      "passed": true,
+      "seconds": 1.339
+    },
+    {
+      "name": "真实长英文标题与摘要完整可访问",
+      "passed": true,
+      "seconds": 1.781,
+      "details": {
+        "title": "Switch Transformers: Scaling to Trillion Parameter Models with Simple and Efficient Sparsity",
+        "characters": 92,
+        "abstractCharacters": 1296
+      }
+    },
+    {
+      "name": "本机阅读筛选覆盖分页外材料，笔记入口真实预留",
+      "passed": true,
+      "seconds": 1.821,
+      "details": {
+        "total": 22,
+        "recent": 2,
+        "unread": 20,
+        "includesOffFirstPage": true
+      }
+    },
+    {
+      "name": "更多内管理入口与原有编辑对话框",
+      "passed": true,
+      "seconds": 0.213
+    },
+    {
+      "name": "native：目录/参考页签，实际原文引用点击和段落高亮",
+      "passed": true,
+      "seconds": 0.95,
+      "details": {
+        "page": 3,
+        "bbox": [
+          0.175,
+          0.635,
+          0.826,
+          0.731
+        ],
+        "renderedRegion": {
+          "left": "17.5%",
+          "top": "63.5%",
+          "width": "65.1%",
+          "height": "9.6%"
+        },
+        "source": "Real saved PDF/chunk; research answer is explicit UI-state replay, not fresh model inference"
+      }
+    },
+    {
+      "name": "native：分栏拖动、持久化和窗口缩放后高亮对齐",
+      "passed": true,
+      "seconds": 2.656,
+      "details": {
+        "assistant": "362",
+        "outline": "214"
+      }
+    },
+    {
+      "name": "scan：目录/参考页签，实际原文引用点击和段落高亮",
+      "passed": true,
+      "seconds": 1.228,
+      "details": {
+        "page": 2,
+        "bbox": [
+          0.17483660130718953,
+          0.7570977917981072,
+          0.8243464052287581,
+          0.7703470031545742
+        ],
+        "renderedRegion": {
+          "left": "17.4837%",
+          "top": "75.7098%",
+          "width": "64.951%",
+          "height": "1.32492%"
+        },
+        "source": "Real saved PDF/chunk; research answer is explicit UI-state replay, not fresh model inference"
+      }
+    },
+    {
+      "name": "scan：分栏拖动、持久化和窗口缩放后高亮对齐",
+      "passed": true,
+      "seconds": 3.12,
+      "details": {
+        "assistant": "394",
+        "outline": "238"
+      }
+    },
+    {
+      "name": "专注模式、笔记预留和问答输入不丢失",
+      "passed": true,
+      "seconds": 0.371
+    },
+    {
+      "name": "390px手机原文/助手切换与导航不溢出",
+      "passed": true,
+      "seconds": 1.341
+    },
+    {
+      "name": "六大模块入口保留且浏览器无脚本异常",
+      "passed": true,
+      "seconds": 0.069
+    }
+  ],
+  "pageErrors": []
+}

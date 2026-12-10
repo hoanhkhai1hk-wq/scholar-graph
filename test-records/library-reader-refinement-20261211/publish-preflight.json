@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-11",
+  "branch": "main",
+  "baseline_head": "a39c2c84219e05751efae8a8a3fb1b76cf21d01a",
+  "current_sources_match_accepted_manifest": 8,
+  "scanned_files_before_publish_logs": 55,
+  "uncompressed_trace_entries_scanned": 741,
+  "configured_credential_value_matches": [],
+  "trace_archives": [
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-final/trace.zip",
+      "entries": 3,
+      "crc_valid": true
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-initial/trace.zip",
+      "entries": 80,
+      "crc_valid": true
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-second/trace.zip",
+      "entries": 306,
+      "crc_valid": true
+    },
+    {
+      "path": "test-records/library-reader-refinement-20261211/browser-sticky-review/trace.zip",
+      "entries": 352,
+      "crc_valid": true
+    }
+  ],
+  "scope": "8 accepted source/test files and the requested evidence directory only",
+  "protected_files": [
+    ".env",
+    "frontend/components/UploadForm.tsx",
+    "frontend/tsconfig.json"
+  ],
+  "test_export": "D:\\AI_Workspace\\Temp\\scholar-graph-publish-batch1-20261211-d_9_pcpm\\checkout"
+}
