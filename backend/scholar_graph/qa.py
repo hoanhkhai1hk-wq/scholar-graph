@@ -4,6 +4,7 @@ from copy import deepcopy
 
 from .errors import PipelineError
 from .qa_evidence import facets, measured_samples, neutral_question, numbers, numeric_question, retrieve
+from .formula_quality import filter_formula_evidence
 
 MISSING = "拒答：本文本无相关证据，未检索到足以回答该问题的原文或所需数值；不能据此断言全文未报告。"
 PREMISE = "拒绝按题设作肯定回答：保守摘录模式不能确认该前提；以下原文供纠错核对。"
@@ -19,6 +20,8 @@ def quote_blocks(evidence):
 
 
 def validate_answer(record, bundle, evidence, gate, *, prefix=""):
+    if filter_formula_evidence([bundle], evidence)[1]:
+        raise PipelineError("VALIDATION_ERROR", "未识别或未经数学核对的公式不能作为答案依据。")
     gate.record("QAAnswer", record)
     if prefix not in ("", MISSING, PREMISE) or record["refused"] != bool(prefix):
         raise PipelineError("VALIDATION_ERROR", "拒答状态与固定原因不一致。")
@@ -57,6 +60,7 @@ class QuestionAnswerer:
         self.gate.bundle(bundle)
         if candidates is None:
             candidates = self.retriever.extractive(bundle, question)[0] if self.retriever else retrieve(bundle, question)
+        candidates, _ = filter_formula_evidence([bundle], candidates)
         neutral = neutral_question(question)
         numeric = numeric_question(question)
         requested = facets(question)

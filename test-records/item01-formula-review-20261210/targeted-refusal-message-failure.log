@@ -1,0 +1,31 @@
+..........................................F............................. [ 80%]
+.................                                                        [100%]
+================================== FAILURES ===================================
+_______ test_streamed_research_marks_unrecognized_and_never_calls_model _______
+
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x000002005C74DF40>
+
+    def test_streamed_research_marks_unrecognized_and_never_calls_model(monkeypatch):
+        import scholar_graph.workspace_research as module
+        bundle, _ = material("Attention(Q,K,V) = softmax(QKT)", "formula")
+        pid = bundle["paper_meta"]["id"]
+        workspace = SimpleNamespace(layout_pages=lambda _: [], paper=lambda _: {"author_profiles": []})
+        repository = SimpleNamespace(paper=lambda _: bundle, gate=ContractGate())
+        monkeypatch.setattr(module.DeepSeekClient, "environment",
+                            lambda: pytest.fail("Unrecognized formula reached network"))
+        async def collect():
+            response = research_stream(workspace, repository, [pid], "Attention公式是什么？")
+            return [frame async for frame in response.body_iterator]
+        frames = asyncio.run(collect())
+        final = next(json.loads(frame.split("\ndata: ",1)[1].strip())
+                     for frame in frames if "\nevent: final\n" in frame)
+        assert final["refused"]
+        assert final["metadata"]["model_calls"] == []
+        assert final["metadata"]["retrieval"]["formula_validation"]["blocked_count"] >= 1
+>       assert "未识别" in final["paragraphs"][0]["text"]
+E       AssertionError: assert '未识别' in '当前未检索到足够的原文证据，暂时无法回答；这不能证明论文中没有相关内容。'
+
+tests\test_formula_quality.py:173: AssertionError
+=========================== short test summary info ===========================
+FAILED tests/test_formula_quality.py::test_streamed_research_marks_unrecognized_and_never_calls_model
+1 failed, 88 passed in 4.56s

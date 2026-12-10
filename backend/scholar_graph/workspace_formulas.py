@@ -3,7 +3,6 @@ import hashlib
 import json
 import os
 from pathlib import Path
-import re
 import subprocess
 import sys
 import tempfile
@@ -14,6 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from .errors import PipelineError
 from .pdf_files import PdfFiles
 from .workspace import now
+from .formula_quality import REVIEW_VERSION, assess_formula, checked_latex
 
 MODEL = 'PP-FormulaNet-S'
 
@@ -32,22 +32,6 @@ def formula_model():
     return root
 
 
-def checked_latex(value):
-    if not isinstance(value, str) or not 1 <= len(value.strip()) <= 12000:
-        raise PipelineError('VALIDATION_ERROR', '公式识别结果为空或超过长度限制。')
-    value = value.strip()
-    if re.search(r'\\(?:input|include|write|openout|read|usepackage|documentclass|href|url|html|class|style)\b', value):
-        raise PipelineError('VALIDATION_ERROR', '公式识别包含不支持的非数学指令。')
-    depth = 0
-    for token in re.findall(r'\\[{}]|[{}]', value):
-        if token == '{': depth += 1
-        elif token == '}': depth -= 1
-        if depth < 0: break
-    if depth != 0:
-        raise PipelineError('VALIDATION_ERROR', '公式识别的括号结构不完整，请对照原图核对。')
-    return value
-
-
 def formula_regions(workspace, pid):
     return [{'region_id':f'p{page["page_number"]:04d}-r{i:04d}', 'page_number':page['page_number'], 'bbox':r['bbox']}
             for page in workspace.layout_pages(pid) for i,r in enumerate(page['regions']) if r['label']=='formula']
@@ -63,11 +47,11 @@ def formula_task(workspace, identity, parameters, runner):
     with (model_dir/'inference.pdiparams').open('rb') as stream:
         while block := stream.read(1024*1024): fingerprint.update(block)
     digest = fingerprint.hexdigest()
-    results, failures = [], []
+    results, failures, processed = [], [], 0
     for start in range(0,len(regions),12):
         if runner.cancelled(identity): break
         selected = regions[start:start+12]
-        runner.progress(identity,len(results)+len(failures),len(regions),'正在根据公式原图识别 LaTeX；识别结果需对照原文')
+        runner.progress(identity,processed,len(regions),'公式专项校验：复查裁切、括号、上下标和原文字符；低置信度标为未识别')
         parent = workspace.root/'.formula-jobs'; parent.mkdir(exist_ok=True)
         try:
             with tempfile.TemporaryDirectory(dir=parent) as directory:
@@ -83,22 +67,31 @@ def formula_task(workspace, identity, parameters, runner):
             rows = json.loads(response.stdout)
             if not isinstance(rows,list) or [r.get('region_id') for r in rows] != [r['region_id'] for r in selected]: raise ValueError()
             for region,row in zip(selected,rows,strict=True):
-                try:
-                    latex = checked_latex(row.get('latex'))
-                except PipelineError as error:
-                    failures.append({'filename':'第 '+str(region['page_number'])+' 页公式','error_code':error.code,'message':error.message})
-                    continue
+                assessment = assess_formula(row.get('passes') or [], row.get('native_source_text') or '')
                 value = {**region,'paper_id':pid,'source_file_hash':meta['file_hash'],'model':MODEL,'model_sha256':digest,
-                         'latex':latex,'status':'recognized_unreviewed','recognized_at':now(),
-                         'notice':'本地模型识别候选，格式校验不能证明数学语义正确；请对照原图。'}
+                         **assessment, 'recognized_latex':row.get('latex') or '',
+                         'pass_candidates':row.get('passes') or [],
+                         'native_source_text':row.get('native_source_text') or '', 'recognized_at':now()}
                 workspace.put('formula',pid+':'+region['region_id'],value,'formula_recognized')
                 results.append(value)
+                processed += 1
+                if value['status'] == 'unrecognized':
+                    failures.append({'filename':'第 '+str(region['page_number'])+' 页公式',
+                                     'error_code':'VALIDATION_ERROR','message':value['notice']})
         except Exception as error:
             message = error.message if isinstance(error,PipelineError) else '本地公式识别未完成，已取得的结果保留，可重试。'
-            failures.extend({'filename':'第 '+str(r['page_number'])+' 页公式','error_code':'PARSE_FAILED','message':message} for r in selected)
-        runner.update(identity,result={'formulas':results,'succeeded_count':len(results),'failed_count':len(failures),'failed':failures})
-    runner.progress(identity,len(results)+len(failures),len(regions),'公式识别结果已保存，保留原图供核对')
-    return {'formulas':results,'succeeded_count':len(results),'failed_count':len(failures),'failed':failures}
+            saved = {r['region_id'] for r in results}
+            failures.extend({'filename':'第 '+str(r['page_number'])+' 页公式','error_code':'PARSE_FAILED','message':message}
+                            for r in selected if r['region_id'] not in saved)
+            processed = start + len(selected)
+        runner.update(identity,result={'formulas':results,
+                      'succeeded_count':sum(r['status']=='recognized_checked' for r in results),
+                      'unrecognized_count':sum(r['status']=='unrecognized' for r in results),
+                      'failed_count':len(failures),'failed':failures})
+    runner.progress(identity,processed,len(regions),'公式专项校验已保存；未识别结果保留原图和机器候选，不自动进入答案')
+    return {'formulas':results,'succeeded_count':sum(r['status']=='recognized_checked' for r in results),
+            'unrecognized_count':sum(r['status']=='unrecognized' for r in results),
+            'failed_count':len(failures),'failed':failures}
 
 
 def formula_routes(workspace,tasks):
@@ -115,9 +108,14 @@ def formula_routes(workspace,tasks):
         meta = workspace.metadata(paper_id)
         rows = [r for r in workspace.all('formula') if r['paper_id']==paper_id and r['source_file_hash']==meta['file_hash']]
         for i,row in enumerate(rows):
+            candidate = row.get('recognized_latex',row['latex'])
+            if row.get('review_version') != REVIEW_VERSION:
+                rows[i] = {**row,'recognized_latex':candidate,'latex':'','status':'unrecognized',
+                           'answer_eligible':False, 'confidence':{'level':'low','probability':None},
+                           'notice':'未识别：旧结果未通过公式专项校验；原始机器候选保留，不自动作为答案依据。'}
             correction = workspace.read('formula_correction',paper_id+':'+row['region_id'])
             if correction and correction['source_file_hash']==meta['file_hash'] and correction['bbox']==row['bbox']:
-                rows[i] = {**row,'recognized_latex':row['latex'],'latex':correction['latex'],
+                rows[i] = {**rows[i],'recognized_latex':candidate,'latex':correction['latex'],
                            'status':'corrected_from_source','correction':correction,
                            'notice':'已保存原图核对后的人工修正；机器候选和修正说明分别保留。'}
         try: formula_model(); ready = True
@@ -134,7 +132,7 @@ def formula_routes(workspace,tasks):
         if not body.note.strip():
             raise PipelineError('VALIDATION_ERROR','请填写原图核对与修正说明。')
         value = {'paper_id':paper_id,'region_id':region_id,'source_file_hash':meta['file_hash'],
-                 'bbox':row['bbox'],'latex':checked_latex(body.latex),'original_latex':row['latex'],
+                 'bbox':row['bbox'],'latex':checked_latex(body.latex),'original_latex':row.get('recognized_latex',row['latex']),
                  'note':body.note.strip(),'source':'user_formula_correction','updated_at':now()}
         return workspace.put('formula_correction',paper_id+':'+region_id,value,'formula_corrected')
     return router

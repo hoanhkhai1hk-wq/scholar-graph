@@ -1,0 +1,403 @@
+{
+  "items": [
+    {
+      "region_id": "p0003-r0008",
+      "page_number": 3,
+      "bbox": [
+        0.359263434571452,
+        0.8821182182181301,
+        0.6410085172886888,
+        0.914161014814867
+      ],
+      "paper_id": "paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "source_file_hash": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "model": "PP-FormulaNet-S",
+      "model_sha256": "b6392296d16e2a9f414c0a751d7ccbd1bd9d8272b68aab72df1d3875f35a7489",
+      "review_version": "formula-review-v1",
+      "status": "recognized_checked",
+      "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V",
+      "confidence": {
+        "level": "checked",
+        "probability": null,
+        "basis": "syntax_crop_consistency_native_glyphs"
+      },
+      "validation": {
+        "reasons": [],
+        "agreeing_views": 3,
+        "total_views": 3,
+        "views": [
+          {
+            "view": "expanded",
+            "syntax_valid": true
+          },
+          {
+            "view": "tight",
+            "syntax_valid": true
+          },
+          {
+            "view": "review",
+            "syntax_valid": true
+          }
+        ],
+        "native_source_available": true,
+        "mathematical_semantics_verified": false
+      },
+      "answer_eligible": false,
+      "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。",
+      "recognized_latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V",
+      "pass_candidates": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V"
+        }
+      ],
+      "native_source_text": "Attention(Q, K, V ) = softmax(QKT\r\n√\r\ndk\r\n)V ",
+      "recognized_at": "2026-12-10T06:40:13.895764+00:00"
+    },
+    {
+      "region_id": "p0004-r0012",
+      "page_number": 4,
+      "bbox": [
+        0.2996944752429441,
+        0.6769214351506143,
+        0.6854834183789746,
+        0.7125031150494533
+      ],
+      "paper_id": "paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "source_file_hash": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "model": "PP-FormulaNet-S",
+      "model_sha256": "b6392296d16e2a9f414c0a751d7ccbd1bd9d8272b68aab72df1d3875f35a7489",
+      "review_version": "formula-review-v1",
+      "status": "unrecognized",
+      "latex": "",
+      "confidence": {
+        "level": "low",
+        "probability": null,
+        "basis": "syntax_crop_consistency_native_glyphs"
+      },
+      "validation": {
+        "reasons": [
+          "INSUFFICIENT_VIEW_AGREEMENT",
+          "SOURCE_GLYPH_MISMATCH"
+        ],
+        "agreeing_views": 0,
+        "total_views": 3,
+        "views": [
+          {
+            "view": "expanded",
+            "syntax_valid": false
+          },
+          {
+            "view": "tight",
+            "syntax_valid": false
+          },
+          {
+            "view": "review",
+            "syntax_valid": false
+          }
+        ],
+        "native_source_available": true,
+        "mathematical_semantics_verified": false
+      },
+      "answer_eligible": false,
+      "notice": "未识别：公式校验不足，未作为答案依据；请核对原图。",
+      "recognized_latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\operatorname{h}})}\\\\ {\\operatorname{w h e r e}\\:\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}",
+      "pass_candidates": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\operatorname{h}})}\\\\ {\\operatorname{w h e r e}\\:\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\operatorname{h}})}\\\\ {\\operatorname{w h e r e}\\;\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\mathbf{h}})}\\\\ {\\operatorname{w h e r e}\\;\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}"
+        }
+      ],
+      "native_source_text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)\r\nwhere headi = Attention(QWQ\r\ni\r\n, KW K\r\ni\r\n, V WV\r\ni\r\n)",
+      "recognized_at": "2026-12-10T06:40:13.903820+00:00"
+    },
+    {
+      "region_id": "p0005-r0014",
+      "page_number": 5,
+      "bbox": [
+        0.3672628502862456,
+        0.7145124870554835,
+        0.632791490232096,
+        0.7527363452962973
+      ],
+      "paper_id": "paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "source_file_hash": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "model": "PP-FormulaNet-S",
+      "model_sha256": "b6392296d16e2a9f414c0a751d7ccbd1bd9d8272b68aab72df1d3875f35a7489",
+      "review_version": "formula-review-v1",
+      "status": "recognized_checked",
+      "latex": "\\begin{aligned}{P E_{(p o s,2i)}}&{{}=s i n(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}}&{{}=c o s(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ \\end{aligned}",
+      "confidence": {
+        "level": "checked",
+        "probability": null,
+        "basis": "syntax_crop_consistency_native_glyphs"
+      },
+      "validation": {
+        "reasons": [],
+        "agreeing_views": 3,
+        "total_views": 3,
+        "views": [
+          {
+            "view": "expanded",
+            "syntax_valid": true
+          },
+          {
+            "view": "tight",
+            "syntax_valid": true
+          },
+          {
+            "view": "review",
+            "syntax_valid": true
+          }
+        ],
+        "native_source_available": true,
+        "mathematical_semantics_verified": false
+      },
+      "answer_eligible": false,
+      "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。",
+      "recognized_latex": "\\begin{aligned}{P E_{(p o s,2i)}}&{{}=s i n(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}}&{{}=c o s(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ \\end{aligned}",
+      "pass_candidates": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\begin{aligned}{P E_{(p o s,2i)}}&{{}=s i n(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}}&{{}=c o s(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\begin{aligned}{P E_{(p o s,2i)}=s i n(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}=c o s(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\begin{aligned}{P E_{(p o s,2i)}=s i n(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}=c o s(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ \\end{aligned}"
+        }
+      ],
+      "native_source_text": "P E(pos,2i) = sin(pos/100002i/dmodel)\r\nP E(pos,2i+1) = cos(pos/100002i/dmodel)",
+      "recognized_at": "2026-12-10T06:40:13.912337+00:00"
+    },
+    {
+      "region_id": "p0005-r0015",
+      "page_number": 5,
+      "bbox": [
+        0.3761165445298826,
+        0.3697009211300299,
+        0.6076294799947126,
+        0.38299098242715846
+      ],
+      "paper_id": "paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "source_file_hash": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "model": "PP-FormulaNet-S",
+      "model_sha256": "b6392296d16e2a9f414c0a751d7ccbd1bd9d8272b68aab72df1d3875f35a7489",
+      "review_version": "formula-review-v1",
+      "status": "recognized_checked",
+      "latex": "\\operatorname{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}",
+      "confidence": {
+        "level": "checked",
+        "probability": null,
+        "basis": "syntax_crop_consistency_native_glyphs"
+      },
+      "validation": {
+        "reasons": [],
+        "agreeing_views": 2,
+        "total_views": 3,
+        "views": [
+          {
+            "view": "expanded",
+            "syntax_valid": true
+          },
+          {
+            "view": "tight",
+            "syntax_valid": true
+          },
+          {
+            "view": "review",
+            "syntax_valid": true
+          }
+        ],
+        "native_source_available": true,
+        "mathematical_semantics_verified": false
+      },
+      "answer_eligible": false,
+      "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。",
+      "recognized_latex": "\\operatorname{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}",
+      "pass_candidates": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\operatorname{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\mathrm{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+t"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\mathrm{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}"
+        }
+      ],
+      "native_source_text": "FFN(x) = max(0, xW1 + b1)W2 + b2 ",
+      "recognized_at": "2026-12-10T06:40:13.919482+00:00"
+    },
+    {
+      "region_id": "p0007-r0015",
+      "page_number": 7,
+      "bbox": [
+        0.3214774382156141,
+        0.6348072323743237,
+        0.6799676777184218,
+        0.6688999626634355
+      ],
+      "paper_id": "paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "source_file_hash": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "model": "PP-FormulaNet-S",
+      "model_sha256": "b6392296d16e2a9f414c0a751d7ccbd1bd9d8272b68aab72df1d3875f35a7489",
+      "review_version": "formula-review-v1",
+      "status": "recognized_checked",
+      "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V",
+      "confidence": {
+        "level": "checked",
+        "probability": null,
+        "basis": "syntax_crop_consistency_native_glyphs"
+      },
+      "validation": {
+        "reasons": [],
+        "agreeing_views": 3,
+        "total_views": 3,
+        "views": [
+          {
+            "view": "expanded",
+            "syntax_valid": true
+          },
+          {
+            "view": "tight",
+            "syntax_valid": true
+          },
+          {
+            "view": "review",
+            "syntax_valid": true
+          }
+        ],
+        "native_source_available": true,
+        "mathematical_semantics_verified": false
+      },
+      "answer_eligible": false,
+      "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。",
+      "recognized_latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V",
+      "pass_candidates": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V"
+        }
+      ],
+      "native_source_text": "Attention(Q, K, V ) = dropout(softmax(QKT\r\n√\r\nd\r\n))V",
+      "recognized_at": "2026-12-10T06:40:13.927994+00:00"
+    },
+    {
+      "region_id": "p0007-r0016",
+      "page_number": 7,
+      "bbox": [
+        0.26102610424491324,
+        0.3527326523666451,
+        0.732977102629084,
+        0.36946242171649574
+      ],
+      "paper_id": "paper-0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "source_file_hash": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+      "model": "PP-FormulaNet-S",
+      "model_sha256": "b6392296d16e2a9f414c0a751d7ccbd1bd9d8272b68aab72df1d3875f35a7489",
+      "review_version": "formula-review-v1",
+      "status": "unrecognized",
+      "latex": "",
+      "confidence": {
+        "level": "low",
+        "probability": null,
+        "basis": "syntax_crop_consistency_native_glyphs"
+      },
+      "validation": {
+        "reasons": [
+          "INSUFFICIENT_VIEW_AGREEMENT",
+          "SOURCE_GLYPH_MISMATCH"
+        ],
+        "agreeing_views": 1,
+        "total_views": 3,
+        "views": [
+          {
+            "view": "expanded",
+            "syntax_valid": true
+          },
+          {
+            "view": "tight",
+            "syntax_valid": true
+          },
+          {
+            "view": "review",
+            "syntax_valid": true
+          }
+        ],
+        "native_source_available": true,
+        "mathematical_semantics_verified": false
+      },
+      "answer_eligible": false,
+      "notice": "未识别：公式校验不足，未作为答案依据；请核对原图。",
+      "recognized_latex": "l r a t e=d_{\\ d_e o c l e}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})",
+      "pass_candidates": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "l r a t e=d_{\\ d_e o c l e}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "l r a t e=d_{\\mathrm{}{o d e l}}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "l r a t e=d_{\\ d_{m o d e}}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})"
+        }
+      ],
+      "native_source_text": "lrate = d\r\n−0.5\r\nmodel · min(step_num−0.5\r\n, step_num · warmup_steps−1.5) ",
+      "recognized_at": "2026-12-10T06:40:13.935082+00:00"
+    }
+  ],
+  "expected_regions": 6,
+  "model_ready": true,
+  "notice": "识别候选始终保留对应原图；尚未逐式核对时不能认定数学表达完全正确。"
+}

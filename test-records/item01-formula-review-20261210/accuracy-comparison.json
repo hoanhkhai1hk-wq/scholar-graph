@@ -1,0 +1,419 @@
+{
+  "dataset": "existing six display regions, official Attention v1, pages 3/4/5/7",
+  "gold_origin": "existing Codex source-image transcriptions; not independent human or held-out evaluation",
+  "equality": "presentation-normalized expression equality, script binding/operator preserved; not algebraic equivalence",
+  "baseline_commit": "135e024665b73326dccad556914722fb044606d4",
+  "source_sha256": "0a9bff1be3575cf9fe26a4a3d3a9175bc791ecec90de8b9deba4cff75d2b9476",
+  "model": "PP-FormulaNet-S",
+  "model_sha256": "b6392296d16e2a9f414c0a751d7ccbd1bd9d8272b68aab72df1d3875f35a7489",
+  "fixture_sha256": "92e025bcfeb48d945008767d26eb61800f6386412c99f2a33c8b5c155439b36d",
+  "before": {
+    "total": 6,
+    "adopted": 5,
+    "correct_adopted": 4,
+    "incorrect_adopted": 1,
+    "unrecognized": 1,
+    "adopted_precision": 0.8,
+    "coverage": 0.8333333333333334,
+    "end_to_end_correct_fraction": 0.6666666666666666
+  },
+  "after": {
+    "total": 6,
+    "adopted": 4,
+    "correct_adopted": 4,
+    "incorrect_adopted": 0,
+    "unrecognized": 2,
+    "adopted_precision": 1.0,
+    "coverage": 0.6666666666666666,
+    "end_to_end_correct_fraction": 0.6666666666666666
+  },
+  "raw_candidate_correct_before": 4,
+  "formula_answers_automatically_published": 0,
+  "limitations": [
+    "Only six detected display regions; no full-paper/inline/scanned-formula accuracy claim.",
+    "Missing or unsupported formulas count as unrecognized in the six-case denominator.",
+    "Same-model multi-crop agreement can repeat an error; native glyph bags do not verify 2-D script roles.",
+    "No calibrated probability is available. All automatic formulas remain ineligible for QA evidence.",
+    "The recognizer was not retrained; improved adopted precision is selective abstention, not improved full-set recall."
+  ],
+  "cases": [
+    {
+      "region_id": "p0003-r0008",
+      "page_number": 3,
+      "source_reviewed_expected_latex": "\\operatorname{Attention}(Q,K,V)=\\operatorname{softmax}\\left(\\frac{QK^{T}}{\\sqrt{d_k}}\\right)V",
+      "source_review_note": "核对第3页公式(1)，规范函数名与分式，保留d_k。",
+      "baseline_latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V",
+      "baseline_adopted": true,
+      "baseline_correct": true,
+      "review_passes": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V"
+        }
+      ],
+      "native_source_text": "Attention(Q, K, V ) = softmax(QKT\r\n√\r\ndk\r\n)V ",
+      "review_result": {
+        "review_version": "formula-review-v1",
+        "status": "recognized_checked",
+        "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d_{k}}})V",
+        "confidence": {
+          "level": "checked",
+          "probability": null,
+          "basis": "syntax_crop_consistency_native_glyphs"
+        },
+        "validation": {
+          "reasons": [],
+          "agreeing_views": 3,
+          "total_views": 3,
+          "views": [
+            {
+              "view": "expanded",
+              "syntax_valid": true
+            },
+            {
+              "view": "tight",
+              "syntax_valid": true
+            },
+            {
+              "view": "review",
+              "syntax_valid": true
+            }
+          ],
+          "native_source_available": true,
+          "mathematical_semantics_verified": false
+        },
+        "answer_eligible": false,
+        "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。"
+      },
+      "review_adopted_correct": true
+    },
+    {
+      "region_id": "p0004-r0012",
+      "page_number": 4,
+      "source_reviewed_expected_latex": "\\begin{aligned}\\operatorname{MultiHead}(Q,K,V)&=\\operatorname{Concat}(\\mathrm{head}_1,\\ldots,\\mathrm{head}_h)\\\\\\text{where}\\quad\\mathrm{head}_i&=\\operatorname{Attention}(QW_i^Q,KW_i^K,VW_i^V)\\end{aligned}",
+      "source_review_note": "核对第4页原式，修正第二行括号；v1原式没有W^O，不增补后续版本内容。",
+      "baseline_latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\operatorname{h}})}\\\\ {\\operatorname{w h e r e}\\:\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}",
+      "baseline_adopted": false,
+      "baseline_correct": false,
+      "review_passes": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\operatorname{h}})}\\\\ {\\operatorname{w h e r e}\\:\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\operatorname{h}})}\\\\ {\\operatorname{w h e r e}\\;\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\begin{aligned}{\\operatorname{M u l t i H e a d}(Q,K,V)}&{{}=\\operatorname{C o n c a t}(\\operatorname{h e a d}_{1},...,\\operatorname{h e a d}_{\\mathbf{h}})}\\\\ {\\operatorname{w h e r e}\\;\\operatorname{h e a d}_{\\}}&{{}=\\operatorname{A t t e n t i o n}(Q W_{i}^{Q},K W_{i}^{K},V W_{i}^{V})}\\\\ \\end{aligned}"
+        }
+      ],
+      "native_source_text": "MultiHead(Q, K, V ) = Concat(head1, ..., headh)\r\nwhere headi = Attention(QWQ\r\ni\r\n, KW K\r\ni\r\n, V WV\r\ni\r\n)",
+      "review_result": {
+        "review_version": "formula-review-v1",
+        "status": "unrecognized",
+        "latex": "",
+        "confidence": {
+          "level": "low",
+          "probability": null,
+          "basis": "syntax_crop_consistency_native_glyphs"
+        },
+        "validation": {
+          "reasons": [
+            "INSUFFICIENT_VIEW_AGREEMENT",
+            "SOURCE_GLYPH_MISMATCH"
+          ],
+          "agreeing_views": 0,
+          "total_views": 3,
+          "views": [
+            {
+              "view": "expanded",
+              "syntax_valid": false
+            },
+            {
+              "view": "tight",
+              "syntax_valid": false
+            },
+            {
+              "view": "review",
+              "syntax_valid": false
+            }
+          ],
+          "native_source_available": true,
+          "mathematical_semantics_verified": false
+        },
+        "answer_eligible": false,
+        "notice": "未识别：公式校验不足，未作为答案依据；请核对原图。"
+      },
+      "review_adopted_correct": false
+    },
+    {
+      "region_id": "p0005-r0014",
+      "page_number": 5,
+      "source_reviewed_expected_latex": "\\begin{aligned}PE_{(pos,2i)}&=\\sin(pos/10000^{2i/d_{\\mathrm{model}}})\\\\PE_{(pos,2i+1)}&=\\cos(pos/10000^{2i/d_{\\mathrm{model}}})\\end{aligned}",
+      "source_review_note": "核对第5页两行位置编码，保留2i、2i+1与10000的指数。",
+      "baseline_latex": "\\begin{aligned}{P E_{(p o s,2i)}}&{{}=s i n(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}}&{{}=c o s(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ \\end{aligned}",
+      "baseline_adopted": true,
+      "baseline_correct": true,
+      "review_passes": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\begin{aligned}{P E_{(p o s,2i)}}&{{}=s i n(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}}&{{}=c o s(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\begin{aligned}{P E_{(p o s,2i)}=s i n(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}=c o s(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ \\end{aligned}"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\begin{aligned}{P E_{(p o s,2i)}=s i n(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}=c o s(p o s/10000^{2i/d_{\\mathrm{m o d e l}}})}\\\\ \\end{aligned}"
+        }
+      ],
+      "native_source_text": "P E(pos,2i) = sin(pos/100002i/dmodel)\r\nP E(pos,2i+1) = cos(pos/100002i/dmodel)",
+      "review_result": {
+        "review_version": "formula-review-v1",
+        "status": "recognized_checked",
+        "latex": "\\begin{aligned}{P E_{(p o s,2i)}}&{{}=s i n(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ {P E_{(p o s,2i+1)}}&{{}=c o s(p o s/10000^{2i/d_{\\operatorname{m o d e l}}})}\\\\ \\end{aligned}",
+        "confidence": {
+          "level": "checked",
+          "probability": null,
+          "basis": "syntax_crop_consistency_native_glyphs"
+        },
+        "validation": {
+          "reasons": [],
+          "agreeing_views": 3,
+          "total_views": 3,
+          "views": [
+            {
+              "view": "expanded",
+              "syntax_valid": true
+            },
+            {
+              "view": "tight",
+              "syntax_valid": true
+            },
+            {
+              "view": "review",
+              "syntax_valid": true
+            }
+          ],
+          "native_source_available": true,
+          "mathematical_semantics_verified": false
+        },
+        "answer_eligible": false,
+        "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。"
+      },
+      "review_adopted_correct": true
+    },
+    {
+      "region_id": "p0005-r0015",
+      "page_number": 5,
+      "source_reviewed_expected_latex": "\\operatorname{FFN}(x)=\\max(0,xW_1+b_1)W_2+b_2",
+      "source_review_note": "核对第5页公式(2)，扩展裁切已恢复末尾b_2，本次保存规范数学代码。",
+      "baseline_latex": "\\operatorname{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}",
+      "baseline_adopted": true,
+      "baseline_correct": true,
+      "review_passes": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\operatorname{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\mathrm{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+t"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\mathrm{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}"
+        }
+      ],
+      "native_source_text": "FFN(x) = max(0, xW1 + b1)W2 + b2 ",
+      "review_result": {
+        "review_version": "formula-review-v1",
+        "status": "recognized_checked",
+        "latex": "\\operatorname{F F N}(x)=\\operatorname*{m a x}(0,x W_{1}+b_{1})W_{2}+b_{2}",
+        "confidence": {
+          "level": "checked",
+          "probability": null,
+          "basis": "syntax_crop_consistency_native_glyphs"
+        },
+        "validation": {
+          "reasons": [],
+          "agreeing_views": 2,
+          "total_views": 3,
+          "views": [
+            {
+              "view": "expanded",
+              "syntax_valid": true
+            },
+            {
+              "view": "tight",
+              "syntax_valid": true
+            },
+            {
+              "view": "review",
+              "syntax_valid": true
+            }
+          ],
+          "native_source_available": true,
+          "mathematical_semantics_verified": false
+        },
+        "answer_eligible": false,
+        "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。"
+      },
+      "review_adopted_correct": true
+    },
+    {
+      "region_id": "p0007-r0015",
+      "page_number": 7,
+      "source_reviewed_expected_latex": "\\operatorname{Attention}(Q,K,V)=\\operatorname{dropout}\\left(\\operatorname{softmax}\\left(\\frac{QK^T}{\\sqrt{d}}\\right)\\right)V",
+      "source_review_note": "核对第7页Attention Dropout原式，分母原文是sqrt(d)，不改成d_k。",
+      "baseline_latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V",
+      "baseline_adopted": true,
+      "baseline_correct": true,
+      "review_passes": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V"
+        }
+      ],
+      "native_source_text": "Attention(Q, K, V ) = dropout(softmax(QKT\r\n√\r\nd\r\n))V",
+      "review_result": {
+        "review_version": "formula-review-v1",
+        "status": "recognized_checked",
+        "latex": "\\operatorname{A t t e n t i o n}(Q,K,V)=\\operatorname{d r o p o u t}(\\operatorname{s o f t m a x}(\\frac{Q K^{T}}{\\sqrt{d}}))V",
+        "confidence": {
+          "level": "checked",
+          "probability": null,
+          "basis": "syntax_crop_consistency_native_glyphs"
+        },
+        "validation": {
+          "reasons": [],
+          "agreeing_views": 3,
+          "total_views": 3,
+          "views": [
+            {
+              "view": "expanded",
+              "syntax_valid": true
+            },
+            {
+              "view": "tight",
+              "syntax_valid": true
+            },
+            {
+              "view": "review",
+              "syntax_valid": true
+            }
+          ],
+          "native_source_available": true,
+          "mathematical_semantics_verified": false
+        },
+        "answer_eligible": false,
+        "notice": "不同裁切识别一致且原生字符核对通过；这不是数学语义正确率，公式不自动进入答案。"
+      },
+      "review_adopted_correct": true
+    },
+    {
+      "region_id": "p0007-r0016",
+      "page_number": 7,
+      "source_reviewed_expected_latex": "\\mathrm{lrate}=d_{\\mathrm{model}}^{-0.5}\\cdot\\min\\left(\\mathrm{step\\_num}^{-0.5},\\mathrm{step\\_num}\\cdot\\mathrm{warmup\\_steps}^{-1.5}\\right)",
+      "source_review_note": "已通过真实浏览器保存的第7页公式(3)核对结果。",
+      "baseline_latex": "l r a t e=d_{\\ d_e o c l e}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})",
+      "baseline_adopted": true,
+      "baseline_correct": false,
+      "review_passes": [
+        {
+          "view": "expanded",
+          "scale": 2.5,
+          "latex": "l r a t e=d_{\\ d_e o c l e}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})"
+        },
+        {
+          "view": "tight",
+          "scale": 3.0,
+          "latex": "l r a t e=d_{\\mathrm{}{o d e l}}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})"
+        },
+        {
+          "view": "review",
+          "scale": 3.5,
+          "latex": "l r a t e=d_{\\ d_{m o d e}}^{-0.5}\\cdot\\operatorname*{m i n}(s t e p\\_n u m^{-0.5},s t e p\\_n u m\\cdot w a r m u p\\_s t e p s^{-1.5})"
+        }
+      ],
+      "native_source_text": "lrate = d\r\n−0.5\r\nmodel · min(step_num−0.5\r\n, step_num · warmup_steps−1.5) ",
+      "review_result": {
+        "review_version": "formula-review-v1",
+        "status": "unrecognized",
+        "latex": "",
+        "confidence": {
+          "level": "low",
+          "probability": null,
+          "basis": "syntax_crop_consistency_native_glyphs"
+        },
+        "validation": {
+          "reasons": [
+            "INSUFFICIENT_VIEW_AGREEMENT",
+            "SOURCE_GLYPH_MISMATCH"
+          ],
+          "agreeing_views": 1,
+          "total_views": 3,
+          "views": [
+            {
+              "view": "expanded",
+              "syntax_valid": true
+            },
+            {
+              "view": "tight",
+              "syntax_valid": true
+            },
+            {
+              "view": "review",
+              "syntax_valid": true
+            }
+          ],
+          "native_source_available": true,
+          "mathematical_semantics_verified": false
+        },
+        "answer_eligible": false,
+        "notice": "未识别：公式校验不足，未作为答案依据；请核对原图。"
+      },
+      "review_adopted_correct": false
+    }
+  ],
+  "evidence_sha256": {
+    "baseline-predictions.json": "7e209f7c0e1cbee8e6330b6cff55524ac727be65fe53db7155b658bf3cb73c0b",
+    "review-predictions.json": "a432598ec73b5e572e6e6ab758485f2cb0416c3020305064043b5421f6535b3f",
+    "baseline-worker.log": "7a2575a0f906fde24055b16d0035e225c039f365a25b688e61a7bf6e36f7b426",
+    "review-worker.log": "7a2575a0f906fde24055b16d0035e225c039f365a25b688e61a7bf6e36f7b426"
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "baseline_commit": "135e024665b73326dccad556914722fb044606d4",
+  "baseline_worker_sha256": "707da19c60fec7849e3f352a211473887f1cbee57f714fa998b5ae38ff9539d6",
+  "source_sha256": {
+    "backend/scholar_graph/_formula_worker.py": "272bf172bad526e8ab00df5c21e484b3c8a117c615be0bf22c31afb83aced485",
+    "backend/scholar_graph/formula_quality.py": "cc5cf6e40c7a8a08637ae93423d80b7b6452195e9b2af00e8d0b60c2645735eb",
+    "backend/scholar_graph/workspace_formulas.py": "4bfc90c6e76d5447c8cb11ce0c9ec4c5dbd70ab3aada98e4352a528ce279d045",
+    "backend/scholar_graph/qa.py": "175bbbb79ef3e0c364c56d3ef99d5d9290dbc703ee5cbee4370ca41cf428f5d3",
+    "backend/scholar_graph/grounded_model.py": "bc163548924aed0485f74a80dd79e588ea1ccd431b24e2529b74f8977e67be84",
+    "backend/scholar_graph/workspace_research.py": "6a9c2a0c6335d7d19e8104b48458df049ad0d7774d3544b5407ba765a2cf7f25",
+    "frontend/components/FormulaInspector.tsx": "77781e6dfbc3fb1d597b40e06a8ad3236b638663df699f31956940a9b64b4a8e",
+    "tests/test_formula_quality.py": "553c693f11922e9fec7062ed27721f2ca9c4eba6e388163c4360e620c24da4e1",
+    "tests/item01/evaluate_formula_review.py": "2e24140be3c233b830d43d0b292bbe28f7b9b348ef4c33dabd84690029ab1fc8",
+    "tests/item01/run_formula_api_acceptance.py": "4d1da24fe461a1ab527e839bec756a10c9fe17e6bc6f0d79fc90a2761c352633",
+    ".gitattributes": "0fe92e1cd6587989694b7359909583e75148a105c35e123592e8052cc66fb69e",
+    "docs/api-draft-v1.md": "47ed2365d8751776b1798e12d34741d36078ba6f4442162a31f8dd6efd0a5bb5",
+    "test-records/第1项报告.md": "a1ad15bb73d9bad915bf49a5976714b1174852f06b957342998539230a5d3699"
+  },
+  "fixture_unchanged": true,
+  "tested_checkout_matches_source": true,
+  "regression": {
+    "fast-final.xml": {
+      "tests": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "targeted-final.xml": {
+      "tests": 99,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "evidence_sha256": {
+    "accuracy-comparison.json": "c30c3d4f7fe5dc5be34c5d76be90113a3b24a604cb7e3e5efcc80b39eb438191",
+    "api-acceptance.json": "3efa2fa9b25ffa64b6184c0578eb5563ce808ab529b4f54aac33158c4e9d20c2",
+    "api-acceptance.log": "2691dbe22acf6350c12fc0da764b3a71e2d55d1ffc16f99785a93c697d9724a3",
+    "api-first-acceptance.json": "1d1e9782675555d59c374a15f54240b543ca4983d84341e8042e4238e208da79",
+    "api-first-acceptance.log": "ab9ce0cfd594d8b9934f81137e0372ce25f00a343b41b180af12952ca099e16b",
+    "api-first-formulas.json": "54bb2dfd94bda24b425aec01a9aabf89918b7c2e15cf5edef97cfe0087ff8f39",
+    "api-first-task.json": "0742cc1e47d6b3bdca597b8c754b719d865b66deeca484c33259bf29463bb344",
+    "api-formulas.json": "526be3f4783b6a5c815fe9a12a6bba15fb71695eca9216b8e6049f1802469c37",
+    "api-task.json": "7c12aa953e36cbeeb74b82b13bd1d0e6ddf016f4aa0764e0f7be9bec6565c04e",
+    "baseline-predictions.json": "7e209f7c0e1cbee8e6330b6cff55524ac727be65fe53db7155b658bf3cb73c0b",
+    "baseline-worker.log": "7a2575a0f906fde24055b16d0035e225c039f365a25b688e61a7bf6e36f7b426",
+    "fast-final.log": "f9997fc2bff9a824b7f4a1fea041a84232d28801d41b09ad4382bf2e070367ef",
+    "fast-final.xml": "ba6ea063a5a803d58ca71ad8b8e0f32cb6e3a8f09e01480270f49c546203d5c5",
+    "frontend-typecheck.log": "a7dc3f5394ae81a4ea9aa853dfebe7e8ac9be836b330a935aa1a678ca75f6088",
+    "README.md": "b22794638654edc65dcb695f56017ee18073eae3223b826e5a7a52e66c293061",
+    "review-predictions.json": "a432598ec73b5e572e6e6ab758485f2cb0416c3020305064043b5421f6535b3f",
+    "review-worker.log": "7a2575a0f906fde24055b16d0035e225c039f365a25b688e61a7bf6e36f7b426",
+    "run-config.json": "8c71c0fd752d9bb73085047a244c8f16202eabce57911c7ed6c6047c8ee72f8c",
+    "screenshots/source-formulas.png": "37050ea1d9344379c2da7e25648d22ac46fa5c27b5cb0d3b429c2a72497e4aa7",
+    "sensitive-scan.json": "0acff632c0056e895afec113ef5bc640d607b64c668598a9a223eaff70466ff3",
+    "targeted-final.log": "fbd86a7adc10dae041f36db1732872bd0953bd873de0b5c59f6b9ce0c470cc94",
+    "targeted-final.xml": "2fb872a8764d2ce7573280821e965faf8532e4a89864c09112c405bc128fc213",
+    "targeted-initial.log": "c9d46ecb5bcb51dbdc37048058acd15121599df9b40d127f9ca46219241fd6df",
+    "targeted-initial.xml": "61f8aeb1bb2ac8b26e10894760f47d71fd7025bb8651b6ad38572e106c1a4591",
+    "targeted-refusal-message-failure.log": "737952a01ca385dfde2a369d42aa621f0e99bdb483d053b718ff5ebac2ac55f4",
+    "targeted-refusal-message-failure.xml": "4220132dc371c64fa8f444df6cccf28b26c6830d8c45ea1e8be1d94e9f13d968",
+    "workspace-boundary-check.json": "b6ecb8a389f0a260b4bea86ece760067c034d4c76a774f523bf611b13f13a607",
+    "publish-fast.xml": "f20db526658ba28c5c4f884da325c84967c367fa4213cdd34006798c99c374bf",
+    "publish-fast.log": "b8e513beae6ca8c004faaf458685a1fde44ef5e4a18b175ee50ea6022678f6ba"
+  },
+  "git_source_sha256": {
+    "backend/scholar_graph/_formula_worker.py": "272bf172bad526e8ab00df5c21e484b3c8a117c615be0bf22c31afb83aced485",
+    "backend/scholar_graph/formula_quality.py": "cc5cf6e40c7a8a08637ae93423d80b7b6452195e9b2af00e8d0b60c2645735eb",
+    "backend/scholar_graph/workspace_formulas.py": "4bfc90c6e76d5447c8cb11ce0c9ec4c5dbd70ab3aada98e4352a528ce279d045",
+    "backend/scholar_graph/qa.py": "175bbbb79ef3e0c364c56d3ef99d5d9290dbc703ee5cbee4370ca41cf428f5d3",
+    "backend/scholar_graph/grounded_model.py": "bc163548924aed0485f74a80dd79e588ea1ccd431b24e2529b74f8977e67be84",
+    "backend/scholar_graph/workspace_research.py": "6a9c2a0c6335d7d19e8104b48458df049ad0d7774d3544b5407ba765a2cf7f25",
+    "frontend/components/FormulaInspector.tsx": "77781e6dfbc3fb1d597b40e06a8ad3236b638663df699f31956940a9b64b4a8e",
+    "tests/test_formula_quality.py": "553c693f11922e9fec7062ed27721f2ca9c4eba6e388163c4360e620c24da4e1",
+    "tests/item01/evaluate_formula_review.py": "2e24140be3c233b830d43d0b292bbe28f7b9b348ef4c33dabd84690029ab1fc8",
+    "tests/item01/run_formula_api_acceptance.py": "4d1da24fe461a1ab527e839bec756a10c9fe17e6bc6f0d79fc90a2761c352633",
+    ".gitattributes": "6972910d62573c7a95ad1b76f982921dae7a9560779848cb6bbd970d16121132",
+    "docs/api-draft-v1.md": "69fc9d2ecc142423735f1de9e2f681a554a531aefa3977aa10e43b29c87c7bb3",
+    "test-records/第1项报告.md": "a1ad15bb73d9bad915bf49a5976714b1174852f06b957342998539230a5d3699"
+  },
+  "publication_check": {
+    "date_beijing": "2026-12-10",
+    "baseline_commit": "135e024665b73326dccad556914722fb044606d4",
+    "regression": {
+      "tests": 223,
+      "errors": 0,
+      "failures": 0,
+      "skipped": 0,
+      "passed": 223,
+      "deselected": 697,
+      "duration_seconds": 23.13
+    },
+    "test_root": "exported staged index outside original workspace",
+    "original_commit_hook_retained": true
+  }
+}

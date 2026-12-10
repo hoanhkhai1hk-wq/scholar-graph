@@ -22,13 +22,42 @@ def recognize(source, manifest, model_dir):
             crop = None
             try:
                 x0,y0,x1,y1 = region['bbox']
-                # Layout boxes can omit small terminal subscripts/punctuation.
-                # Keep additional horizontal context without capturing the next text line.
-                crop = image.crop((max(0,round((x0-.025)*image.width)), max(0,round((y0-.005)*image.height)),
-                                   min(image.width,round((x1+.025)*image.width)), min(image.height,round((y1+.005)*image.height))))
-                values = list(model.predict(np.asarray(crop)[:,:,::-1].copy(), batch_size=1))
-                if len(values) != 1: raise ValueError('Invalid formula result count')
-                results.append({'region_id':region['region_id'], 'latex':str(values[0]['rec_formula'])})
+                textpage = page.get_textpage()
+                try:
+                    width, height = page.get_size()
+                    source_text = textpage.get_text_bounded(
+                        max(0,(x0-.025)*width), max(0,(1-y1-.005)*height),
+                        min(width,(x1+.025)*width), min(height,(1-y0+.005)*height))
+                finally:
+                    textpage.close()
+                passes = []
+                # Fixed views for every formula, with no access to test answers.
+                # Two matching views and native glyph checks are required downstream.
+                for name, scale, horizontal, vertical in [
+                        ('expanded', 2.5, .025, .005),
+                        ('tight', 3.0, .012, .004),
+                        ('review', 3.5, .018, .006)]:
+                    view_bitmap = page.render(scale=scale)
+                    view_image = view_bitmap.to_pil().convert('RGB')
+                    try:
+                        crop = view_image.crop((
+                            max(0,round((x0-horizontal)*view_image.width)),
+                            max(0,round((y0-vertical)*view_image.height)),
+                            min(view_image.width,round((x1+horizontal)*view_image.width)),
+                            min(view_image.height,round((y1+vertical)*view_image.height))))
+                        values = list(model.predict(np.asarray(crop)[:,:,::-1].copy(), batch_size=1))
+                        if len(values) != 1:
+                            raise ValueError('Invalid formula result count')
+                        passes.append({'view':name, 'scale':scale,
+                                       'latex':str(values[0]['rec_formula'])})
+                    finally:
+                        if crop is not None:
+                            crop.close()
+                            crop = None
+                        view_image.close()
+                        view_bitmap.close()
+                results.append({'region_id':region['region_id'], 'latex':passes[0]['latex'],
+                                'passes':passes, 'native_source_text':source_text})
             finally:
                 if crop is not None: crop.close()
                 image.close(); bitmap.close(); page.close()

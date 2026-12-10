@@ -1,0 +1,69 @@
+{
+  "run_dir": "C:\\Users\\1234\\AppData\\Local\\Temp\\scholar-graph-formula-nrj7nkse",
+  "model_dir": "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\repair-ocr-model-smoke\\models\\paddlex\\item01-formula\\PP-FormulaNet-S_infer",
+  "source": "D:\\AI_Workspace\\Tasks\\scholar-graph\\pdf\\1706.03762v1.pdf",
+  "baseline_commit": "135e024665b73326dccad556914722fb044606d4",
+  "regions": [
+    {
+      "region_id": "p0003-r0008",
+      "page_number": 3,
+      "bbox": [
+        0.359263434571452,
+        0.8821182182181301,
+        0.6410085172886888,
+        0.914161014814867
+      ]
+    },
+    {
+      "region_id": "p0004-r0012",
+      "page_number": 4,
+      "bbox": [
+        0.2996944752429441,
+        0.6769214351506143,
+        0.6854834183789746,
+        0.7125031150494533
+      ]
+    },
+    {
+      "region_id": "p0005-r0014",
+      "page_number": 5,
+      "bbox": [
+        0.3672628502862456,
+        0.7145124870554835,
+        0.632791490232096,
+        0.7527363452962973
+      ]
+    },
+    {
+      "region_id": "p0005-r0015",
+      "page_number": 5,
+      "bbox": [
+        0.3761165445298826,
+        0.3697009211300299,
+        0.6076294799947126,
+        0.38299098242715846
+      ]
+    },
+    {
+      "region_id": "p0007-r0015",
+      "page_number": 7,
+      "bbox": [
+        0.3214774382156141,
+        0.6348072323743237,
+        0.6799676777184218,
+        0.6688999626634355
+      ]
+    },
+    {
+      "region_id": "p0007-r0016",
+      "page_number": 7,
+      "bbox": [
+        0.26102610424491324,
+        0.3527326523666451,
+        0.732977102629084,
+        0.36946242171649574
+      ]
+    }
+  ],
+  "verification_checkout": "C:\\Users\\1234\\AppData\\Local\\Temp\\scholar-graph-formula-nrj7nkse\\checkout"
+}

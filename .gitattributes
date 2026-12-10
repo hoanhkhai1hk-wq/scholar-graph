@@ -29,3 +29,6 @@ test-records/video-review-20261114/** -text -whitespace
 
 # Preserve P1-1 reference recovery evidence and its recorded hashes verbatim.
 test-records/item04-recovery-20261209/** -text -whitespace
+
+# Preserve formula accuracy, abstention and regression evidence verbatim.
+test-records/item01-formula-review-20261210/** -text -whitespace
