@@ -26,3 +26,6 @@ test-records/tracking-fix-20261031/** -text -whitespace
 # Preserve teacher-feedback verification and selected video-review evidence.
 test-records/teacher-feedback-20261114/** -text -whitespace
 test-records/video-review-20261114/** -text -whitespace
+
+# Preserve P1-1 reference recovery evidence and its recorded hashes verbatim.
+test-records/item04-recovery-20261209/** -text -whitespace

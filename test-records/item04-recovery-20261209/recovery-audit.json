@@ -1,0 +1,910 @@
+{
+  "checked_at_utc": "2026-12-10T05:03:00.631437+00:00",
+  "scope": "real_public_HTTP_and_real_parser_in_isolated_local_library",
+  "before_obtained": 32,
+  "after_obtained": 40,
+  "historical_verified_reused": 32,
+  "newly_downloaded_and_parsed_this_recovery": 8,
+  "final_batch": {
+    "task_id": "cd19867e74a448e79fb8fea2515011cb",
+    "status": "completed",
+    "succeeded_count": 40,
+    "failed_count": 0,
+    "already_present_on_final_replay": 39,
+    "elapsed_seconds": 572.42
+  },
+  "library_papers_including_seed": 41,
+  "references": [
+    {
+      "number": 1,
+      "source_title": "Layer normalization",
+      "paper_id": "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+      "parsed_title": "Layer Normalization",
+      "sha256": "c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+      "pdf_bytes": 612446,
+      "page_count": 14,
+      "chunk_count": 192,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 2,
+      "source_title": "Neural machine translation by jointly learning to align and translate",
+      "paper_id": "paper-84801c8410da51b449d379d2fa4939a416123f2c93991077a680f863026022a7",
+      "parsed_title": "Neural Machine Translation by Jointly Learning to Align and Translate",
+      "sha256": "84801c8410da51b449d379d2fa4939a416123f2c93991077a680f863026022a7",
+      "pdf_bytes": 444482,
+      "page_count": 15,
+      "chunk_count": 277,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 3,
+      "source_title": "Massive exploration of neural machine translation architectures",
+      "paper_id": "paper-6ae9257b347f5982f29618fcd774a03b5eb8795881c017f889e90f7956bcb22a",
+      "parsed_title": "Massive Exploration of Neural Machine Translation Architectures",
+      "sha256": "6ae9257b347f5982f29618fcd774a03b5eb8795881c017f889e90f7956bcb22a",
+      "pdf_bytes": 305967,
+      "page_count": 9,
+      "chunk_count": 126,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 4,
+      "source_title": "Long short-term memory-networks for machine reading",
+      "paper_id": "paper-5085f14d6a203ec934b512646e1aeed37802fee1e686a9b6a9fa99ca51a13b91",
+      "parsed_title": "Long Short-Term Memory-Networks for Machine Reading",
+      "sha256": "5085f14d6a203ec934b512646e1aeed37802fee1e686a9b6a9fa99ca51a13b91",
+      "pdf_bytes": 2520829,
+      "page_count": 11,
+      "chunk_count": 143,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 5,
+      "source_title": "Learning phrase representations using rnn encoder-decoder for statistical machine translation",
+      "paper_id": "paper-35acfcc574b37588ac0443ac65c9e2fccf794b24df9cf8522d6df5f09b82119c",
+      "parsed_title": "Learning Phrase Representations using RNN Encoder-Decoder for Statistical Machine Translation",
+      "sha256": "35acfcc574b37588ac0443ac65c9e2fccf794b24df9cf8522d6df5f09b82119c",
+      "pdf_bytes": 1142296,
+      "page_count": 15,
+      "chunk_count": 221,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 6,
+      "source_title": "Xception: Deep learning with depthwise separable convolutions",
+      "paper_id": "paper-6de4937e4a78156e027742aeb047a7163c6ca69888905c9419a6cb356ed5c77c",
+      "parsed_title": "Xception: Deep Learning with Depthwise Separable Convolutions",
+      "sha256": "6de4937e4a78156e027742aeb047a7163c6ca69888905c9419a6cb356ed5c77c",
+      "pdf_bytes": 804466,
+      "page_count": 8,
+      "chunk_count": 128,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 7,
+      "source_title": "Empirical evaluation of gated recurrent neural networks on sequence modeling",
+      "paper_id": "paper-ccdcd1eb8b52dcdf40d716d7ba234e861edb8ea913778b92a1628fbb86158685",
+      "parsed_title": "Empirical Evaluation of Gated Recurrent Neural Networks on Sequence Modeling",
+      "sha256": "ccdcd1eb8b52dcdf40d716d7ba234e861edb8ea913778b92a1628fbb86158685",
+      "pdf_bytes": 683896,
+      "page_count": 9,
+      "chunk_count": 127,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 8,
+      "source_title": "Recurrent neural network grammars",
+      "paper_id": "paper-a9d6a10bab94667e60a2b52e64aaae0de454e72b39c46bf8b5a8547d31f394eb",
+      "parsed_title": "Recurrent Neural Network Grammars",
+      "sha256": "a9d6a10bab94667e60a2b52e64aaae0de454e72b39c46bf8b5a8547d31f394eb",
+      "pdf_bytes": 712728,
+      "page_count": 13,
+      "chunk_count": 270,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 9,
+      "source_title": "Convolutional sequence to sequence learning",
+      "paper_id": "paper-21dd02432f07d9bee1227090f0f64003da5ad2eb8d691b1ab7cfa94c25f23b5d",
+      "parsed_title": "Convolutional Sequence to Sequence Learning",
+      "sha256": "21dd02432f07d9bee1227090f0f64003da5ad2eb8d691b1ab7cfa94c25f23b5d",
+      "pdf_bytes": 573273,
+      "page_count": 15,
+      "chunk_count": 214,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 10,
+      "source_title": "Generating sequences with recurrent neural networks",
+      "paper_id": "paper-9c9d8c490c5b87fcea266a7b16d238335372b00ba0a0dacde0e3016f52c0ff01",
+      "parsed_title": "Generating Sequences With Recurrent Neural Networks",
+      "sha256": "9c9d8c490c5b87fcea266a7b16d238335372b00ba0a0dacde0e3016f52c0ff01",
+      "pdf_bytes": 3506302,
+      "page_count": 43,
+      "chunk_count": 261,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 11,
+      "source_title": "Deep residual learning for image recognition",
+      "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+      "parsed_title": "Deep Residual Learning for Image Recognition",
+      "sha256": "1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+      "pdf_bytes": 819383,
+      "page_count": 12,
+      "chunk_count": 219,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 12,
+      "source_title": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies",
+      "paper_id": "paper-b5e97426e8e1a1f3de61b3167144b09eec6d5acd5ef658c4b03e3a4f5654f478",
+      "parsed_title": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies",
+      "sha256": "b5e97426e8e1a1f3de61b3167144b09eec6d5acd5ef658c4b03e3a4f5654f478",
+      "pdf_bytes": 207576,
+      "page_count": 15,
+      "chunk_count": 500,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\94ead2167ddf4aa3b284553327dc4ff7\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Gradient+flow+in+recurrent+nets%3A+the+difficulty+of+learning+long+term+dependencies&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Gradient+flow+in+recurrent+nets%3A+the+difficulty+of+learning+long-term+dependencies+bengio+frasconi+hochreiter+schmidhuber&rows=8"
+        },
+        {
+          "stage": "title_search_author_index",
+          "status": 200,
+          "url": "https://people.idsia.ch/~juergen/onlinepub.html"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "author_index_identity",
+          "url": "https://people.idsia.ch/~juergen/onlinepub.html",
+          "status": "verified",
+          "source_excerpt": "7. \nS. Hochreiter, Y. Bengio, P. Frasconi, J.  Schmidhuber.\n \nGradient flow in recurrent nets: the difficulty of learning long-term dependencies.  \n \nIn S. C. Kremer and J. F. Kolen, eds.,\n  A Field Guide to Dynamical Recurrent Neural Networks . \nIEEE press, 2001.\n  PDF  .\n  HTML.",
+          "pdf_urls": [
+            "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf"
+          ]
+        },
+        {
+          "stage": "pdf_font_encoding_ocr",
+          "status": "completed",
+          "evidence_file": "acquisition-evidence\\94ead2167ddf4aa3b284553327dc4ff7\\identity-ocr.json"
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 15,
+          "title": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies",
+          "pdf_url": "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    },
+    {
+      "number": 13,
+      "source_title": "Long short-term memory",
+      "paper_id": "paper-51e319ebc53b96964bc167faa3a45d02eca61964eb7ed6bbc1cb2e70517064f2",
+      "parsed_title": "Long short-term memory",
+      "sha256": "51e319ebc53b96964bc167faa3a45d02eca61964eb7ed6bbc1cb2e70517064f2",
+      "pdf_bytes": 438324,
+      "page_count": 32,
+      "chunk_count": 2480,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\3c4fdaaa49fb40e09d6c5a492d004015\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Long+short+term+memory&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Long+short-term+memory+hochreiter+schmidhuber&rows=8"
+        },
+        {
+          "stage": "title_search_publication",
+          "status": 403,
+          "url": "https://direct.mit.edu/neco/article/9/8/1735-1780/6109"
+        },
+        {
+          "stage": "title_search_author_index",
+          "status": 200,
+          "url": "https://people.idsia.ch/~juergen/onlinepub.html"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "author_index_identity",
+          "url": "https://people.idsia.ch/~juergen/onlinepub.html",
+          "status": "verified",
+          "source_excerpt": "14. \nS. Hochreiter and J. Schmidhuber.\nLong Short-Term Memory. \nNeural Computation, 9(8):1735-1780, 1997 (170 K).\n PDF .\nLed to a\n \nlot of follow-up work.",
+          "pdf_urls": [
+            "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+          ]
+        },
+        {
+          "stage": "pdf_font_encoding_ocr",
+          "status": "completed",
+          "evidence_file": "acquisition-evidence\\3c4fdaaa49fb40e09d6c5a492d004015\\identity-ocr.json"
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 32,
+          "title": "Long short-term memory",
+          "pdf_url": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    },
+    {
+      "number": 14,
+      "source_title": "Self-training PCFG grammars with latent annotations across languages",
+      "paper_id": "paper-a4cb5f0d623c999813a3edba666f48bb57834b756bca18bce4f2bea421f8b7cf",
+      "parsed_title": "Self-Training PCFG Grammars with Latent Annotations Across Languages",
+      "sha256": "a4cb5f0d623c999813a3edba666f48bb57834b756bca18bce4f2bea421f8b7cf",
+      "pdf_bytes": 197719,
+      "page_count": 10,
+      "chunk_count": 149,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://aclanthology.org/D09-1087.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\417c19f209f5465d9a775728f861d49a\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Self+training+PCFG+grammars+with+latent+annotations+across+languages&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Self-training+PCFG+grammars+with+latent+annotations+across+languages+harper+huang&rows=8"
+        },
+        {
+          "stage": "title_search_publisher_index",
+          "status": 200,
+          "url": "https://aclanthology.org/events/emnlp-2009/"
+        },
+        {
+          "stage": "title_search_publication",
+          "status": 200,
+          "url": "https://aclanthology.org/D09-1087/"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://aclanthology.org/D09-1087.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "publication_identity",
+          "url": "https://aclanthology.org/D09-1087/",
+          "status": "verified",
+          "title": "Self-Training PCFG Grammars with Latent Annotations Across Languages",
+          "authors": [
+            "Zhongqiang Huang",
+            "Mary Harper"
+          ],
+          "year": 2009
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 10,
+          "title": "Self-Training PCFG Grammars with Latent Annotations Across Languages",
+          "pdf_url": "https://aclanthology.org/D09-1087.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    },
+    {
+      "number": 15,
+      "source_title": "Exploring the limits of language modeling",
+      "paper_id": "paper-38095da0c38496d97fd6970d314b2fc5d0aa6ed3f9c50a1e67f85521af5d9af8",
+      "parsed_title": "Exploring the Limits of Language Modeling",
+      "sha256": "38095da0c38496d97fd6970d314b2fc5d0aa6ed3f9c50a1e67f85521af5d9af8",
+      "pdf_bytes": 335251,
+      "page_count": 11,
+      "chunk_count": 194,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 16,
+      "source_title": "Can active memory replace attention?",
+      "paper_id": "paper-57567c72c96fc255a98674520460665d013e11a8c77b962b1f90bce443de73d9",
+      "parsed_title": "Can Active Memory Replace Attention?",
+      "sha256": "57567c72c96fc255a98674520460665d013e11a8c77b962b1f90bce443de73d9",
+      "pdf_bytes": 157958,
+      "page_count": 9,
+      "chunk_count": 119,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 17,
+      "source_title": "Neural GPUs learn algorithms",
+      "paper_id": "paper-9bc9b63e985a663420ad6dd172ec9353a79a90b16bbf3f15148a6c182dc8aefc",
+      "parsed_title": "Neural GPUs Learn Algorithms",
+      "sha256": "9bc9b63e985a663420ad6dd172ec9353a79a90b16bbf3f15148a6c182dc8aefc",
+      "pdf_bytes": 139464,
+      "page_count": 9,
+      "chunk_count": 155,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 18,
+      "source_title": "Neural machine translation in linear time",
+      "paper_id": "paper-dd1f80c0c4fd67cf9afddac3ec5d3b22bbf02864d04adad53eb286ce53e33ac3",
+      "parsed_title": "Neural Machine Translation in Linear Time",
+      "sha256": "dd1f80c0c4fd67cf9afddac3ec5d3b22bbf02864d04adad53eb286ce53e33ac3",
+      "pdf_bytes": 2160032,
+      "page_count": 9,
+      "chunk_count": 122,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 19,
+      "source_title": "Structured attention networks",
+      "paper_id": "paper-1cb48e40e523d1994f38211edd30f92b0f01f0a25c2990bc8d84a9b684e95135",
+      "parsed_title": "Structured Attention Networks",
+      "sha256": "1cb48e40e523d1994f38211edd30f92b0f01f0a25c2990bc8d84a9b684e95135",
+      "pdf_bytes": 2042016,
+      "page_count": 21,
+      "chunk_count": 307,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 20,
+      "source_title": "Adam: A method for stochastic optimization",
+      "paper_id": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+      "parsed_title": "Adam: A Method for Stochastic Optimization",
+      "sha256": "eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+      "pdf_bytes": 584641,
+      "page_count": 15,
+      "chunk_count": 60,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 21,
+      "source_title": "Factorization tricks for LSTM networks",
+      "paper_id": "paper-b25dbbcd99230ff10d5e5838bdee2ef065b143b340a416fd878ccca049fd55e1",
+      "parsed_title": "Factorization tricks for LSTM networks",
+      "sha256": "b25dbbcd99230ff10d5e5838bdee2ef065b143b340a416fd878ccca049fd55e1",
+      "pdf_bytes": 531819,
+      "page_count": 6,
+      "chunk_count": 76,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 22,
+      "source_title": "A structured self-attentive sentence embedding",
+      "paper_id": "paper-14acb4c846f46646fca07c4b3d2263d509792fe627c8f84a2108a5d0189bab5f",
+      "parsed_title": "A Structured Self-attentive Sentence Embedding",
+      "sha256": "14acb4c846f46646fca07c4b3d2263d509792fe627c8f84a2108a5d0189bab5f",
+      "pdf_bytes": 3703137,
+      "page_count": 15,
+      "chunk_count": 200,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 23,
+      "source_title": "Multi-task sequence to sequence learning",
+      "paper_id": "paper-525470e65d6539917b11344a32d344e33eba482de60522b8f2f148dc462a7876",
+      "parsed_title": "Multi-task Sequence to Sequence Learning",
+      "sha256": "525470e65d6539917b11344a32d344e33eba482de60522b8f2f148dc462a7876",
+      "pdf_bytes": 167447,
+      "page_count": 10,
+      "chunk_count": 193,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 24,
+      "source_title": "Effective approaches to attentionbased neural machine translation",
+      "paper_id": "paper-a5c2cad84e769520e7c66f3193fdd206505e322a2ca801a411581375d2c4b5e2",
+      "parsed_title": "Effective Approaches to Attention-based Neural Machine Translation",
+      "sha256": "a5c2cad84e769520e7c66f3193fdd206505e322a2ca801a411581375d2c4b5e2",
+      "pdf_bytes": 249825,
+      "page_count": 11,
+      "chunk_count": 191,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 25,
+      "source_title": "Building a large annotated corpus of english: The penn treebank",
+      "paper_id": "paper-419b783be4976f3fdff3bdfdc602b518dde5f055e082da1c975487e82166372e",
+      "parsed_title": "Building a Large Annotated Corpus of English: The Penn Treebank",
+      "sha256": "419b783be4976f3fdff3bdfdc602b518dde5f055e082da1c975487e82166372e",
+      "pdf_bytes": 1222093,
+      "page_count": 18,
+      "chunk_count": 1093,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://aclanthology.org/J93-2004.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\4846c58608814109b2bdf26ed62fe1ad\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Building+a+large+annotated+corpus+of+english%3A+The+penn+treebank&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Building+a+large+annotated+corpus+of+english%3A+The+penn+treebank+marcinkiewicz+marcus+santorini&rows=8"
+        },
+        {
+          "stage": "title_search_publisher_index",
+          "status": 200,
+          "url": "https://aclanthology.org/events/cl-1993/"
+        },
+        {
+          "stage": "title_search_publication",
+          "status": 200,
+          "url": "https://aclanthology.org/J93-2004/"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://aclanthology.org/J93-2004.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "publication_identity",
+          "url": "https://aclanthology.org/J93-2004/",
+          "status": "verified",
+          "title": "Building a Large Annotated Corpus of English: The Penn Treebank",
+          "authors": [
+            "Mitch Marcus",
+            "Beatrice Santorini",
+            "Mary Ann Marcinkiewicz"
+          ],
+          "year": 1993
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 18,
+          "title": "Building a Large Annotated Corpus of English: The Penn Treebank",
+          "pdf_url": "https://aclanthology.org/J93-2004.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    },
+    {
+      "number": 26,
+      "source_title": "Effective self-training for parsing",
+      "paper_id": "paper-6258efd5d076b3f6087194788c7f5e5cb6a9b7d6f53b3d5b198ff75fb1fa21da",
+      "parsed_title": "Effective Self-Training for Parsing",
+      "sha256": "6258efd5d076b3f6087194788c7f5e5cb6a9b7d6f53b3d5b198ff75fb1fa21da",
+      "pdf_bytes": 100906,
+      "page_count": 8,
+      "chunk_count": 119,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://aclanthology.org/N06-1020.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\79cf6fa790a247ada2a26941e3c74a6c\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Effective+self+training+for+parsing&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Effective+self-training+for+parsing+charniak+johnson+mcclosky&rows=8"
+        },
+        {
+          "stage": "title_search_publisher_index",
+          "status": 200,
+          "url": "https://aclanthology.org/events/naacl-2006/"
+        },
+        {
+          "stage": "title_search_publication",
+          "status": 200,
+          "url": "https://aclanthology.org/N06-1020/"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://aclanthology.org/N06-1020.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "publication_identity",
+          "url": "https://aclanthology.org/N06-1020/",
+          "status": "verified",
+          "title": "Effective Self-Training for Parsing",
+          "authors": [
+            "David McClosky",
+            "Eugene Charniak",
+            "Mark Johnson"
+          ],
+          "year": 2006
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 8,
+          "title": "Effective Self-Training for Parsing",
+          "pdf_url": "https://aclanthology.org/N06-1020.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    },
+    {
+      "number": 27,
+      "source_title": "A decomposable attention model",
+      "paper_id": "paper-83618dd2300ce30371320ebcb48db113d642a6a3035697efb2d8655e13aeda08",
+      "parsed_title": "A Decomposable Attention Model for Natural Language Inference",
+      "sha256": "83618dd2300ce30371320ebcb48db113d642a6a3035697efb2d8655e13aeda08",
+      "pdf_bytes": 278358,
+      "page_count": 7,
+      "chunk_count": 129,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 28,
+      "source_title": "A deep reinforced model for abstractive summarization",
+      "paper_id": "paper-f86a162404da6e8d6acbdc67878b578ae8ae67385eb14c318ddeef89f11278d6",
+      "parsed_title": "A Deep Reinforced Model for Abstractive Summarization",
+      "sha256": "f86a162404da6e8d6acbdc67878b578ae8ae67385eb14c318ddeef89f11278d6",
+      "pdf_bytes": 460182,
+      "page_count": 12,
+      "chunk_count": 171,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 29,
+      "source_title": "Learning accurate, compact, and interpretable tree annotation",
+      "paper_id": "paper-770a321ba2eacc6b54b74360f2b52bf237219464ecaeb455a3153c9641998e7f",
+      "parsed_title": "Learning Accurate, Compact, and Interpretable Tree Annotation",
+      "sha256": "770a321ba2eacc6b54b74360f2b52bf237219464ecaeb455a3153c9641998e7f",
+      "pdf_bytes": 177776,
+      "page_count": 8,
+      "chunk_count": 182,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://aclanthology.org/P06-1055.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\4a9203c48db94db0aba77894a758324c\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Learning+accurate%2C+compact%2C+and+interpretable+tree+annotation&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Learning+accurate%2C+compact%2C+and+interpretable+tree+annotation+barrett+klein+petrov+thibaux&rows=8"
+        },
+        {
+          "stage": "title_search_publisher_index",
+          "status": 200,
+          "url": "https://aclanthology.org/events/acl-2006/"
+        },
+        {
+          "stage": "title_search_publication",
+          "status": 200,
+          "url": "https://aclanthology.org/P06-1055/"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://aclanthology.org/P06-1055.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "publication_identity",
+          "url": "https://aclanthology.org/P06-1055/",
+          "status": "verified",
+          "title": "Learning Accurate, Compact, and Interpretable Tree Annotation",
+          "authors": [
+            "Slav Petrov",
+            "Leon Barrett",
+            "Romain Thibaux",
+            "Dan Klein"
+          ],
+          "year": 2006
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 8,
+          "title": "Learning Accurate, Compact, and Interpretable Tree Annotation",
+          "pdf_url": "https://aclanthology.org/P06-1055.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    },
+    {
+      "number": 30,
+      "source_title": "Using the output embedding to improve language models",
+      "paper_id": "paper-8e7e90ff0e4a7e88bd867868bde9c7c1eec0a52f1160805992af6c31acd09310",
+      "parsed_title": "Using the Output Embedding to Improve Language Models",
+      "sha256": "8e7e90ff0e4a7e88bd867868bde9c7c1eec0a52f1160805992af6c31acd09310",
+      "pdf_bytes": 137865,
+      "page_count": 7,
+      "chunk_count": 166,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 31,
+      "source_title": "Neural machine translation of rare words with subword units",
+      "paper_id": "paper-f4e5a6bbbe0d87459997fffe892f8be485e33903cc71f923c2884639fbf96401",
+      "parsed_title": "Neural Machine Translation of Rare Words with Subword Units",
+      "sha256": "f4e5a6bbbe0d87459997fffe892f8be485e33903cc71f923c2884639fbf96401",
+      "pdf_bytes": 193216,
+      "page_count": 11,
+      "chunk_count": 250,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 32,
+      "source_title": "Outrageously large neural networks: The sparsely-gated mixture-of-experts layer",
+      "paper_id": "paper-2567713d198a376b65b92f0c60b9f58c8c5f66755530b92203533a17c4ec4b8e",
+      "parsed_title": "Outrageously Large Neural Networks: The Sparsely-Gated Mixture-of-Experts Layer",
+      "sha256": "2567713d198a376b65b92f0c60b9f58c8c5f66755530b92203533a17c4ec4b8e",
+      "pdf_bytes": 544288,
+      "page_count": 19,
+      "chunk_count": 264,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 33,
+      "source_title": "Dropout: a simple way to prevent neural networks from overfitting",
+      "paper_id": "paper-9c196ccbe6c6a595a1adba6cd030d35f7c2e548bbf5e7f1278b0109d8dd9ebaa",
+      "parsed_title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+      "sha256": "9c196ccbe6c6a595a1adba6cd030d35f7c2e548bbf5e7f1278b0109d8dd9ebaa",
+      "pdf_bytes": 2869095,
+      "page_count": 30,
+      "chunk_count": 335,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\710a695160364dbf9e3e808b7f6d9086\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Dropout%3A+a+simple+way+to+prevent+neural+networks+from+overfitting&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Dropout%3A+a+simple+way+to+prevent+neural+networks+from+overfitting+hinton+krizhevsky+salakhutdinov+srivastava+sutskever&rows=8"
+        },
+        {
+          "stage": "title_search_publisher_index",
+          "status": 200,
+          "url": "https://jmlr.org/papers/v15/"
+        },
+        {
+          "stage": "title_search_publication",
+          "status": 200,
+          "url": "https://jmlr.org/papers/v15/srivastava14a.html"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "publication_identity",
+          "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+          "status": "verified",
+          "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+          "authors": [
+            "Nitish Srivastava",
+            "Geoffrey Hinton",
+            "Alex Krizhevsky",
+            "Ilya Sutskever",
+            "Ruslan Salakhutdinov"
+          ],
+          "year": 2014
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 30,
+          "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+          "pdf_url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    },
+    {
+      "number": 34,
+      "source_title": "End-to-end memory networks",
+      "paper_id": "paper-8eddaf2a441092955d10aa34a9f2b690aaaecee9097a47693366e0c5b8ff36a0",
+      "parsed_title": "End-To-End Memory Networks",
+      "sha256": "8eddaf2a441092955d10aa34a9f2b690aaaecee9097a47693366e0c5b8ff36a0",
+      "pdf_bytes": 654484,
+      "page_count": 11,
+      "chunk_count": 153,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 35,
+      "source_title": "Sequence to sequence learning with neural networks",
+      "paper_id": "paper-5c74e1db863e2d61b869c9b0603494b34c41fb05db1a4fa7f9a83d5a42b7350f",
+      "parsed_title": "Sequence to Sequence Learning with Neural Networks",
+      "sha256": "5c74e1db863e2d61b869c9b0603494b34c41fb05db1a4fa7f9a83d5a42b7350f",
+      "pdf_bytes": 112084,
+      "page_count": 9,
+      "chunk_count": 134,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 36,
+      "source_title": "Rethinking the inception architecture for computer vision",
+      "paper_id": "paper-80e30acdfa89bcb41a00c8b221cb9a1dc44256897e75af8762f171ec9dc77b85",
+      "parsed_title": "Rethinking the Inception Architecture for Computer Vision",
+      "sha256": "80e30acdfa89bcb41a00c8b221cb9a1dc44256897e75af8762f171ec9dc77b85",
+      "pdf_bytes": 517626,
+      "page_count": 10,
+      "chunk_count": 130,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 37,
+      "source_title": "Grammar as a foreign language",
+      "paper_id": "paper-8b89211db43f15bd836de3bb710dc61881f2f2439390c9d3f72e8838a4cec542",
+      "parsed_title": "Grammar as a Foreign Language",
+      "sha256": "8b89211db43f15bd836de3bb710dc61881f2f2439390c9d3f72e8838a4cec542",
+      "pdf_bytes": 342041,
+      "page_count": 10,
+      "chunk_count": 155,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 38,
+      "source_title": "Google's neural machine translation system: Bridging the gap between human and machine translation",
+      "paper_id": "paper-285fb4323972464ba0be4f7c76a0db1a3cc196d5e44be542152f085d47fe5812",
+      "parsed_title": "Google's Neural Machine Translation System: Bridging the Gap between Human and Machine Translation",
+      "sha256": "285fb4323972464ba0be4f7c76a0db1a3cc196d5e44be542152f085d47fe5812",
+      "pdf_bytes": 1688289,
+      "page_count": 23,
+      "chunk_count": 249,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 39,
+      "source_title": "Deep recurrent models with fast-forward connections for neural machine translation",
+      "paper_id": "paper-df7cd0ccd711c38c23544104311504bb1e200ebf0c354bb942ab4c189d046ef2",
+      "parsed_title": "Deep Recurrent Models with Fast-Forward Connections for Neural Machine Translation",
+      "sha256": "df7cd0ccd711c38c23544104311504bb1e200ebf0c354bb942ab4c189d046ef2",
+      "pdf_bytes": 459775,
+      "page_count": 13,
+      "chunk_count": 177,
+      "pdf_hash_verified": true
+    },
+    {
+      "number": 40,
+      "source_title": "Fast and accurate shift-reduce constituent parsing",
+      "paper_id": "paper-b97420d01c2a112266f70dc23a05581eb7a673cdb066f43e71a95373dba2ca29",
+      "parsed_title": "Fast and Accurate Shift-Reduce Constituent Parsing",
+      "sha256": "b97420d01c2a112266f70dc23a05581eb7a673cdb066f43e71a95373dba2ca29",
+      "pdf_bytes": 269669,
+      "page_count": 10,
+      "chunk_count": 172,
+      "pdf_hash_verified": true,
+      "parse_status": "completed",
+      "progress": 100,
+      "pdf_url": "https://aclanthology.org/P13-1043.pdf",
+      "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\f8b1d5cd7ebe4b08a488fe6d93049c7d\\trace.json",
+      "provider_http_statuses": [
+        {
+          "stage": "semantic_scholar",
+          "status": 429,
+          "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Fast+and+accurate+shift+reduce+constituent+parsing&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+        },
+        {
+          "stage": "crossref",
+          "status": 200,
+          "url": "https://api.crossref.org/works?query.bibliographic=Fast+and+accurate+shift-reduce+constituent+parsing+chen+zhang+zhu&rows=8"
+        },
+        {
+          "stage": "title_search_publisher_index",
+          "status": 200,
+          "url": "https://aclanthology.org/events/acl-2013/"
+        },
+        {
+          "stage": "title_search_publication",
+          "status": 200,
+          "url": "https://aclanthology.org/P13-1043/"
+        },
+        {
+          "stage": "public_pdf",
+          "status": 200,
+          "url": "https://aclanthology.org/P13-1043.pdf"
+        }
+      ],
+      "resolution_proof": [
+        {
+          "stage": "publication_identity",
+          "url": "https://aclanthology.org/P13-1043/",
+          "status": "verified",
+          "title": "Fast and Accurate Shift-Reduce Constituent Parsing",
+          "authors": [
+            "Muhua Zhu",
+            "Yue Zhang",
+            "Wenliang Chen (陈文亮)",
+            "Min Zhang",
+            "JingBo Zhu (朱靖波)"
+          ],
+          "year": 2013
+        },
+        {
+          "stage": "pdf_identity",
+          "status": "verified",
+          "pages": 10,
+          "title": "Fast and Accurate Shift-Reduce Constituent Parsing",
+          "pdf_url": "https://aclanthology.org/P13-1043.pdf"
+        }
+      ],
+      "old_error": {
+        "error_code": "PAPER_NOT_FOUND",
+        "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+      }
+    }
+  ]
+}

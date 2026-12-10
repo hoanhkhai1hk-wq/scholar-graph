@@ -59,7 +59,7 @@ def parse_batches(pipeline, snapshot, paper, ocr_pages):
                'resumed_pages': len(completed)}
     pipeline.last_metrics = metrics
     if ocr_pages:
-        job.move('ocr', '逐页OCR；完成页即时校验发布', progress=10)
+        job.move('ocr', '逐页OCR；完成页即时校验发布', progress=max(10, job.current['progress']))
 
     def persist():
         partial.mkdir(parents=True, exist_ok=True)
@@ -94,7 +94,7 @@ def parse_batches(pipeline, snapshot, paper, ocr_pages):
         metrics['batches'].append({'mode': mode, 'pages': physical, 'chunks': len(bundle['chunks']),
                                    'cumulative_chunks': len(chunks)})
         persist()
-        progress = min(75, 10 + 65 * (len(completed) + len(failures)) // paper['page_count'])
+        progress = max(job.current['progress'], min(75, 10 + 65 * (len(completed) + len(failures)) // paper['page_count']))
         job.move(job.current['status'], f'已处理{len(completed)}/{paper["page_count"]}页，已发布{len(chunks)}个Chunk；失败页{[f["page_number"] for f in failures]}', progress=progress)
 
     def timeout(seconds):

@@ -1,0 +1,27 @@
+{"stage": "waiting_for_real_ocr", "batch_state": ["interrupted", 39, 3]}
+{"stage": "merged_verified_publication", "reference_number": 25, "paper_id": "paper-419b783be4976f3fdff3bdfdc602b518dde5f055e082da1c975487e82166372e", "pages": 18}
+{"stage": "merged_verified_publication", "reference_number": 33, "paper_id": "paper-9c196ccbe6c6a595a1adba6cd030d35f7c2e548bbf5e7f1278b0109d8dd9ebaa", "pages": 30}
+{"stage": "merged_verified_publication", "reference_number": 40, "paper_id": "paper-b97420d01c2a112266f70dc23a05581eb7a673cdb066f43e71a95373dba2ca29", "pages": 10}
+{"stage": "final_40_submitted", "task_id": "cd19867e74a448e79fb8fea2515011cb"}
+{"stage": "final_40_progress", "task_id": "cd19867e74a448e79fb8fea2515011cb", "status": "queued", "progress": {"completed_units": 0, "total_units": null, "label": "等待处理"}}
+{"stage": "final_40_progress", "task_id": "cd19867e74a448e79fb8fea2515011cb", "status": "running", "progress": {"completed_units": 12, "total_units": 40, "label": "正在查找、下载和解析：Long short-term memory"}}
+{"stage": "final_40_progress", "task_id": "cd19867e74a448e79fb8fea2515011cb", "status": "running", "progress": {"completed_units": 25, "total_units": 40, "label": "正在查找、下载和解析：Effective self-training for parsing"}}
+{"stage": "final_40_progress", "task_id": "cd19867e74a448e79fb8fea2515011cb", "status": "running", "progress": {"completed_units": 39, "total_units": 40, "label": "正在查找、下载和解析：Fast and accurate shift-reduce constituent parsing"}}
+{"stage": "final_40_progress", "task_id": "cd19867e74a448e79fb8fea2515011cb", "status": "completed", "progress": {"completed_units": 40, "total_units": 40, "label": "已处理 40 / 40 项"}}
+{
+  "checked_at_utc": "2026-12-10T05:03:00.631437+00:00",
+  "scope": "real_public_HTTP_and_real_parser_in_isolated_local_library",
+  "before_obtained": 32,
+  "after_obtained": 40,
+  "historical_verified_reused": 32,
+  "newly_downloaded_and_parsed_this_recovery": 8,
+  "final_batch": {
+    "task_id": "cd19867e74a448e79fb8fea2515011cb",
+    "status": "completed",
+    "succeeded_count": 40,
+    "failed_count": 0,
+    "already_present_on_final_replay": 39,
+    "elapsed_seconds": 572.42
+  },
+  "library_papers_including_seed": 41
+}

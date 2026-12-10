@@ -1,0 +1,45 @@
+{
+  "head": "cc774b52845f2bb5d648b5785f23ddfc2922e7d7",
+  "source_sha256": {
+    "backend/scholar_graph/arxiv_fetch.py": "83d97b7ca21354634960426c7e37ca2ef280e396ce24d158c53ba08876aa6cf4",
+    "backend/scholar_graph/reference_acquisition.py": "c56b6ce14f23a82b408cec37f1c5eac110c236577b7772c759cd84d7c76433fd",
+    "backend/scholar_graph/reference_sources.py": "c8e6a20b4561c9f0ca82a586629249c21c507b934f13c1b7bffc45e314164b23",
+    "backend/scholar_graph/text_quality.py": "a9349487db12aba5cc717403320a3446e444d73ae7533533ca06d05ff494060e",
+    "backend/scholar_graph/pipeline.py": "1febd88b5ab7eedca4a7aeaf69497657a8d7e2aa84ad7ddfc708757d0dcc0408",
+    "backend/scholar_graph/batching.py": "315e13060d5ffd16891a771c85b498ac59df8e7892ba006254350ad265a49be1",
+    "tests/test_reference_sources.py": "a04cbffd44bf1097140ca52fdb66a50f0284c196eb643f5282d823e4f15b3f5f"
+  },
+  "evidence_sha256": {
+    "eight-reference-diagnosis.json": "faa59898a6f9a4bb15780bfe296b3fc996200a0d64c359de827fced2115a9f6e",
+    "final-batch-live.log": "86dd555c4050de9abaf8ea55c93e86a25f222eabd44ec93314db29686fc89531",
+    "final-fast.xml": "73bdbede2a59e2a427acb16c7f19a4f748627d362d14f0e7f90bcffe2efd39c2",
+    "README.md": "27772326c5d9d4760f0eda76c9bd4eac962503b604cc4a92b21418b697260d26",
+    "recovery-audit.json": "7a5194b1be3fc1aca4baf97a5660e350ab6b1ae086504ffe2d779dd8303d4340",
+    "related-release.xml": "7fe7e5a74238634959e7b0582f54428a8b1437c801782789620e2b28e48cc6d8",
+    "publish-fast.log": "ab3f77f25e94978a7fbd7cb00d4b1b7dcc51dc195253dd2a726e9edd475b2951",
+    "publish-fast.xml": "07fa9789296486504b698940b5f976684c0f96a2024bd7696b1ffe2f91bc9367"
+  },
+  "git_source_sha256": {
+    "backend/scholar_graph/arxiv_fetch.py": "83d97b7ca21354634960426c7e37ca2ef280e396ce24d158c53ba08876aa6cf4",
+    "backend/scholar_graph/reference_acquisition.py": "c56b6ce14f23a82b408cec37f1c5eac110c236577b7772c759cd84d7c76433fd",
+    "backend/scholar_graph/reference_sources.py": "c8e6a20b4561c9f0ca82a586629249c21c507b934f13c1b7bffc45e314164b23",
+    "backend/scholar_graph/text_quality.py": "a9349487db12aba5cc717403320a3446e444d73ae7533533ca06d05ff494060e",
+    "backend/scholar_graph/pipeline.py": "dc5ec01d497ce9ab62b7f974e487cec84a48d3f6826d9ec63fb108e72f92e541",
+    "backend/scholar_graph/batching.py": "315e13060d5ffd16891a771c85b498ac59df8e7892ba006254350ad265a49be1",
+    "tests/test_reference_sources.py": "a04cbffd44bf1097140ca52fdb66a50f0284c196eb643f5282d823e4f15b3f5f"
+  },
+  "publication_check": {
+    "date_beijing": "2026-12-10",
+    "baseline_head": "cc774b52845f2bb5d648b5785f23ddfc2922e7d7",
+    "regression": {
+      "tests": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "passed": 223,
+      "deselected": 638,
+      "duration_seconds": 22.86
+    },
+    "execution_scope": "export of staged Git index outside original workspace; original pre-commit hook retained"
+  }
+}

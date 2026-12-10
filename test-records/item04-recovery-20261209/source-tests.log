@@ -1,0 +1,212 @@
+.....FF.F............................................................... [ 92%]
+......                                                                   [100%]
+================================== FAILURES ===================================
+_____________ test_real_pdf_required_and_fallback_order[crossref] _____________
+
+tmp_path = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261209-run/source-tests-temp/test_real_pdf_required_and_fal1')
+provider = 'crossref'
+
+    @pytest.mark.parametrize('provider', ['semantic', 'crossref', 'publisher'])
+    def test_real_pdf_required_and_fallback_order(tmp_path, provider):
+        raw = make_pdf(tmp_path / 'source.pdf').read_bytes()
+        requested = []
+    
+        def handle(request):
+            requested.append(request.url.host + request.url.path)
+            if request.url.host == 'api.semanticscholar.org':
+                if provider != 'semantic':
+                    return httpx.Response(429, json={'message': 'Synthetic rate limit'})
+                return httpx.Response(200, json={'data': [{**REF, 'authors': [{'name': 'Demo Author'}],
+                    'externalIds': {}, 'url': 'https://jmlr.org/papers/study.html',
+                    'openAccessPdf': {'url': 'https://jmlr.org/papers/study.pdf'}}]})
+            if request.url.host == 'api.crossref.org':
+                items = [] if provider != 'crossref' else [{'title': [REF['title']],
+                    'author': [{'given': 'Demo', 'family': 'Author'}], 'published': {'date-parts': [[2026]]},
+                    'DOI': '10.5555/synthetic', 'URL': 'https://jmlr.org/papers/study.html',
+                    'link': [{'URL': 'https://jmlr.org/papers/study.pdf', 'content-type': 'application/pdf'}]}]
+                return httpx.Response(200, json={'message': {'items': items}})
+            if request.url.path == '/papers/v27/':
+                return httpx.Response(200, text='<dl><dt>Synthetic ScholarGraph Study</dt><dd><a href="/papers/study.html">abs</a></dd></dl>')
+            if request.url.path.endswith('.html'):
+                return httpx.Response(200, text=HTML)
+            if request.url.path.endswith('.pdf'):
+                return httpx.Response(200, content=raw)
+            raise AssertionError(request.url)
+    
+        imported = []
+        def publish(meta, *, pdf_loader):
+            assert pdf_loader(meta) == raw
+            imported.append(meta)
+            return {'succeeded': True, 'paper': meta, 'error': None}
+        fetcher = SimpleNamespace(fetch_metadata=publish, _failure=failure)
+        sources = PublicReferenceSources(tmp_path / 'records', ContractGate(), transport=httpx.MockTransport(handle))
+        result = sources.fetch(fetcher, REF, arxiv_title=lambda: failure(PipelineError('PAPER_NOT_FOUND', 'Synthetic missing')))
+        assert result['succeeded'] and len(imported) == 1
+        assert requested[0].startswith('api.semanticscholar.org/')
+        if provider == 'semantic':
+            assert not any(p.startswith('api.crossref.org/') for p in requested)
+        else:
+            assert requested[1].startswith('api.crossref.org/')
+>       trace = json.loads((tmp_path / 'records' / result['acquisition_evidence']).read_text())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_reference_sources.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261209-run/source-tests-temp/test_real_pdf_required_and_fal1/records/acquisition-evidence/0d30dc7082444f89b63c3ece0c435d04/trace.json')
+encoding = 'locale', errors = None
+
+    def read_text(self, encoding=None, errors=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        encoding = io.text_encoding(encoding)
+        with self.open(mode='r', encoding=encoding, errors=errors) as f:
+>           return f.read()
+                   ^^^^^^^^
+E           UnicodeDecodeError: 'gbk' codec can't decode byte 0xac in position 821: illegal multibyte sequence
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1028: UnicodeDecodeError
+____________ test_real_pdf_required_and_fallback_order[publisher] _____________
+
+tmp_path = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261209-run/source-tests-temp/test_real_pdf_required_and_fal2')
+provider = 'publisher'
+
+    @pytest.mark.parametrize('provider', ['semantic', 'crossref', 'publisher'])
+    def test_real_pdf_required_and_fallback_order(tmp_path, provider):
+        raw = make_pdf(tmp_path / 'source.pdf').read_bytes()
+        requested = []
+    
+        def handle(request):
+            requested.append(request.url.host + request.url.path)
+            if request.url.host == 'api.semanticscholar.org':
+                if provider != 'semantic':
+                    return httpx.Response(429, json={'message': 'Synthetic rate limit'})
+                return httpx.Response(200, json={'data': [{**REF, 'authors': [{'name': 'Demo Author'}],
+                    'externalIds': {}, 'url': 'https://jmlr.org/papers/study.html',
+                    'openAccessPdf': {'url': 'https://jmlr.org/papers/study.pdf'}}]})
+            if request.url.host == 'api.crossref.org':
+                items = [] if provider != 'crossref' else [{'title': [REF['title']],
+                    'author': [{'given': 'Demo', 'family': 'Author'}], 'published': {'date-parts': [[2026]]},
+                    'DOI': '10.5555/synthetic', 'URL': 'https://jmlr.org/papers/study.html',
+                    'link': [{'URL': 'https://jmlr.org/papers/study.pdf', 'content-type': 'application/pdf'}]}]
+                return httpx.Response(200, json={'message': {'items': items}})
+            if request.url.path == '/papers/v27/':
+                return httpx.Response(200, text='<dl><dt>Synthetic ScholarGraph Study</dt><dd><a href="/papers/study.html">abs</a></dd></dl>')
+            if request.url.path.endswith('.html'):
+                return httpx.Response(200, text=HTML)
+            if request.url.path.endswith('.pdf'):
+                return httpx.Response(200, content=raw)
+            raise AssertionError(request.url)
+    
+        imported = []
+        def publish(meta, *, pdf_loader):
+            assert pdf_loader(meta) == raw
+            imported.append(meta)
+            return {'succeeded': True, 'paper': meta, 'error': None}
+        fetcher = SimpleNamespace(fetch_metadata=publish, _failure=failure)
+        sources = PublicReferenceSources(tmp_path / 'records', ContractGate(), transport=httpx.MockTransport(handle))
+        result = sources.fetch(fetcher, REF, arxiv_title=lambda: failure(PipelineError('PAPER_NOT_FOUND', 'Synthetic missing')))
+        assert result['succeeded'] and len(imported) == 1
+        assert requested[0].startswith('api.semanticscholar.org/')
+        if provider == 'semantic':
+            assert not any(p.startswith('api.crossref.org/') for p in requested)
+        else:
+            assert requested[1].startswith('api.crossref.org/')
+>       trace = json.loads((tmp_path / 'records' / result['acquisition_evidence']).read_text())
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_reference_sources.py:76: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261209-run/source-tests-temp/test_real_pdf_required_and_fal2/records/acquisition-evidence/37db9de48a02437ea959012e79189dfe/trace.json')
+encoding = 'locale', errors = None
+
+    def read_text(self, encoding=None, errors=None):
+        """
+        Open the file in text mode, read it, and close the file.
+        """
+        encoding = io.text_encoding(encoding)
+        with self.open(mode='r', encoding=encoding, errors=errors) as f:
+>           return f.read()
+                   ^^^^^^^^
+E           UnicodeDecodeError: 'gbk' codec can't decode byte 0xac in position 821: illegal multibyte sequence
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1028: UnicodeDecodeError
+_ test_html_or_invalid_pdf_never_counts_as_acquired[%PDF-not-a-readable-pdf] __
+
+tmp_path = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261209-run/source-tests-temp/test_html_or_invalid_pdf_never1')
+payload = b'%PDF-not-a-readable-pdf'
+
+    @pytest.mark.parametrize('payload', [b'<html>Login required</html>', b'%PDF-not-a-readable-pdf'])
+    def test_html_or_invalid_pdf_never_counts_as_acquired(tmp_path, payload):
+        def handle(request):
+            if request.url.host == 'api.semanticscholar.org':
+                return httpx.Response(200, json={'data': [{**REF, 'authors': [{'name': 'Demo Author'}],
+                    'externalIds': {}, 'url': 'https://jmlr.org/papers/study.html',
+                    'openAccessPdf': {'url': 'https://jmlr.org/papers/study.pdf'}}]})
+            if request.url.host == 'api.crossref.org':
+                return httpx.Response(200, json={'message': {'items': []}})
+            if request.url.path.endswith('.pdf'):
+                return httpx.Response(200, content=payload)
+            return httpx.Response(200, text='No matching publication')
+        fetcher = SimpleNamespace(fetch_metadata=lambda *a, **k: pytest.fail('Must not import bad PDF'), _failure=failure)
+        source = PublicReferenceSources(tmp_path, ContractGate(), transport=httpx.MockTransport(handle))
+>       result = source.fetch(fetcher, REF, arxiv_title=lambda: failure(PipelineError('PAPER_NOT_FOUND', 'Synthetic missing')))
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+tests\test_reference_sources.py:94: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+backend\scholar_graph\reference_sources.py:306: in fetch
+    return self._fetch(fetcher, reference, arxiv_title=arxiv_title)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\scholar_graph\reference_sources.py:325: in _fetch
+    result = self._import(fetcher, reference, candidate, trace)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\scholar_graph\reference_sources.py:267: in _import
+    reader = PdfReader(io.BytesIO(raw))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^
+backend\.venv\Lib\site-packages\pypdf\_reader.py:157: in __init__
+    self._initialize_stream(stream)
+backend\.venv\Lib\site-packages\pypdf\_reader.py:182: in _initialize_stream
+    self.read(stream)
+backend\.venv\Lib\site-packages\pypdf\_reader.py:776: in read
+    self._find_eof_marker(stream)
+backend\.venv\Lib\site-packages\pypdf\_reader.py:921: in _find_eof_marker
+    line = read_previous_line(stream)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+stream = <_io.BytesIO object at 0x0000020422EB57B0>
+
+    def read_previous_line(stream: StreamType) -> bytes:
+        """
+        Given a byte stream with current position X, return the previous line.
+    
+        All characters between the first CR/LF byte found before X
+        (or, the start of the file, if no such byte is found) and position X
+        After this call, the stream will be positioned one byte after the
+        first non-CRLF character found beyond the first CR/LF byte before X,
+        or, if no such byte is found, at the beginning of the stream.
+    
+        Args:
+            stream: StreamType:
+    
+        Returns:
+            The data which was read.
+    
+        """
+        line_content = []
+        found_crlf = False
+        if stream.tell() == 0:
+>           raise PdfStreamError(STREAM_TRUNCATED_PREMATURELY)
+E           pypdf.errors.PdfStreamError: Stream has ended unexpectedly
+
+backend\.venv\Lib\site-packages\pypdf\_utils.py:413: PdfStreamError
+------------------------------ Captured log call ------------------------------
+WARNING  pypdf._reader:_utils.py:542 EOF marker not found
+=========================== short test summary info ===========================
+FAILED tests/test_reference_sources.py::test_real_pdf_required_and_fallback_order[crossref]
+FAILED tests/test_reference_sources.py::test_real_pdf_required_and_fallback_order[publisher]
+FAILED tests/test_reference_sources.py::test_html_or_invalid_pdf_never_counts_as_acquired[%PDF-not-a-readable-pdf]
+3 failed, 75 passed in 17.34s

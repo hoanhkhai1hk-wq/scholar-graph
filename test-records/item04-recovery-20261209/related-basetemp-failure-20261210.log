@@ -1,0 +1,890 @@
+....EEEEEE...EEEEEEEEEEEEEEEEEEEEEEE...EE..EE.EEEEEEEE.................. [ 69%]
+..........EEEEEEEEEEEEEEEEE...E                                          [100%]
+=================================== ERRORS ====================================
+____ ERROR at setup of test_real_pdf_required_and_fallback_order[semantic] ____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+____ ERROR at setup of test_real_pdf_required_and_fallback_order[crossref] ____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_real_pdf_required_and_fallback_order[publisher] ____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_html_or_invalid_pdf_never_counts_as_acquired[<html>Login required</html>] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_html_or_invalid_pdf_never_counts_as_acquired[%PDF-not-a-readable-pdf] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+____ ERROR at setup of test_cross_origin_redirect_cannot_read_private_host ____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_native_image_only_pages_enter_checkpointed_ocr_without_progress_regression _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_arxiv_identifier_does_not_abort_other_reference_sources _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_network_only_failure_is_not_reported_as_missing_paper _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_author_index_requires_the_complete_author_list[] ___
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_author_index_requires_the_complete_author_list[, A. Other] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_ocr_failure_preserves_successful_pages_and_retry_resumes _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_long_document_batches_indexes_and_paginates_after_200 _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_configured_page_limit_is_explicit_and_default_covers_541 _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_native_batch_timeout_uses_real_fallback_interface ___
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_whole_document_deadline_names_unattempted_pages ____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_crash_after_batch_rename_rebuilds_index_and_resumes __
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_ocr_physical_index_names_page_and_never_publishes _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_cancel_during_native_fallback_stops_before_next_ocr_page _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_actual_existing_mineru_pipeline_receives_public_metadata _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_metadata_failure_never_fabricates_paper[kwargs0-UPSTREAM_ERROR] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_metadata_failure_never_fabricates_paper[kwargs1-PAPER_NOT_FOUND] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_metadata_failure_never_fabricates_paper[kwargs2-PAPER_NOT_FOUND] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_metadata_failure_never_fabricates_paper[kwargs3-UPSTREAM_ERROR] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_pdf_download_failure_retains_only_real_catalog_metadata _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+______ ERROR at setup of test_bad_pdf_uses_existing_failed_parse_status _______
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+______ ERROR at setup of test_reference_lookup_uses_verified_identifier _______
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+____ ERROR at setup of test_redirect_to_non_public_arxiv_host_is_rejected _____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_metadata_enrichment_cannot_change_actual_file_identity _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_tracking_task_network_failure_cannot_be_completed ___
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+__ ERROR at setup of test_new_download_budget_is_not_consumed_by_known_arxiv __
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_v2_reasons_and_feedback_are_persistent_and_code_is_ten_points _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_code_bonus_changes_score_by_exactly_ten_with_same_other_signals _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_base_cache_invalidates_metadata_and_never_reuses_another_profiles_votes _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_fetch_reuses_parsed_paper_routes_and_real_queued_state _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_fetch_failure_has_actual_reason_and_no_fake_meta ___
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_fetch_request_uses_uniform_http_error[body0] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_fetch_request_uses_uniform_http_error[body1] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_fetch_request_uses_uniform_http_error[body2] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_invalid_fetch_request_uses_uniform_http_error[body3] _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_______ ERROR at setup of test_invalid_reference_record_is_not_accepted _______
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_two_runs_candidates_related_and_no_second_import ___
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_topic_and_reference_seeds_are_real_and_anchored ____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_nullable_legacy_metadata_uses_true_title_and_reference_chunks _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_failure_is_persisted_not_fabricated_and_due_task_skips _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_____ ERROR at setup of test_empty_status_and_empty_seed_fail_explicitly ______
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_invalid_tracking_requests[body0] ___________
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_invalid_tracking_requests[body1] ___________
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_invalid_tracking_requests[body2] ___________
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_invalid_tracking_requests[body3] ___________
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_invalid_tracking_requests[body4] ___________
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___________ ERROR at setup of test_invalid_tracking_requests[body5] ___________
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+____ ERROR at setup of test_in_progress_lock_does_not_start_duplicate_run _____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_search_rejects_invalid_atom_and_records_no_fake_candidates _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_______ ERROR at setup of test_no_shared_terms_is_not_a_relevance_claim _______
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+___ ERROR at setup of test_parse_failure_and_import_budget_are_not_success ____
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_interrupted_run_is_closed_and_missing_seed_does_not_disappear _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_hyphenated_and_plural_topics_use_the_same_matching_rules _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+_ ERROR at setup of test_progress_publishes_discoveries_before_all_queries_finish _
+
+self = WindowsPath('D:/AI_Workspace/Tasks/scholar-graph/data/item04-recovery-20261210/related-release-temp')
+mode = 448, parents = False, exist_ok = False
+
+    def mkdir(self, mode=0o777, parents=False, exist_ok=False):
+        """
+        Create a new directory at this given path.
+        """
+        try:
+>           os.mkdir(self, mode)
+E           FileNotFoundError: [WinError 3] 系统找不到指定的路径。: 'D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item04-recovery-20261210\\related-release-temp'
+
+C:\Users\1234\AppData\Roaming\uv\python\cpython-3.12.15-windows-x86_64-none\Lib\pathlib.py:1311: FileNotFoundError
+=========================== short test summary info ===========================
+ERROR tests/test_reference_sources.py::test_real_pdf_required_and_fallback_order[semantic]
+ERROR tests/test_reference_sources.py::test_real_pdf_required_and_fallback_order[crossref]
+ERROR tests/test_reference_sources.py::test_real_pdf_required_and_fallback_order[publisher]
+ERROR tests/test_reference_sources.py::test_html_or_invalid_pdf_never_counts_as_acquired[<html>Login required</html>]
+ERROR tests/test_reference_sources.py::test_html_or_invalid_pdf_never_counts_as_acquired[%PDF-not-a-readable-pdf]
+ERROR tests/test_reference_sources.py::test_cross_origin_redirect_cannot_read_private_host
+ERROR tests/test_reference_sources.py::test_native_image_only_pages_enter_checkpointed_ocr_without_progress_regression
+ERROR tests/test_reference_sources.py::test_invalid_arxiv_identifier_does_not_abort_other_reference_sources
+ERROR tests/test_reference_sources.py::test_network_only_failure_is_not_reported_as_missing_paper
+ERROR tests/test_reference_sources.py::test_author_index_requires_the_complete_author_list[]
+ERROR tests/test_reference_sources.py::test_author_index_requires_the_complete_author_list[, A. Other]
+ERROR tests/test_page_batches.py::test_ocr_failure_preserves_successful_pages_and_retry_resumes
+ERROR tests/test_page_batches.py::test_long_document_batches_indexes_and_paginates_after_200
+ERROR tests/test_page_batches.py::test_configured_page_limit_is_explicit_and_default_covers_541
+ERROR tests/test_page_batches.py::test_native_batch_timeout_uses_real_fallback_interface
+ERROR tests/test_page_batches.py::test_whole_document_deadline_names_unattempted_pages
+ERROR tests/test_page_batches.py::test_crash_after_batch_rename_rebuilds_index_and_resumes
+ERROR tests/test_page_batches.py::test_invalid_ocr_physical_index_names_page_and_never_publishes
+ERROR tests/test_page_batches.py::test_cancel_during_native_fallback_stops_before_next_ocr_page
+ERROR tests/test_arxiv_fetch.py::test_actual_existing_mineru_pipeline_receives_public_metadata
+ERROR tests/test_arxiv_fetch.py::test_metadata_failure_never_fabricates_paper[kwargs0-UPSTREAM_ERROR]
+ERROR tests/test_arxiv_fetch.py::test_metadata_failure_never_fabricates_paper[kwargs1-PAPER_NOT_FOUND]
+ERROR tests/test_arxiv_fetch.py::test_metadata_failure_never_fabricates_paper[kwargs2-PAPER_NOT_FOUND]
+ERROR tests/test_arxiv_fetch.py::test_metadata_failure_never_fabricates_paper[kwargs3-UPSTREAM_ERROR]
+ERROR tests/test_arxiv_fetch.py::test_pdf_download_failure_retains_only_real_catalog_metadata
+ERROR tests/test_arxiv_fetch.py::test_bad_pdf_uses_existing_failed_parse_status
+ERROR tests/test_arxiv_fetch.py::test_reference_lookup_uses_verified_identifier
+ERROR tests/test_arxiv_fetch.py::test_redirect_to_non_public_arxiv_host_is_rejected
+ERROR tests/test_arxiv_fetch.py::test_metadata_enrichment_cannot_change_actual_file_identity
+ERROR tests/test_item04_discovery.py::test_tracking_task_network_failure_cannot_be_completed
+ERROR tests/test_item04_discovery.py::test_new_download_budget_is_not_consumed_by_known_arxiv
+ERROR tests/test_item04_discovery.py::test_v2_reasons_and_feedback_are_persistent_and_code_is_ten_points
+ERROR tests/test_item04_discovery.py::test_code_bonus_changes_score_by_exactly_ten_with_same_other_signals
+ERROR tests/test_item04_discovery.py::test_base_cache_invalidates_metadata_and_never_reuses_another_profiles_votes
+ERROR tests/test_arxiv_api.py::test_fetch_reuses_parsed_paper_routes_and_real_queued_state
+ERROR tests/test_arxiv_api.py::test_fetch_failure_has_actual_reason_and_no_fake_meta
+ERROR tests/test_arxiv_api.py::test_invalid_fetch_request_uses_uniform_http_error[body0]
+ERROR tests/test_arxiv_api.py::test_invalid_fetch_request_uses_uniform_http_error[body1]
+ERROR tests/test_arxiv_api.py::test_invalid_fetch_request_uses_uniform_http_error[body2]
+ERROR tests/test_arxiv_api.py::test_invalid_fetch_request_uses_uniform_http_error[body3]
+ERROR tests/test_arxiv_api.py::test_invalid_reference_record_is_not_accepted
+ERROR tests/test_tracking.py::test_two_runs_candidates_related_and_no_second_import
+ERROR tests/test_tracking.py::test_topic_and_reference_seeds_are_real_and_anchored
+ERROR tests/test_tracking.py::test_nullable_legacy_metadata_uses_true_title_and_reference_chunks
+ERROR tests/test_tracking.py::test_failure_is_persisted_not_fabricated_and_due_task_skips
+ERROR tests/test_tracking.py::test_empty_status_and_empty_seed_fail_explicitly
+ERROR tests/test_tracking.py::test_invalid_tracking_requests[body0] - FileNot...
+ERROR tests/test_tracking.py::test_invalid_tracking_requests[body1] - FileNot...
+ERROR tests/test_tracking.py::test_invalid_tracking_requests[body2] - FileNot...
+ERROR tests/test_tracking.py::test_invalid_tracking_requests[body3] - FileNot...
+ERROR tests/test_tracking.py::test_invalid_tracking_requests[body4] - FileNot...
+ERROR tests/test_tracking.py::test_invalid_tracking_requests[body5] - FileNot...
+ERROR tests/test_tracking.py::test_in_progress_lock_does_not_start_duplicate_run
+ERROR tests/test_tracking.py::test_search_rejects_invalid_atom_and_records_no_fake_candidates
+ERROR tests/test_tracking.py::test_no_shared_terms_is_not_a_relevance_claim
+ERROR tests/test_tracking.py::test_parse_failure_and_import_budget_are_not_success
+ERROR tests/test_tracking.py::test_interrupted_run_is_closed_and_missing_seed_does_not_disappear
+ERROR tests/test_tracking.py::test_hyphenated_and_plural_topics_use_the_same_matching_rules
+ERROR tests/test_tracking_network_errors.py::test_progress_publishes_discoveries_before_all_queries_finish
+44 passed, 59 errors in 2.94s

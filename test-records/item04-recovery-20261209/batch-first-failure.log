@@ -1,0 +1,8 @@
+{"stage": "prepared", "reused_reference_pdfs": 32, "seed_pdf": 1, "missing_numbers": [12, 13, 14, 25, 26, 29, 33, 40]}
+{"seconds": 0.02, "task_id": "127159ea06b94719a332bdaf4961937d", "status": "running", "progress": {"completed_units": 0, "total_units": null, "label": "等待处理"}, "success": null, "failed": null}
+{"seconds": 2.06, "task_id": "127159ea06b94719a332bdaf4961937d", "status": "running", "progress": {"completed_units": 24, "total_units": 40, "label": "正在查找、下载和解析：Neural machine translation of rare words with subword units"}, "success": 24, "failed": 0}
+{"seconds": 4.08, "task_id": "127159ea06b94719a332bdaf4961937d", "status": "running", "progress": {"completed_units": 32, "total_units": 40, "label": "正在查找、下载和解析：Self-training PCFG grammars with latent annotations across languages"}, "success": 32, "failed": 0}
+{"seconds": 30.36, "task_id": "127159ea06b94719a332bdaf4961937d", "status": "running", "progress": {"completed_units": 33, "total_units": 40, "label": "正在查找、下载和解析：Building a large annotated corpus of english: The penn treebank"}, "success": 33, "failed": 0}
+Xref table not zero-indexed. ID numbers for objects will be corrected.
+{"seconds": 54.56, "task_id": "127159ea06b94719a332bdaf4961937d", "status": "failed", "progress": {"completed_units": 33, "total_units": 40, "label": "正在查找、下载和解析：Building a large annotated corpus of english: The penn treebank"}, "success": 33, "failed": 0}
+{"stage": "finished", "status": "failed", "result": {"failed": [], "succeeded_count": 33, "failed_count": 0, "duplicate_count": 32}}

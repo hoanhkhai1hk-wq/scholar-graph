@@ -1,0 +1,541 @@
+[
+  {
+    "number": 12,
+    "source_title": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies",
+    "paper_id": "paper-b5e97426e8e1a1f3de61b3167144b09eec6d5acd5ef658c4b03e3a4f5654f478",
+    "parsed_title": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies",
+    "sha256": "b5e97426e8e1a1f3de61b3167144b09eec6d5acd5ef658c4b03e3a4f5654f478",
+    "pdf_bytes": 207576,
+    "page_count": 15,
+    "chunk_count": 500,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\94ead2167ddf4aa3b284553327dc4ff7\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Gradient+flow+in+recurrent+nets%3A+the+difficulty+of+learning+long+term+dependencies&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Gradient+flow+in+recurrent+nets%3A+the+difficulty+of+learning+long-term+dependencies+bengio+frasconi+hochreiter+schmidhuber&rows=8"
+      },
+      {
+        "stage": "title_search_author_index",
+        "status": 200,
+        "url": "https://people.idsia.ch/~juergen/onlinepub.html"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "author_index_identity",
+        "url": "https://people.idsia.ch/~juergen/onlinepub.html",
+        "status": "verified",
+        "source_excerpt": "7. \nS. Hochreiter, Y. Bengio, P. Frasconi, J.  Schmidhuber.\n \nGradient flow in recurrent nets: the difficulty of learning long-term dependencies.  \n \nIn S. C. Kremer and J. F. Kolen, eds.,\n  A Field Guide to Dynamical Recurrent Neural Networks . \nIEEE press, 2001.\n  PDF  .\n  HTML.",
+        "pdf_urls": [
+          "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf"
+        ]
+      },
+      {
+        "stage": "pdf_font_encoding_ocr",
+        "status": "completed",
+        "evidence_file": "acquisition-evidence\\94ead2167ddf4aa3b284553327dc4ff7\\identity-ocr.json"
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 15,
+        "title": "Gradient flow in recurrent nets: the difficulty of learning long-term dependencies",
+        "pdf_url": "https://sferics.idsia.ch/pub/juergen/gradientflow.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  },
+  {
+    "number": 13,
+    "source_title": "Long short-term memory",
+    "paper_id": "paper-51e319ebc53b96964bc167faa3a45d02eca61964eb7ed6bbc1cb2e70517064f2",
+    "parsed_title": "Long short-term memory",
+    "sha256": "51e319ebc53b96964bc167faa3a45d02eca61964eb7ed6bbc1cb2e70517064f2",
+    "pdf_bytes": 438324,
+    "page_count": 32,
+    "chunk_count": 2480,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\3c4fdaaa49fb40e09d6c5a492d004015\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Long+short+term+memory&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Long+short-term+memory+hochreiter+schmidhuber&rows=8"
+      },
+      {
+        "stage": "title_search_publication",
+        "status": 403,
+        "url": "https://direct.mit.edu/neco/article/9/8/1735-1780/6109"
+      },
+      {
+        "stage": "title_search_author_index",
+        "status": 200,
+        "url": "https://people.idsia.ch/~juergen/onlinepub.html"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "author_index_identity",
+        "url": "https://people.idsia.ch/~juergen/onlinepub.html",
+        "status": "verified",
+        "source_excerpt": "14. \nS. Hochreiter and J. Schmidhuber.\nLong Short-Term Memory. \nNeural Computation, 9(8):1735-1780, 1997 (170 K).\n PDF .\nLed to a\n \nlot of follow-up work.",
+        "pdf_urls": [
+          "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+        ]
+      },
+      {
+        "stage": "pdf_font_encoding_ocr",
+        "status": "completed",
+        "evidence_file": "acquisition-evidence\\3c4fdaaa49fb40e09d6c5a492d004015\\identity-ocr.json"
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 32,
+        "title": "Long short-term memory",
+        "pdf_url": "https://people.idsia.ch/~juergen/lstm1997-2024head.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  },
+  {
+    "number": 14,
+    "source_title": "Self-training PCFG grammars with latent annotations across languages",
+    "paper_id": "paper-a4cb5f0d623c999813a3edba666f48bb57834b756bca18bce4f2bea421f8b7cf",
+    "parsed_title": "Self-Training PCFG Grammars with Latent Annotations Across Languages",
+    "sha256": "a4cb5f0d623c999813a3edba666f48bb57834b756bca18bce4f2bea421f8b7cf",
+    "pdf_bytes": 197719,
+    "page_count": 10,
+    "chunk_count": 149,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://aclanthology.org/D09-1087.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\417c19f209f5465d9a775728f861d49a\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Self+training+PCFG+grammars+with+latent+annotations+across+languages&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Self-training+PCFG+grammars+with+latent+annotations+across+languages+harper+huang&rows=8"
+      },
+      {
+        "stage": "title_search_publisher_index",
+        "status": 200,
+        "url": "https://aclanthology.org/events/emnlp-2009/"
+      },
+      {
+        "stage": "title_search_publication",
+        "status": 200,
+        "url": "https://aclanthology.org/D09-1087/"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://aclanthology.org/D09-1087.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "publication_identity",
+        "url": "https://aclanthology.org/D09-1087/",
+        "status": "verified",
+        "title": "Self-Training PCFG Grammars with Latent Annotations Across Languages",
+        "authors": [
+          "Zhongqiang Huang",
+          "Mary Harper"
+        ],
+        "year": 2009
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 10,
+        "title": "Self-Training PCFG Grammars with Latent Annotations Across Languages",
+        "pdf_url": "https://aclanthology.org/D09-1087.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  },
+  {
+    "number": 25,
+    "source_title": "Building a large annotated corpus of english: The penn treebank",
+    "paper_id": "paper-419b783be4976f3fdff3bdfdc602b518dde5f055e082da1c975487e82166372e",
+    "parsed_title": "Building a Large Annotated Corpus of English: The Penn Treebank",
+    "sha256": "419b783be4976f3fdff3bdfdc602b518dde5f055e082da1c975487e82166372e",
+    "pdf_bytes": 1222093,
+    "page_count": 18,
+    "chunk_count": 1093,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://aclanthology.org/J93-2004.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\4846c58608814109b2bdf26ed62fe1ad\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Building+a+large+annotated+corpus+of+english%3A+The+penn+treebank&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Building+a+large+annotated+corpus+of+english%3A+The+penn+treebank+marcinkiewicz+marcus+santorini&rows=8"
+      },
+      {
+        "stage": "title_search_publisher_index",
+        "status": 200,
+        "url": "https://aclanthology.org/events/cl-1993/"
+      },
+      {
+        "stage": "title_search_publication",
+        "status": 200,
+        "url": "https://aclanthology.org/J93-2004/"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://aclanthology.org/J93-2004.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "publication_identity",
+        "url": "https://aclanthology.org/J93-2004/",
+        "status": "verified",
+        "title": "Building a Large Annotated Corpus of English: The Penn Treebank",
+        "authors": [
+          "Mitch Marcus",
+          "Beatrice Santorini",
+          "Mary Ann Marcinkiewicz"
+        ],
+        "year": 1993
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 18,
+        "title": "Building a Large Annotated Corpus of English: The Penn Treebank",
+        "pdf_url": "https://aclanthology.org/J93-2004.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  },
+  {
+    "number": 26,
+    "source_title": "Effective self-training for parsing",
+    "paper_id": "paper-6258efd5d076b3f6087194788c7f5e5cb6a9b7d6f53b3d5b198ff75fb1fa21da",
+    "parsed_title": "Effective Self-Training for Parsing",
+    "sha256": "6258efd5d076b3f6087194788c7f5e5cb6a9b7d6f53b3d5b198ff75fb1fa21da",
+    "pdf_bytes": 100906,
+    "page_count": 8,
+    "chunk_count": 119,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://aclanthology.org/N06-1020.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\79cf6fa790a247ada2a26941e3c74a6c\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Effective+self+training+for+parsing&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Effective+self-training+for+parsing+charniak+johnson+mcclosky&rows=8"
+      },
+      {
+        "stage": "title_search_publisher_index",
+        "status": 200,
+        "url": "https://aclanthology.org/events/naacl-2006/"
+      },
+      {
+        "stage": "title_search_publication",
+        "status": 200,
+        "url": "https://aclanthology.org/N06-1020/"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://aclanthology.org/N06-1020.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "publication_identity",
+        "url": "https://aclanthology.org/N06-1020/",
+        "status": "verified",
+        "title": "Effective Self-Training for Parsing",
+        "authors": [
+          "David McClosky",
+          "Eugene Charniak",
+          "Mark Johnson"
+        ],
+        "year": 2006
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 8,
+        "title": "Effective Self-Training for Parsing",
+        "pdf_url": "https://aclanthology.org/N06-1020.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  },
+  {
+    "number": 29,
+    "source_title": "Learning accurate, compact, and interpretable tree annotation",
+    "paper_id": "paper-770a321ba2eacc6b54b74360f2b52bf237219464ecaeb455a3153c9641998e7f",
+    "parsed_title": "Learning Accurate, Compact, and Interpretable Tree Annotation",
+    "sha256": "770a321ba2eacc6b54b74360f2b52bf237219464ecaeb455a3153c9641998e7f",
+    "pdf_bytes": 177776,
+    "page_count": 8,
+    "chunk_count": 182,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://aclanthology.org/P06-1055.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\4a9203c48db94db0aba77894a758324c\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Learning+accurate%2C+compact%2C+and+interpretable+tree+annotation&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Learning+accurate%2C+compact%2C+and+interpretable+tree+annotation+barrett+klein+petrov+thibaux&rows=8"
+      },
+      {
+        "stage": "title_search_publisher_index",
+        "status": 200,
+        "url": "https://aclanthology.org/events/acl-2006/"
+      },
+      {
+        "stage": "title_search_publication",
+        "status": 200,
+        "url": "https://aclanthology.org/P06-1055/"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://aclanthology.org/P06-1055.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "publication_identity",
+        "url": "https://aclanthology.org/P06-1055/",
+        "status": "verified",
+        "title": "Learning Accurate, Compact, and Interpretable Tree Annotation",
+        "authors": [
+          "Slav Petrov",
+          "Leon Barrett",
+          "Romain Thibaux",
+          "Dan Klein"
+        ],
+        "year": 2006
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 8,
+        "title": "Learning Accurate, Compact, and Interpretable Tree Annotation",
+        "pdf_url": "https://aclanthology.org/P06-1055.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  },
+  {
+    "number": 33,
+    "source_title": "Dropout: a simple way to prevent neural networks from overfitting",
+    "paper_id": "paper-9c196ccbe6c6a595a1adba6cd030d35f7c2e548bbf5e7f1278b0109d8dd9ebaa",
+    "parsed_title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+    "sha256": "9c196ccbe6c6a595a1adba6cd030d35f7c2e548bbf5e7f1278b0109d8dd9ebaa",
+    "pdf_bytes": 2869095,
+    "page_count": 30,
+    "chunk_count": 335,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\710a695160364dbf9e3e808b7f6d9086\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Dropout%3A+a+simple+way+to+prevent+neural+networks+from+overfitting&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Dropout%3A+a+simple+way+to+prevent+neural+networks+from+overfitting+hinton+krizhevsky+salakhutdinov+srivastava+sutskever&rows=8"
+      },
+      {
+        "stage": "title_search_publisher_index",
+        "status": 200,
+        "url": "https://jmlr.org/papers/v15/"
+      },
+      {
+        "stage": "title_search_publication",
+        "status": 200,
+        "url": "https://jmlr.org/papers/v15/srivastava14a.html"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "publication_identity",
+        "url": "https://jmlr.org/papers/v15/srivastava14a.html",
+        "status": "verified",
+        "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+        "authors": [
+          "Nitish Srivastava",
+          "Geoffrey Hinton",
+          "Alex Krizhevsky",
+          "Ilya Sutskever",
+          "Ruslan Salakhutdinov"
+        ],
+        "year": 2014
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 30,
+        "title": "Dropout: A Simple Way to Prevent Neural Networks from Overfitting",
+        "pdf_url": "https://jmlr.org/papers/volume15/srivastava14a/srivastava14a.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  },
+  {
+    "number": 40,
+    "source_title": "Fast and accurate shift-reduce constituent parsing",
+    "paper_id": "paper-b97420d01c2a112266f70dc23a05581eb7a673cdb066f43e71a95373dba2ca29",
+    "parsed_title": "Fast and Accurate Shift-Reduce Constituent Parsing",
+    "sha256": "b97420d01c2a112266f70dc23a05581eb7a673cdb066f43e71a95373dba2ca29",
+    "pdf_bytes": 269669,
+    "page_count": 10,
+    "chunk_count": 172,
+    "pdf_hash_verified": true,
+    "parse_status": "completed",
+    "progress": 100,
+    "pdf_url": "https://aclanthology.org/P13-1043.pdf",
+    "trace_file": "data\\item04-recovery-20261209-run\\records\\acquisition-evidence\\f8b1d5cd7ebe4b08a488fe6d93049c7d\\trace.json",
+    "provider_http_statuses": [
+      {
+        "stage": "semantic_scholar",
+        "status": 429,
+        "url": "https://api.semanticscholar.org/graph/v1/paper/search?query=Fast+and+accurate+shift+reduce+constituent+parsing&limit=5&fields=title%2Cauthors%2Cyear%2CexternalIds%2CopenAccessPdf%2Curl"
+      },
+      {
+        "stage": "crossref",
+        "status": 200,
+        "url": "https://api.crossref.org/works?query.bibliographic=Fast+and+accurate+shift-reduce+constituent+parsing+chen+zhang+zhu&rows=8"
+      },
+      {
+        "stage": "title_search_publisher_index",
+        "status": 200,
+        "url": "https://aclanthology.org/events/acl-2013/"
+      },
+      {
+        "stage": "title_search_publication",
+        "status": 200,
+        "url": "https://aclanthology.org/P13-1043/"
+      },
+      {
+        "stage": "public_pdf",
+        "status": 200,
+        "url": "https://aclanthology.org/P13-1043.pdf"
+      }
+    ],
+    "resolution_proof": [
+      {
+        "stage": "publication_identity",
+        "url": "https://aclanthology.org/P13-1043/",
+        "status": "verified",
+        "title": "Fast and Accurate Shift-Reduce Constituent Parsing",
+        "authors": [
+          "Muhua Zhu",
+          "Yue Zhang",
+          "Wenliang Chen (陈文亮)",
+          "Min Zhang",
+          "JingBo Zhu (朱靖波)"
+        ],
+        "year": 2013
+      },
+      {
+        "stage": "pdf_identity",
+        "status": "verified",
+        "pages": 10,
+        "title": "Fast and Accurate Shift-Reduce Constituent Parsing",
+        "pdf_url": "https://aclanthology.org/P13-1043.pdf"
+      }
+    ],
+    "old_error": {
+      "error_code": "PAPER_NOT_FOUND",
+      "message": "arXiv 未找到唯一匹配论文；未选取相似标题冒充结果。"
+    }
+  }
+]

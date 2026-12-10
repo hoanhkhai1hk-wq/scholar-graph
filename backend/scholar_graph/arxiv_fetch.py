@@ -1,6 +1,7 @@
 """Public arXiv metadata/PDF retrieval and reuse of the existing module-one pipeline."""
 
 import os
+import hashlib
 import re
 import tempfile
 import threading
@@ -207,6 +208,8 @@ class ArxivFetcher:
         self.factory = pipeline_factory or self._pipeline
         self.lock = lock or threading.Lock()
         self.state = TrackingState(repository.root)
+        from .reference_sources import PublicReferenceSources
+        self.public_references = PublicReferenceSources(repository.root, repository.gate)
 
     def _pipeline(self, metadata):
         def enrich(paper):
@@ -246,16 +249,17 @@ class ArxivFetcher:
                 "initial_parse_status": job.history[0] if job else None,
                 "parse_status": job.current if job else None, "error": error.envelope()}
 
-    def fetch_metadata(self, metadata):
-        """Import verified public metadata; versions of an existing arXiv identity are not reimported."""
+    def fetch_metadata(self, metadata, *, pdf_loader=None):
+        """Import verified public metadata and retain its actual PDF through one pipeline."""
         pipeline = None
         try:
             self.repository.gate.record("PaperMeta", metadata)
-            identity = base_identity(metadata["arxiv_id"])
+            identity = (base_identity(metadata["arxiv_id"]) if metadata["arxiv_id"] else
+                        'public-' + hashlib.sha256((metadata['doi'] or metadata['source']).encode()).hexdigest())
             self._catalog(metadata)  # Actual API metadata is published before PDF/parse work.
             with self.lock, operation_lock(self.repository.root, "ingestion", timeout=30):
                 for paper in self.repository.papers():
-                    same_arxiv = paper["arxiv_id"] and base_identity(paper["arxiv_id"]) == identity
+                    same_arxiv = metadata['arxiv_id'] and paper["arxiv_id"] and base_identity(paper["arxiv_id"]) == identity
                     same_doi = metadata["doi"] and paper["doi"] and metadata["doi"].casefold() == paper["doi"].casefold()
                     if not (same_arxiv or same_doi):
                         continue
@@ -270,7 +274,7 @@ class ArxivFetcher:
                         "initial_parse_status": None, "parse_status": status, "error": None,
                         "already_present": True, "dedup": dedup,
                         'parse_metadata':parse_summary(parse_metadata(self.repository.root,paper['id']))}
-                raw = self.client.pdf(metadata)
+                raw = (pdf_loader or self.client.pdf)(metadata)
                 scratch = self.repository.root / ".fetch"
                 scratch.mkdir(parents=True, exist_ok=True)
                 with tempfile.TemporaryDirectory(prefix="arxiv-", dir=scratch) as directory:

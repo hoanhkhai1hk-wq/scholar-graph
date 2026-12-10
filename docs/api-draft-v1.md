@@ -126,6 +126,8 @@ relevance = 0.5 * 61/(60 + dense_rank) + 0.5 * 61/(60 + sparse_rank)
 
 **arXiv 抓取。** POST JSON `{title}` 或 `{reference: ReferenceEntry}` 严格二选一；reference 必须是完整冻结记录。优先按参考文献 arxiv_id 精确查公开 Atom API；其次裸 DOI；否则标题归一后完全匹配，只接受唯一结果，拒绝用相似标题冒充。只允许 HTTPS arxiv.org/export.arxiv.org，跨域重定向拒绝；连续请求至少间隔3秒，不使用 Key。Atom 上限1MiB，PDF 上限50MiB；年份用 published，未提供的信息保持 null/空列表。
 
+**v2 参考文献任务扩展（2026-12-10）。** `/api/v2/papers/{paper_id}/reference-tasks` 先校验并复用已保留的原件和引用身份绑定；新获取按 arXiv ID → Semantic Scholar API → Crossref → 标题兜底执行。已接入 ACL、JMLR 及作者公开目录的标题查找，并保留原有 arXiv 严格标题与作者/年份约束下的缩写查询。题名、作者集合/人数及年份需核验；URL 或元数据不计为取得全文。实际 PDF 通过格式、题名和既有解析管线后，才保留原件并报告成功。来源响应、HTTP 状态、拒绝原因、哈希和 OCR 取证保存在 `acquisition-evidence/`，错误封装仅放标量诊断与证据路径，不改变冻结记录。未核准或无法核验的公开来源如实失败。旧字体编码或原生解析仅产生图像块时进入有时限和检查点的 OCR。官方 Attention 的 40 条补验为 32 条历史原件复用加 8 条本轮真实取得，详见[补验报告](../test-records/item04-recovery-20261209/README.md)；该样本不代表任意来源均可取得。
+
 一次操作固定 HTTP200 `{succeeded, metadata, paper, initial_parse_status, parse_status, error}`。metadata 是公开接口真实 PaperMeta，id 为 arxiv-基号及版本，文件信息尚未取得时为 null，先原子保存到本地 catalog/；paper 为成功通过模块一 Pipeline 的 PaperMeta，id 为实际 PDF SHA-256 派生 id，不把两个身份混淆。已解析论文通过既有 /papers 与子资源端点读取；catalog 元数据不冒充已解析论文列表。抓取和解析同步等待，初始状态确为既有 ParseJob 的 queued/0，随后使用同一 MinerU/PaddleOCR、状态机、门禁、原子发布和去重路径，成功保留真实文件身份与页数。相同字节已有不可变记录且元数据冲突时会明确失败，不覆盖旧记录。
 
 无匹配、公开接口失败、PDF 下载失败或解析失败时 succeeded=false，error 为 `{error_code,message,details}`（编码沿用 v1.1），paper=null；metadata 仅在真实获取后保留。未拿到 PDF 字节时 initial_parse_status/parse_status 为 null，不虚构排队；解析已启动失败则返回实际 queued 与 failed 快照。error 内不塞业务记录，metadata/paper 在外层。请求本身非法使用HTTP422三字段统一错误。GROBID 仍待验证，本单不声称已联调。

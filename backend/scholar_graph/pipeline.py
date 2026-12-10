@@ -27,6 +27,7 @@ from .storage import write_json
 from .atomic_io import windows_retry
 from .parse_provenance import save as save_provenance,latest as latest_provenance
 from .code_layout import repair_pdf_code
+from .text_quality import unusable_text
 
 
 class Pipeline:
@@ -108,7 +109,16 @@ class Pipeline:
                         raise PipelineError("PARSE_FAILED", "MinerU 未返回全部 PDF 物理页的完整中间结果。")
                     job.move("parsing", "MinerU 本地文本解析完成", progress=30)
                     ocr = None
-                    if ocr_pages:
+                    late_ocr = [p['page_idx'] for p in native['pages'] if p.get('blocks') and
+                                not any(block_text(b.get('content')).strip() for b in p['blocks'])]
+                    if isinstance(self.engines, LocalEngines) and late_ocr:
+                        # Some old publisher PDFs have a hidden text layer, but
+                        # the native parser recognizes their pages as images.
+                        # Use the same bounded/checkpointed OCR as genuine scans.
+                        with self.engines.session():
+                            bundle = parse_batches(self, snapshot, paper, sorted(set(ocr_pages + late_ocr)))
+                        job.move('indexing', '图像页OCR完成；合并原文锚点', progress=80)
+                    elif ocr_pages:
                         job.move("ocr", "扫描页 OCR", progress=40)
                         ocr = self.engines.ocr(snapshot, ocr_pages)
                         ocr_indices = [page.get("page_idx") for page in ocr["pages"]]
@@ -119,8 +129,9 @@ class Pipeline:
                                for page in ocr["pages"]):
                             raise PipelineError("OCR_FAILED", "扫描页未识别出可验证文本。")
                         job.move("ocr", "扫描页 OCR 完成", progress=70)
-                    job.move("indexing", "生成契约记录与锚点索引", progress=80)
-                    bundle = normalize(native, ocr, paper, ocr_pages)
+                    if not (isinstance(self.engines, LocalEngines) and late_ocr):
+                        job.move("indexing", "生成契约记录与锚点索引", progress=80)
+                        bundle = normalize(native, ocr, paper, ocr_pages)
                 bundle['chunks'], code_changes = repair_pdf_code(bundle['chunks'], snapshot)
                 self.last_parse_metadata['code_layout_repairs'] = code_changes
                 if self.metadata_enricher is not None:
@@ -221,11 +232,11 @@ class Pipeline:
                         textpage = page.get_textpage()
                         try:
                             text = textpage.get_text_range().strip()
-                            if text:
+                            if text and not unusable_text(text):
                                 has_text = True
                                 if not first:
                                     first = text
-                            elif any(obj.type == 3 for obj in page.get_objects()):
+                            elif unusable_text(text) or any(obj.type == 3 for obj in page.get_objects()):
                                 ocr_pages.append(n)
                         finally:
                             textpage.close()
@@ -242,10 +253,10 @@ class Pipeline:
                 ocr_pages = []
                 for n, (page, text) in enumerate(zip(reader.pages, texts, strict=True)):
                     contents = page.get_contents()
-                    if not text.strip() and contents is not None and any(op in painting for _, op in contents.operations):
+                    if (not text.strip() or unusable_text(text)) and contents is not None and any(op in painting for _, op in contents.operations):
                         ocr_pages.append(n)
                 meta = reader.metadata
-                first = next((text for text in texts if text.strip()), "")
+                first = next((text for text in texts if text.strip() and not unusable_text(text)), "")
                 has_text = any(text.strip() for text in texts)
             version = re.search(r"(?:^|\n)\s*Version:\s*(v\d+)\b", first, re.I)
             arxiv = re.search(r'arXiv\s*:\s*(\d{4}\.\d{4,5})(v\d+)?', first, re.I)
