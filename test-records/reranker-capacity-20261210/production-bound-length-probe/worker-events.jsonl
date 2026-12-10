@@ -1,0 +1,11 @@
+{"event": "phase", "phase": "cold_load", "pid": 16752}
+{"event": "ready", "dtype": ["torch.float32"], "parameters": 559891457, "parameter_bytes": 2239565828, "threads": 2, "affinity": [0, 2], "cold_process_to_ready_seconds": 9.303704399993876, "model_load_seconds": 3.852445800002897}
+{"event": "phase", "phase": "stress256_top3"}
+{"event": "profile", "phase": "stress256_top3", "workload": "stress256", "synthetic_stress": true, "top_n": 3, "pair_token_lengths": [256, 256, 256], "seconds": [2.352486099989619, 2.334270399995148], "median_seconds": 2.3433782499923836, "max_seconds": 2.352486099989619, "all_samples_fit_5s": true, "rss_after_mib": 2891.671875, "scores_finite_and_complete": true}
+{"event": "phase", "phase": "stress256_top10"}
+{"event": "profile", "phase": "stress256_top10", "workload": "stress256", "synthetic_stress": true, "top_n": 10, "pair_token_lengths": [256, 256, 256, 256, 256, 256, 256, 256, 256, 256], "seconds": [7.689060599994264, 7.718293099998846], "median_seconds": 7.703676849996555, "max_seconds": 7.718293099998846, "all_samples_fit_5s": false, "rss_after_mib": 2891.6875, "scores_finite_and_complete": true}
+{"event": "phase", "phase": "stress512_top3"}
+{"event": "profile", "phase": "stress512_top3", "workload": "stress512", "synthetic_stress": true, "top_n": 3, "pair_token_lengths": [512, 512, 512], "seconds": [5.033545999991475, 5.000084900006186], "median_seconds": 5.0168154499988304, "max_seconds": 5.033545999991475, "all_samples_fit_5s": false, "rss_after_mib": 2908.4296875, "scores_finite_and_complete": true}
+{"event": "phase", "phase": "stress512_top10"}
+{"event": "profile", "phase": "stress512_top10", "workload": "stress512", "synthetic_stress": true, "top_n": 10, "pair_token_lengths": [512, 512, 512, 512, 512, 512, 512, 512, 512, 512], "seconds": [16.620862700001453, 16.672711299994262], "median_seconds": 16.646786999997857, "max_seconds": 16.672711299994262, "all_samples_fit_5s": false, "rss_after_mib": 2908.05859375, "scores_finite_and_complete": true}
+{"event": "completed", "elapsed_seconds": 72.75447810000333, "inference_process_memory": {"pid": 16752, "rss_mib": 2908.05859375, "kernel_peak_working_set_mib": 2917.21875, "private_mib": 2996.84375}}

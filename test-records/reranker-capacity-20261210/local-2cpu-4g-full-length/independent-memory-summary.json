@@ -1,0 +1,31 @@
+{
+  "model_pid": 25344,
+  "sampler": "actual inference interpreter, not Windows venv launcher",
+  "scope": "RSS sampling starts after model initialization; Windows kernel peak working set includes earlier cold-load peak",
+  "peak_rss_mib": 2921.26171875,
+  "kernel_peak_working_set_mib": 2921.38671875,
+  "peak_private_mib": 3030.83984375,
+  "phase_peaks": {
+    "stress256_top10": {
+      "rss_mib": 2901.87890625,
+      "private_mib": 2987.875
+    },
+    "stress512_top1": {
+      "rss_mib": 2915.62890625,
+      "private_mib": 3025.37109375
+    },
+    "stress512_top3": {
+      "rss_mib": 2915.71484375,
+      "private_mib": 3025.37109375
+    },
+    "stress512_top5": {
+      "rss_mib": 2915.8671875,
+      "private_mib": 3025.49609375
+    },
+    "stress512_top10": {
+      "rss_mib": 2921.26171875,
+      "private_mib": 3030.83984375
+    }
+  },
+  "sampling_seconds": 109.8674328999914
+}

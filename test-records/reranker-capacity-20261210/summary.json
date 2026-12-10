@@ -1,0 +1,163 @@
+{
+  "date_beijing": "2026-12-10",
+  "git_head": "086e3d3d7468b390c6ddc76970474f25873dc92b",
+  "evaluation_only": true,
+  "compute_verdict": "只能对 Top-N 轻量重排（本机限额、现有5秒预算）",
+  "cloud_verdict": null,
+  "cloud_benchmark_executed": false,
+  "cloud_status": "PENDING_REMOTE_ACCESS_AND_HOST_BASELINE",
+  "method": {
+    "platform": "Windows",
+    "logical_cpus": 2,
+    "affinity": [
+      0,
+      2
+    ],
+    "threads": 2,
+    "dtype": "torch.float32",
+    "batch_size": 1,
+    "memory_limit_mib": 4096,
+    "memory_limit_kind": "Windows Job committed-memory plus RSS guard; not Linux whole-host equivalence",
+    "parameters": 559891457,
+    "weights_sha256": "c5ae4e262c60ed2fb507ec587358285377ec36ee0a2e6da029f0534272b06d36",
+    "worker_sha256": "1748ea6330a10f0620882cca50f957cbf8b56de580f00fd3e667bca816d93eb7",
+    "interop_threads_configured_by_evaluator": 1
+  },
+  "memory": {
+    "primary_peak_rss_mib": 2917.21875,
+    "independent_full_run_peak_rss_mib": 2921.38671875,
+    "peak_private_mib": 3003.77734375,
+    "peak_job_committed_mib": 3008.31640625,
+    "rss_gib": 2.852916717529297,
+    "remaining_of_4gib_before_os_and_app_mib": 1174.61328125
+  },
+  "cold_ready_seconds": {
+    "primary": 9.303704399993876,
+    "corrected_probe": 9.652581299989833,
+    "full_sweep": 10.954724199997145,
+    "disk_cache_flushed": false,
+    "download_included": false
+  },
+  "production_character_bound_profiles": [
+    {
+      "phase": "stress256_top3",
+      "workload": "stress256",
+      "synthetic_stress": true,
+      "top_n": 3,
+      "pair_token_lengths": [
+        256,
+        256,
+        256
+      ],
+      "seconds": [
+        2.352486099989619,
+        2.334270399995148
+      ],
+      "median_seconds": 2.3433782499923836,
+      "max_seconds": 2.352486099989619,
+      "all_samples_fit_5s": true,
+      "rss_after_mib": 2891.671875,
+      "scores_finite_and_complete": true
+    },
+    {
+      "phase": "stress256_top10",
+      "workload": "stress256",
+      "synthetic_stress": true,
+      "top_n": 10,
+      "pair_token_lengths": [
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256,
+        256
+      ],
+      "seconds": [
+        7.689060599994264,
+        7.718293099998846
+      ],
+      "median_seconds": 7.703676849996555,
+      "max_seconds": 7.718293099998846,
+      "all_samples_fit_5s": false,
+      "rss_after_mib": 2891.6875,
+      "scores_finite_and_complete": true
+    },
+    {
+      "phase": "stress512_top3",
+      "workload": "stress512",
+      "synthetic_stress": true,
+      "top_n": 3,
+      "pair_token_lengths": [
+        512,
+        512,
+        512
+      ],
+      "seconds": [
+        5.033545999991475,
+        5.000084900006186
+      ],
+      "median_seconds": 5.0168154499988304,
+      "max_seconds": 5.033545999991475,
+      "all_samples_fit_5s": false,
+      "rss_after_mib": 2908.4296875,
+      "scores_finite_and_complete": true
+    },
+    {
+      "phase": "stress512_top10",
+      "workload": "stress512",
+      "synthetic_stress": true,
+      "top_n": 10,
+      "pair_token_lengths": [
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512,
+        512
+      ],
+      "seconds": [
+        16.620862700001453,
+        16.672711299994262
+      ],
+      "median_seconds": 16.646786999997857,
+      "max_seconds": 16.672711299994262,
+      "all_samples_fit_5s": false,
+      "rss_after_mib": 2908.05859375,
+      "scores_finite_and_complete": true
+    }
+  ],
+  "full_sweep_file": "local-2cpu-4g-full-length/inference.json",
+  "full_sweep_caveat": "synthetic token-length stress used text longer than production 2000-character cap; strict critical profiles were repeated within that cap",
+  "requirements_for_light_rerank": [
+    "prewarmed model",
+    "small Top-N and short input; Top3/256 meets local worker-only budget",
+    "enough memory for approximately 3 GiB worker plus OS/backend/frontend/other models",
+    "actual cloud CPU/runtime/cgroup measurements before a cloud deployment verdict"
+  ],
+  "not_measured": [
+    "actual Tencent host RSS/latency",
+    "whole-stack coexistence with frontend/backend/BGE-M3",
+    "concurrency or p95",
+    "ranking relevance quality",
+    "quantization or alternative models"
+  ],
+  "measurement_corrections": [
+    "first two resource summaries sampled the Windows venv launcher; those RSS values are marked invalid",
+    "actual interpreter RSS independently observed and cold probe validates corrected sampling",
+    "critical inputs retested with <=2000 source characters and checked token lengths"
+  ],
+  "product_code_changed": false,
+  "architecture_document_changed": false,
+  "cloud_deployed": false,
+  "application_containers_restarted": false,
+  "active_evaluation_model_pids": [],
+  "original_env_pdf_and_unrelated_frontend_unchanged": true
+}

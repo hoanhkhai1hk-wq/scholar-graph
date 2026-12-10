@@ -1,0 +1,12 @@
+{
+  "evidence_dir": "D:\\AI_Workspace\\Tasks\\scholar-graph\\test-records\\reranker-capacity-20261210",
+  "runtime_dir": "C:\\Users\\1234\\AppData\\Local\\Temp\\scholar-graph-reranker-capacity-pfniml51",
+  "model_dir": "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\module-four-models\\bge-reranker-large",
+  "python": "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\module-four-runtime\\.venv\\Scripts\\python.exe",
+  "source_worker": "D:\\AI_Workspace\\Tasks\\scholar-graph\\backend\\scholar_graph\\vector_worker.py",
+  "source_pool": "D:\\AI_Workspace\\Tasks\\scholar-graph\\data\\item02-20261028\\rerank-pool.json",
+  "git_head": "086e3d3d7468b390c6ddc76970474f25873dc92b",
+  "cloud_address": "ubuntu@134.175.43.28",
+  "ssh_probe": "Permission denied (publickey,password).",
+  "docker_probe": "Docker Desktop Linux daemon is not running; not started to avoid restarting existing application containers"
+}

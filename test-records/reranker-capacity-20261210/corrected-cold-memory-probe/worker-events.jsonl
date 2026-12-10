@@ -1,0 +1,5 @@
+{"event": "phase", "phase": "cold_load", "pid": 27472}
+{"event": "ready", "dtype": ["torch.float32"], "parameters": 559891457, "parameter_bytes": 2239565828, "threads": 2, "affinity": [0, 2], "cold_process_to_ready_seconds": 9.652581299989833, "model_load_seconds": 3.99042850000842}
+{"event": "phase", "phase": "real_rrf_top1"}
+{"event": "profile", "phase": "real_rrf_top1", "workload": "real_rrf", "synthetic_stress": false, "top_n": 1, "pair_token_lengths": [26], "seconds": [0.15004700000281446], "median_seconds": 0.15004700000281446, "max_seconds": 0.15004700000281446, "all_samples_fit_5s": true, "rss_after_mib": 2875.15625, "scores_finite_and_complete": true}
+{"event": "completed", "elapsed_seconds": 9.806792099989252, "inference_process_memory": {"pid": 27472, "rss_mib": 2875.15625, "kernel_peak_working_set_mib": 2885.41796875, "private_mib": 2958.37109375}}

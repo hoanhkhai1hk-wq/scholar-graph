@@ -1,0 +1,15 @@
+{
+  "ssh": {
+    "target": "ubuntu@134.175.43.28",
+    "batch_mode": true,
+    "result": "Permission denied (publickey,password)."
+  },
+  "browser": {
+    "skill": "browser-skill",
+    "daemon_reachable": true,
+    "connected_browsers": 0,
+    "session_created": false
+  },
+  "cloud_benchmark_executed": false,
+  "product_code_or_deployment_modified": false
+}
