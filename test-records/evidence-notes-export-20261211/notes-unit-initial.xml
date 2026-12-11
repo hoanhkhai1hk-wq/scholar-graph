@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="14" time="5.423" timestamp="2026-12-11T12:17:12.022395+08:00" hostname="LAPTOP-4HBFVJT7"><testcase classname="tests.test_evidence_notes" name="test_snapshot_edit_restart_and_frozen_source_preserved" time="0.527" /><testcase classname="tests.test_evidence_notes" name="test_duplicate_never_overwrites_personal_annotation" time="0.272" /><testcase classname="tests.test_evidence_notes" name="test_concurrent_saves_are_one_note" time="0.232" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch0]" time="0.186" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch1]" time="0.233" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch2]" time="0.273" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch3]" time="0.195" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch4]" time="0.188" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch5]" time="0.214" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch6]" time="0.203" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch7]" time="0.245" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch8]" time="0.272" /><testcase classname="tests.test_evidence_notes" name="test_invalid_evidence_writes_nothing[patch9]" time="0.184" /><testcase classname="tests.test_evidence_notes" name="test_missing_coordinates_or_original_are_rejected" time="0.165"><failure message="scholar_graph.errors.PipelineError: 已有论文记录不可覆盖。">notes = (&lt;starlette.testclient.TestClient object at 0x000001E078DBECC0&gt;, &lt;fastapi.applications.FastAPI object at 0x000001E078B...emo-001-p1-001', 'paper_id': 'paper-demo-001', 'page_number': 1, ...}], 'reference_entries': [], 'citation_links': []})
+
+    def test_missing_coordinates_or_original_are_rejected(notes):
+        client, app, bundle = notes
+        modified = copy.deepcopy(bundle)
+        modified['chunks'][0]['bbox'] = None
+&gt;       app.state.repository.store.paper(modified)
+
+tests\test_evidence_notes.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;scholar_graph.storage.RecordStore object at 0x000001E0796E0DA0&gt;
+bundle = {'paper_meta': {'schema_version': '1.0.0', 'id': 'paper-demo-001', 'title': 'Evidence {A} &amp; 50%_test', 'authors': ['Al...demo-001-p1-001', 'paper_id': 'paper-demo-001', 'page_number': 1, ...}], 'reference_entries': [], 'citation_links': []}
+
+    def paper(self, bundle: dict) -&gt; Path:
+        self.gate.bundle(bundle)  # No directory or file is created before this returns.
+        parent = self.root / "papers"
+        target = parent / bundle["paper_meta"]["id"]
+        if target.exists():
+            if self.load(target) != bundle:
+&gt;               raise PipelineError("VALIDATION_ERROR", "已有论文记录不可覆盖。")
+E               scholar_graph.errors.PipelineError: 已有论文记录不可覆盖。
+
+backend\scholar_graph\storage.py:59: PipelineError</failure></testcase></testsuite></testsuites>

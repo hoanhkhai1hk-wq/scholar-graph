@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-11",
+  "baseline_head": "146af6f6c29a181670b8423a6999db471ccae0c8",
+  "branch": "main",
+  "accepted_source_files_unchanged": 13,
+  "files_scanned_before_publish_logs": 59,
+  "configured_credential_value_matches": [],
+  "uncompressed_trace_entries_scanned": 877,
+  "archives": [
+    {
+      "path": "test-records/evidence-notes-export-20261211/browser/trace.zip",
+      "entries": 438,
+      "crc_valid": true
+    },
+    {
+      "path": "test-records/evidence-notes-export-20261211/browser-final/trace.zip",
+      "entries": 439,
+      "crc_valid": true
+    }
+  ],
+  "scope": "13 accepted code/test files and the requested evidence directory",
+  "backend_scope": "Existing accepted note modules and two route-registration lines only; no further backend edits",
+  "test_export": "D:\\AI_Workspace\\Temp\\scholar-graph-publish-batch2-20261211-a5tzdmqj\\checkout"
+}

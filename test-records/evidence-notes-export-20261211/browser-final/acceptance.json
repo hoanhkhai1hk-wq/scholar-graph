@@ -1,0 +1,104 @@
+{
+  "base": "http://127.0.0.1:13749",
+  "modelCallsPerformed": false,
+  "results": [
+    {
+      "name": "真实空状态，不生成虚构笔记",
+      "passed": true
+    },
+    {
+      "name": "从回答依据实际收藏，并打开笔记面板",
+      "passed": true,
+      "details": {
+        "id": "note-cd3eada4f88a1dab540d68d1b3b763749da097dfa09f3f02dd7011d13956c65c",
+        "anchor": {
+          "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 3,
+          "section": [
+            "3 Model Architecture",
+            "3.1 Encoder and Decoder Stacks"
+          ],
+          "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0003-c00031"
+        },
+        "freshModelInference": false
+      }
+    },
+    {
+      "name": "编辑个人批注，原文依据不变，刷新后仍保存",
+      "passed": true
+    },
+    {
+      "name": "重复收藏保留已有个人批注，不重复生成笔记",
+      "passed": true
+    },
+    {
+      "name": "从笔记回到原生 PDF 段落，缩放后仍对齐",
+      "passed": true,
+      "details": {
+        "page": 3,
+        "deviationCssPixels": 0.012499999999988631
+      }
+    },
+    {
+      "name": "扫描件依据收藏、真实原件段落回源",
+      "passed": true,
+      "details": {
+        "page": 2,
+        "deviationCssPixels": 0.008330047318622746
+      }
+    },
+    {
+      "name": "按论文和时间查看，不局限当前论文",
+      "passed": true
+    },
+    {
+      "name": "三种格式从界面真实下载，Markdown 保留两个回源链接",
+      "passed": true,
+      "details": {
+        "markdown": {
+          "filename": "scholargraph-notes.md",
+          "bytes": 2329
+        },
+        "bibtex": {
+          "filename": "scholargraph-notes.bib",
+          "bytes": 514
+        },
+        "ris": {
+          "filename": "scholargraph-notes.ris",
+          "bytes": 461
+        }
+      }
+    },
+    {
+      "name": "导出的每条 Markdown 链接重新打开真实原件",
+      "passed": true,
+      "details": [
+        {
+          "page": 3,
+          "deviationCssPixels": 0.012499999999988631
+        },
+        {
+          "page": 2,
+          "deviationCssPixels": 0.008330047318622746
+        }
+      ]
+    },
+    {
+      "name": "手机笔记可编辑、可回源且不横向溢出",
+      "passed": true
+    },
+    {
+      "name": "论文库已做笔记筛选读取真实保存结果",
+      "passed": true
+    },
+    {
+      "name": "伪造引用被后端拦截，浏览器无脚本异常",
+      "passed": true,
+      "details": {
+        "rejectedStatus": 422,
+        "pageErrors": []
+      }
+    }
+  ],
+  "errors": []
+}

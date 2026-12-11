@@ -276,6 +276,29 @@ html[data-ui-transparency="reduced"] .sg-nav-glass { background: #f8fcfa; backdr
 }
 
 /* First refinement batch: scope changes to the library and reading workbench. */
+.sg-evidence-save { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin: 6px 0 14px; font-size: 12px; }
+.sg-evidence-save .sg-btn { font-size: 12px; }
+.sg-evidence-save .sg-error { flex-basis: 100%; }
+.sg-evidence-notes { min-width: 0; padding-bottom: 16px; }
+.sg-notes-filters { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; margin: 12px 0; }
+.sg-notes-filters .sg-field { font-size: 12px; }
+.sg-notes-filters .sg-input,.sg-notes-export .sg-input { width: 100%; min-width: 0; font-size: 13px; }
+.sg-notes-export { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end; gap: 8px; }
+.sg-notes-export .sg-field { margin: 0; }
+.sg-notes-empty { line-height: 1.8; padding: 20px 0; color: var(--sg-text-secondary); }
+.sg-evidence-note { padding: 20px 0; border-top: 1px solid var(--sg-border); overflow-wrap: anywhere; }
+.sg-evidence-note h3 { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
+.sg-evidence-note h4 { font-size: 12px; margin: 18px 0 8px; color: var(--sg-text-secondary); }
+.sg-evidence-note blockquote { margin: 0 0 12px; padding: 12px; background: var(--sg-bg-subtle); font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+.sg-notes-provenance { display: flex; gap: 6px; flex-wrap: wrap; font-size: 11px; }
+.sg-personal-annotation { font-size: 14px; line-height: 1.8; white-space: pre-wrap; }
+.sg-evidence-note form { margin-top: 16px; }
+.sg-evidence-note textarea { width: 100%; font-size: 16px; }
+.sg-reading--refined #reader-notes-panel { overflow-y: auto; }
+@media(max-width:760px) {
+  .sg-evidence-save .sg-btn,.sg-evidence-note .sg-btn,.sg-notes-export .sg-btn { min-height: 44px; }
+  .sg-notes-filters .sg-input,.sg-notes-export .sg-input { font-size: 16px; min-height: 44px; }
+}
 .sg-library--refined { padding-top: 0; }
 .sg-library-heading { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 16px; }
 .sg-library-heading .sg-title { margin: 0; font-size: 24px; }

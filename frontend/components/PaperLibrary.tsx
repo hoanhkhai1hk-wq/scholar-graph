@@ -10,7 +10,7 @@ import VersionResolution from "./VersionResolution";
 import EmptyState from "./EmptyState";
 import AsyncStatus from "./AsyncStatus";
 
-type ReadingFilter = "all" | "recent" | "unread";
+type ReadingFilter = "all" | "recent" | "unread" | "notes";
 export default function PaperLibrary() {
   const searchQuery = useSearchParams().get("q") ?? "";
   const [focused, setFocused] = useState("");
@@ -48,7 +48,8 @@ export default function PaperLibrary() {
           items.push(...batch.items);
         }
         const saved = readingHistory(localStorage, items.map(view => view.paper.id));
-        const selected = items.filter(view => filter === "recent" ? !!saved[view.paper.id] : !saved[view.paper.id]);
+        const noted = filter === "notes" ? new Set((await workspaceRequest<{ items: { paper_id: string }[] }>("/notes/papers")).items.map(item => item.paper_id)) : new Set<string>();
+        const selected = items.filter(view => filter === "notes" ? noted.has(view.paper.id) : filter === "recent" ? !!saved[view.paper.id] : !saved[view.paper.id]);
         if (filter === "recent") selected.sort((a, b) => saved[b.paper.id].openedAt - saved[a.paper.id].openedAt);
         const pages = Math.max(1, Math.ceil(selected.length / 20));
         if (page > pages) { setPage(pages); return; }
@@ -103,15 +104,15 @@ export default function PaperLibrary() {
     <header className="sg-library-heading"><div><h1 className="sg-title">{trash ? "回收站" : "论文库"}</h1><p className="sg-library-caption">阅读材料与原文依据</p></div><Link href="/qa" className="sg-btn sg-btn--text">跨篇研究</Link></header>
     <div className="sg-library-toolbar" role="region" aria-label="论文库工具栏">
       <label className="sg-library-search"><span className="sg-sr-only">搜索论文</span><input id="library-search" className="sg-input" type="search" aria-label="搜索论文" placeholder="搜索论文标题" value={query} onChange={event => { setQuery(event.target.value); setPage(1); }} /></label>
-      <label className="sg-library-filter"><span className="sg-sr-only">阅读状态筛选</span><select aria-label="阅读状态筛选" className="sg-input" value={filter} title="最近阅读和待读依据本浏览器的阅读记录；笔记功能第二批开放" onChange={event => { setFilter(event.target.value as ReadingFilter); setPage(1); }}><option value="all">全部论文</option><option value="recent">最近阅读 · 本机</option><option value="unread">待读 · 本机</option><option value="notes" disabled>已做笔记 · 第二批开放</option></select></label>
+      <label className="sg-library-filter"><span className="sg-sr-only">阅读状态筛选</span><select aria-label="阅读状态筛选" className="sg-input" value={filter} title="最近阅读和待读依据本浏览器记录；已做笔记依据保存的证据笔记" onChange={event => { setFilter(event.target.value as ReadingFilter); setPage(1); }}><option value="all">全部论文</option><option value="recent">最近阅读 · 本机</option><option value="unread">待读 · 本机</option><option value="notes">已做笔记</option></select></label>
       <div className="sg-density-switch" role="group" aria-label="列表密度"><button type="button" aria-pressed={density === "compact"} onClick={() => changeDensity("compact")}>紧凑</button><button type="button" aria-pressed={density === "comfortable"} onClick={() => changeDensity("comfortable")}>舒适</button></div>
       <Link href="/upload" className="sg-btn">上传论文</Link>
     </div>
-    <div className="sg-library-meta"><span>{loading ? "处理中 · 正在读取论文" : `${data?.total ?? 0} 篇${filter !== "all" ? " · 按本机阅读记录筛选" : ""}`}</span><div><button className="sg-btn sg-btn--text" aria-expanded={previewOpen} aria-controls="paper-preview" onClick={togglePreview}>{previewOpen ? "收起摘要" : "展开摘要"}</button><button className="sg-btn sg-btn--text" aria-pressed={trash} onClick={() => { setTrash(!trash); setPage(1); }}>{trash ? "返回论文库" : "回收站"}</button><button className="sg-btn sg-btn--text" disabled={loading} onClick={() => void load()}>刷新</button></div></div>
+    <div className="sg-library-meta"><span>{loading ? "处理中 · 正在读取论文" : `${data?.total ?? 0} 篇${filter === "notes" ? " · 已做笔记" : filter !== "all" ? " · 按本机阅读记录筛选" : ""}`}</span><div><button className="sg-btn sg-btn--text" aria-expanded={previewOpen} aria-controls="paper-preview" onClick={togglePreview}>{previewOpen ? "收起摘要" : "展开摘要"}</button><button className="sg-btn sg-btn--text" aria-pressed={trash} onClick={() => { setTrash(!trash); setPage(1); }}>{trash ? "返回论文库" : "回收站"}</button><button className="sg-btn sg-btn--text" disabled={loading} onClick={() => void load()}>刷新</button></div></div>
     {error ? <div className="sg-error" role="alert"><p>{error}</p><div className="sg-form"><button className="sg-btn sg-btn--ghost" onClick={() => void load()}>重试读取论文库</button><Link href="/settings">检查服务状态</Link></div></div> : null}
     {notice ? <p role="status" className="sg-note">{notice}</p> : null}
     {loading && !data ? <AsyncStatus label="处理中 · 正在读取论文材料…" rows={6} /> : null}
-    {empty ? <EmptyState title={filter === "recent" ? "还没有本机阅读记录" : filter === "unread" ? "当前材料均有本机阅读记录" : trash ? "回收站为空" : query ? "没有匹配的论文" : "论文库为空"} hint={filter !== "all" ? "筛选仅依据本浏览器保存的阅读记录，不代表所有设备上的阅读情况。" : "可以调整搜索词，或导入论文后开始阅读。"} /> : null}
+    {empty ? <EmptyState title={filter === "notes" ? "当前筛选下还没有证据笔记" : filter === "recent" ? "还没有本机阅读记录" : filter === "unread" ? "当前材料均有本机阅读记录" : trash ? "回收站为空" : query ? "没有匹配的论文" : "论文库为空"} hint={filter === "notes" ? "在回答的原文依据中收藏段落，即可按笔记筛选论文。" : filter !== "all" ? "筛选仅依据本浏览器保存的阅读记录，不代表所有设备上的阅读情况。" : "可以调整搜索词，或导入论文后开始阅读。"} /> : null}
     {data && !empty ? <div className={`sg-library-workbench${previewOpen ? "" : " is-preview-closed"}`}>
       <section className="sg-library-materials" aria-label="论文材料列表" aria-busy={loading}>
         <div className="sg-card-list">{data.items.map(view => <article className={`sg-paper-card${previewOpen && preview?.paper.id === view.paper.id ? " is-previewed" : ""}`} key={view.paper.id} data-paper-id={view.paper.id}>

@@ -1,0 +1,137 @@
+{
+  "date": "2026-12-11",
+  "baseline_head": "146af6f6c29a181670b8423a6999db471ccae0c8",
+  "sources": [
+    {
+      "path": "backend/scholar_graph/api.py",
+      "sha256": "34fd951544bd4ef2e8df35f134f5431b95b051a215a88695e0dc7a4d1dd69755",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/evidence_notes.py",
+      "sha256": "3790bdfb6f089274d97f788918428c4a8417f1f35e6d988b578d1a1793983711",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/note_exports.py",
+      "sha256": "8130fbeb0c4443d1948c5395b04e325757655bc994bffce47a7c943515f8aa52",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/workspace_notes.py",
+      "sha256": "2983e91d725a173ce0c09f0cd30007029f13703ed5e0a717715157d5a88ff8b8",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/lib/evidence-notes.ts",
+      "sha256": "f89b1fe5ea0c1f29e3d9bdc621c8ce005a254fbcf7071b3956597e1154d44393",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/SaveEvidenceButton.tsx",
+      "sha256": "f0740f174242d0dab101e8c4e08e41059b3fe21e38080f3f5012a07ecbc7771b",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/EvidenceNotesPanel.tsx",
+      "sha256": "edd104d94835dbc7e73b5ddd387b82a79a6f4a07fc843f9727ec387dbc55bb2b",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/ResearchAnswerView.tsx",
+      "sha256": "97d971897126fac4447b29ec853cd8ef7a1c072c22a07a1c67525d6aaede3ff2",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/QaAnswerView.tsx",
+      "sha256": "7375e749754e89a6b8bc7e927b58ce6ee3409c104d7aceb5970123324d2eee5f",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/ReadingWorkbench.tsx",
+      "sha256": "8eeabeb9168098fa80813aa4a8b01d849c35e03d9f8089093d01b9fbe30f3164",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/PaperLibrary.tsx",
+      "sha256": "72b11b6146e38728c312b841936d29115bfd5d8e08d197f84a7b9dd5419f6fc9",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/app/celadon.css",
+      "sha256": "29ee0ea2a361728ce9d8dd8285bdfa3df58fa67009388c20d60ddfc4e6488399",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "tests/test_evidence_notes.py",
+      "sha256": "4d75abaca47e866db9b126c0ad6436109d37e695d667a67022f43db29f1c4f79",
+      "tested_checkout_identical": true
+    }
+  ],
+  "protected_files": [
+    {
+      "path": ".env",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/components/UploadForm.tsx",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "unchanged": true
+    },
+    {
+      "path": "backend/scholar_graph/evidence_location.py",
+      "unchanged": true
+    },
+    {
+      "path": "backend/scholar_graph/rank_fusion.py",
+      "unchanged": true
+    }
+  ],
+  "tests": {
+    "fast-223": {
+      "tests": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "notes-unit": {
+      "tests": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "fast_223_case_identities_unchanged": true,
+  "browser": {
+    "passed": 12,
+    "failed": 0,
+    "directory": "browser-final",
+    "fresh_model_calls": false
+  },
+  "mobile_save_confirmation": {
+    "passed": true,
+    "httpStatus": 200,
+    "savedAfterReload": true,
+    "sourceAvailable": true,
+    "sourceAnchor": {
+      "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+      "page_number": 2,
+      "section": [
+        "3 Model Architecture",
+        "3.1 Encoder and Decoder Stacks"
+      ],
+      "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0002-c00104"
+    },
+    "humanReview": "unrecorded"
+  },
+  "production_build": "passed; frontend-build.log",
+  "bounded_corpus_check": {
+    "papers": 22,
+    "frozen_json_documents_match": 88,
+    "not_full_original_data_tree_snapshot": true
+  },
+  "git_commit_or_push_performed_for_this_feature": false
+}

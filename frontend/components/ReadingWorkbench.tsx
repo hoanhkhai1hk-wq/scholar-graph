@@ -1,6 +1,8 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
+import EvidenceNotesPanel from "./EvidenceNotesPanel";
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import type { Chunk, TranslateResponse } from "@/lib/types";
 import { getReading, workspacePost, type ReadingContext } from "@/lib/workspace";
@@ -14,6 +16,7 @@ import PanelResizeHandle from "./PanelResizeHandle";
 import { panelWidth, recordReadingVisit, readPreference, savePreference } from "@/lib/reading-preferences";
 
 export default function ReadingWorkbench({ initial }: { initial: ReadingContext }) {
+  const requestedPanel = useSearchParams().get("panel");
   const [context, setContext] = useState(initial);
   const [view, setView] = useState<"pdf" | "text" | "translation" | "structure">("pdf");
   const [assistantOpen, setAssistantOpen] = useState(true);
@@ -39,6 +42,7 @@ export default function ReadingWorkbench({ initial }: { initial: ReadingContext 
     if (!readPreference(localStorage, `sg.reading.${initial.paper.id}`)) recordReadingVisit(localStorage, initial.paper.id, initial.page_number);
     else recordReadingVisit(localStorage, initial.paper.id, Math.max(1, Number(readPreference(localStorage, `sg.reading.${initial.paper.id}`)) || initial.page_number));
   }, [initial.paper.id]);
+  useEffect(() => { if (requestedPanel === "notes") { setAssistantTab("notes"); setAssistantOpen(true); setFocused(false); } }, [requestedPanel]);
   function toggleAssistant() { const next = !assistantOpen; setAssistantOpen(next); setFocused(false); savePreference(localStorage, "sg.reader.assistant", next ? "open" : "closed"); }
   function focusReading() {
     if (!focused) { assistantBeforeFocus.current = assistantOpen; setAssistantOpen(false); setOutlineOpen(false); setFocused(true); }
@@ -103,7 +107,7 @@ export default function ReadingWorkbench({ initial }: { initial: ReadingContext 
         {view === "translation" ? <section className="sg-section"><TranslatePanel paperId={paper.id} chunks={navigationChunks} pageCount={paper.page_count ?? 1} /></section> : null}
         {selection && view !== "translation" ? <div className="sg-inline-selection"><div className="sg-chat__actions"><strong>{selection.kind === "hover" ? "悬停翻译" : "选区翻译"} · 第 {selection.page} 页</strong><button className="sg-btn sg-btn--ghost" onClick={() => { setSelection(null); setTranslation(""); setError(""); }}>关闭</button></div><p className="sg-prose">{selection.text.slice(0, 500)}{selection.text.length > 500 ? "…" : ""}</p>{translation ? <p className="sg-prose">{translation}</p> : <button className="sg-btn" disabled={translating} onClick={() => void translate()}>{translating ? "正在翻译…" : "翻译选中文字"}</button>}{error ? <p role="alert">{error}</p> : null}</div> : null}
       </div>
-      {view !== "translation" && view !== "structure" ? <>{assistantOpen ? <PanelResizeHandle label="调整研究助手宽度" value={assistantWidth} min={280} max={440} direction={-1} onChange={width => { setAssistantWidth(width); savePreference(localStorage, "sg.reader.assistantWidth", String(width)); }} /> : null}<aside hidden={!assistantOpen} id="research-assistant" className="sg-research-assistant" aria-label="论文研究助手"><div className="sg-assistant-tabs" role="tablist" aria-label="研究助手面板"><button id="reader-chat-tab" role="tab" aria-selected={assistantTab === "chat"} aria-controls="reader-chat-panel" onClick={() => setAssistantTab("chat")}>问答与证据</button><button id="reader-notes-tab" role="tab" aria-selected={assistantTab === "notes"} aria-controls="reader-notes-panel" onClick={() => setAssistantTab("notes")}>证据笔记</button></div><div id="reader-chat-panel" role="tabpanel" aria-labelledby="reader-chat-tab" hidden={assistantTab !== "chat"}><ResearchChat papers={[paper]} initialPaperIds={[paper.id]} compact /></div><section id="reader-notes-panel" role="tabpanel" aria-labelledby="reader-notes-tab" hidden={assistantTab !== "notes"}><h2 className="sg-section__title">证据笔记</h2><p>第二批开放。本批仅预留面板，不创建笔记记录。</p><p className="sg-help">“原文可定位”表示系统可以回到来源，不等同于“已人工核对”。本批不生成或变更人工核对记录。</p></section></aside></> : null}
+      {view !== "translation" && view !== "structure" ? <>{assistantOpen ? <PanelResizeHandle label="调整研究助手宽度" value={assistantWidth} min={280} max={440} direction={-1} onChange={width => { setAssistantWidth(width); savePreference(localStorage, "sg.reader.assistantWidth", String(width)); }} /> : null}<aside hidden={!assistantOpen} id="research-assistant" className="sg-research-assistant" aria-label="论文研究助手"><div className="sg-assistant-tabs" role="tablist" aria-label="研究助手面板"><button id="reader-chat-tab" role="tab" aria-selected={assistantTab === "chat"} aria-controls="reader-chat-panel" onClick={() => setAssistantTab("chat")}>问答与证据</button><button id="reader-notes-tab" role="tab" aria-selected={assistantTab === "notes"} aria-controls="reader-notes-panel" onClick={() => setAssistantTab("notes")}>证据笔记</button></div><div id="reader-chat-panel" role="tabpanel" aria-labelledby="reader-chat-tab" hidden={assistantTab !== "chat"}><ResearchChat papers={[paper]} initialPaperIds={[paper.id]} compact /></div><section id="reader-notes-panel" role="tabpanel" aria-labelledby="reader-notes-tab" hidden={assistantTab !== "notes"}><EvidenceNotesPanel paperId={paper.id} /></section></aside></> : null}
     </div>
     {error && !selection ? <p className="sg-error" role="alert">{error}</p> : null}
   </main>;

@@ -1,0 +1,32 @@
+.............F
+================================== FAILURES ===================================
+______________ test_missing_coordinates_or_original_are_rejected ______________
+
+notes = (<starlette.testclient.TestClient object at 0x000001E078DBECC0>, <fastapi.applications.FastAPI object at 0x000001E078B...emo-001-p1-001', 'paper_id': 'paper-demo-001', 'page_number': 1, ...}], 'reference_entries': [], 'citation_links': []})
+
+    def test_missing_coordinates_or_original_are_rejected(notes):
+        client, app, bundle = notes
+        modified = copy.deepcopy(bundle)
+        modified['chunks'][0]['bbox'] = None
+>       app.state.repository.store.paper(modified)
+
+tests\test_evidence_notes.py:97: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = <scholar_graph.storage.RecordStore object at 0x000001E0796E0DA0>
+bundle = {'paper_meta': {'schema_version': '1.0.0', 'id': 'paper-demo-001', 'title': 'Evidence {A} & 50%_test', 'authors': ['Al...demo-001-p1-001', 'paper_id': 'paper-demo-001', 'page_number': 1, ...}], 'reference_entries': [], 'citation_links': []}
+
+    def paper(self, bundle: dict) -> Path:
+        self.gate.bundle(bundle)  # No directory or file is created before this returns.
+        parent = self.root / "papers"
+        target = parent / bundle["paper_meta"]["id"]
+        if target.exists():
+            if self.load(target) != bundle:
+>               raise PipelineError("VALIDATION_ERROR", "已有论文记录不可覆盖。")
+E               scholar_graph.errors.PipelineError: 已有论文记录不可覆盖。
+
+backend\scholar_graph\storage.py:59: PipelineError
+=========================== short test summary info ===========================
+FAILED tests/test_evidence_notes.py::test_missing_coordinates_or_original_are_rejected
+!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!
+1 failed, 13 passed in 5.43s

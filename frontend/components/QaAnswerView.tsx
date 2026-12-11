@@ -1,5 +1,6 @@
 import type { QAAnswer } from "@/lib/types";
 import AnchorTag from "./AnchorTag";
+import SaveEvidenceButton from "./SaveEvidenceButton";
 
 const CHECK_TAG: Record<string, string> = {
   passed: "sg-tag sg-tag--success",
@@ -56,6 +57,7 @@ export default function QaAnswerView({
           {answer.anchors.map((anchor, index) => (
             <li key={`${anchor.chunk_id}-${index}`}>
               <AnchorTag anchor={anchor} index={index} />
+              <SaveEvidenceButton anchor={anchor} />
             </li>
           ))}
         </ul>
