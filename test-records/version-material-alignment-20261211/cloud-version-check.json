@@ -1,0 +1,39 @@
+{
+  "requested_at": "2026-12-11T13:53:55.212306+08:00",
+  "method": "GET",
+  "url": "http://134.175.43.28:3000/api/workspace/system",
+  "route_source": "backend/scholar_graph/workspace_routes.py:72-77",
+  "proxy_source": "frontend/app/api/workspace/[...path]/route.ts:5-9",
+  "status": 200,
+  "content_type": "application/json",
+  "elapsed_seconds": 0.071,
+  "final_url": "http://134.175.43.28:3000/api/workspace/system",
+  "response": {
+    "api_version": "2.0",
+    "workspace_release": "20261027-workbench-r2",
+    "data_class": "personal",
+    "revision": "cc774b52845f2bb5d648b5785f23ddfc2922e7d7",
+    "model_configured": true,
+    "qa_mode": "deepseek",
+    "research_retrieval": "lexical",
+    "tracking_enabled": true,
+    "limits": {
+      "upload_bytes": 52428800,
+      "pages": 2000,
+      "comparison_papers": 10
+    },
+    "capabilities": {
+      "paper_management": true,
+      "version_choice": true,
+      "reading_pages": true,
+      "sessions": true,
+      "translation": true,
+      "generated_writing": true,
+      "author_mapping": true,
+      "layout_regions": true,
+      "tracking_read_only": true,
+      "csv_provenance": true,
+      "translation_snapshots": true
+    }
+  }
+}

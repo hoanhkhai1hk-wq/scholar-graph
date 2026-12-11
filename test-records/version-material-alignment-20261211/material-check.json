@@ -1,0 +1,93 @@
+{
+  "passed": true,
+  "metric_checks": 20,
+  "version_rows": 5,
+  "fast_regression": {
+    "passed": 223,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "sha256": "94c4f93de760e30644faec69ff7b45b09ac2e955fcc082773434f80c95f7261b"
+  },
+  "case_identities_unchanged": true,
+  "pdf_pages": 14,
+  "pdf_page_limit": 30,
+  "pdf_bytes": 881396,
+  "pdf_sha256": "65030e67af1530c926879981cc5ce56fff196b3feda1e198a60b63541ec5082d",
+  "physical_bounds": [
+    {
+      "page": 1,
+      "chars": 720,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 2,
+      "chars": 670,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 3,
+      "chars": 1164,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 4,
+      "chars": 1016,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 5,
+      "chars": 1236,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 6,
+      "chars": 824,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 7,
+      "chars": 1158,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 8,
+      "chars": 750,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 9,
+      "chars": 795,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 10,
+      "chars": 1049,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 11,
+      "chars": 1307,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 12,
+      "chars": 816,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 13,
+      "chars": 848,
+      "out_of_page_characters": 0
+    },
+    {
+      "page": 14,
+      "chars": 1181,
+      "out_of_page_characters": 0
+    }
+  ],
+  "visual_review": "全14页联系表及第5/11/14页放大复核通过，无重叠、裁切或孤行；后两页在最终排版后重新复核。",
+  "render_dir": "D:\\AI_Workspace\\Temp\\scholar-materials-20261211-_8ktr040\\document-build\\technical-pages",
+  "cloud_functions_verified": false,
+  "deployment_performed": false
+}

@@ -1,6 +1,6 @@
 {
-  "date": "2026-10-30",
-  "scope": "本轮技术文档采用的实测数字；配置、版本与评分权重另注明来源，不以旧文档反证自身。",
+  "date": "2026-12-11",
+  "scope": "M16按真实40/40恢复审计更新，其余19项保持各自历史批次；本机不等于云端。",
   "claims": [
     {
       "id": "M01",
@@ -124,11 +124,11 @@
     },
     {
       "id": "M16",
-      "label": "参考文献获取",
-      "display": "40条中32取得 / 8未取得",
-      "source": "test-records/第4项报告.md",
-      "report": "test-records/第4项报告.md",
-      "derivation": "报告原文断言：40条官方参考文献已逐项实测，32条取得，8条仍未取得"
+      "label": "参考文献获取（本机官方样本）",
+      "display": "40条中40取得 / 0未取得",
+      "source": "test-records/item04-recovery-20261209/recovery-audit.json",
+      "report": "test-records/item04-recovery-20261209/README.md",
+      "derivation": "after_obtained=40；final_batch completed、成功40/失败0；40份pdf_hash_verified且有解析分块；累计验收a39c2c8，原实现135e024；仅本机隔离库"
     },
     {
       "id": "M17",

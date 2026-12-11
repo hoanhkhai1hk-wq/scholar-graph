@@ -6,7 +6,9 @@
 
 团队：**黄伟浩 / 广州商学院 / B 组个人赛**。公开仓库：[hoanhkhai1hk-wq/scholar-graph](https://github.com/hoanhkhai1hk-wq/scholar-graph)。本项目代码采用[MIT](LICENSE)；第三方引擎和模型分别遵循各自许可证，见[组件登记](docs/open-source-register.md)。
 
-当前结论：各项真实实测、失败与修复记录均保留；**尚不能宣布完全符合命题**。公式自动LaTeX准确性、部分参考文献全文获取及公网交付仍有边界。以[提交总检查](docs/提交总检查报告.md)、[逐项报告](test-records/)和[技术文档](docs/technical-document.pdf)为准。
+材料版本：**2026-12-11，代码基线 `0db94a0082d8b52994b86cf87f1a4975274194b4`**。五版的代码实现、本机验证和云端验证分列在[版本能力表](docs/version-capabilities.md)，机器可读登记见[版本标识](docs/version-capabilities.json)。本次仅对齐文档，没有部署云端。
+
+当前结论：官方 Attention 单篇样本的参考文献已补验 **40/40**（原件与解析均核验）；累计验收提交 **`a39c2c8`，223/223 回归通过**，原补齐实现提交为 `135e024`。详见[40 条逐项审计与 8 条诊断](test-records/item04-recovery-20261209/README.md)。后续已实现论文库/阅读器精修、证据笔记与导出、研究分组与比较矩阵，均有本机证据，不能据此宣布云端具备这些能力。自动公式识别仍有边界，低置信度标“未识别”并拦截进入回答；**尚不能宣布完全符合命题**。以[版本能力表](docs/version-capabilities.md)、[逐项报告](test-records/)和[技术文档](docs/technical-document.pdf)为准。
 
 ## 安装与运行
 
@@ -46,7 +48,7 @@ docker compose exec -T backend python -c "import os; print('KEY_SET' if os.envir
 docker compose exec -T backend python scripts/warm_demo.py --base-url http://127.0.0.1:8000 --paper-titles "Attention Is All You Need" "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding" --question "BERT与Transformer Encoder是什么承袭关系？" --output data/demo-warmup.json
 ```
 
-脚本只有收到有锚点、未拒答且通过校验的final才返回ready；分别记录首事件、首个内容增量与最终耗时。新论文仍需建索引，重启后模型重新加载。缺向量模型会明确词法回落；准备BGE-M3后可加`--require-vector`核验hybrid。当前cross-encoder reranker未上线，使用RRF；FlagEmbedding及权重许可证待核，不把本地试验当作分发许可已通过。
+脚本只有收到有锚点、未拒答且通过校验的final才返回ready；分别记录首事件、首个内容增量与最终耗时。新论文仍需建索引，重启后模型重新加载。缺向量模型会明确词法回落；准备BGE-M3后可加`--require-vector`核验hybrid。实际混合检索使用**贡献加权 RRF**；`bge-reranker-large` 仅做过本机 Top-N 轻量重排容量评估，未上线，见[P1-3 报告](test-records/reranker-capacity-20261210/README.md)。FlagEmbedding及权重许可证待核，不把本地试验当作分发许可已通过。
 
 ## 技术架构与代码
 
@@ -56,7 +58,7 @@ flowchart LR
     Proxy --> API[FastAPI v1兼容 + v2工作台]
     API --> Tasks[任务 / 研究会话 / 取消恢复]
     Tasks --> Parse[MinerU / PaddleOCR / 可选GROBID]
-    Tasks --> RAG[词法或BGE-M3 hybrid / RRF]
+    Tasks --> RAG[词法或BGE-M3 hybrid / 贡献加权 RRF]
     RAG --> Model[DeepSeek真实生成]
     Model --> Check[锚点 / 原文 / 数字 / 完整性校验]
     Parse --> Frozen[原PDF与冻结解析JSON]
@@ -82,10 +84,10 @@ npm run build
 第8项已实测：快速200通过，相关全量430通过、0跳过；真实浏览器恢复3400并验证研究助手与原文高亮。541页长书3轮首屏中位数4.783→3.754秒，第300页跳转24.265→2.576秒；全冷对比首内容增量563.427076秒，预热后独立请求8.526629秒。这些是本机特定样本，不是公网速度或泛化准确率。详见[第8项完整报告](test-records/item08-20261030/README.md)。
 
 - 原生PDF与扫描件均优先使用解析时保存的段落坐标高亮跳转；缺坐标时搜索文字层，仍未命中则明确回退到物理页。字符级定位未实现，OCR图中文字和公式仍可能错。
-- 第1项自动公式准确性仍未通过；第4项40条参考文献取得32、8条未取得，逐项原因保留。
+- 第1项增加公式专项校验、低置信度“未识别”及问答拦截，但不宣称自动 LaTeX 已普遍准确。第4项同一官方样本 **40/40 取得且解析完成**，失败 0；历史 32 条核验复用、新增 8 条，不能写成重新联网下载 40 条，也不推广为任意文献集合的取得率。
 - 回答代码校验与原文锚点提高可核查性，不能保证所有自然语言推断正确。无证据不等于原文证明不存在。
 - TikZ生成代码，未现场编译；CSV图注由确定性计算回溯源单元格；中文测试稿是自编控制样本，非已发表论文。
-- 视频与云部署由作者另行推进；[视频脚本](docs/demo-video-script.md)、[云部署清单](docs/cloud-deployment-checklist.md)只表示文档就绪。**在线演示地址：待实际部署填写**，本地地址不是公网演示。
+- 在线演示：[腾讯云站点](http://134.175.43.28:3000/)。2026-12-11 由源码确认的[系统版本接口](http://134.175.43.28:3000/api/workspace/system)返回 HTTP 200，自报 `revision=cc774b52845f2bb5d648b5785f23ddfc2922e7d7`、`research_retrieval=lexical`。这只核验版本自报与配置，不是云端功能验收；`a39c2c8` 及后三个升级版云端均**未验证**。未实施部署，不声称云端已更新；[原始响应与核验记录](test-records/version-material-alignment-20261211/cloud-version-check.json)保留。
 
 ## 交付材料
 

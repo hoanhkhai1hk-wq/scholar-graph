@@ -1,0 +1,30 @@
+{
+  "head_unchanged": true,
+  "head": "0db94a0082d8b52994b86cf87f1a4975274194b4",
+  "protected_files_checked": 1964,
+  "protected_files_unchanged": true,
+  "business_logic_changed": false,
+  "runtime_compatibility_marker_changed": false,
+  "original_env_unchanged": true,
+  "original_pdf_data_used_for_test_output": false,
+  "unrelated_worktree_changes_preserved": [
+    "frontend/components/UploadForm.tsx",
+    "frontend/tsconfig.json"
+  ],
+  "changed_materials": [
+    "README.md",
+    "backend/README.md",
+    "docs/technical-document.md",
+    "docs/technical-document.pdf",
+    "docs/version-capabilities.md",
+    "docs/version-capabilities.json",
+    "docs/technical-document-build.md",
+    "docs/提交总检查报告.md",
+    "docs/submission-metrics.json"
+  ],
+  "document_source_and_tested_checkout_identical": true,
+  "local_links_checked": 87,
+  "pending_evidence_readme_links": 0,
+  "deployment_performed": false,
+  "git_commit_or_push_performed": false
+}

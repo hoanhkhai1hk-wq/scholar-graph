@@ -483,7 +483,9 @@ SQLite缓存保存模型快照、文本指纹和向量，命中时复用；不�
 
 每篇论文双路召回：BGE-M3 dense余弦取前24个真实Chunk，词法路复用原IDF排序、领域别名扩展及首页作者布局覆盖，取前24个不同Chunk。并集最多48块，使用召回贡献加权RRF排序：各路第r名贡献`weight*61/(60+r)`。各路累计`61/(60+r)/support_count`作为贡献累计值，其中support_count为召回该块的路数；累计值归一化为权重，双路均有效时限制为35%–65%，空路权重为0。元数据记录召回数、独有/共有数、贡献累计值与权重；`qa-retrieval/fusion/<trace_id>.json`原子保存逐块排名、得分分解和精排后顺序；写入失败明确记录，不影响有效向量召回。此权重衡量本次召回贡献，不是答案正确率。原检索页仍使用自己的BGE dense/sparse融合；QA不把BGE sparse当作这次词法路，元数据明确bge_sparse_scores_used=false。全部结果受用户论文集合约束，不把其他索引旧行返回作证据。
 
-优先尝试本地bge-reranker-large，固定快照55611d7bca2a7133960a6d3b71e083071bbfc312。可用`data/module-four-runtime/.venv/Scripts/python.exe backend/download_bge_reranker.py`公开下载一次；运行时只读本地模型，不自动联网。SCHOLAR_GRAPH_RERANKER_PATH覆盖本地目录，SCHOLAR_GRAPH_QA_RERANKER=auto（默认）或rrf（明确指定融合）。当前默认路径改为RRF粗排前10块做cross-encoder精排，其余召回尾部仍保留在精排前缀之后，首页作者布局规则保持。旧36候选的reranker-policy.json不再决定新策略。
+**2026-12-11 架构口径对齐：实际已验证的混合检索排序是贡献加权 RRF，bge-reranker-large 未上线。** 代码保留可选精排实验：固定快照55611d7bca2a7133960a6d3b71e083071bbfc312，`SCHOLAR_GRAPH_RERANKER_PATH` 指定本地目录，`SCHOLAR_GRAPH_QA_RERANKER=auto`（默认）或 `rrf`（明确指定融合）；实验入口只考虑 RRF 前10块，不能把入口存在写成精排已生效。运行时只读本地模型，不自动联网。以下 worker 机制是代码边界说明，不是云端部署证据。
+
+[P1-3 容量评估](../test-records/reranker-capacity-20261210/README.md)仅在 Windows 本机限制2个逻辑CPU和4 GiB进程树提交内存后执行，结论为“只能对 Top-N 轻量重排”：峰值 RSS 2917.219 MiB，Top-3/256 token 温态中位数2.3434秒，Top-10/512 token为16.6468秒，超过现有5秒精排预算。Top-3/256 token只是评估档位，未修改生产参数；小 Top-N 不消除约2.85 GiB模型驻留。云端未做该模型实测，也未验证与BGE-M3及整站共驻留，不能写成2核4G云端已能跑。2026-12-11系统接口自报 `research_retrieval=lexical`；因此也不把云端配置描述为已启用混合检索，见[版本能力表](../docs/version-capabilities.md)。
 
 默认精排通过隔离常驻CPU worker复用模型，每个进程/本地模型目录一份；输入是问题与10块以内真实文本，每块最多2000字符、每对最多512 token，2线程。子进程剥离密钥变量、不落请求正文，退出时清理。额外每请求预算仍为5秒，包含等待锁、尚未完成的冷加载、IPC与推理；冷加载超过预算时本次RRF，worker可在后台完成预热，后续请求独立重新测量。推理超时则终止该worker，防止迟到结果被下一请求复用。不可用、忙、超时、分数非有限或候选id不一致一律明确回落；任何环境模式都不能绕过默认路径的5秒预算。显式基准预热耗时另列，不能从冷请求中隐去。旧单次worker适配器仍供独立诊断使用，默认HTTP路径使用常驻实现。
 

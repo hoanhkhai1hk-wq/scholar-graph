@@ -1,0 +1,70 @@
+{
+  "versions": [
+    {
+      "commit": "cc774b52845f2bb5d648b5785f23ddfc2922e7d7",
+      "file": "data/baseline-cc774b5-20261209/container-fast.xml",
+      "availability": "本机历史文件；未随公开仓库分发",
+      "passed": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "9024233a0b9d5abd66e0911ddfe95a5b71f433a0ee746f6bb160302d7181da4b"
+    },
+    {
+      "commit": "a39c2c84219e05751efae8a8a3fb1b76cf21d01a",
+      "file": "test-records/reference-abstract-fix-20261210/prepush-fast-223.xml",
+      "availability": "已在对应提交内核验",
+      "passed": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "13692199bdd3fec90b999d4305b922fea5d15f953e4aedaf615462c2edd93385"
+    },
+    {
+      "commit": "146af6f6c29a181670b8423a6999db471ccae0c8",
+      "file": "test-records/library-reader-refinement-20261211/publish-fast-223.xml",
+      "availability": "已在对应提交内核验",
+      "passed": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "33f743122e823a297321cfda1f5bab0283a508b94d69a94552a65db0d60a8922"
+    },
+    {
+      "commit": "bfb882bd09398852e8c217032d0181004e0b1df7",
+      "file": "test-records/evidence-notes-export-20261211/publish-fast-223.xml",
+      "availability": "已在对应提交内核验",
+      "passed": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "18be45fad86f7ece86e690a8cc9257c88cd9474a1a9404ae118245abd39fd92f"
+    },
+    {
+      "commit": "0db94a0082d8b52994b86cf87f1a4975274194b4",
+      "file": "test-records/research-groups-matrix-20261211/publish-fast-223.xml",
+      "availability": "已在对应提交内核验",
+      "passed": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "sha256": "2e437916cbd0319822be520bae16f26986aa4f32bbe2b2d6c36aeb369fbc489b"
+    },
+    {
+      "file": "test-records/library-reader-refinement-20261211/browser-sticky-review/acceptance.json",
+      "browser_passed": 13,
+      "model_calls_performed": false
+    },
+    {
+      "file": "test-records/evidence-notes-export-20261211/browser-final/acceptance.json",
+      "browser_passed": 12,
+      "model_calls_performed": false
+    },
+    {
+      "file": "test-records/research-groups-matrix-20261211/browser-layout-final/acceptance.json",
+      "browser_passed": 10,
+      "model_calls_performed": false
+    }
+  ],
+  "cloud_functions_verified": false
+}

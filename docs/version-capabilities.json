@@ -1,0 +1,97 @@
+{
+  "material_version": "2026-12-11-task-A",
+  "source_revision": "0db94a0082d8b52994b86cf87f1a4975274194b4",
+  "scope": "文档与版本登记；未改业务代码、协议标识或部署",
+  "versions": [
+    {
+      "short_commit": "cc774b5",
+      "commit": "cc774b52845f2bb5d648b5785f23ddfc2922e7d7",
+      "code_implemented": "六大模块既有实现、统一原文段落坐标、贡献加权RRF、显示与搜索焦点修复",
+      "local_verified": {
+        "fast_regression": "223/223",
+        "evidence": "data/baseline-cc774b5-20261209/container-fast.xml"
+      },
+      "cloud_verified": "未验证"
+    },
+    {
+      "short_commit": "a39c2c8",
+      "commit": "a39c2c84219e05751efae8a8a3fb1b76cf21d01a",
+      "code_implemented": "参考文献兜底、公式校验拦截、标题与摘要修复；P1-3只有评估",
+      "local_verified": {
+        "fast_regression": "223/223",
+        "evidence": "test-records/reference-abstract-fix-20261210/prepush-fast-223.xml"
+      },
+      "cloud_verified": "未验证"
+    },
+    {
+      "short_commit": "146af6f6",
+      "commit": "146af6f6c29a181670b8423a6999db471ccae0c8",
+      "code_implemented": "论文库与阅读器布局交互精修",
+      "local_verified": {
+        "fast_regression": "223/223",
+        "evidence": "test-records/library-reader-refinement-20261211/publish-fast-223.xml"
+      },
+      "cloud_verified": "未验证"
+    },
+    {
+      "short_commit": "bfb882bd",
+      "commit": "bfb882bd09398852e8c217032d0181004e0b1df7",
+      "code_implemented": "证据笔记与Markdown/BibTeX/RIS导出",
+      "local_verified": {
+        "fast_regression": "223/223",
+        "evidence": "test-records/evidence-notes-export-20261211/publish-fast-223.xml"
+      },
+      "cloud_verified": "未验证"
+    },
+    {
+      "short_commit": "0db94a00",
+      "commit": "0db94a0082d8b52994b86cf87f1a4975274194b4",
+      "code_implemented": "研究分组与四列可回源文献比较矩阵",
+      "local_verified": {
+        "fast_regression": "223/223",
+        "evidence": "test-records/research-groups-matrix-20261211/publish-fast-223.xml"
+      },
+      "cloud_verified": "未验证"
+    }
+  ],
+  "cloud_observation": {
+    "observed_at": "2026-12-11T13:53:55.212306+08:00",
+    "endpoint": "http://134.175.43.28:3000/api/workspace/system",
+    "http_status": 200,
+    "self_reported": {
+      "api_version": "2.0",
+      "workspace_release": "20261027-workbench-r2",
+      "data_class": "personal",
+      "revision": "cc774b52845f2bb5d648b5785f23ddfc2922e7d7",
+      "model_configured": true,
+      "qa_mode": "deepseek",
+      "research_retrieval": "lexical",
+      "tracking_enabled": true,
+      "limits": {
+        "upload_bytes": 52428800,
+        "pages": 2000,
+        "comparison_papers": 10
+      },
+      "capabilities": {
+        "paper_management": true,
+        "version_choice": true,
+        "reading_pages": true,
+        "sessions": true,
+        "translation": true,
+        "generated_writing": true,
+        "author_mapping": true,
+        "layout_regions": true,
+        "tracking_read_only": true,
+        "csv_provenance": true,
+        "translation_snapshots": true
+      }
+    },
+    "functional_verification": "未验证",
+    "deployment_performed": false
+  },
+  "ranking": {
+    "verified_hybrid_method": "贡献加权RRF",
+    "bge_reranker_large": "仅本机Top-N评估，未上线",
+    "cloud_reranker_verified": "未验证"
+  }
+}

@@ -1,0 +1,200 @@
+{
+  "date": "2026-12-11",
+  "baseline_head": "0db94a0082d8b52994b86cf87f1a4975274194b4",
+  "target_branch": "main",
+  "commit_message": "任务 A：版本与材料对齐",
+  "materials": [
+    {
+      "path": "README.md",
+      "worktree_sha256": "4116facdd50a98d877b9f3695be108409c9364bde7d79d23778c85d694dd4013",
+      "git_blob_content_sha256": "cfb56195945bd55bfc4a15600c78060bad271e1a7bf43e2f784cf564d086079f",
+      "tested_checkout_sha256": "4116facdd50a98d877b9f3695be108409c9364bde7d79d23778c85d694dd4013",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "backend/README.md",
+      "worktree_sha256": "204fad7a978cc0d26f5aac1b0fea8a7fc7563eb689cf6c7de047058fd55edfb7",
+      "git_blob_content_sha256": "dfb28601354fdcca6a7b3605393cbfccd92e89da795c089cfd9b7409a25f5767",
+      "tested_checkout_sha256": "204fad7a978cc0d26f5aac1b0fea8a7fc7563eb689cf6c7de047058fd55edfb7",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "docs/technical-document.md",
+      "worktree_sha256": "b859ea592ef2ef348a99b56d715424fdccd3907ca075930e5268bab8b4629b08",
+      "git_blob_content_sha256": "f7fc481b560191e2747f446a5c441ffed8e4d1083a388d11189e93fb7b04a9bd",
+      "tested_checkout_sha256": "b859ea592ef2ef348a99b56d715424fdccd3907ca075930e5268bab8b4629b08",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "docs/technical-document.pdf",
+      "worktree_sha256": "65030e67af1530c926879981cc5ce56fff196b3feda1e198a60b63541ec5082d",
+      "git_blob_content_sha256": "65030e67af1530c926879981cc5ce56fff196b3feda1e198a60b63541ec5082d",
+      "tested_checkout_sha256": "65030e67af1530c926879981cc5ce56fff196b3feda1e198a60b63541ec5082d",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "docs/version-capabilities.md",
+      "worktree_sha256": "546d685eadeb226f459a3d71bcf456faa1ba7f7267d61a4d5e23ce70a8c2954c",
+      "git_blob_content_sha256": "546d685eadeb226f459a3d71bcf456faa1ba7f7267d61a4d5e23ce70a8c2954c",
+      "tested_checkout_sha256": "926f2fd277619b9ce0259e3b79513465616376af0c0293044e0fa645526e6e42",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "docs/version-capabilities.json",
+      "worktree_sha256": "568e3dba9690aca32a754b6987fb62c55f56484342b07898d6db086408535776",
+      "git_blob_content_sha256": "fbfa56337211274ee30a5e91843bbec55fb1c3de91662efc9d7350ed520fe665",
+      "tested_checkout_sha256": "568e3dba9690aca32a754b6987fb62c55f56484342b07898d6db086408535776",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "docs/technical-document-build.md",
+      "worktree_sha256": "3d35bcec0dfe29388eca3ae4bbbbe6377291e02def81af08d7c1a0599a0f9ce2",
+      "git_blob_content_sha256": "3d35bcec0dfe29388eca3ae4bbbbe6377291e02def81af08d7c1a0599a0f9ce2",
+      "tested_checkout_sha256": "2138a57105b7119a5e297ffb5fb174bf0413c4d066c805784762560d004258b9",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "docs/提交总检查报告.md",
+      "worktree_sha256": "ee01ee58f76d0ad6cd3303b34256c39cb5748773cfa08fb779e8c601ba0b3289",
+      "git_blob_content_sha256": "ee01ee58f76d0ad6cd3303b34256c39cb5748773cfa08fb779e8c601ba0b3289",
+      "tested_checkout_sha256": "0cac62655991e37420a1f9646a7933e7007192fdce248e8675578829a621b746",
+      "normalized_content_identical": true
+    },
+    {
+      "path": "docs/submission-metrics.json",
+      "worktree_sha256": "a3adb0684f9ab2faf15caa7a3127a1d19425bc7c5535eb3cb33dc4b9e2bc4e4b",
+      "git_blob_content_sha256": "393f7f2541d2eb0d2b8257d645c2dee5451e6e58517d5e0500f4975f753dbdbb",
+      "tested_checkout_sha256": "a3adb0684f9ab2faf15caa7a3127a1d19425bc7c5535eb3cb33dc4b9e2bc4e4b",
+      "normalized_content_identical": true
+    }
+  ],
+  "evidence_files_excluding_this_manifest": [
+    {
+      "path": "test-records/version-material-alignment-20261211/.gitattributes",
+      "bytes": 20,
+      "sha256": "e97602ab9cac70102245345c5ab0fc9830df8b17f1072b188265a662a3a547ae"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/README.md",
+      "bytes": 8597,
+      "sha256": "e64e81d68f454045f4ff73fd1dc812ebbe778b3165049538cd5a2e355ffe7e0e"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/cloud-system-response.json",
+      "bytes": 579,
+      "sha256": "ffab2b54f0bbc1f73fcbac5c87d08e01c9d4ab484f1ed30c4bf72bdfbcbfaf27"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/cloud-version-check.json",
+      "bytes": 1242,
+      "sha256": "efd464f4615f3e19ee3d52de8ac7c6861f006dcd1dde24737a770da7525d3e91"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/document-build.json",
+      "bytes": 176,
+      "sha256": "394b97e4d8c234c599899275827fde166995a56c7d876c328d85e4376be365fe"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/fast-223.log",
+      "bytes": 362,
+      "sha256": "e4143f2664927d3bca43f6a17a042f62030c406c4759f8e79fa38824a9f10993"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/fast-223.xml",
+      "bytes": 30381,
+      "sha256": "94c4f93de760e30644faec69ff7b45b09ac2e955fcc082773434f80c95f7261b"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/fast-before-final-labels.log",
+      "bytes": 362,
+      "sha256": "7625ecf075511162b9d5da8d33d96a8258ac820463f0dba3e3cf5e21afc1e00b"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/fast-before-final-labels.xml",
+      "bytes": 30381,
+      "sha256": "884f8d9d3dbd1271284174bfb8add2437ae5dacc5f1866c68d8f791a692857a1"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/local-link-check.json",
+      "bytes": 11390,
+      "sha256": "3ea18c8576f07614e110990b1d7d0f46aa7a1bc56a756d15d066782ee18fc5a8"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/manifest.json",
+      "bytes": 5720,
+      "sha256": "63df40b022cbca0fd8961d9fb21cb94dbdc78533b5bad862b32610b2bbc6d705"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/material-check.json",
+      "bytes": 2073,
+      "sha256": "05045f7332a04731a6f973c9c9cff6c9b4bb752bc547aba229e859fbf24a8d59"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/publish-fast-223.log",
+      "bytes": 362,
+      "sha256": "d27cd46a89383f1d09ce696fcb31c5ff83d3091d7543a8787bf8583804302824"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/publish-fast-223.xml",
+      "bytes": 30381,
+      "sha256": "472ffedff645ac83f228932824d550d52de79de0363dc6b4d9a54ca5af4480c4"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/publish-preflight.json",
+      "bytes": 654,
+      "sha256": "1fad8668bc94957823f4b525b59ef2e817c05d653612ff78ff23e79520db6f48"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/scope-check.json",
+      "bytes": 999,
+      "sha256": "282ea619c9a5c246ac4a541fa8fb2e5cf4f7072b74ab7c875918c40de8fc55ab"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/technical-contact-sheet.png",
+      "bytes": 1100648,
+      "sha256": "4f9999b3900ae0344200d5ef6aac94f90cd5af24ec2ec4e3169b14feb77eb4bd"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/technical-page-05.png",
+      "bytes": 327721,
+      "sha256": "51e65fac8ec2a43b0edd6d09effbdb45ff82ca1a6b21fd19d5fa3ceee601cbf6"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/technical-page-11.png",
+      "bytes": 264304,
+      "sha256": "aac9006a12ebefbeadbefc88819e3e7d2c71e3a5ec463569145872a2e2f532cd"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/technical-page-14.png",
+      "bytes": 237362,
+      "sha256": "13a903acd976560b3c2caaa3a5078ffc8d225013b3c67bf4531ec61f23a1355f"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/verify_materials.py",
+      "bytes": 10606,
+      "sha256": "dc623540abc0233e64c982e59839baea5a79462656b7b00e9f743a303e215eb0"
+    },
+    {
+      "path": "test-records/version-material-alignment-20261211/version-evidence.json",
+      "bytes": 2526,
+      "sha256": "3cf75db804e1cc464986aff90688a7bfeb0f55fc658bbaad6c7fa6acbd08d977"
+    }
+  ],
+  "regression": {
+    "tests": 223,
+    "passed": 223,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "deselected": 784,
+    "junit_seconds": 25.262
+  },
+  "case_identities_unchanged": true,
+  "protected_files_checked": 2304,
+  "protected_files_unchanged": true,
+  "business_logic_changed": false,
+  "runtime_compatibility_unchanged": true,
+  "original_data_used_as_test_output": false,
+  "commit_hook_retained": true,
+  "deployment_performed": false
+}
