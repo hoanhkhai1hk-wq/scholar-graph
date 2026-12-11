@@ -1,0 +1,92 @@
+{
+  "base": "http://127.0.0.1:13849",
+  "modelCallsPerformed": false,
+  "results": [
+    {
+      "name": "空状态真实可用，从界面创建并持久保存课题材料",
+      "passed": true,
+      "details": {
+        "groupId": "group-d2f3c51547bc4f70ab237a5b88d9ac21",
+        "papers": [
+          "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+        ]
+      }
+    },
+    {
+      "name": "课题问题保存，刷新恢复，不需要重新选材料",
+      "passed": true
+    },
+    {
+      "name": "分组内实际使用既有摘录问答链，问题进入本组会话",
+      "passed": true,
+      "details": {
+        "streamStatus": 200,
+        "questionsSaved": 2,
+        "mode": "existing_extractive_no_model"
+      }
+    },
+    {
+      "name": "比较矩阵的每个非空单元格都与实际原文逐字对应",
+      "passed": true,
+      "details": {
+        "filled": 8,
+        "pending": 0,
+        "total": 8
+      }
+    },
+    {
+      "name": "矩阵收藏依据自动归入当前分组，原文与批注分开保存",
+      "passed": true,
+      "details": {
+        "noteId": "note-433272b6263aafc28328b46f7a8d12f46c0a87c7e135ffe0651d295598e58ee2",
+        "source": {
+          "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_number": 2,
+          "section": [
+            "3 Model Architecture"
+          ],
+          "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0002-c00026"
+        }
+      }
+    },
+    {
+      "name": "两个课题使用相同论文时，问题与笔记不会串组",
+      "passed": true,
+      "details": {
+        "firstSession": "68a07970869d4cdebb1be4dbfef49757",
+        "secondSession": "1eb0b9dc444844bf915c1803abd692e5"
+      }
+    },
+    {
+      "name": "已有笔记可收录，移出本组保留原笔记和另一课题关联",
+      "passed": true
+    },
+    {
+      "name": "所有矩阵链接可用，原生及扫描件实际回到段落高亮",
+      "passed": true,
+      "details": [
+        {
+          "page": 2,
+          "maxCssPixelDeviation": 0.012499999999988631
+        },
+        {
+          "page": 2,
+          "maxCssPixelDeviation": 0.012223974763401202
+        }
+      ]
+    },
+    {
+      "name": "手机分组、笔记和矩阵可操作，横向滚动限于矩阵区域",
+      "passed": true
+    },
+    {
+      "name": "课题入口与原有问答共存，浏览器无脚本异常",
+      "passed": true,
+      "details": {
+        "pageErrors": []
+      }
+    }
+  ],
+  "errors": []
+}

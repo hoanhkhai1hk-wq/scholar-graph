@@ -56,14 +56,22 @@ class EvidenceNotes:
                 'chunk_sha256': hashlib.sha256(chunk['text'].encode()).hexdigest(),
                 'file_sha256': bundle['paper_meta']['file_hash']}, paper
 
-    def save(self, paper_id, chunk_id, page, quote=None, annotation=''):
+    def save(self, paper_id, chunk_id, page, quote=None, annotation='', group_id=None):
         source, paper = self._source(paper_id, chunk_id, page, quote)
         identity = 'note-' + hashlib.sha256(json.dumps(source, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
         # One transaction also makes double-click/concurrent saves idempotent.
         with self.workspace.lock, self.workspace.connect() as db:
             db.execute('BEGIN IMMEDIATE')
+            if group_id:
+                from .research_groups import read_group
+                group = read_group(db, group_id)
+                if paper_id not in group['paper_ids']:
+                    raise PipelineError('VALIDATION_ERROR', '该原文不在分组材料中，未保存笔记。')
             prior = db.execute('SELECT value FROM records WHERE kind=? AND id=?', (KIND, identity)).fetchone()
             if prior:
+                if group_id:
+                    from .research_groups import link_note
+                    link_note(db, group_id, json.loads(prior[0]))
                 return {'note': {**json.loads(prior[0]), 'source_available': True}, 'already_saved': True}
             timestamp = now()
             note = {'id': identity, 'schema_version': '1.0.0',
@@ -71,6 +79,9 @@ class EvidenceNotes:
                     'source': source, 'annotation': annotation, 'created_at': timestamp,
                     'updated_at': timestamp, 'version': 1, 'human_review': 'unrecorded'}
             self._write(db, note, 'evidence_note_saved')
+            if group_id:
+                from .research_groups import link_note
+                link_note(db, group_id, note)
         return {'note': {**note, 'source_available': True}, 'already_saved': False}
 
     @staticmethod
@@ -104,8 +115,9 @@ class EvidenceNotes:
         return {**note, 'source_available': available,
                 'source_status': '原文可定位 · 段落' if available else '来源不可用或已变化，不能作为有效依据导出'}
 
-    def select(self, paper_id=None, order='newest', verify=True):
-        values = [n for n in self.workspace.all(KIND) if paper_id is None or n['paper']['id'] == paper_id]
+    def select(self, paper_id=None, order='newest', verify=True, note_ids=None):
+        values = [n for n in self.workspace.all(KIND) if (paper_id is None or n['paper']['id'] == paper_id)
+                  and (note_ids is None or n['id'] in note_ids)]
         if order == 'paper':
             values.sort(key=lambda n: ((n['paper']['title'] or n['paper']['id']).casefold(), n['created_at'], n['id']))
         else:
@@ -115,16 +127,16 @@ class EvidenceNotes:
             values = [self._availability(n, cache) for n in values]
         return values
 
-    def listing(self, paper_id, order, page, page_size):
-        values = self.select(paper_id, order, verify=False)
+    def listing(self, paper_id, order, page, page_size, note_ids=None):
+        values = self.select(paper_id, order, verify=False, note_ids=note_ids)
         result = paginate(values, page, page_size)
         cache = {}
         result['items'] = [self._availability(n, cache) for n in result['items']]
         return result
 
-    def papers(self):
+    def papers(self, note_ids=None):
         grouped = {}
-        for note in self.select(verify=False):
+        for note in self.select(verify=False, note_ids=note_ids):
             paper = note['paper']
             item = grouped.setdefault(paper['id'], {'paper_id': paper['id'], 'title': paper['title'], 'count': 0})
             item['count'] += 1

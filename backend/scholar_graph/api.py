@@ -222,4 +222,6 @@ def create_app(*, data_dir=None, pipeline_factory=None):
     app.include_router(formula_routes(app.state.workspace, app.state.workspace_tasks))
     from .workspace_notes import note_routes
     app.include_router(note_routes(app.state.workspace))
+    from .workspace_groups import group_routes
+    app.include_router(group_routes(app.state.workspace))
     return app

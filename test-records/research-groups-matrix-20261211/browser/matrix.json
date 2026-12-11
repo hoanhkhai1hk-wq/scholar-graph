@@ -1,0 +1,320 @@
+{
+  "group_id": "group-32371c10362d43a3901dad0a6a509846",
+  "group_version": 1,
+  "generated_at": "2026-12-11T05:06:09.169307+00:00",
+  "method": "extractive_source_candidates",
+  "columns": [
+    {
+      "key": "method",
+      "label": "方法"
+    },
+    {
+      "key": "dataset",
+      "label": "数据集"
+    },
+    {
+      "key": "result",
+      "label": "结果"
+    },
+    {
+      "key": "limitation",
+      "label": "局限"
+    }
+  ],
+  "rows": [
+    {
+      "paper": {
+        "schema_version": "1.0.0",
+        "id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "title": "Attention Is All You Need",
+        "authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar",
+          "Jakob Uszkoreit",
+          "Llion Jones",
+          "Aidan N. Gomez",
+          "Łukasz Kaiser",
+          "Illia Polosukhin"
+        ],
+        "institutions": [
+          "Google Brain",
+          "Google Research",
+          "University of Toronto"
+        ],
+        "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+        "year": 2017,
+        "source": "local-upload",
+        "arxiv_id": "1706.03762v7",
+        "doi": null,
+        "version": "v7",
+        "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "page_count": 15,
+        "has_text_layer": true
+      },
+      "cells": {
+        "method": {
+          "status": "source_excerpt",
+          "text": "3 Model Architecture",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 2,
+                "section": [
+                  "3 Model Architecture"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0002-c00025"
+              },
+              "location": {
+                "bbox": [
+                  0.175,
+                  0.811,
+                  0.371,
+                  0.824
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "3 Model Architecture",
+              "chunk_sha256": "e9bb00d1f8142f50855d0ae1260627e5fbf96bbad33fb5b35ba6eea276349138",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "dataset": {
+          "status": "source_excerpt",
+          "text": "5.1 Training Data and Batching",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 7,
+                "section": [
+                  "5 Training",
+                  "5.1 Training Data and Batching"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0007-c00083"
+              },
+              "location": {
+                "bbox": [
+                  0.175,
+                  0.445,
+                  0.409,
+                  0.459
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "5.1 Training Data and Batching",
+              "chunk_sha256": "2ee7ebe6ff0a05a5dd7b18bd987d99bc6172d16eb09386b514d5bfa6bf607d8b",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "result": {
+          "status": "source_excerpt",
+          "text": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 1,
+                "section": [
+                  "Abstract"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0001-c00010"
+              },
+              "location": {
+                "bbox": [
+                  0.233,
+                  0.522,
+                  0.768,
+                  0.728
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+              "chunk_sha256": "3c3b8f01798c0ee27a07a93f1f79e2600717750b170e33709197c2aa400fe80c",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "limitation": {
+          "status": "source_excerpt",
+          "text": "We plan to investigate this approach further in future work.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 7,
+                "section": [
+                  "4 Why Self-Attention"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0007-c00078"
+              },
+              "location": {
+                "bbox": [
+                  0.175,
+                  0.093,
+                  0.825,
+                  0.177
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "We plan to investigate this approach further in future work.",
+              "chunk_sha256": "227b5955c32a8c71af6c88d6637a016550c68d159cb23b5ef69673458a9e8a43",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        }
+      }
+    },
+    {
+      "paper": {
+        "schema_version": "1.0.0",
+        "id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+        "title": null,
+        "authors": [],
+        "institutions": [],
+        "abstract": null,
+        "year": null,
+        "source": "local-upload",
+        "arxiv_id": null,
+        "doi": null,
+        "version": null,
+        "file_hash": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+        "page_count": 15,
+        "has_text_layer": false
+      },
+      "cells": {
+        "method": {
+          "status": "source_excerpt",
+          "text": "3 Model Architecture",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 2,
+                "section": [
+                  "3 Model Architecture"
+                ],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0002-c00092"
+              },
+              "location": {
+                "bbox": [
+                  0.17320261437908496,
+                  0.5652996845425867,
+                  0.3700980392156863,
+                  0.5798107255520505
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "3 Model Architecture",
+              "chunk_sha256": "e9bb00d1f8142f50855d0ae1260627e5fbf96bbad33fb5b35ba6eea276349138",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "dataset": {
+          "status": "source_excerpt",
+          "text": "5.1 Training Data and Batching",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 6,
+                "section": [
+                  "5 Training",
+                  "5.1 Training Data and Batching"
+                ],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0006-c00355"
+              },
+              "location": {
+                "bbox": [
+                  0.17320261437908496,
+                  0.8429022082018928,
+                  0.4076797385620915,
+                  0.8593059936908517
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "5.1 Training Data and Batching",
+              "chunk_sha256": "2ee7ebe6ff0a05a5dd7b18bd987d99bc6172d16eb09386b514d5bfa6bf607d8b",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "result": {
+          "status": "source_excerpt",
+          "text": "Our model achieves 28.4 BLEU on the WMT 2014 English-",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 1,
+                "section": [],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0001-c00034"
+              },
+              "location": {
+                "bbox": [
+                  0.23366013071895425,
+                  0.5514195583596214,
+                  0.7655228758169934,
+                  0.5640378548895899
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "Our model achieves 28.4 BLEU on the WMT 2014 English-",
+              "chunk_sha256": "c89fe06ac63741ecd612ce9f3e6fa8b09dd640ba3036b26c3f0575a1fa2970da",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "limitation": {
+          "status": "source_excerpt",
+          "text": "We plan to investigate this approach further in future work.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 6,
+                "section": [
+                  "4 Why Self-Attention"
+                ],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0006-c00340"
+              },
+              "location": {
+                "bbox": [
+                  0.17401960784313725,
+                  0.5665615141955836,
+                  0.7156862745098039,
+                  0.580441640378549
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "We plan to investigate this approach further in future work.",
+              "chunk_sha256": "da3b72381c581c7b36c71d46a76adec5d76adc10e93e356b8eaa7a2ae53d6676",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        }
+      }
+    }
+  ],
+  "scope": "原文摘录候选；分类和跨论文可比性待人工核对，不生成无依据总结。"
+}

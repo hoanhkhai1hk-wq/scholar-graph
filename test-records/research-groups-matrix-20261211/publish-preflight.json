@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-11",
+  "baseline_head": "bfb882bd09398852e8c217032d0181004e0b1df7",
+  "branch": "main",
+  "accepted_source_files_unchanged": 17,
+  "files_scanned_before_publish_logs": 70,
+  "configured_credential_value_matches": [],
+  "uncompressed_trace_entries_scanned": 1290,
+  "archives": [
+    {
+      "path": "test-records/research-groups-matrix-20261211/browser/trace.zip",
+      "entries": 441,
+      "crc_valid": true
+    },
+    {
+      "path": "test-records/research-groups-matrix-20261211/browser-final/trace.zip",
+      "entries": 434,
+      "crc_valid": true
+    },
+    {
+      "path": "test-records/research-groups-matrix-20261211/browser-layout-final/trace.zip",
+      "entries": 415,
+      "crc_valid": true
+    }
+  ],
+  "scope": "17 accepted code/test files and the requested evidence directory",
+  "backend_scope": "Existing accepted group/matrix modules and note integration only; no further backend edits",
+  "test_export": "D:\\AI_Workspace\\Temp\\scholar-graph-publish-batch3-20261211-z25qogtt\\checkout"
+}

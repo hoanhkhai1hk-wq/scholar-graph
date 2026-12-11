@@ -1,0 +1,342 @@
+{
+  "passed": true,
+  "papers": [
+    {
+      "id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "title": "Attention Is All You Need"
+    },
+    {
+      "id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+      "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding"
+    }
+  ],
+  "filled": 8,
+  "pending": 0,
+  "matrix": {
+    "group_id": "group-52f020b17e814ea7b65a17d85a8f4b27",
+    "group_version": 1,
+    "generated_at": "2026-12-11T05:14:56.729051+00:00",
+    "method": "extractive_source_candidates",
+    "columns": [
+      {
+        "key": "method",
+        "label": "方法"
+      },
+      {
+        "key": "dataset",
+        "label": "数据集"
+      },
+      {
+        "key": "result",
+        "label": "结果"
+      },
+      {
+        "key": "limitation",
+        "label": "局限"
+      }
+    ],
+    "rows": [
+      {
+        "paper": {
+          "schema_version": "1.0.0",
+          "id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "title": "Attention Is All You Need",
+          "authors": [
+            "Ashish Vaswani",
+            "Noam Shazeer",
+            "Niki Parmar",
+            "Jakob Uszkoreit",
+            "Llion Jones",
+            "Aidan N. Gomez",
+            "Łukasz Kaiser",
+            "Illia Polosukhin"
+          ],
+          "institutions": [
+            "Google Brain",
+            "Google Research",
+            "University of Toronto"
+          ],
+          "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+          "year": 2017,
+          "source": "local-upload",
+          "arxiv_id": "1706.03762v7",
+          "doi": null,
+          "version": "v7",
+          "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page_count": 15,
+          "has_text_layer": true
+        },
+        "cells": {
+          "method": {
+            "status": "source_excerpt",
+            "text": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x 1 , ..., x n ) to a sequence of continuous representations z = (z 1 , ..., z n ). Given z, the decoder then generates an output sequence (y 1 , ..., y m ) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                  "page_number": 2,
+                  "section": [
+                    "3 Model Architecture"
+                  ],
+                  "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0002-c00026"
+                },
+                "location": {
+                  "bbox": [
+                    0.175,
+                    0.844,
+                    0.827,
+                    0.913
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x 1 , ..., x n ) to a sequence of continuous representations z = (z 1 , ..., z n ). Given z, the decoder then generates an output sequence (y 1 , ..., y m ) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.",
+                "chunk_sha256": "711c985b9e6952c23a38c3d1e452777026be2a73d0b2ebca8efd2d446db739bc",
+                "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+              }
+            ],
+            "human_review": "unrecorded"
+          },
+          "dataset": {
+            "status": "source_excerpt",
+            "text": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared sourcetarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                  "page_number": 7,
+                  "section": [
+                    "5 Training",
+                    "5.1 Training Data and Batching"
+                  ],
+                  "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0007-c00084"
+                },
+                "location": {
+                  "bbox": [
+                    0.174,
+                    0.471,
+                    0.825,
+                    0.568
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared sourcetarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.",
+                "chunk_sha256": "739270db0e499cebed8f7097a29358e5175b4047506c17b47a1a44c281a56da5",
+                "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+              }
+            ],
+            "human_review": "unrecorded"
+          },
+          "result": {
+            "status": "source_excerpt",
+            "text": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                  "page_number": 1,
+                  "section": [
+                    "Abstract"
+                  ],
+                  "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0001-c00010"
+                },
+                "location": {
+                  "bbox": [
+                    0.233,
+                    0.522,
+                    0.768,
+                    0.728
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+                "chunk_sha256": "3c3b8f01798c0ee27a07a93f1f79e2600717750b170e33709197c2aa400fe80c",
+                "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+              }
+            ],
+            "human_review": "unrecorded"
+          },
+          "limitation": {
+            "status": "source_excerpt",
+            "text": "We plan to investigate this approach further in future work.",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                  "page_number": 7,
+                  "section": [
+                    "4 Why Self-Attention"
+                  ],
+                  "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0007-c00078"
+                },
+                "location": {
+                  "bbox": [
+                    0.175,
+                    0.093,
+                    0.825,
+                    0.177
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "We plan to investigate this approach further in future work.",
+                "chunk_sha256": "227b5955c32a8c71af6c88d6637a016550c68d159cb23b5ef69673458a9e8a43",
+                "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+              }
+            ],
+            "human_review": "unrecorded"
+          }
+        }
+      },
+      {
+        "paper": {
+          "schema_version": "1.0.0",
+          "id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+          "title": "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+          "authors": [
+            "Jacob Devlin",
+            "Ming-Wei Chang",
+            "Kenton Lee",
+            "Kristina Toutanova"
+          ],
+          "institutions": [],
+          "abstract": "We introduce a new language representation model called BERT, which stands for Bidirectional Encoder Representations from Transformers. Unlike recent language representation models (Peters et al., 2018a;Radford et al., 2018), BERT is designed to pretrain deep bidirectional representations from unlabeled text by jointly conditioning on both left and right context in all layers. As a result, the pre-trained BERT model can be finetuned with just one additional output layer to create state-of-the-art models for a wide range of tasks, such as question answering and language inference, without substantial taskspecific architecture modifications.BERT is conceptually simple and empirically powerful. It obtains new state-of-the-art results on eleven natural language processing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+          "year": null,
+          "source": "local-upload",
+          "arxiv_id": null,
+          "doi": null,
+          "version": null,
+          "file_hash": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+          "page_count": 16,
+          "has_text_layer": true
+        },
+        "cells": {
+          "method": {
+            "status": "source_excerpt",
+            "text": "All of the BERT results presented so far have used the fine-tuning approach, where a simple classification layer is added to the pre-trained model, and all parameters are jointly fine-tuned on a downstream task. However, the feature-based approach, where fixed features are extracted from the pre-trained model, has certain advantages. First, not all tasks can be easily represented by a Transformer encoder architecture, and therefore require a task-specific model architecture to be added. Second, there are major computational benefits to pre-compute an expensive representation of the training da",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+                  "page_number": 9,
+                  "section": [
+                    "12 The  TriviaQA data we used consists of paragraphs from TriviaQA-Wiki formed of the first 400 tokens in documents, that contain at least one of the provided possible answers.",
+                    "5.3 Feature-based Approach with BERT"
+                  ],
+                  "chunk_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4-p0009-c00124"
+                },
+                "location": {
+                  "bbox": [
+                    0.12,
+                    0.339,
+                    0.489,
+                    0.562
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "All of the BERT results presented so far have used the fine-tuning approach, where a simple classification layer is added to the pre-trained model, and all parameters are jointly fine-tuned on a downstream task. However, the feature-based approach, where fixed features are extracted from the pre-trained model, has certain advantages. First, not all tasks can be easily represented by a Transformer encoder architecture, and therefore require a task-specific model architecture to be added. Second, there are major computational benefits to pre-compute an expensive representation of the training da",
+                "chunk_sha256": "5d33c76fd6ccdaa777a8826fe078ae16010c599e1370acdd3b61a1d3ee69a057",
+                "file_sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4"
+              }
+            ],
+            "human_review": "unrecorded"
+          },
+          "dataset": {
+            "status": "source_excerpt",
+            "text": "The GLUE benchmark includes the following datasets, the descriptions of which were originally summarized in Wang et al. (2018a):",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+                  "page_number": 14,
+                  "section": [
+                    "B.1 Detailed Descriptions for the GLUE Benchmark Experiments."
+                  ],
+                  "chunk_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4-p0014-c00247"
+                },
+                "location": {
+                  "bbox": [
+                    0.515,
+                    0.474,
+                    0.884,
+                    0.52
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "The GLUE benchmark includes the following datasets, the descriptions of which were originally summarized in Wang et al. (2018a):",
+                "chunk_sha256": "1fdaa9583aefda569b92b275bf6d1785232026a875c4bb60556227bb447af8af",
+                "file_sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4"
+              }
+            ],
+            "human_review": "unrecorded"
+          },
+          "result": {
+            "status": "source_excerpt",
+            "text": "essing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+                  "page_number": 1,
+                  "section": [
+                    "Abstract"
+                  ],
+                  "chunk_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4-p0001-c00010"
+                },
+                "location": {
+                  "bbox": [
+                    0.148,
+                    0.51,
+                    0.46,
+                    0.65
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "essing tasks, including pushing the GLUE score to 80.5% (7.7% point absolute improvement), MultiNLI accuracy to 86.7% (4.6% absolute improvement), SQuAD v1.1 question answering Test F1 to 93.2 (1.5 point absolute improvement) and SQuAD v2.0 Test F1 to 83.1 (5.1 point absolute improvement).",
+                "chunk_sha256": "986fc5335e996b1e716301452cd8ed17d583453e897592dca9d6e9b4a1043d72",
+                "file_sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4"
+              }
+            ],
+            "human_review": "unrecorded"
+          },
+          "limitation": {
+            "status": "source_excerpt",
+            "text": "The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training. For example, in OpenAI GPT, the authors use a left-to-right architecture, where every token can only attend to previous tokens in the self-attention layers of the Transformer (Vaswani et al., 2017). Such restrictions are sub-optimal for sentence-level tasks, and could be very harmful when applying finetuning based approaches to token-level tasks such as question answering, where it is crucial to incorporate context from both directions.",
+            "citations": [
+              {
+                "anchor": {
+                  "paper_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+                  "page_number": 1,
+                  "section": [
+                    "1 Introduction"
+                  ],
+                  "chunk_id": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4-p0001-c00014"
+                },
+                "location": {
+                  "bbox": [
+                    0.513,
+                    0.509,
+                    0.885,
+                    0.749
+                  ],
+                  "coordinate_system": "page-normalized-top-left",
+                  "precision": "paragraph"
+                },
+                "quote": "The major limitation is that standard language models are unidirectional, and this limits the choice of architectures that can be used during pre-training. For example, in OpenAI GPT, the authors use a left-to-right architecture, where every token can only attend to previous tokens in the self-attention layers of the Transformer (Vaswani et al., 2017). Such restrictions are sub-optimal for sentence-level tasks, and could be very harmful when applying finetuning based approaches to token-level tasks such as question answering, where it is crucial to incorporate context from both directions.",
+                "chunk_sha256": "5475eaa817fc6e80bbcea1108e4dcf506aaeaf59e4ee752b9317185c1b371b8b",
+                "file_sha256": "987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4"
+              }
+            ],
+            "human_review": "unrecorded"
+          }
+        }
+      }
+    ],
+    "scope": "原文摘录候选；分类和跨论文可比性待人工核对，不生成无依据总结。"
+  }
+}

@@ -1,0 +1,156 @@
+{
+  "date": "2026-12-11",
+  "baseline_head": "bfb882bd09398852e8c217032d0181004e0b1df7",
+  "sources": [
+    {
+      "path": "backend/scholar_graph/api.py",
+      "sha256": "4921cbab6f7e9b64fcc8dda211352d456f5b6512f6c9c1fcc14b7b371df8a871",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/research_groups.py",
+      "sha256": "7fa8c68faab9fcad64448f42f444f8d137a4739e2b26a5e703934d77d1e76940",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/comparison_matrix.py",
+      "sha256": "205702b2398df9e9c0dfb085a512860f83ebfd6ddf3551e1e8182cdc455326a8",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/workspace_groups.py",
+      "sha256": "790cd8f4fd2a718c6cf4514f17efb39c88ec39fe7e9b220cae19dc12d3df8f2a",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/evidence_notes.py",
+      "sha256": "e21b0a348bd2db902d9f0340b2a282bf6ac210f732130717f96c8d1ac89f93b6",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "backend/scholar_graph/workspace_notes.py",
+      "sha256": "2a77947ebd61832c036cce58d2e2b7864786d79ef747cc8202eb05f5c862041d",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/lib/research-groups.tsx",
+      "sha256": "8bc711df9d8049993e2502d5e1a12d61e810458f721577e034a3d2e300fb9f10",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/lib/evidence-notes.ts",
+      "sha256": "e1f08816a6b2262109ac20ea3f87d03efcdbce9518c280e81f1a75bb1617061e",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/SaveEvidenceButton.tsx",
+      "sha256": "13c74fffeee9eabdf54240bb453953238dbd0c5dc643c798aadd1ce48184747a",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/EvidenceNotesPanel.tsx",
+      "sha256": "5a9a4c794b249e525e01c2ab5f0515143459fbdd23ac034644a87a9c28f335c7",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/ResearchChat.tsx",
+      "sha256": "1780f3bbe03c2c027420c73a132bd73c2d9e58b8516e9d22ce13f968c2a93022",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/ComparisonMatrix.tsx",
+      "sha256": "c9e9b404bf5d16339b499d5a4083d1177ca9aa716150347235f20b765d892eaf",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/components/ResearchGroupsWorkspace.tsx",
+      "sha256": "55a29b4185487a7114ac50e34f1eb1a06dcea2080afb4ea4249289ef8af075b6",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/app/groups/page.tsx",
+      "sha256": "b5ef71e271cf52f0976c17ef711748e935a78e03bfae3fbdf14c359b718e3138",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/app/qa/page.tsx",
+      "sha256": "fc6f67101c0b73c29a19b47c6c22da2218d11f18f5bbfa5af366328a0a8a51f2",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "frontend/app/celadon.css",
+      "sha256": "7f5b76d10bd874b01913dc6d60668b06b33ad9ed2cc7025f4b26c04d94817a0f",
+      "tested_checkout_identical": true
+    },
+    {
+      "path": "tests/test_research_groups.py",
+      "sha256": "1c2e861282c917e424eb18eb9ad9467b524dedb758daf967ba0e0c87a9305449",
+      "tested_checkout_identical": true
+    }
+  ],
+  "protected": [
+    {
+      "path": ".env",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/components/UploadForm.tsx",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/tsconfig.json",
+      "unchanged": true
+    },
+    {
+      "path": "backend/scholar_graph/evidence_location.py",
+      "unchanged": true
+    },
+    {
+      "path": "backend/scholar_graph/rank_fusion.py",
+      "unchanged": true
+    },
+    {
+      "path": "frontend/components/LayoutViewer.tsx",
+      "unchanged": true
+    }
+  ],
+  "tests": {
+    "fast-223": {
+      "tests": 223,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "related": {
+      "tests": 57,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    }
+  },
+  "fast_case_identities_unchanged": true,
+  "browser": {
+    "passed": 10,
+    "failed": 0,
+    "directory": "browser-layout-final"
+  },
+  "matrix": {
+    "real_paper_rows": 2,
+    "verified_nonempty_cells": 8,
+    "cell_mode": "source excerpts, semantic categorization not manually reviewed"
+  },
+  "data_scope": {
+    "copied_real_papers": 22,
+    "frozen_json_documents_match": 88,
+    "not_full_original_data_tree_snapshot": true
+  },
+  "model_calls_performed": false,
+  "production_build": "passed",
+  "commit_push_deploy_performed": false,
+  "distinct_studies_supplement": {
+    "passed": true,
+    "independent_studies": 2,
+    "verified_nonempty_cells": 8,
+    "pending_cells": 0
+  }
+}

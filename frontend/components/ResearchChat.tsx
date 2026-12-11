@@ -11,7 +11,7 @@ import AsyncStatus from "./AsyncStatus";
 type Message = { question: string; answer?: QAAnswer; research?: ResearchAnswer; comparison?: CompareResult; error?: string };
 const stages: Record<string, string> = { plan: "确定需要查找的材料", query: "理解中文问题，转换中英文检索词", retrieve: "检索论文原文", qa: "根据证据组织回答", validate: "检查原文引用和数字", refuse: "检查是否有足够证据" };
 
-export default function ResearchChat({ papers, initialPaperIds = [], compact = false }: { papers: PaperMeta[]; initialPaperIds?: string[]; compact?: boolean }) {
+export default function ResearchChat({ papers, initialPaperIds = [], compact = false, groupId }: { papers: PaperMeta[]; initialPaperIds?: string[]; compact?: boolean; groupId?: string }) {
   const [selected, setSelected] = useState(initialPaperIds);
   const [question, setQuestion] = useState("");
   const [filter, setFilter] = useState("");
@@ -23,22 +23,24 @@ export default function ResearchChat({ papers, initialPaperIds = [], compact = f
   const abort = useRef<AbortController | null>(null);
   const end = useRef<HTMLDivElement>(null);
   const scope = selected.slice().sort().join(",");
-  const storageKey = `sg.research.${scope}`;
+  const storageKey = groupId ? `sg.research.group.${groupId}.${scope}` : `sg.research.${scope}`;
 
   useEffect(() => {
     try { const raw = localStorage.getItem(storageKey); setMessages(raw ? JSON.parse(raw) : []); } catch { setMessages([]); }
     setStatus("");
     let stopped = false;
-    const sessionKey = `sg.session.${scope}`, sessionId = localStorage.getItem(sessionKey);
-    if (sessionId) void workspaceRequest<{ messages: { question: string; answer?: QAAnswer | CompareResult | ResearchAnswer; error?: { message: string }; status: string }[] }>(`/sessions/${sessionId}`).then(session => {
+    const sessionKey = groupId ? `sg.session.group.${groupId}.${scope}` : `sg.session.${scope}`, sessionId = localStorage.getItem(sessionKey);
+    type Session = { messages: { question: string; answer?: QAAnswer | CompareResult | ResearchAnswer; error?: { message: string }; status: string }[] };
+    const request = groupId ? workspacePost<Session>(`/groups/${groupId}/session`, {}) : sessionId ? workspaceRequest<Session>(`/sessions/${sessionId}`) : null;
+    if (request) void request.then(session => {
       if (stopped || abort.current) return;
       const restored: Message[] = session.messages.slice(-30).map(item => ({ question: item.question,
         ...(item.answer && "kind" in item.answer && item.answer.kind === "research_answer" ? { research: item.answer as ResearchAnswer } : item.answer && isFinalAnswer(item.answer as unknown as Record<string, unknown>) ? { answer: item.answer as QAAnswer } : item.answer && "per_paper" in item.answer ? { comparison: item.answer as CompareResult } : {}),
         ...(item.error ? { error: item.error.message } : item.status === "cancelled" ? { error: "该次回答已停止，可重新提问。" } : {}) }));
-      if (restored.length) setMessages(restored);
-    }).catch(() => { if (!stopped) localStorage.removeItem(sessionKey); });
+      if (groupId || restored.length) setMessages(restored);
+    }).catch(() => { if (!stopped) { localStorage.removeItem(sessionKey); if (groupId) { setMessages([]); setStatus("分组会话暂时无法读取，请刷新后重试。"); } } });
     return () => { stopped = true; abort.current?.abort(); };
-  }, [storageKey]);
+  }, [storageKey, groupId]);
   useEffect(() => { end.current?.scrollIntoView({ block: "nearest", behavior: "smooth" }); }, [messages, status]);
   useEffect(() => { if (compact || initialPaperIds.length) return; const id = new URLSearchParams(window.location.search).get("paper"); if (id && papers.some(p => p.id === id)) setSelected([id]); else { try { const saved = JSON.parse(localStorage.getItem("sg.research.scope") ?? "[]"); if (Array.isArray(saved)) setSelected(saved.filter(id => typeof id === "string" && papers.some(p => p.id === id)).slice(0, 10)); } catch { /* Empty scope stays usable. */ } } setScopeLoaded(true); }, []);
   useEffect(() => { if (scopeLoaded && !compact) localStorage.setItem("sg.research.scope", JSON.stringify(selected)); }, [selected, scopeLoaded, compact]);
@@ -56,9 +58,13 @@ export default function ResearchChat({ papers, initialPaperIds = [], compact = f
     const controller = new AbortController(); abort.current = controller;
     let finalReceived = false, refused = false;
     try {
-      const sessionKey = `sg.session.${scope}`;
+      const sessionKey = groupId ? `sg.session.group.${groupId}.${scope}` : `sg.session.${scope}`;
       let sessionId = localStorage.getItem(sessionKey);
-      if (!sessionId) {
+      if (groupId) {
+        const saved = await workspacePost<{ session_id: string }>(`/groups/${groupId}/questions`, { text: currentQuestion, expected_paper_ids: selected });
+        sessionId = saved.session_id;
+        window.dispatchEvent(new Event("sg:group-changed"));
+      } else if (!sessionId) {
         const session = await workspacePost<{ id: string }>("/sessions", { paper_ids: selected });
         sessionId = session.id;
         localStorage.setItem(sessionKey, sessionId);
@@ -102,7 +108,7 @@ export default function ResearchChat({ papers, initialPaperIds = [], compact = f
 
   return <div className="sg-chat">
     {!compact ? <div className="sg-chat__papers"><label className="sg-field">本次研究的论文（已选 {selected.length}，最多 10 篇）<input className="sg-input" placeholder="搜索论文标题" value={filter} onChange={e => setFilter(e.target.value)} /></label><div className="sg-chat__paper-list">{papers.filter(p => (p.title ?? p.arxiv_id ?? p.id).toLowerCase().includes(filter.toLowerCase())).map(p => <label className="sg-chat__paper" key={p.id}><input type="checkbox" checked={selected.includes(p.id)} disabled={running || (!selected.includes(p.id) && selected.length >= 10)} onChange={() => setSelected(ids => ids.includes(p.id) ? ids.filter(id => id !== p.id) : [...ids, p.id])} /><span>{p.title ?? p.arxiv_id ?? `未命名论文 · ${p.page_count ?? "未知"} 页`}</span></label>)}</div>{!papers.length ? <p>论文库为空，请先上传论文。</p> : null}</div> : null}
-    <p className="sg-chat__scope">{compact ? "当前论文：" : `本次回答范围：${selected.length} 篇`}{compact ? papers.find(p=>p.id===selected[0])?.title : null}</p><div className="sg-form" aria-label="提问示例"><button className="sg-btn sg-btn--ghost" disabled={running || !selected.length} onClick={() => setQuestion(selected.length > 1 ? "这几篇论文各自研究什么？" : "这篇论文主要讲什么？")}>概括主要内容</button><button className="sg-btn sg-btn--ghost" disabled={running || !selected.length} onClick={() => setQuestion(selected.length > 1 ? "这几篇论文有哪些共同点和区别？" : "这篇论文的创新点是什么？")}>{selected.length > 1 ? "比较共同点与区别" : "了解创新点"}</button></div><div className="sg-chat__messages" aria-live="polite" aria-busy={running}>
+    <p className="sg-chat__scope">{compact ? (groupId ? `分组材料：${selected.length} 篇` : "当前论文：") : `本次回答范围：${selected.length} 篇`}{compact && !groupId ? papers.find(p=>p.id===selected[0])?.title : null}</p><div className="sg-form" aria-label="提问示例"><button className="sg-btn sg-btn--ghost" disabled={running || !selected.length} onClick={() => setQuestion(selected.length > 1 ? "这几篇论文各自研究什么？" : "这篇论文主要讲什么？")}>概括主要内容</button><button className="sg-btn sg-btn--ghost" disabled={running || !selected.length} onClick={() => setQuestion(selected.length > 1 ? "这几篇论文有哪些共同点和区别？" : "这篇论文的创新点是什么？")}>{selected.length > 1 ? "比较共同点与区别" : "了解创新点"}</button></div><div className="sg-chat__messages" aria-live="polite" aria-busy={running}>
       {!messages.length ? <div className="sg-chat__empty"><strong>带着问题阅读原文</strong><p>{selected.length > 1 ? "已选多篇，可以直接问“它们有什么关联？”；系统会区分共同主题和有证据的承袭关系。" : "可以直接问“这篇论文讲什么？”或“创新点是什么？”，也可以提具体问题。"} 回答中的证据可点击查看原文。</p></div> : null}
       {messages.map((message, i) => <div key={i}><div className="sg-chat__question">{message.question}</div><div className="sg-chat__answer">{message.research ? <ResearchAnswerView answer={message.research} /> : null}{message.answer ? <QaAnswerView answer={message.answer} /> : null}{message.comparison ? <><p className="sg-prose">{message.comparison.synthesis}</p>{message.comparison.per_paper.map((answer, n) => <QaAnswerView key={n} answer={answer} title={`论文 ${n + 1}`} />)}</> : null}{message.research?.refused ? <button className="sg-btn sg-btn--ghost" disabled={running} onClick={() => void send(message.question)}>重新检索此问题</button> : null}{message.error ? <div role="alert" className="sg-error"><p>{message.error}</p><button className="sg-btn sg-btn--ghost" onClick={() => setQuestion(message.question)}>重新编辑问题</button></div> : null}</div></div>)}
       {running && !messages[messages.length - 1]?.answer && !messages[messages.length - 1]?.research && !messages[messages.length - 1]?.comparison ? <AsyncStatus label={status || "正在查找原文依据…"} rows={3} /> : status ? <div className="sg-chat__status" role="status">{status}</div> : null}<div ref={end} />

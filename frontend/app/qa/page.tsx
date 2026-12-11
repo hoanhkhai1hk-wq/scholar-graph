@@ -23,6 +23,7 @@ export default async function QaPage() {
         </p>
         <p className="sg-back">
           <a href="/">← 返回论文库</a>
+          {" · "}<a href="/groups">研究分组与文献矩阵</a>
         </p>
       </div>
 

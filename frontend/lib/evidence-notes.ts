@@ -9,9 +9,10 @@ export interface EvidenceNote {
 }
 export interface NotedPaper { paper_id: string; title: string | null; count: number; }
 export function notesChanged() { window.dispatchEvent(new Event("sg:notes-changed")); }
-export async function downloadNotes(format: "markdown" | "bibtex" | "ris", paperId: string, order: string) {
+export async function downloadNotes(format: "markdown" | "bibtex" | "ris", paperId: string, order: string, groupId?: string) {
   const query = new URLSearchParams({ format, order, origin: window.location.origin });
   if (paperId) query.set("paper_id", paperId);
+  if (groupId) query.set("group_id", groupId);
   const response = await fetch(workspaceUrl(`/notes/export?${query}`), { cache: "no-store" });
   if (!response.ok) {
     const value = await response.json().catch(() => null);

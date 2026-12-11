@@ -1,0 +1,320 @@
+{
+  "group_id": "group-08402b2906b74940b8dcac0497023914",
+  "group_version": 1,
+  "generated_at": "2026-12-11T05:09:09.063785+00:00",
+  "method": "extractive_source_candidates",
+  "columns": [
+    {
+      "key": "method",
+      "label": "方法"
+    },
+    {
+      "key": "dataset",
+      "label": "数据集"
+    },
+    {
+      "key": "result",
+      "label": "结果"
+    },
+    {
+      "key": "limitation",
+      "label": "局限"
+    }
+  ],
+  "rows": [
+    {
+      "paper": {
+        "schema_version": "1.0.0",
+        "id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "title": "Attention Is All You Need",
+        "authors": [
+          "Ashish Vaswani",
+          "Noam Shazeer",
+          "Niki Parmar",
+          "Jakob Uszkoreit",
+          "Llion Jones",
+          "Aidan N. Gomez",
+          "Łukasz Kaiser",
+          "Illia Polosukhin"
+        ],
+        "institutions": [
+          "Google Brain",
+          "Google Research",
+          "University of Toronto"
+        ],
+        "abstract": "The dominant sequence transduction models are based on complex recurrent or convolutional neural networks that include an encoder and a decoder. The best performing models also connect the encoder and decoder through an attention mechanism. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely. Experiments on two machine translation tasks show these models to be superior in quality while being more parallelizable and requiring significantly less time to train. Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+        "year": 2017,
+        "source": "local-upload",
+        "arxiv_id": "1706.03762v7",
+        "doi": null,
+        "version": "v7",
+        "file_hash": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+        "page_count": 15,
+        "has_text_layer": true
+      },
+      "cells": {
+        "method": {
+          "status": "source_excerpt",
+          "text": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x 1 , ..., x n ) to a sequence of continuous representations z = (z 1 , ..., z n ). Given z, the decoder then generates an output sequence (y 1 , ..., y m ) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 2,
+                "section": [
+                  "3 Model Architecture"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0002-c00026"
+              },
+              "location": {
+                "bbox": [
+                  0.175,
+                  0.844,
+                  0.827,
+                  0.913
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "Most competitive neural sequence transduction models have an encoder-decoder structure [5, 2, 35]. Here, the encoder maps an input sequence of symbol representations (x 1 , ..., x n ) to a sequence of continuous representations z = (z 1 , ..., z n ). Given z, the decoder then generates an output sequence (y 1 , ..., y m ) of symbols one element at a time. At each step the model is auto-regressive [10], consuming the previously generated symbols as additional input when generating the next.",
+              "chunk_sha256": "711c985b9e6952c23a38c3d1e452777026be2a73d0b2ebca8efd2d446db739bc",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "dataset": {
+          "status": "source_excerpt",
+          "text": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared sourcetarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 7,
+                "section": [
+                  "5 Training",
+                  "5.1 Training Data and Batching"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0007-c00084"
+              },
+              "location": {
+                "bbox": [
+                  0.174,
+                  0.471,
+                  0.825,
+                  0.568
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million sentence pairs. Sentences were encoded using byte-pair encoding [3], which has a shared sourcetarget vocabulary of about 37000 tokens. For English-French, we used the significantly larger WMT 2014 English-French dataset consisting of 36M sentences and split tokens into a 32000 word-piece vocabulary [38]. Sentence pairs were batched together by approximate sequence length. Each training batch contained a set of sentence pairs containing approximately 25000 source tokens and 25000 target tokens.",
+              "chunk_sha256": "739270db0e499cebed8f7097a29358e5175b4047506c17b47a1a44c281a56da5",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "result": {
+          "status": "source_excerpt",
+          "text": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 1,
+                "section": [
+                  "Abstract"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0001-c00010"
+              },
+              "location": {
+                "bbox": [
+                  0.233,
+                  0.522,
+                  0.768,
+                  0.728
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "Our model achieves 28.4 BLEU on the WMT 2014 Englishto-German translation task, improving over the existing best results, including ensembles, by over 2 BLEU. On the WMT 2014 English-to-French translation task, our model establishes a new single-model state-of-the-art BLEU score of 41.8 after training for 3.5 days on eight GPUs, a small fraction of the training costs of the best models from the literature. We show that the Transformer generalizes well to other tasks by applying it successfully to English constituency parsing both with large and limited training data.",
+              "chunk_sha256": "3c3b8f01798c0ee27a07a93f1f79e2600717750b170e33709197c2aa400fe80c",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "limitation": {
+          "status": "source_excerpt",
+          "text": "We plan to investigate this approach further in future work.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+                "page_number": 7,
+                "section": [
+                  "4 Why Self-Attention"
+                ],
+                "chunk_id": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0007-c00078"
+              },
+              "location": {
+                "bbox": [
+                  0.175,
+                  0.093,
+                  0.825,
+                  0.177
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "We plan to investigate this approach further in future work.",
+              "chunk_sha256": "227b5955c32a8c71af6c88d6637a016550c68d159cb23b5ef69673458a9e8a43",
+              "file_sha256": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+            }
+          ],
+          "human_review": "unrecorded"
+        }
+      }
+    },
+    {
+      "paper": {
+        "schema_version": "1.0.0",
+        "id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+        "title": null,
+        "authors": [],
+        "institutions": [],
+        "abstract": null,
+        "year": null,
+        "source": "local-upload",
+        "arxiv_id": null,
+        "doi": null,
+        "version": null,
+        "file_hash": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+        "page_count": 15,
+        "has_text_layer": false
+      },
+      "cells": {
+        "method": {
+          "status": "source_excerpt",
+          "text": "Most competitive neural sequence transduction models have an encoder-decoder structure [5] [2] [31]",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 2,
+                "section": [
+                  "3 Model Architecture"
+                ],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0002-c00093"
+              },
+              "location": {
+                "bbox": [
+                  0.17483660130718953,
+                  0.5962145110410094,
+                  0.8227124183006536,
+                  0.6107255520504732
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "Most competitive neural sequence transduction models have an encoder-decoder structure [5] [2] [31]",
+              "chunk_sha256": "5d09e6159cc0e6a19e590e6564e843feecdeb88bc668e5423c825d9d780325f8",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "dataset": {
+          "status": "source_excerpt",
+          "text": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 6,
+                "section": [
+                  "5 Training",
+                  "5.1 Training Data and Batching"
+                ],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0006-c00356"
+              },
+              "location": {
+                "bbox": [
+                  0.17320261437908496,
+                  0.8687697160883281,
+                  0.8243464052287581,
+                  0.8839116719242902
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "We trained on the standard WMT 2014 English-German dataset consisting of about 4.5 million",
+              "chunk_sha256": "16a51f8aa225a40873e07e73264614026cc35bf7f09e2df334a5fc5f41852c9e",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "result": {
+          "status": "source_excerpt",
+          "text": "Our model achieves 28.4 BLEU on the WMT 2014 English-",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 1,
+                "section": [],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0001-c00034"
+              },
+              "location": {
+                "bbox": [
+                  0.23366013071895425,
+                  0.5514195583596214,
+                  0.7655228758169934,
+                  0.5640378548895899
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "Our model achieves 28.4 BLEU on the WMT 2014 English-",
+              "chunk_sha256": "c89fe06ac63741ecd612ce9f3e6fa8b09dd640ba3036b26c3f0575a1fa2970da",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        },
+        "limitation": {
+          "status": "source_excerpt",
+          "text": "We plan to investigate this approach further in future work.",
+          "citations": [
+            {
+              "anchor": {
+                "paper_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d",
+                "page_number": 6,
+                "section": [
+                  "4 Why Self-Attention"
+                ],
+                "chunk_id": "paper-64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d-p0006-c00340"
+              },
+              "location": {
+                "bbox": [
+                  0.17401960784313725,
+                  0.5665615141955836,
+                  0.7156862745098039,
+                  0.580441640378549
+                ],
+                "coordinate_system": "page-normalized-top-left",
+                "precision": "paragraph"
+              },
+              "quote": "We plan to investigate this approach further in future work.",
+              "chunk_sha256": "da3b72381c581c7b36c71d46a76adec5d76adc10e93e356b8eaa7a2ae53d6676",
+              "file_sha256": "64094fe169dd4ff454f579e9f197298df1c118c24b71b1f1ca8bb218c9e4801d"
+            }
+          ],
+          "human_review": "unrecorded"
+        }
+      }
+    }
+  ],
+  "scope": "原文摘录候选；分类和跨论文可比性待人工核对，不生成无依据总结。"
+}
