@@ -1,0 +1,9 @@
+{
+  "independent_processes": 2,
+  "before_exit": "running",
+  "same_active_task": true,
+  "child_exit": 77,
+  "after_exit": "interrupted",
+  "retry": "completed",
+  "retry_calls": 1
+}

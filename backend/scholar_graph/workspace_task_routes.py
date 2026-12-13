@@ -1,5 +1,6 @@
 """Durable uploads and task operations; a request owns only its input snapshot."""
 from pathlib import Path
+import hashlib
 import uuid
 
 from fastapi import APIRouter, Request
@@ -69,23 +70,34 @@ def task_routes(workspace, tasks, uploads):
                     item['error'] = {'error_code': 'UNSUPPORTED_FILE_TYPE', 'message': '仅支持 PDF 文件。'}
                 else:
                     size = 0
+                    digest = hashlib.sha256()
                     with (folder / f'{index}.bin').open('xb') as output:
                         while block := await upload.read(1024 * 1024):
                             size += len(block)
                             if size > MAX_BYTES:
                                 item['error'] = {'error_code': 'FILE_TOO_LARGE', 'message': 'PDF 超过 50 MiB 限制。'}
                                 break
+                            digest.update(block)
                             output.write(block)
+                    if 'error' not in item:
+                        item['sha256'] = digest.hexdigest()
                 parameters['files'].append(item)
-            return tasks.submit('upload', parameters)
+            task = tasks.submit('upload', parameters)
+            if workspace.read('task', task['id'])['parameters'] != parameters:
+                # A concurrent identical upload already owns the active task.
+                # Discard only the private files created by this request.
+                for index in range(len(files)):
+                    (folder / f'{index}.bin').unlink(missing_ok=True)
+                folder.rmdir()
+            return task
         finally:
             await form.close()
 
     @router.get('/tasks')
     def list_tasks():
-        values = workspace.all('task')
+        values = tasks.recent(50)
         keys = {'id', 'kind', 'status', 'created_at', 'started_at', 'finished_at', 'progress', 'error'}
-        return sorted([{k: v for k, v in task.items() if k in keys} for task in values], key=lambda t: t['created_at'], reverse=True)[:50]
+        return [{k: v for k, v in task.items() if k in keys} for task in values]
 
     @router.get('/tasks/{task_id}')
     def task(task_id: str):

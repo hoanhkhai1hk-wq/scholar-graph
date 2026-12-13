@@ -332,11 +332,27 @@ class Workspace:
         return value
 
     def append_message(self, identity, message):
-        with self.lock:
-            session = self.get_session(identity)
-            session['messages'].append(message)
-            session['updated_at'] = now()
-            return self.put('session', identity, session)
+        # Mutate the current row inside SQLite. Instance locks alone do not protect
+        # readers in other HTTP workers. Keep the existing group-session JSON format.
+        with self.lock, self.connect() as db:
+            if message.get('request_id'):
+                db.execute('BEGIN IMMEDIATE')
+                row = db.execute("SELECT value FROM records WHERE kind='session' AND id=?", (identity,)).fetchone()
+                if row:
+                    session = json.loads(row[0])
+                    for previous in session['messages']:
+                        if previous.get('request_id') == message['request_id']:
+                            if previous.get('question') != message.get('question'):
+                                raise PipelineError('VALIDATION_ERROR', '同一请求编号不能使用不同的问题。')
+                            return session
+            changed = db.execute("""
+                UPDATE records SET value=json_set(value, '$.messages[#]', json(?), '$.updated_at', ?)
+                WHERE kind='session' AND id=?
+            """, (json.dumps(message, ensure_ascii=False, allow_nan=False), now(), identity))
+            if not changed.rowcount:
+                raise PipelineError('PAPER_NOT_FOUND', '研究会话不存在。')
+            return json.loads(db.execute(
+                "SELECT value FROM records WHERE kind='session' AND id=?", (identity,)).fetchone()[0])
 
     def system(self):
         configured = bool(os.environ.get('DEEPSEEK_API_KEY') and os.environ.get('DEEPSEEK_MODEL'))

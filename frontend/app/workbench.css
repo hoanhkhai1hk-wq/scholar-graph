@@ -171,3 +171,26 @@ html[data-nav="compact"] .sg-app-content { margin-left: 96px; }
 .sg-region-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
 .sg-region-grid figure { margin: 0; min-width: 0; padding: 12px; background: #f5f8f6; border-radius: 8px; }
 .sg-region-grid img { width: 100%; }
+
+.sg-chat__selection, .sg-chat__pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-block: 10px;
+}
+.sg-chat__selection .sg-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 100%;
+  text-align: left;
+}
+.sg-chat__selection .sg-btn span {
+  max-width: 40ch;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.sg-chat__pagination { justify-content: center; font-size: 14px; }
+.sg-chat__pagination .sg-btn { padding-inline: 10px; }

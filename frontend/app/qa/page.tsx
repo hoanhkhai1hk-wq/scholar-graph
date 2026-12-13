@@ -5,10 +5,12 @@ import ErrorState from "@/components/ErrorState";
 
 export default async function QaPage() {
   let papers: Awaited<ReturnType<typeof fetchPapers>>["items"] = [];
+  let total = 0;
   let error: unknown = null;
   try {
     const paged = await fetchPapers({ page: 1, pageSize: 100 });
     papers = paged.items;
+    total = paged.total;
   } catch (cause) {
     error = cause;
   }
@@ -36,7 +38,7 @@ export default async function QaPage() {
           <ErrorState title="论文列表取数失败" error={error} />
         </section>
       ) : (
-        <QaWorkspace papers={papers} />
+        <QaWorkspace papers={papers} initialTotal={total} />
       )}
     </main>
   );

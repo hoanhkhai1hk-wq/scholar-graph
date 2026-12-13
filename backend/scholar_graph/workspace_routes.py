@@ -6,6 +6,7 @@ import json
 from fastapi import APIRouter, Query, Request
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 from starlette.responses import StreamingResponse
+from anyio import CancelScope
 from starlette.concurrency import run_in_threadpool
 
 from .errors import PipelineError
@@ -57,6 +58,7 @@ class SessionRequest(BaseModel):
 
 
 class MessageRequest(BaseModel):
+    request_id: Annotated[str, StringConstraints(pattern=r'^[a-zA-Z0-9_-]{1,80}$')] | None = None
     model_config = ConfigDict(extra='forbid')
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
 
@@ -268,8 +270,12 @@ def workspace_routes(workspace):
                     yield block
             finally:
                 try:
-                    workspace.append_message(session_id, {'question': body.question, 'answer': final,
-                        'error': error, 'status': 'completed' if final else 'failed' if error else 'cancelled'})
+                    message = {'question': body.question, 'answer': final, 'error': error,
+                               'status': 'completed' if final else 'failed' if error else 'cancelled'}
+                    if body.request_id:
+                        message['request_id'] = body.request_id
+                    with CancelScope(shield=True):
+                        await run_in_threadpool(workspace.append_message, session_id, message)
                 finally:
                     question_slots.release()
         return StreamingResponse(record(), media_type='text/event-stream', headers={'Cache-Control': 'no-cache, no-transform', 'X-Accel-Buffering': 'no'})
