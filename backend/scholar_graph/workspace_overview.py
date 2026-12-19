@@ -5,7 +5,15 @@ import unicodedata
 from .grounded_model import evidence_from_chunks
 
 
+def is_group_overview(question):
+    text = re.sub(r'\s+', '', unicodedata.normalize('NFKC', question)).rstrip('。!?')
+    return bool(re.fullmatch(r'(?:请|请问)?(?:这|所选)?(?:几|多|各|两|[二三四五六七八九十]|\d+)?篇(?:论文|文章|文献)'
+                             r'(?:分别|各自)(?:主要)?(?:研究|讲|介绍|讨论)(?:了)?什么(?:内容|问题)?', text))
+
+
 def is_overview_question(question):
+    if is_group_overview(question):
+        return True
     text = unicodedata.normalize('NFKC', question).casefold()
     text = re.sub(r'[\s，,。.!！?？:：;；]+', '', text)
     subject = r'(?:这篇|这|该篇|该|本篇|本|此篇|此)?(?:论文|文章|文献|研究)'

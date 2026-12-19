@@ -1,0 +1,18 @@
+const path=require("path"), fs=require("fs"), Module=require("module");
+const root=path.resolve("frontend"), loader=Module.createRequire(path.join(root,"package.json"));
+const ts=loader("typescript"), React=loader("react"), render=loader("react-dom/server").renderToStaticMarkup;
+const resolve=Module._resolveFilename;
+Module._resolveFilename=function(name,...args){return resolve.call(this,name.startsWith("@/")?path.join(root,name.slice(2)):name,...args)};
+for (const ext of [".ts",".tsx"]) require.extensions[ext]=(m,f)=>m._compile(ts.transpileModule(fs.readFileSync(f,"utf8"),{fileName:f,compilerOptions:{module:ts.ModuleKind.CommonJS,target:ts.ScriptTarget.ES2022,jsx:ts.JsxEmit.ReactJSX,esModuleInterop:true}}).outputText,f);
+const View=loader("./components/ResearchAnswerView.tsx").default;
+const source={anchor:{paper_id:"paper-a",page_number:2,section:["3.1 Encoder"],chunk_id:"p2-c4"},quote:"Each encoder contains a stack of identical layers.",evidence_id:"e1"};
+const answer={kind:"research_answer",schema_version:"2.0",refused:false,paragraphs:[{kind:"answer",text:"所引原文提到，编码器由结构相同的层堆叠而成。",citations:[source]}],calculations:[],metadata:{retrieval:{method:"lexical-fallback",paper_evidence_counts:{"paper-a":3,"paper-b":1,"paper-c":0},paper_titles:{"paper-a":"A Study of Encoders and Attention in Neural Machine Translation with Long Document Contexts","paper-b":"Neural Machine Translation","paper-c":"Cross-lingual Learning"},retrieval:[{paper_id:"paper-a",method:"hybrid"},{paper_id:"paper-b",method:"hybrid"},{paper_id:"paper-c",method:"lexical-fallback"}]}}};
+const css=["globals","workbench","celadon"].map(file=>fs.readFileSync(path.join(root,"app",file+".css"),"utf8")).join("\n");
+const page=render(React.createElement(View,{answer}));
+const old=render(React.createElement(View,{answer:{...answer,metadata:undefined}}));
+if(old.includes("引用覆盖")) throw Error("legacy response invented coverage");
+const percent=render(React.createElement(View,{answer:{...answer,calculations:[{label:"变化率",operation:"increase_percent",result:"25",operands:[{...source,value:"10"},{...source,value:"8"}]}]}}));
+if(!percent.includes("(10 − 8) ÷ |8| × 100%")) throw Error("growth formula");
+const html='<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>研枢 · 组件测试样例</title><style>'+css+'</style><body><main style="max-width:865px;padding:16px;margin:auto"><div class="sg-chat__answer">'+page+'</div></main></body></html>';
+fs.writeFileSync(path.join(__dirname,"index.html"),html);
+console.log("SSR, legacy and percent checks OK");

@@ -15,7 +15,7 @@ from .qa_retrieval import qa_retriever
 from .qa_sse import frame
 from .author_metadata import source_author_profiles, normalize
 from .grounded_model import evidence_candidates
-from .workspace_overview import is_overview_question, overview_evidence
+from .workspace_overview import is_group_overview, is_overview_question, overview_evidence
 from .workspace_query import is_relation_question, needs_bilingual_query, bilingual_queries
 from .evidence_location import evidence_location
 from .formula_quality import filter_formula_evidence, suspected_formula
@@ -134,8 +134,8 @@ def validate_research(value, evidence, bundles, gate, question, *, allow_source_
         if paragraph['kind'] == 'answer' and not citations:
             reject('事实回答缺少原文依据。')
         paragraphs.append({**paragraph, 'citations': citations})
-    all_citations = [c for p in paragraphs for c in p['citations']]
     chunks = {c['chunk_id']: c for bundle in bundles for c in bundle['chunks']}
+    earlier_citations = []
     ordinal_proof = []
     for bundle in bundles:
         profiles = source_author_profiles(bundle, bundle['paper_meta']['authors'])
@@ -179,12 +179,15 @@ def validate_research(value, evidence, bundles, gate, question, *, allow_source_
         for proof in ordinal_proof:
             checked_text = re.sub(r'第\s*' + str(proof['ordinal']) + r'\s*(?:位)?作者', '', checked_text)
         missing = values(checked_text) - values(' '.join(c['quote'] for c in citations))
-        # Repeated values can cite an earlier paragraph; make that source link
-        # explicit here instead of silently leaving the value without a citation.
-        for citation in all_citations:
+        # A number from a different paper (or a later paragraph) cannot repair
+        # a missing source. Cross-paper attribution requires explicit citations.
+        for citation in earlier_citations:
+            if len(citations) >= 4 or len(bundles) != 1 or not citations:
+                break
             if missing & values(citation['quote']) and citation not in citations:
                 citations.append(citation)
                 missing -= values(citation['quote'])
+        earlier_citations.extend(citations)
         # A corrective refusal may repeat a number from the user's false premise.
         # It remains explicitly refused and must also cite the actual source values.
         if value['refused'] and paragraph['kind'] == 'limitation' and citations:
@@ -256,6 +259,47 @@ def validate_research(value, evidence, bundles, gate, question, *, allow_source_
             'verification': 'source_quotes_numeric_values_and_arithmetic_checked_semantic_review_required'}
 
 
+def requires_full_coverage(question, paper_count, relation):
+    """Apply the all-papers check only to requests about the selected set."""
+    if paper_count < 2:
+        return False
+    text = re.sub(r'\s+', '', unicodedata.normalize('NFKC', question)).casefold()
+    if re.search(r'第[一二三四五六七八九十\d]+篇|其中一篇|这篇|该篇|前[两三四五六七八九\d]+篇', text):
+        return False
+    count = re.search(r'([两二三四五六七八九十]|(?<!\d)\d{1,2})篇', text)
+    if count:
+        label = '一二三四五六七八九十'[paper_count - 1] if paper_count <= 10 else ''
+        if count[1].replace('两', '二') not in (str(paper_count), label):
+            return False
+    if is_group_overview(text):
+        return True
+    return relation and bool(count or re.search(
+        r'这几篇|这些(?:文章|研究|论文|文献)|所选|全部|所有|各篇|它们|他们|共同点|异同|'
+        r'allselectedpapers|thesepapers|comparethem', text))
+
+
+def limit_incomplete_comparison(result, paper_ids):
+    """Keep checked passages accessible without publishing an unsupported synthesis."""
+    if result['refused']:
+        return result
+    cited = {c['anchor']['paper_id'] for p in result['paragraphs'] if p['kind'] == 'answer'
+             for c in p['citations']}
+    cited.update(o['anchor']['paper_id'] for calc in result['calculations'] for o in calc['operands'])
+    if cited.issuperset(paper_ids):
+        return result
+    passages = {}
+    for paragraph in result['paragraphs']:
+        for citation in paragraph['citations']:
+            passages.setdefault(citation['anchor']['paper_id'], citation)
+    rows = list(passages.values())
+    paragraphs = [{'kind': 'limitation',
+                   'text': '本次引用只覆盖了部分论文，暂时无法给出完整比较。可查看已核对的原文，或缩小选文范围后重试。',
+                   'citations': rows[:4]}]
+    for offset in range(4, len(rows), 4):
+        paragraphs.append({'kind': 'limitation', 'text': '其他已核对的原文', 'citations': rows[offset:offset+4]})
+    return {**result, 'refused': True, 'paragraphs': paragraphs, 'calculations': [], 'author_order_checks': []}
+
+
 def research_stream(workspace, repository, ids, question, *, intent_question=None):
     async def events():
         loop = asyncio.get_running_loop(); queue = asyncio.Queue(maxsize=32)
@@ -283,7 +327,9 @@ def research_stream(workspace, repository, ids, question, *, intent_question=Non
                 overview_count = 0
                 intent=intent_question or question
                 relation=is_relation_question(intent,len(bundles))
+                full_scope = requires_full_coverage(intent, len(ids), relation)
                 query_rewrite={'attempted':False,'queries':[]}
+                rewrite_targets = []
                 emit('node_start', {'node': 'retrieve'})
                 for bundle in bundles:
                     if stopped.is_set(): raise StreamCancelled
@@ -301,7 +347,9 @@ def research_stream(workspace, repository, ids, question, *, intent_question=Non
                         combined = overview + relation_rows + lexical
                     unique = {(row['anchor']['chunk_id'], row['quote']): row for row in combined}
                     candidates.extend(unique.values())
-                if (needs_bilingual_query(intent,bundles,candidates) and os.environ.get('SCHOLAR_GRAPH_QA_MODE')=='deepseek'
+                    if needs_bilingual_query(intent, [bundle], combined):
+                        rewrite_targets.append(bundle)
+                if (rewrite_targets and os.environ.get('SCHOLAR_GRAPH_QA_MODE')=='deepseek'
                         and os.environ.get('DEEPSEEK_API_KEY')
                         and os.environ.get('DEEPSEEK_MODEL')):
                     emit('node_start',{'node':'query'})
@@ -312,12 +360,15 @@ def research_stream(workspace, repository, ids, question, *, intent_question=Non
                         queries=bilingual_queries(client,question,[b['paper_meta']['title'] for b in bundles],query_delta)
                         query_rewrite={'attempted':True,'status':'succeeded','queries':queries,'generated_text_is_evidence':False}
                     except PipelineError as error:
-                        if error.code!='VALIDATION_ERROR':raise
+                        if error.code != 'VALIDATION_ERROR' and not (error.code == 'UPSTREAM_ERROR' and candidates):
+                            raise
                         queries=[]
                         query_rewrite={'attempted':True,'status':'discarded','queries':[],
                             'reason':error.message,'generated_text_is_evidence':False}
                     emit('node_start',{'node':'retrieve'})
-                    for bundle in bundles:
+                    query_rewrite['target_paper_ids'] = [b['paper_meta']['id'] for b in rewrite_targets]
+                    for bundle in rewrite_targets:
+                        if stopped.is_set(): raise StreamCancelled
                         limit=max(12,min(48,96//len(bundles)))
                         rows=[]
                         for query in queries:rows.extend(evidence_candidates(bundle,query,limit=limit))
@@ -331,6 +382,7 @@ def research_stream(workspace, repository, ids, question, *, intent_question=Non
                     'reason': 'EXPLICIT_LOW_LATENCY_POLICY', 'vector_evidence_used': False,
                     'overview_evidence_count': overview_count, 'evidence_count': len(candidates)}
                 retrieval.update(query_rewrite=query_rewrite,source_scope='selected_papers_only',evidence_count=len(candidates),
+                    paper_titles={b['paper_meta']['id']: b['paper_meta']['title'] for b in bundles},
                     paper_evidence_counts={pid:sum(row['paper_id']==pid for row in candidates) for pid in ids},
                     formula_validation={'blocked_count':len(blocked_formulas),'blocked':blocked_formulas,
                                         'policy':'unverified_formulas_are_not_answer_evidence'})
@@ -355,11 +407,13 @@ def research_stream(workspace, repository, ids, question, *, intent_question=Non
                 instructions = SYSTEM
                 if is_overview:
                     instructions += ''' This question asks for a brief paper overview. Answer in one or two short Chinese paragraphs about the problem, main method and main finding, with no numerical metrics unless explicitly requested. For each citation return ONLY {"evidence_id":"e1"}; do not retype or paraphrase a quote. Software attaches the exact original passage for the selected ID and validates it. Use no calculations.'''
-                if relation:
+                if relation and full_scope:
                     instructions+=''' Compare the selected papers using each paper's supplied evidence. Distinguish common themes from explicit citation, inheritance, causation or use of the same mechanism. Never invent a shared topic: a shared mechanism must be substantively described in BOTH papers' evidence. If none is established, describe the actual differences without forcing a similarity. If direct citation/inheritance is not established by the evidence, say so without claiming an exhaustive absence. You may answer supported similarities/differences and add a limitation rather than refusing the whole comparison. Cite each paper when describing it. Keep it to two or three concise paragraphs, avoid unrequested numbers. Citations may contain ONLY {"evidence_id":"e1"}; software attaches the original passage.'''
                     instructions+=''' Compare the research problem, concrete mechanism and objective separately. A proposed commonality must mean the same thing in both sources: robustness and utility are not computational efficiency. Prefer the exact connection explicitly attributed in method/related-work evidence over vague similarities. Do not say only abstracts were searched unless that is actually the whole supplied evidence.'''
-                    if len(intent)<40:
+                    if len(intent)<40 and len(ids) <= 5:
                         instructions+=''' For this broad short question, write one short paragraph per paper with at most two main claims and two source IDs, then one brief paragraph about the supported connection or limits. At most FOUR citations in any paragraph. Do not add experimental details, tangential comparisons or numerical results.'''
+                if len(ids) > 1:
+                    instructions += ''' Cite the exact source of every number in the same paragraph. For comparisons and per-paper summaries cover each supported paper. Group papers if necessary to stay within six paragraphs and four citations per paragraph. Never generalize to papers without evidence. Identify any uncovered papers as limitations, not as negative findings.'''
                 messages = [{'role': 'system', 'content': instructions}, {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]
                 for attempt in range(3):
                     emit('node_start', {'node': 'qa'})
@@ -374,6 +428,8 @@ def research_stream(workspace, repository, ids, question, *, intent_question=Non
                         messages.extend([message, {'role': 'user', 'content':
                             '上一个回答未通过原文校验：' + error.message +
                             ' 请修正上一个JSON。优先删除未被引文支持的附加年份、倍数及相关陈述；不要重复这些细节。保留问题需要的已取证结论，重新返回完整JSON。没有所问证据时简短说明不足。'}])
+                if full_scope:
+                    result = limit_incomplete_comparison(result, ids)
                 result['metadata'] = {'model_calls': client.calls, 'retrieval': retrieval}
                 emit('final', result); emit('done', {'status': 'refused' if result['refused'] else 'completed', 'verified': True})
             except StreamCancelled:

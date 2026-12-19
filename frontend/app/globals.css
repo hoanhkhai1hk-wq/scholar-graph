@@ -760,6 +760,29 @@ a:hover {
   margin-top: var(--sg-space-3);
 }
 
+.sg-coverage, .sg-source-title {
+  display: block;
+  overflow-wrap: anywhere;
+  margin-block: var(--sg-space-3);
+}
+
+.sg-coverage ul {
+  list-style: none;
+  padding: 0;
+  margin-block: var(--sg-space-2);
+}
+
+.sg-coverage li {
+  display: grid;
+  gap: var(--sg-space-1);
+  padding-block: var(--sg-space-2);
+  border-bottom: 1px solid var(--sg-border);
+}
+
+.sg-coverage small {
+  color: var(--sg-text-muted);
+}
+
 .sg-qa__status {
   margin-bottom: var(--sg-space-2);
 }
