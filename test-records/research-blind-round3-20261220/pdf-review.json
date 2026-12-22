@@ -1,0 +1,14 @@
+[
+  {
+    "id": "D24",
+    "paragraph": 2,
+    "citation": 1,
+    "note": "MultiNLI 第 4 页表 2 的 HTML 在 PDF 文本层不匹配。版面核对 SNLI 与 MultiNLI 两列分别为 58.3%、58.2% 和 89.0%、88.7%，与回答一致。"
+  },
+  {
+    "id": "D46",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "SQuAD 第 8 页表 5 的 HTML 行与 PDF 文本层不匹配。版面核对逻辑回归的 F1 Test 为 51.0%，表格没有冰岛语条件，判错。"
+  }
+]

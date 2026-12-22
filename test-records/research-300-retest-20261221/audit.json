@@ -1,0 +1,471 @@
+{
+  "B": {
+    "before": 49,
+    "after": 44,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 38,
+        "after": 37,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 2,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 44,
+    "methods": {
+      "lexical": 44,
+      "no_final": 6
+    },
+    "recovered": [],
+    "regressed": [
+      "B32",
+      "B40",
+      "B42",
+      "B43",
+      "B44"
+    ],
+    "misses": [
+      "B32",
+      "B33",
+      "B40",
+      "B42",
+      "B43",
+      "B44"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 5,
+      "workspace_research_3": 4
+    },
+    "calls": 59,
+    "http": {
+      "200": 56,
+      "None": 3
+    },
+    "status": {
+      "succeeded": 56,
+      "failed": 3
+    },
+    "connect_retries": 0,
+    "reported_tokens": 518392,
+    "missing_usage": 3,
+    "exact_in_chunks": 73,
+    "pdf_normalized": 71
+  },
+  "C": {
+    "before": 50,
+    "after": 49,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 39,
+        "after": 38,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "methods": {
+      "no_final": 1,
+      "lexical": 49
+    },
+    "recovered": [],
+    "regressed": [
+      "C01"
+    ],
+    "misses": [
+      "C01"
+    ],
+    "phases": {
+      "workspace_research_1": 50
+    },
+    "calls": 50,
+    "http": {
+      "402": 1,
+      "200": 49
+    },
+    "status": {
+      "failed": 1,
+      "succeeded": 49
+    },
+    "connect_retries": 0,
+    "reported_tokens": 463590,
+    "missing_usage": 1,
+    "exact_in_chunks": 70,
+    "pdf_normalized": 67
+  },
+  "D": {
+    "before": 49,
+    "after": 46,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 39,
+        "after": 38,
+        "total": 39
+      },
+      "multi": {
+        "before": 5,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 2,
+        "total": 5
+      }
+    },
+    "terminal": 46,
+    "methods": {
+      "lexical": 46,
+      "no_final": 4
+    },
+    "recovered": [
+      "D40"
+    ],
+    "regressed": [
+      "D05",
+      "D46",
+      "D47",
+      "D48"
+    ],
+    "misses": [
+      "D05",
+      "D46",
+      "D47",
+      "D48"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 1,
+      "workspace_research_3": 1
+    },
+    "calls": 52,
+    "http": {
+      "200": 49,
+      "None": 3
+    },
+    "status": {
+      "succeeded": 49,
+      "failed": 3
+    },
+    "connect_retries": 0,
+    "reported_tokens": 422193,
+    "missing_usage": 3,
+    "exact_in_chunks": 99,
+    "pdf_normalized": 99
+  },
+  "E": {
+    "before": 46,
+    "after": 47,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 36,
+        "after": 36,
+        "total": 39
+      },
+      "multi": {
+        "before": 5,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "methods": {
+      "lexical": 49,
+      "no_final": 1
+    },
+    "recovered": [
+      "E42"
+    ],
+    "regressed": [],
+    "misses": [
+      "E18",
+      "E35",
+      "E37"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 8,
+      "workspace_research_3": 1
+    },
+    "calls": 59,
+    "http": {
+      "200": 59
+    },
+    "status": {
+      "succeeded": 59
+    },
+    "connect_retries": 0,
+    "reported_tokens": 566208,
+    "missing_usage": 0,
+    "exact_in_chunks": 114,
+    "pdf_normalized": 112
+  },
+  "F": {
+    "before": 46,
+    "after": 47,
+    "total": 50,
+    "categories": {
+      "multi": {
+        "before": 16,
+        "after": 19,
+        "total": 20
+      },
+      "single": {
+        "before": 20,
+        "after": 19,
+        "total": 20
+      },
+      "unanswerable": {
+        "before": 10,
+        "after": 9,
+        "total": 10
+      }
+    },
+    "terminal": 47,
+    "methods": {
+      "lexical": 45,
+      "lexical_with_source_overview": 2,
+      "no_final": 3
+    },
+    "recovered": [
+      "F01",
+      "F17",
+      "F18"
+    ],
+    "regressed": [
+      "F40",
+      "F41"
+    ],
+    "misses": [
+      "F20",
+      "F40",
+      "F41"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 13,
+      "workspace_research_3": 2
+    },
+    "calls": 65,
+    "http": {
+      "200": 64,
+      "402": 1
+    },
+    "status": {
+      "succeeded": 64,
+      "failed": 1
+    },
+    "connect_retries": 0,
+    "reported_tokens": 797879,
+    "missing_usage": 1,
+    "exact_in_chunks": 99,
+    "pdf_normalized": 99
+  },
+  "G": {
+    "before": 38,
+    "after": 45,
+    "total": 50,
+    "categories": {
+      "multi": {
+        "before": 22,
+        "after": 28,
+        "total": 30
+      },
+      "single": {
+        "before": 12,
+        "after": 12,
+        "total": 15
+      },
+      "unanswerable": {
+        "before": 4,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 45,
+    "methods": {
+      "lexical": 43,
+      "lexical_with_source_overview": 2,
+      "no_final": 5
+    },
+    "recovered": [
+      "G01",
+      "G07",
+      "G09",
+      "G13",
+      "G20",
+      "G25",
+      "G27",
+      "G31",
+      "G44",
+      "G45",
+      "G50"
+    ],
+    "regressed": [
+      "G04",
+      "G36",
+      "G37",
+      "G38"
+    ],
+    "misses": [
+      "G04",
+      "G16",
+      "G36",
+      "G37",
+      "G38"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 8,
+      "workspace_research_3": 2
+    },
+    "calls": 60,
+    "http": {
+      "200": 57,
+      "None": 3
+    },
+    "status": {
+      "succeeded": 57,
+      "failed": 3
+    },
+    "connect_retries": 0,
+    "reported_tokens": 813839,
+    "missing_usage": 3,
+    "exact_in_chunks": 134,
+    "pdf_normalized": 130
+  },
+  "combined": {
+    "before": 278,
+    "after": 278,
+    "total": 300,
+    "categories": {
+      "single": {
+        "before": 184,
+        "after": 180,
+        "total": 191
+      },
+      "multi": {
+        "before": 60,
+        "after": 67,
+        "total": 74
+      },
+      "unanswerable": {
+        "before": 34,
+        "after": 31,
+        "total": 35
+      }
+    },
+    "terminal": 280,
+    "methods": {
+      "lexical": 276,
+      "no_final": 20,
+      "lexical_with_source_overview": 4
+    },
+    "recovered": [
+      "D40",
+      "E42",
+      "F01",
+      "F17",
+      "F18",
+      "G01",
+      "G07",
+      "G09",
+      "G13",
+      "G20",
+      "G25",
+      "G27",
+      "G31",
+      "G44",
+      "G45",
+      "G50"
+    ],
+    "regressed": [
+      "B32",
+      "B40",
+      "B42",
+      "B43",
+      "B44",
+      "C01",
+      "D05",
+      "D46",
+      "D47",
+      "D48",
+      "F40",
+      "F41",
+      "G04",
+      "G36",
+      "G37",
+      "G38"
+    ],
+    "misses": [
+      "B32",
+      "B33",
+      "B40",
+      "B42",
+      "B43",
+      "B44",
+      "C01",
+      "D05",
+      "D46",
+      "D47",
+      "D48",
+      "E18",
+      "E35",
+      "E37",
+      "F20",
+      "F40",
+      "F41",
+      "G04",
+      "G16",
+      "G36",
+      "G37",
+      "G38"
+    ],
+    "phases": {
+      "workspace_research_1": 300,
+      "workspace_research_2": 35,
+      "workspace_research_3": 10
+    },
+    "calls": 345,
+    "http": {
+      "200": 334,
+      "None": 9,
+      "402": 2
+    },
+    "status": {
+      "succeeded": 334,
+      "failed": 11
+    },
+    "connect_retries": 0,
+    "reported_tokens": 3582101,
+    "missing_usage": 11,
+    "exact_in_chunks": 589,
+    "pdf_normalized": 578
+  }
+}

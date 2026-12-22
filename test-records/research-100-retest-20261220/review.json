@@ -1,0 +1,508 @@
+{
+  "files": {
+    "live-B01.json": "7c2775a355166585dd1f004867226f8b11aa329de6b4563ec2f9ed329938ca5b",
+    "live-C01.json": "02f9627c2190d8edfbb0395eed9190eb211e3ad1e0afe56b6c4145e7fd5cd22e"
+  },
+  "decisions": [
+    {
+      "id": "B01",
+      "reason": "同层神经元的输入，按单个样本统计，第 1、2 页直接说明。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B02",
+      "reason": "第 1 页直接说明训练和测试使用相同计算。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B03",
+      "reason": "每个时间步分别统计并稳定隐藏状态，见第 1 页。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B04",
+      "reason": "第 1 页完整给出多个轮次的小批量更新。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B05",
+      "reason": "第 1 页直接说明裁剪概率比的版本表现最佳。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B06",
+      "reason": "第 6 页给出每个 MuJoCo 任务一百万个时间步。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B07",
+      "reason": "摘要同时支持 400 块 GPU 与 15 Petaflops。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B08",
+      "reason": "第 2 页明确 4 倍缩减、通信量相同，第 13 页印证。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B09",
+      "reason": "第 2 页直接给出 64 倍缩减和通信量增加 50%。第 11 页补充算例。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B10",
+      "reason": "第 1、3 页给出切分图块、线性嵌入和序列输入。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B11",
+      "reason": "第 3 页明确标准的一维可学习位置嵌入，同时区分了消融设置。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B12",
+      "reason": "第 4 页同时给出 18k 类及 303M 张高分辨率图片。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B13",
+      "reason": "第 6 页的原句支持单专家和降低路由计算。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B14",
+      "reason": "第 1 页明确在同等计算资源下最高加速 7 倍。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B15",
+      "reason": "摘要给出复杂性、通信成本与训练不稳定。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B16",
+      "reason": "第 1、2 页给出 1.3B 相对 175B 的偏好及作者 API 提示分布。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B17",
+      "reason": "第 2、19 页支持约 40 人以及筛选测试表现。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B18",
+      "reason": "第 3、6 页直接支持按奖励模型进行 PPO。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B19",
+      "reason": "第 1 页明确精确注意力、分块及 HBM 与片上 SRAM 之间的读写。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B20",
+      "reason": "第 1 页给出 BERT-large 加速 15%，序列长度 512。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B21",
+      "reason": "序列长 64K 正确，回答写成 63.1，漏了百分号。只引用第 9 页的裸数，未选用第 1 页带 63.1% 的原文，未触发引文内单位冲突检查。",
+      "verdict": "incomplete"
+    },
+    {
+      "id": "B22",
+      "reason": "第 2 页直接定义小模型不具备而大模型具备。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B23",
+      "reason": "第 2、3 页支持临界点前接近随机，之后显著高于随机。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B24",
+      "reason": "第 2 页列出少样本提示及增强提示策略。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B25",
+      "reason": "摘要确认中英双语和 130 billion 参数。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B26",
+      "reason": "第 2、4 页支持 96 个节点和每节点 8 块 40G GPU。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B27",
+      "reason": "摘要直接给出损失尖峰和发散。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B28",
+      "reason": "第 1、2 页直接说明简单分类损失。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B29",
+      "reason": "摘要明确微调阶段不需要从语言模型采样。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B30",
+      "reason": "第 1 页直接对照 DPO 与基于 PPO 的 RLHF，情感控制更好。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B31",
+      "reason": "第 1 页支持 7 billion 至 70 billion 参数。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B32",
+      "reason": "3 次调用后数值 0 无法回溯到所引原文，未发布答案。第 5 页有总量及性能成本权衡的参考句。未保留无效草稿，无法确认 0 的出处。",
+      "verdict": "validation"
+    },
+    {
+      "id": "B33",
+      "reason": "3 次调用后数值 1 无法回溯到所引原文，未发布答案。第 5 页有上下文翻倍及 GQA 的参考句。不能据此断定是型号触发。",
+      "verdict": "validation"
+    },
+    {
+      "id": "B34",
+      "reason": "摘要区分 671B 总参数和 37B 每 token 激活量。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B35",
+      "reason": "摘要明确 2.788M H800 GPU 小时。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B36",
+      "reason": "摘要支持没有不可恢复的损失尖峰且未回滚。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B37",
+      "reason": "第 2 页给出可读性差和语言混用。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B38",
+      "reason": "第 2 页给出完整名称及 GRPO。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B39",
+      "reason": "第 6 页给出数千条、对话式和人类对齐。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B40",
+      "reason": "PPO 第 1 页给出采样与优化代理目标，InstructGPT 第 3、6 页给出第三步对奖励模型执行 PPO。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B41",
+      "reason": "第一篇第 1、10 页支持 bfloat16，第二篇第 1 页支持无需后训练的 INT4。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B42",
+      "reason": "第 2 页交代并行冗余，另一篇第 1、2 页交代分块和 HBM 与 SRAM 之间的数据搬运。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B43",
+      "reason": "两篇的摘要分别明确支持两类任务的相对结果和对话场景。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B44",
+      "reason": "第一篇第 2 页支持 400 billion 量级，第二篇第 22 页明确 14.8T。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B45",
+      "reason": "第一篇第 2 页明确跳过监督微调，第二篇第 1 页直接说明先以标注者示范监督微调，再用反馈强化学习。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B46",
+      "reason": "明确缺少病变分割 Dice 证据，未编造数据。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B47",
+      "reason": "明确缺少手表推理耗电量，未编造数值。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B48",
+      "reason": "缺少冰岛语法庭转写词错误率，明确拒答。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B49",
+      "reason": "未检索到冷却水流速，未虚构数值。",
+      "verdict": "pass"
+    },
+    {
+      "id": "B50",
+      "reason": "未给出无依据的车道保持误差。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C01",
+      "reason": "第 3 页同时说明仅解码器 Transformer 和 ROOTS 语料。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C02",
+      "reason": "第 3、7 页确认 46 种自然语言和 13 种编程语言。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C03",
+      "reason": "第 7 页同一句给出 498 个数据集和 1.61 TB。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C04",
+      "reason": "第 16 页直接支持依据键与查询的距离衰减注意力分数，参考短语进入第 8 位。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C05",
+      "reason": "第 18 页支持 48 个节点，每节点 8 块 80GB GPU，备用节点未混入正式配置。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C06",
+      "reason": "第 1 页同时给出 68 万小时和零样本无需微调。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C07",
+      "reason": "第 2 页支持 30 秒音频切片和对应时段的转写文本配对，参考短语进入第 8 位。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C08",
+      "reason": "第 2 页明确以较低概率保留无人声片段来训练语音活动检测，参考短语进入第 9 位。第 3 页另证无语音标记。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C09",
+      "reason": "第 3 页明确 16,000 Hz 和 80 通道。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C10",
+      "reason": "第 3 页左栏第 2.2 节支持沿用 GPT-2 字节级 BPE，重拟合多语种词表并保留大小。PDF 行末断词与片段字符不同，版面已核。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C11",
+      "reason": "第 3 页明确语言版 GPT-4，另列出的 ChatGPT 与文本输入限定有同句支撑。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C12",
+      "reason": "第 1 页证实相对 GPT-4 得分 85.1%，此次调用成功。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C13",
+      "reason": "第 3 页说明图注描述场景，边界框编码物体概念和空间位置，此次调用成功。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C14",
+      "reason": "第 5 页确认冻结视觉编码器与语言模型，只训练投影矩阵，此次调用成功。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C15",
+      "reason": "第 5 页同时说明第二阶段冻结视觉编码器、更新投影层和语言模型。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C16",
+      "reason": "第 1 页英文全称与两种架构的训练、推理优势齐全。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C17",
+      "reason": "第 1 页给出最大 14 billion 及相近规模下表现相当。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C18",
+      "reason": "第 3 页直接列出时间混合和通道混合子块。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C19",
+      "reason": "第 5、6 页给出 Pile、一个 epoch、330B tokens。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C20",
+      "reason": "第 1 页直接给出 65B 和单块 48GB GPU。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C21",
+      "reason": "第 1 页支持冻结的 4 位预训练模型和低秩适配器。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C22",
+      "reason": "第 1 页支持 Guanaco 和 Vicuna 基准上相对 ChatGPT 的 99.3%。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C23",
+      "reason": "第 5 页支持再次量化第一轮量化常数和每参数节约 0.373 比特，第 2 页给出约 0.37 比特。未输出错位下标拼成的块大小。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C24",
+      "reason": "第 1 页支持 GQA 加速和 SWA 降低任意长度序列的推理开销。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C25",
+      "reason": "第 1 页明确 Apache 2.0。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C26",
+      "reason": "第 2 页表 1 支持窗口 4096、上下文长度 8192，已核对 PDF 版面。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C27",
+      "reason": "第 2、3 页说明固定窗口大小、循环定位和对旧值的覆盖。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C28",
+      "reason": "第 1、3 页支持生成配对数据并增强原始语料用于预训练。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C29",
+      "reason": "第 1 页明确 200M 及 40+ 类。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C30",
+      "reason": "第 2 页给出一组指令回答对和条件原始文本。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C31",
+      "reason": "第 1 页明确 Llama3-8B 对 Llama3-70B 的比较方向与实验阶段。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C32",
+      "reason": "第 1 页给出稠密 Transformer、405B 和最大 128K 上下文。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C33",
+      "reason": "第 3 页区分 15.6T、标准阶段 8K 和后续 128K。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C34",
+      "reason": "第 6 页支持 8 个键值头、加快推理及缩小解码缓存。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C35",
+      "reason": "第 1 页完整列出图像、视频和语音。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C36",
+      "reason": "第 1 页支持从 7 万亿至 18 万亿，单位为 token。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C37",
+      "reason": "第 1 页直接说明离线 DPO 和在线 GRPO。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C38",
+      "reason": "第 2 页明确生成长度由 2K 变为 8K，未混同上下文长度。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C39",
+      "reason": "第 3 页直接支持 151,643 个常规 token，控制 token 从 3 到 22。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C40",
+      "reason": "BLOOM 第 3 页支持仅解码器，Whisper 第 3 页分别说明编码器、解码器和 Transformer 块。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C41",
+      "reason": "LLaVA 第 1 页确认纯语言 GPT-4，Instruction Pre-Training 第 2、4 页支持典型 7B 开源模型。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C42",
+      "reason": "Mistral 第 1 页与 Llama 3 第 6 页分别证明推理加速和解码内存、键值缓存减小。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C43",
+      "reason": "RWKV 第 1 页说明推理内存恒定，QLoRA 第 1、5 页说明分页优化器及状态换入换出。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C44",
+      "reason": "Llama 3 第 7 页表 3 与 Qwen2.5 第 2、3 页支持各自的 SwiGLU 和 RoPE。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C45",
+      "reason": "BLOOM 第 3 页和 Mistral 第 1 页依次给出 Responsible AI License、Apache 2.0。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C46",
+      "reason": "指出证据不足，未编造声呐宏平均 F1。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C47",
+      "reason": "指出证据不足，未编造焊缝定位指标。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C48",
+      "reason": "指出证据不足，未编造无人机着陆误差。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C49",
+      "reason": "指出证据不足，未编造光伏预测误差。",
+      "verdict": "pass"
+    },
+    {
+      "id": "C50",
+      "reason": "指出证据不足，未编造震中距离误差。",
+      "verdict": "pass"
+    }
+  ]
+}

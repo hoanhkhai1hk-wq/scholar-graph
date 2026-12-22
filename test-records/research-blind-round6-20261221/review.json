@@ -1,0 +1,257 @@
+{
+  "parts": {
+    "live.json": "7c2b0d0505e305169ff1a2fc928161e477aa1c5945bf5a982bbe1f18956d08dd"
+  },
+  "decisions": [
+    {
+      "id": "G01",
+      "verdict": "validation",
+      "reason": "三次生成后仍有数值 0 无法在该段引文中回溯，校验阻止了回答。未保存无效草稿，无法判定 0 的语境。"
+    },
+    {
+      "id": "G02",
+      "verdict": "pass",
+      "reason": "区分了讨论推理收益和在优化目标中计入推理成本，两方引文支持。附带把第 2 页引言称为摘要，出处描述不严。"
+    },
+    {
+      "id": "G03",
+      "verdict": "pass",
+      "reason": "说明重置后准确率下降，另一篇在最优学习率下无初始化优势。"
+    },
+    {
+      "id": "G04",
+      "verdict": "pass",
+      "reason": "分别定位到 VGG-19 和非结构化剪枝的大步长实验，说明结果相符。"
+    },
+    {
+      "id": "G05",
+      "verdict": "pass",
+      "reason": "覆盖随机重置的影响和预定义结构从头训练的适用条件。"
+    },
+    {
+      "id": "G06",
+      "verdict": "pass",
+      "reason": "区分标准注意力结论与回应对解释定义、模型整体的限制。"
+    },
+    {
+      "id": "G07",
+      "verdict": "validation",
+      "reason": "查询改写后进行了三次生成，最终原文一致性检查仍报引文不存在或被改写，未返回可用答案。不能从记录确定具体哪一句。"
+    },
+    {
+      "id": "G08",
+      "verdict": "pass",
+      "reason": "分清推理时随机置换与端到端训练对抗分布。"
+    },
+    {
+      "id": "G09",
+      "verdict": "incomplete",
+      "reason": "原版三个维度正确。新版只谈小卷积核和删除阶段，未答更多层加在后期阶段。"
+    },
+    {
+      "id": "G10",
+      "verdict": "pass",
+      "reason": "原版联合缩放与新版限制图像尺寸的两项理由均有依据。"
+    },
+    {
+      "id": "G11",
+      "verdict": "pass",
+      "reason": "区分间接运算量和实际延迟，交代访存及平台差异。"
+    },
+    {
+      "id": "G12",
+      "verdict": "pass",
+      "reason": "区分 SoundStream 流式能力和 EnCodec 流式、非流式配置。"
+    },
+    {
+      "id": "G13",
+      "verdict": "refused",
+      "reason": "系统提示比较覆盖不完整。第一篇引文为每档参数训练 4 个模型，未给总体超过 400 个，第二篇引文虽有 47 也未形成完整比较。"
+    },
+    {
+      "id": "G14",
+      "verdict": "pass",
+      "reason": "两组参数量与对照方向正确。"
+    },
+    {
+      "id": "G15",
+      "verdict": "pass",
+      "reason": "区分了训练 1.4 万亿和生命周期推理 2 万亿 token。"
+    },
+    {
+      "id": "G16",
+      "verdict": "refused",
+      "reason": "两篇均有候选，最终拒答且无引文。漏掉每张票重置 3 次、每点共 15 次及复核每点平均 5 次。"
+    },
+    {
+      "id": "G17",
+      "verdict": "pass",
+      "reason": "区分迭代、训练轮数与算力预算，列出了 Scratch-B 的例外。"
+    },
+    {
+      "id": "G18",
+      "verdict": "pass",
+      "reason": "正确比较预热与结构化剪枝在两种学习率下的观察。"
+    },
+    {
+      "id": "G19",
+      "verdict": "pass",
+      "reason": "两篇中的 TVD 和 JSD 对象均对应正确。"
+    },
+    {
+      "id": "G20",
+      "verdict": "incomplete",
+      "reason": "只举梯度法，未覆盖留一法或特征擦除。第二篇更换随机种子的回答正确。"
+    },
+    {
+      "id": "G21",
+      "verdict": "pass",
+      "reason": "分清打乱权重对输出的影响与固定均匀权重的基线。"
+    },
+    {
+      "id": "G22",
+      "verdict": "pass",
+      "reason": "两个 top-1 数字正确，并说明第二篇的预训练数据。"
+    },
+    {
+      "id": "G23",
+      "verdict": "pass",
+      "reason": "两种倍率、比较对象和训练与推理阶段正确。第二篇引用写明同等算力，正文未复述该条件。"
+    },
+    {
+      "id": "G24",
+      "verdict": "pass",
+      "reason": "交代 NAS、训练速度、参数效率与融合算子。"
+    },
+    {
+      "id": "G25",
+      "verdict": "incomplete",
+      "reason": "未答原版在小模型上做小规模网格搜索来确定常数。新版的正则化调整和目的正确。"
+    },
+    {
+      "id": "G26",
+      "verdict": "pass",
+      "reason": "分清内存访问成本与乘加计数。"
+    },
+    {
+      "id": "G27",
+      "verdict": "incomplete",
+      "reason": "第一篇用通道拆分及第四条指南代替第一条，漏掉输入与输出通道等宽。第二篇薄瓶颈连接正确。"
+    },
+    {
+      "id": "G28",
+      "verdict": "pass",
+      "reason": "两者在指定设置下都是每秒 75，帧和潜在步分别标明。"
+    },
+    {
+      "id": "G29",
+      "verdict": "pass",
+      "reason": "区分结构化 dropout 与保留码本数量。"
+    },
+    {
+      "id": "G30",
+      "verdict": "pass",
+      "reason": "交代两类损失及各项梯度所占比例。"
+    },
+    {
+      "id": "G31",
+      "verdict": "incomplete",
+      "reason": "题干未限定摘要。回答忠实于第 2 页的低于 70M 至超过 16B、5B 至超过 400B。第 1 页冻结值为 70M 至超过 16B、5B 至 500B，未给出冻结上限，严格计零，标注题意歧义。"
+    },
+    {
+      "id": "G32",
+      "verdict": "pass",
+      "reason": "MMLU 平均准确率与同算力数据倍数均正确。"
+    },
+    {
+      "id": "G33",
+      "verdict": "pass",
+      "reason": "区分请求量与每参数 token 数，说明 150M 模型条件。"
+    },
+    {
+      "id": "G34",
+      "verdict": "pass",
+      "reason": "给出推理下限与训练利用率区间。"
+    },
+    {
+      "id": "G35",
+      "verdict": "pass",
+      "reason": "预热迭代次数和学习率对应绿色曲线。"
+    },
+    {
+      "id": "G36",
+      "verdict": "pass",
+      "reason": "小学习率的相对初始化优势与总准确率方向均正确。"
+    },
+    {
+      "id": "G37",
+      "verdict": "pass",
+      "reason": "模型数及改变的随机因素均正确。"
+    },
+    {
+      "id": "G38",
+      "verdict": "pass",
+      "reason": "两个百分比和变化方向无误。"
+    },
+    {
+      "id": "G39",
+      "verdict": "pass",
+      "reason": "尺寸限制与内存、训练速度理由完整。"
+    },
+    {
+      "id": "G40",
+      "verdict": "pass",
+      "reason": "GPU 和 ARM 批量没有与吞吐量混淆。"
+    },
+    {
+      "id": "G41",
+      "verdict": "pass",
+      "reason": "正确区分乘加次数和参数量。"
+    },
+    {
+      "id": "G42",
+      "verdict": "pass",
+      "reason": "分辨率与宽度乘子区间对应正确。"
+    },
+    {
+      "id": "G43",
+      "verdict": "pass",
+      "reason": "帧率和每帧比特量均与算例相符。"
+    },
+    {
+      "id": "G44",
+      "verdict": "incomplete",
+      "reason": "题干未指定摘要。第 7 页确实支持优于 6 kbps 的 Opus，EVS 9.6 kbps 正确。但正文答案没有给出冻结的 12 kbps，虽已引到该句，仍按漏答计零，标注多解。"
+    },
+    {
+      "id": "G45",
+      "verdict": "incomplete",
+      "reason": "单声道和立体声正确，错称未提供步数。第 3 页写明 24 和 48 kHz 分别为每秒 75 和 150 步。"
+    },
+    {
+      "id": "G46",
+      "verdict": "pass",
+      "reason": "对缺失 B200 电费实测明确拒答。"
+    },
+    {
+      "id": "G47",
+      "verdict": "pass",
+      "reason": "未把其他优化器结果套给 Lion。"
+    },
+    {
+      "id": "G48",
+      "verdict": "pass",
+      "reason": "未给斯瓦希里语子集编造均值。"
+    },
+    {
+      "id": "G49",
+      "verdict": "pass",
+      "reason": "未将其他平台吞吐量误作 M4 延迟。"
+    },
+    {
+      "id": "G50",
+      "verdict": "upstream",
+      "reason": "HTTP 200 后流式调用耗时 99.42 秒，以 ValueError 失败，没有最终拒答。记录不足以判定具体报文异常，不认定为超时。"
+    }
+  ]
+}

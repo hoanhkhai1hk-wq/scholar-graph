@@ -1,0 +1,56 @@
+[
+  {
+    "id": "B10",
+    "paragraph": 2,
+    "citation": 1,
+    "note": "第 3 页分块方法中分类标记的上下标引起错序。图 1 及 3.1 节证实可学习标记位于序列开头，输出用作图像表示。"
+  },
+  {
+    "id": "C10",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 3 页左栏 English-only 跨行，核实英文模型与多语种分词设置。"
+  },
+  {
+    "id": "C21",
+    "paragraph": 2,
+    "citation": 1,
+    "note": "第 5 页公式后的偏导符号影响提取顺序，正文确认更新适配器权重。"
+  },
+  {
+    "id": "C23",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 5 页 Double Quantization 段落的量化常数上下标错序，正文确认对常数再量化。"
+  },
+  {
+    "id": "C26",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 2 页表 1 可见 window_size 为 4096、context_len 为 8192，提取行含表格标签。"
+  },
+  {
+    "id": "D24",
+    "paragraph": 2,
+    "citation": 3,
+    "note": "第 4 页表 2 的首行一致标签占比为 58.3% 和 58.2%，片段包含 HTML。"
+  },
+  {
+    "id": "E15",
+    "paragraph": 1,
+    "citation": 2,
+    "note": "第 2 页二阶矩的上标混入文本行，原文直接解释零向量初始化及早期偏向零。"
+  },
+  {
+    "id": "E25",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 2 页命题 1 后的正则化系数带有上下标和分式。目视核对重缩放前与学习率耦合，页首说明解耦。"
+  },
+  {
+    "id": "E37",
+    "paragraph": 2,
+    "citation": 1,
+    "note": "第 2 页架构图显示 Mode、Arm、Base，图注直接说明离散底盘与机械臂动作。回答只引了图中文字且未确认控制部位，判错。"
+  }
+]

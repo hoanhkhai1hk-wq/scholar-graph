@@ -1,0 +1,379 @@
+{
+  "frozen_sha256": "f381e308ef3826b10112468dbc5391910362e83712f9e0c7e769ada4f7ab2f1d",
+  "inputs_sha256": "aac95b4ce69140f982a1ded26eb02bc9ada69b9dc238541a4d04c005ffd4ecf7",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-21T08:50:38.249066+00:00",
+  "model": "deepseek-chat",
+  "planned": 9,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F42",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.978475,
+          "prompt_tokens": 9382,
+          "completion_tokens": 82,
+          "total_tokens": 9464,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.95878,
+          "prompt_tokens": 9748,
+          "completion_tokens": 41,
+          "total_tokens": 9789,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:40.306683+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F43",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.160217,
+          "prompt_tokens": 9045,
+          "completion_tokens": 74,
+          "total_tokens": 9119,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.686754,
+          "prompt_tokens": 9401,
+          "completion_tokens": 41,
+          "total_tokens": 9442,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:42.258157+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F44",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.780836,
+          "prompt_tokens": 7980,
+          "completion_tokens": 76,
+          "total_tokens": 8056,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.717724,
+          "prompt_tokens": 8335,
+          "completion_tokens": 41,
+          "total_tokens": 8376,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:43.867811+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F45",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.837464,
+          "prompt_tokens": 9409,
+          "completion_tokens": 71,
+          "total_tokens": 9480,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.57,
+          "prompt_tokens": 9759,
+          "completion_tokens": 41,
+          "total_tokens": 9800,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:45.371524+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告 BLIP 的 ViT-L 在 MIMIC-CXR 上仅保留正位胸片并生成描述时的 CIDEr，也未给出未过滤数据的对应数值。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F46",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.871787,
+          "prompt_tokens": 10487,
+          "completion_tokens": 76,
+          "total_tokens": 10563,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:46.345154+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F47",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.711282,
+          "prompt_tokens": 10568,
+          "completion_tokens": 57,
+          "total_tokens": 10625,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.594629,
+          "prompt_tokens": 10907,
+          "completion_tokens": 41,
+          "total_tokens": 10948,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:47.762601+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F48",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.606463,
+          "prompt_tokens": 8320,
+          "completion_tokens": 76,
+          "total_tokens": 8396,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.9213,
+          "prompt_tokens": 8681,
+          "completion_tokens": 41,
+          "total_tokens": 8722,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:49.389626+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.767361,
+          "prompt_tokens": 10190,
+          "completion_tokens": 66,
+          "total_tokens": 10256,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.805525,
+          "prompt_tokens": 10535,
+          "completion_tokens": 41,
+          "total_tokens": 10576,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:51.061089+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.740398,
+          "prompt_tokens": 9677,
+          "completion_tokens": 78,
+          "total_tokens": 9755,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.530377,
+          "prompt_tokens": 10038,
+          "completion_tokens": 41,
+          "total_tokens": 10079,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:52.444048+00:00"
+    }
+  ],
+  "attempted": 9,
+  "calls": 17
+}

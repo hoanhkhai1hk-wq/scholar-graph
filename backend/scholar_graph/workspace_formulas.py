@@ -67,7 +67,8 @@ def formula_task(workspace, identity, parameters, runner):
             rows = json.loads(response.stdout)
             if not isinstance(rows,list) or [r.get('region_id') for r in rows] != [r['region_id'] for r in selected]: raise ValueError()
             for region,row in zip(selected,rows,strict=True):
-                assessment = assess_formula(row.get('passes') or [], row.get('native_source_text') or '')
+                assessment = assess_formula(row.get('passes') or [], row.get('native_source_text') or '',
+                                            row.get('native_subscripts'))
                 value = {**region,'paper_id':pid,'source_file_hash':meta['file_hash'],'model':MODEL,'model_sha256':digest,
                          **assessment, 'recognized_latex':row.get('latex') or '',
                          'pass_candidates':row.get('passes') or [],

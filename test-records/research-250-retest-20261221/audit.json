@@ -1,0 +1,352 @@
+{
+  "B": {
+    "before": 47,
+    "after": 49,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 36,
+        "after": 38,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "methods": {
+      "lexical": 49,
+      "no_final": 1
+    },
+    "recovered": [
+      "B21",
+      "B34"
+    ],
+    "regressed": [],
+    "misses": [
+      "B33"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 3,
+      "workspace_research_3": 1
+    },
+    "calls": 54,
+    "http": {
+      "200": 54
+    },
+    "status": {
+      "succeeded": 54
+    },
+    "connect_retries": 0,
+    "reported_tokens": 504600,
+    "missing_usage": 0,
+    "exact_in_chunks": 85,
+    "pdf_normalized": 84
+  },
+  "C": {
+    "before": 49,
+    "after": 50,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 39,
+        "after": 39,
+        "total": 39
+      },
+      "multi": {
+        "before": 5,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 50,
+    "methods": {
+      "lexical": 50
+    },
+    "recovered": [
+      "C43"
+    ],
+    "regressed": [],
+    "misses": [],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 2
+    },
+    "calls": 52,
+    "http": {
+      "200": 52
+    },
+    "status": {
+      "succeeded": 52
+    },
+    "connect_retries": 0,
+    "reported_tokens": 497963,
+    "missing_usage": 0,
+    "exact_in_chunks": 77,
+    "pdf_normalized": 73
+  },
+  "D": {
+    "before": 49,
+    "after": 49,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 39,
+        "after": 39,
+        "total": 39
+      },
+      "multi": {
+        "before": 5,
+        "after": 5,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "methods": {
+      "lexical": 49,
+      "no_final": 1
+    },
+    "recovered": [
+      "D41"
+    ],
+    "regressed": [
+      "D40"
+    ],
+    "misses": [
+      "D40"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 2,
+      "workspace_research_3": 2
+    },
+    "calls": 54,
+    "http": {
+      "200": 54
+    },
+    "status": {
+      "succeeded": 54
+    },
+    "connect_retries": 0,
+    "reported_tokens": 465852,
+    "missing_usage": 0,
+    "exact_in_chunks": 93,
+    "pdf_normalized": 92
+  },
+  "E": {
+    "before": 45,
+    "after": 46,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 36,
+        "after": 36,
+        "total": 39
+      },
+      "multi": {
+        "before": 5,
+        "after": 5,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 4,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "methods": {
+      "lexical": 49,
+      "no_final": 1
+    },
+    "recovered": [
+      "E48"
+    ],
+    "regressed": [],
+    "misses": [
+      "E18",
+      "E35",
+      "E37",
+      "E42"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 7,
+      "workspace_research_3": 1
+    },
+    "calls": 58,
+    "http": {
+      "200": 58
+    },
+    "status": {
+      "succeeded": 58
+    },
+    "connect_retries": 0,
+    "reported_tokens": 558429,
+    "missing_usage": 0,
+    "exact_in_chunks": 114,
+    "pdf_normalized": 111
+  },
+  "F": {
+    "before": 39,
+    "after": 46,
+    "total": 50,
+    "categories": {
+      "multi": {
+        "before": 15,
+        "after": 16,
+        "total": 20
+      },
+      "single": {
+        "before": 17,
+        "after": 20,
+        "total": 20
+      },
+      "unanswerable": {
+        "before": 7,
+        "after": 10,
+        "total": 10
+      }
+    },
+    "terminal": 46,
+    "methods": {
+      "no_final": 4,
+      "lexical": 44,
+      "lexical_with_source_overview": 2
+    },
+    "recovered": [
+      "F03",
+      "F06",
+      "F09",
+      "F21",
+      "F33",
+      "F34",
+      "F41",
+      "F42",
+      "F43"
+    ],
+    "regressed": [
+      "F01",
+      "F17"
+    ],
+    "misses": [
+      "F01",
+      "F17",
+      "F18",
+      "F20"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 14,
+      "workspace_research_3": 4
+    },
+    "calls": 68,
+    "http": {
+      "200": 68
+    },
+    "status": {
+      "succeeded": 68
+    },
+    "connect_retries": 0,
+    "reported_tokens": 893348,
+    "missing_usage": 0,
+    "exact_in_chunks": 92,
+    "pdf_normalized": 92
+  },
+  "combined": {
+    "before": 229,
+    "after": 240,
+    "total": 250,
+    "categories": {
+      "single": {
+        "before": 167,
+        "after": 172,
+        "total": 176
+      },
+      "multi": {
+        "before": 36,
+        "after": 38,
+        "total": 44
+      },
+      "unanswerable": {
+        "before": 26,
+        "after": 30,
+        "total": 30
+      }
+    },
+    "terminal": 243,
+    "methods": {
+      "lexical": 241,
+      "no_final": 7,
+      "lexical_with_source_overview": 2
+    },
+    "recovered": [
+      "B21",
+      "B34",
+      "C43",
+      "D41",
+      "E48",
+      "F03",
+      "F06",
+      "F09",
+      "F21",
+      "F33",
+      "F34",
+      "F41",
+      "F42",
+      "F43"
+    ],
+    "regressed": [
+      "D40",
+      "F01",
+      "F17"
+    ],
+    "misses": [
+      "B33",
+      "D40",
+      "E18",
+      "E35",
+      "E37",
+      "E42",
+      "F01",
+      "F17",
+      "F18",
+      "F20"
+    ],
+    "phases": {
+      "workspace_research_1": 250,
+      "workspace_research_2": 28,
+      "workspace_research_3": 8
+    },
+    "calls": 286,
+    "http": {
+      "200": 286
+    },
+    "status": {
+      "succeeded": 286
+    },
+    "connect_retries": 0,
+    "reported_tokens": 2920192,
+    "missing_usage": 0,
+    "exact_in_chunks": 461,
+    "pdf_normalized": 452
+  }
+}

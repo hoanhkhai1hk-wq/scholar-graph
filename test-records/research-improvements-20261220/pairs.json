@@ -1,0 +1,202 @@
+{
+  "titles": [
+    "Language Models are Few-Shot Learners",
+    "BERT: Pre-training of Deep Bidirectional Transformers for Language Understanding",
+    "Attention Is All You Need",
+    "Language Models are Unsupervised Multitask Learners",
+    "Improving Language Understanding by Generative Pre-Training"
+  ],
+  "checks": [
+    {
+      "left": 2,
+      "right": 3,
+      "status": "different",
+      "missing": [
+        "数据集"
+      ],
+      "different": [
+        "指标"
+      ],
+      "datasets": [
+        "WMT14",
+        null
+      ],
+      "metrics": [
+        "BLEU",
+        "F1"
+      ],
+      "subject": null
+    },
+    {
+      "left": 0,
+      "right": 1,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        null
+      ],
+      "metrics": [
+        null,
+        null
+      ],
+      "subject": null
+    },
+    {
+      "left": 0,
+      "right": 2,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        "WMT14"
+      ],
+      "metrics": [
+        null,
+        "BLEU"
+      ],
+      "subject": null
+    },
+    {
+      "left": 0,
+      "right": 3,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        null
+      ],
+      "metrics": [
+        null,
+        "F1"
+      ],
+      "subject": null
+    },
+    {
+      "left": 0,
+      "right": 4,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        null
+      ],
+      "metrics": [
+        null,
+        null
+      ],
+      "subject": null
+    },
+    {
+      "left": 1,
+      "right": 2,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        "WMT14"
+      ],
+      "metrics": [
+        null,
+        "BLEU"
+      ],
+      "subject": null
+    },
+    {
+      "left": 1,
+      "right": 3,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        null
+      ],
+      "metrics": [
+        null,
+        "F1"
+      ],
+      "subject": null
+    },
+    {
+      "left": 1,
+      "right": 4,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        null
+      ],
+      "metrics": [
+        null,
+        null
+      ],
+      "subject": null
+    },
+    {
+      "left": 2,
+      "right": 4,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        "WMT14",
+        null
+      ],
+      "metrics": [
+        "BLEU",
+        null
+      ],
+      "subject": null
+    },
+    {
+      "left": 3,
+      "right": 4,
+      "status": "pending",
+      "missing": [
+        "数据集",
+        "指标"
+      ],
+      "different": [],
+      "datasets": [
+        null,
+        null
+      ],
+      "metrics": [
+        "F1",
+        null
+      ],
+      "subject": null
+    }
+  ]
+}

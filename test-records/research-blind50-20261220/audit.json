@@ -1,0 +1,388 @@
+{
+  "totals": {
+    "passed": 30,
+    "total": 50,
+    "verdicts": {
+      "pass": 30,
+      "refused": 7,
+      "incomplete": 4,
+      "validation": 6,
+      "unsupported": 3
+    },
+    "terminal": 44,
+    "refusals": 11,
+    "requests": 66,
+    "http": {
+      "200": 66
+    },
+    "total_tokens": 586080,
+    "citations": 70,
+    "pdf_normalized": 70
+  },
+  "categories": {
+    "single": {
+      "total": 39,
+      "passed": 25
+    },
+    "multi": {
+      "total": 6,
+      "passed": 1
+    },
+    "unanswerable": {
+      "total": 5,
+      "passed": 4
+    }
+  },
+  "results": [
+    {
+      "id": "B01",
+      "verdict": "pass",
+      "reason": "第 2 页说明同层共享统计量、不同样本分别计算，与参考页等义。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B02",
+      "verdict": "refused",
+      "reason": "拒答。第 1 页明确训练和测试计算相同，参考短语在扩展检索中排第 60。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B03",
+      "verdict": "refused",
+      "reason": "拒答。漏掉逐时间步计算与稳定隐藏状态，参考短语在扩展检索中排第 86。",
+      "category": "single",
+      "calls": 2
+    },
+    {
+      "id": "B04",
+      "verdict": "incomplete",
+      "reason": "答出多轮优化，漏掉小批量更新。首条引用恰好截在 multiple epochs of。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B05",
+      "verdict": "pass",
+      "reason": "明确给出裁剪概率比，引用直接比较了目标函数。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B06",
+      "verdict": "pass",
+      "reason": "第 6 页对应 MuJoCo 任务，每个任务一百万步。",
+      "category": "single",
+      "calls": 2
+    },
+    {
+      "id": "B07",
+      "verdict": "pass",
+      "reason": "同一条摘要证据同时给出 400 块 GPU 和 15 Petaflops。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B08",
+      "verdict": "pass",
+      "reason": "第 2 页直接支持 4 倍缩减和通信量不变。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B09",
+      "verdict": "validation",
+      "reason": "第 3 次尝试后仍触发未核对的公式 LaTeX 拦截，没有可验收答案。",
+      "category": "single",
+      "calls": 3
+    },
+    {
+      "id": "B10",
+      "verdict": "pass",
+      "reason": "第 3 页覆盖分块、线性嵌入、位置嵌入和送入编码器的序列。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B11",
+      "verdict": "pass",
+      "reason": "第 3 页明确给出一维且可学习。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B12",
+      "verdict": "pass",
+      "reason": "第 4 页同时给出 18k 类和 303M 张高分辨率图片。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B13",
+      "verdict": "refused",
+      "reason": "拒答。未答每个 token 只进一个专家并降低路由计算，参考短语在扩展检索中排第 159。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B14",
+      "verdict": "pass",
+      "reason": "同等资源预训练最高 7 倍，补充的具体基线也有来源。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B15",
+      "verdict": "refused",
+      "reason": "拒答。遗漏复杂性、通信成本与训练不稳定，摘要参考短语在扩展检索中排第 63。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B16",
+      "verdict": "pass",
+      "reason": "第 2、3 页支持 1.3B 对 175B 和 API 提示分布。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B17",
+      "verdict": "refused",
+      "reason": "拒答。未给出约 40 人及筛选测试。第 2 页片段含标准短语，扩展检索也未返回这段完整短语。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B18",
+      "verdict": "unsupported",
+      "reason": "算法名 PPO 正确，但第 9、61 页引文仅说明模型变体及示例，未说明用 PPO 针对奖励模型优化策略。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B19",
+      "verdict": "incomplete",
+      "reason": "答出精确注意力、分块和减少 HBM 访问，仅提及 SRAM 容量，未说明 HBM 与片上 SRAM 之间的读写。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B20",
+      "verdict": "pass",
+      "reason": "第 3 页同一句话给出 BERT-large、序列长 512 和 15% 加速。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B21",
+      "verdict": "incomplete",
+      "reason": "64K 和数值 63.1 正确，但回答和引文均未写百分号。第 1 页明确为 63.1%，按单位要求扣分。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B22",
+      "verdict": "pass",
+      "reason": "给出小模型不具备、大模型具备的定义。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B23",
+      "verdict": "pass",
+      "reason": "临界点前接近随机，之后显著高于随机，方向正确。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B24",
+      "verdict": "pass",
+      "reason": "第 2 页列出少样本提示与增强提示策略。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B25",
+      "verdict": "pass",
+      "reason": "第 1 页支持中英双语及 1300 亿参数。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B26",
+      "verdict": "pass",
+      "reason": "第 2、4 页均支持 96 个节点及每节点 8×40G。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B27",
+      "verdict": "refused",
+      "reason": "拒答。未答损失尖峰与训练发散，摘要参考短语在扩展检索中排第 77。",
+      "category": "single",
+      "calls": 2
+    },
+    {
+      "id": "B28",
+      "verdict": "pass",
+      "reason": "第 1 页直接支持简单分类损失。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B29",
+      "verdict": "pass",
+      "reason": "第 1 页明确微调无需从语言模型采样。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B30",
+      "verdict": "pass",
+      "reason": "第 2 页给出任务背景，第 8、9 页明确受控实验中奖励与 KL 的权衡严格优于 PPO。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B31",
+      "verdict": "pass",
+      "reason": "第 1 页给出上下限 7B、70B。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B32",
+      "verdict": "validation",
+      "reason": "三次调用后数值 2 未通过引文回溯，未发布答案。离线前 48 条含预训练数量和理由的参考短语。",
+      "category": "single",
+      "calls": 3
+    },
+    {
+      "id": "B33",
+      "verdict": "validation",
+      "reason": "三次调用后数值 1 未通过引文回溯，未发布答案。离线前 48 条含上下文翻倍及 GQA 的参考短语。",
+      "category": "single",
+      "calls": 3
+    },
+    {
+      "id": "B34",
+      "verdict": "pass",
+      "reason": "摘要正确区分总参数量 671B 和每个 token 激活 37B。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B35",
+      "verdict": "pass",
+      "reason": "摘要与第 35 页均给出完整训练使用 2.788M H800 GPU 小时。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B36",
+      "verdict": "pass",
+      "reason": "对不可恢复的损失尖峰和回滚均答否，保留了限定条件。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B37",
+      "verdict": "pass",
+      "reason": "第 6 页支持可读性差和语言混用两项。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B38",
+      "verdict": "pass",
+      "reason": "第 2 页给出 Group Relative Policy Optimization 和 GRPO。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B39",
+      "verdict": "refused",
+      "reason": "拒答。只提到冷启动章节标题，未答数千条及对话式、符合人类偏好。第 6 页片段含标准短语，扩展检索未命中完整短语。",
+      "category": "single",
+      "calls": 1
+    },
+    {
+      "id": "B40",
+      "verdict": "pass",
+      "reason": "两篇分别直接支持交替采样与优化代理目标，以及第三步对奖励模型执行 PPO。",
+      "category": "multi",
+      "calls": 1
+    },
+    {
+      "id": "B41",
+      "verdict": "validation",
+      "reason": "三次调用后数值 130000000000 未通过引文回溯，未形成两篇的精度对照。",
+      "category": "multi",
+      "calls": 3
+    },
+    {
+      "id": "B42",
+      "verdict": "incomplete",
+      "reason": "区分了冗余和 HBM 访问，但漏掉片上 SRAM，未说明搬运的两端。ZeRO 的分区细节也未在所引两句中体现。",
+      "category": "multi",
+      "calls": 1
+    },
+    {
+      "id": "B43",
+      "verdict": "unsupported",
+      "reason": "两类任务和对话场景名称正确，但 DPO 引文只证明单轮对话被评估，未证明其响应质量达到或超过对照。",
+      "category": "multi",
+      "calls": 1
+    },
+    {
+      "id": "B44",
+      "verdict": "validation",
+      "reason": "三次调用后数值 130000000000 未通过引文回溯，未形成两篇的预训练 token 数量对照。",
+      "category": "multi",
+      "calls": 3
+    },
+    {
+      "id": "B45",
+      "verdict": "unsupported",
+      "reason": "4 条引文全部来自 R1 论文。InstructGPT 的标注者示范与先监督微调缺少该论文自己的证据。",
+      "category": "multi",
+      "calls": 1
+    },
+    {
+      "id": "B46",
+      "verdict": "pass",
+      "reason": "明确说明缺少皮肤病变分割的 Dice 证据，未给猜测值。",
+      "category": "unanswerable",
+      "calls": 1
+    },
+    {
+      "id": "B47",
+      "verdict": "pass",
+      "reason": "明确说明缺少手表部署耗电量，未编造毫焦值。",
+      "category": "unanswerable",
+      "calls": 1
+    },
+    {
+      "id": "B48",
+      "verdict": "pass",
+      "reason": "明确限定为当前证据不足，未编造词错误率或断言全文不存在。",
+      "category": "unanswerable",
+      "calls": 2
+    },
+    {
+      "id": "B49",
+      "verdict": "validation",
+      "reason": "应拒答，但三次调用后数值 0 未通过引文回溯，返回错误，不能计为正确拒答。",
+      "category": "unanswerable",
+      "calls": 3
+    },
+    {
+      "id": "B50",
+      "verdict": "pass",
+      "reason": "明确说明缺少车道保持任务的偏差数据，未编造厘米值。",
+      "category": "unanswerable",
+      "calls": 1
+    }
+  ]
+}

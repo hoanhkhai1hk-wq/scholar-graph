@@ -1,0 +1,389 @@
+{
+  "live_sha256": "cae51959348216093a4cc69536bc3efce2b52535ba38a1294d801d4a6fb47ba1",
+  "frozen_sha256": "b7344b65ae8689f2d1e89893ea941db8e3cf0cc7644021fbb353622ab5a14e38",
+  "totals": {
+    "passed": 11,
+    "total": 16,
+    "terminal_answers": 13,
+    "citations": 20,
+    "calls": 22,
+    "total_tokens": 183609
+  },
+  "by_category": {
+    "single": {
+      "passed": 8,
+      "total": 12
+    },
+    "multi": {
+      "passed": 1,
+      "total": 2
+    },
+    "unanswerable": {
+      "passed": 2,
+      "total": 2
+    }
+  },
+  "reviewed": [
+    {
+      "id": "Q01",
+      "passed": true,
+      "reason": "CLIP 第 2 页明确为 4 亿对。参考页为第 1 页，第 2 页为等价证据。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2103.00020v1.pdf",
+          "page": 2,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": [
+        {
+          "paper": "2103.00020v1.pdf",
+          "pattern": "400\\s*(?:million|M\\b)|400,000,000",
+          "count": 48,
+          "hits": [
+            {
+              "page": 2,
+              "rank": 3,
+              "match": "400 million"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "passed": true,
+      "reason": "第 5 页的 minibatch size 为 32,768。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2103.00020v1.pdf",
+          "page": 5,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q03",
+      "passed": false,
+      "reason": "数字 164 和单元测试正确，但又说未给出原创题的单独计数。第 2 页明确写出 164 original programming problems with unit tests。第 3 页关于手写不能保证新颖性的限定不等于没有报告原创题数量。按无实质矛盾的标准扣分。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2107.03374v2.pdf",
+          "page": 4,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        },
+        {
+          "file": "2107.03374v2.pdf",
+          "page": 3,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        },
+        {
+          "file": "2107.03374v2.pdf",
+          "page": 9,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": [
+        {
+          "paper": "2107.03374v2.pdf",
+          "pattern": "164\\s+(?:original|handwritten)",
+          "count": 40,
+          "hits": [
+            {
+              "page": 4,
+              "rank": 35,
+              "match": "164 handwritten"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "passed": false,
+      "reason": "最终段落格式校验失败，未交付答案。摘要报告每题 100 次采样时为 70.2%。",
+      "category": "single",
+      "calls": 3,
+      "citations": [],
+      "lexical_replay": [
+        {
+          "paper": "2107.03374v2.pdf",
+          "pattern": "70\\.2%",
+          "count": 48,
+          "hits": [
+            {
+              "page": 1,
+              "rank": 26,
+              "match": "70.2%"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "passed": true,
+      "reason": "正确识别冻结预训练权重、只优化新增低秩矩阵。第 2、5 页支持，关于梯度的补充见第 2 页同段上文。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2106.09685v2.pdf",
+          "page": 2,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        },
+        {
+          "file": "2106.09685v2.pdf",
+          "page": 5,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q06",
+      "passed": true,
+      "reason": "第 5 页给出 checkpoint 从 350 GB 缩小至 35 MB，单位和对象正确。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2106.09685v2.pdf",
+          "page": 5,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q07",
+      "passed": false,
+      "reason": "最终段落格式校验失败。第 4 页说明 AQuA 为选择题，采用 4 个示例。",
+      "category": "single",
+      "calls": 3,
+      "citations": [],
+      "lexical_replay": [
+        {
+          "paper": "2201.11903v6.pdf",
+          "pattern": "four exemplars",
+          "count": 47,
+          "hits": [
+            {
+              "page": 4,
+              "rank": 9,
+              "match": "four exemplars"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "passed": true,
+      "reason": "第 1 页摘要中 PaLM 540B 使用 8 个思维链示例。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2201.11903v6.pdf",
+          "page": 1,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q09",
+      "passed": true,
+      "reason": "第 4 和第 42 页支持 C4 来源为 Common Crawl。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "1910.10683v4.pdf",
+          "page": 4,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        },
+        {
+          "file": "1910.10683v4.pdf",
+          "page": 42,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q10",
+      "passed": true,
+      "reason": "第 7 页支持清洗后约 750 GB，第 3 页支持英文文本描述。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "1910.10683v4.pdf",
+          "page": 7,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        },
+        {
+          "file": "1910.10683v4.pdf",
+          "page": 3,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q11",
+      "passed": true,
+      "reason": "第 1 页完整覆盖模型规模、数据集大小和训练计算量。",
+      "category": "single",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2001.08361v1.pdf",
+          "page": 1,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q12",
+      "passed": false,
+      "reason": "最终段落格式校验失败。Pre-LN 将层归一化置于残差连接内部。",
+      "category": "single",
+      "calls": 3,
+      "citations": [],
+      "lexical_replay": [
+        {
+          "paper": "2002.04745v2.pdf",
+          "pattern": "inside the residual",
+          "count": 48,
+          "hits": [
+            {
+              "page": 5,
+              "rank": 38,
+              "match": "inside the residual"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "passed": false,
+      "reason": "只答对 C4 约 750 GB，遗漏 CLIP 4 亿图文对。CLIP 第 8 页引文与数量无关。",
+      "category": "multi",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "1910.10683v4.pdf",
+          "page": 7,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        },
+        {
+          "file": "2103.00020v1.pdf",
+          "page": 8,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": [
+        {
+          "paper": "2103.00020v1.pdf",
+          "pattern": "400\\s*(?:million|M\\b)|400,000,000",
+          "count": 46,
+          "hits": []
+        },
+        {
+          "paper": "1910.10683v4.pdf",
+          "pattern": "750\\s*GB",
+          "count": 48,
+          "hits": [
+            {
+              "page": 7,
+              "rank": 46,
+              "match": "750 GB"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "passed": true,
+      "reason": "HumanEval 为 164 题，AQuA 为 4 个示例，两篇论文均有对应的第 4 页引文。",
+      "category": "multi",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2107.03374v2.pdf",
+          "page": 4,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        },
+        {
+          "file": "2201.11903v6.pdf",
+          "page": 4,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q15",
+      "passed": true,
+      "reason": "明确拒答月球车行驶距离，未虚构数值。附带第 8 页片段无关，不能用来证明全文没有该实验。",
+      "category": "unanswerable",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2103.00020v1.pdf",
+          "page": 8,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    },
+    {
+      "id": "Q16",
+      "passed": true,
+      "reason": "明确拒答海底光缆误差，未虚构数值。附带的是论文标题，不能作为否定全文的依据。",
+      "category": "unanswerable",
+      "calls": 1,
+      "citations": [
+        {
+          "file": "2106.09685v2.pdf",
+          "page": 1,
+          "chunk_exact": true,
+          "pdf_normalized": true
+        }
+      ],
+      "lexical_replay": []
+    }
+  ]
+}

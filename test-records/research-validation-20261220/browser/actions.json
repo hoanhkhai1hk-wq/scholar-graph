@@ -1,0 +1,109 @@
+[
+  {
+    "width": 320,
+    "menu": {
+      "x": 30,
+      "y": 541.53125,
+      "width": 260,
+      "height": 286.78125
+    },
+    "withinScreen": true
+  },
+  {
+    "width": 390,
+    "menu": {
+      "x": 30,
+      "y": 519.78125,
+      "width": 260,
+      "height": 286.78125
+    },
+    "withinScreen": true
+  },
+  {
+    "width": 768,
+    "menu": {
+      "x": 102,
+      "y": 346.171875,
+      "width": 260,
+      "height": 274.78125
+    },
+    "withinScreen": true
+  },
+  {
+    "width": 1440,
+    "menu": {
+      "x": 704,
+      "y": 335.296875,
+      "width": 260,
+      "height": 274.78125
+    },
+    "withinScreen": true
+  },
+  {
+    "question": "这篇论文主要讲什么？",
+    "sendEnabled": true
+  },
+  {
+    "pairs": 10,
+    "selected": {
+      "left": 2,
+      "right": 3,
+      "status": "pending",
+      "missing": [
+        "数据划分",
+        "翻译方向"
+      ],
+      "different": [],
+      "datasets": [
+        "WMT14",
+        "WMT14"
+      ],
+      "metrics": [
+        "BLEU",
+        "BLEU"
+      ],
+      "claims": [
+        null,
+        null
+      ],
+      "conditions": [
+        {
+          "数据划分": [],
+          "翻译方向": [
+            "en → de",
+            "en → fr"
+          ],
+          "对照基线": []
+        },
+        {
+          "数据划分": [
+            "test"
+          ],
+          "翻译方向": [
+            "en → fr"
+          ],
+          "对照基线": []
+        }
+      ],
+      "subject": null
+    },
+    "link": "/read/paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697?page=1&chunk=paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697-p0001-c00010"
+  },
+  {
+    "navigated": true,
+    "hit": {
+      "x": 438,
+      "y": 341.53125,
+      "width": 424.78125,
+      "height": 211.703125
+    }
+  },
+  {
+    "resized": {
+      "x": 256.640625,
+      "y": 453.03125,
+      "width": 467.578125,
+      "height": 233.046875
+    }
+  }
+]

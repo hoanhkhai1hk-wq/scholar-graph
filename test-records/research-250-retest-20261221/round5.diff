@@ -1,0 +1,119 @@
+--- a/backend/scholar_graph/workspace_research.py
++++ b/backend/scholar_graph/workspace_research.py
+@@ -426,6 +426,22 @@
+     }
+ 
+ 
++def evidence_instructions(question, paper_count):
++    """Clarify source selection before generation. The normal gate checks every retry."""
++    rules = []
++    if paper_count > 1 or re.search(r'设置|预训练|条件|分别|实验|多少', question):
++        rules.append('For every requested condition, find the sentence linking it to the result. '
++                     'Prefer the actual method or training configuration over an illustrative example, '
++                     'caption, truncated clause or table for a different run. Use separate exact quotes '
++                     'for facts on different pages. Check every subquestion before answering.')
++    if re.search(r'\d', question):
++        rules.append('Only write requested, source-backed measurements. Use paper labels instead of repeating '
++                     'unneeded numeric names, version labels and dataset codes. Preserve requested metric names '
++                     'and conditions, with exact supporting citations. If the requested experiment lacks evidence, '
++                     'do not repeat its numeric conditions in a limitation. Describe the gap without numbers.')
++    return ' '.join(rules)
++
++
+ def research_stream(workspace, repository, ids, question, *, intent_question=None, independent_review=False):
+     async def events():
+         loop = asyncio.get_running_loop(); queue = asyncio.Queue(maxsize=32)
+@@ -553,6 +569,7 @@
+                     instructions += ''' Check each requested item separately against the corresponding paper's evidence, including its dataset description. Write a separate answer paragraph for each paper when possible. Cite the exact source of every number in the same paragraph. For comparisons and per-paper summaries cover each supported paper. Group papers if necessary to stay within six paragraphs and four citations per paragraph. Never generalize to papers without evidence. Identify any uncovered papers as limitations, not as negative findings.'''
+                     if len(ids) == 2 and not is_overview:
+                         instructions += ''' For specific comparisons first map each subquestion to its own paper. Use 第一篇论文 and 第二篇论文 as labels. Give a concise answer paragraph per supported paper with the requested facts, purpose and units. Check the evidence ID belongs to that paper and proves each claim. A supported fact belongs in an answer, not in a limitation. Do not append extra details about training or performance.'''
++                instructions += ' ' + evidence_instructions(intent, len(ids))
+                 messages = [{'role': 'system', 'content': instructions}, {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]
+                 for attempt in range(3):
+                     emit('node_start', {'node': 'qa'})
+@@ -570,6 +587,12 @@
+                         feedback = ''
+                         if '数值或单位' in error.message:
+                             feedback = ' 请检查中文序数、层次关系、列表编号和科学计数法。概念关系用上下游等文字准确描述，不要给层编号。所问数值必须找含正确单位的原句，无法证明时拒答。'
++                            feedback += (' 对照原文逐项保留被问到的数值和单位。正文中去掉含数字的名称、数据集代号和设置复述，'
++                                         '用原文引句标明条件。若确实缺少所问依据且无可引证的纠正事实，严格返回'
++                                         '{"refused":true,"paragraphs":[{"text":"当前原文证据不足，无法核实所问条件下的结果。",'
++                                         '"kind":"limitation","citations":[]}],"calculations":[]}。')
++                        elif '不存在或改写' in error.message:
++                            feedback = ' 重新核对证据编号，逐字复制该编号下的连续原句，保留空格和标点；不同片段必须分开引用。'
+                         messages.extend([message, {'role': 'user', 'content':
+                             '上一个回答未通过原文校验：' + error.message + feedback +
+                             ' 如报错值来自名称或版本，请用“本文”或“第一篇论文”等准确指代，不能用版本号证明实验值。不得写数学标记或公式，原文直接报告的数值只用普通文字和原单位表述。' +
+--- a/backend/scholar_graph/research_passages.py
++++ b/backend/scholar_graph/research_passages.py
+@@ -66,6 +66,18 @@
+ # Match translated technical vocabulary in the same passage, not in the
+ # document as a whole. These patterns identify topics, not target values.
+ _TECHNICAL = (
++    ('队列', r'queues?|enqueued?|dequeued?'), ('字典|词典', r'dictionar(?:y|ies)'),
++    ('容量', r'capacit\w*|sizes?'), ('限制', r'limit\w*|constrain\w*'),
++    ('批量|批内|批次|小批', r'(?:mini[ -]?)?batch(?:es)?'),
++    ('增强', r'augment\w*'), ('负样本|负例', r'negatives?'),
++    ('样本|样例', r'samples?|examples?'), ('正样本|正例', r'positives?'),
++    ('干扰项|干扰样本', r'distractors?'), ('对比学习|对比损失', r'contrastive'),
++    ('语句|话语', r'utterances?|sentences?'), ('抽取', r'sampl\w*|drawn|select\w*'),
++    ('过滤|滤除', r'filter\w*'), ('噪声|噪音', r'nois[ey]'),
++    ('生成', r'generat\w*'), ('引导|条件输入', r'condition\w*|given|guided'),
++    ('遮挡|遮蔽', r'mask\w*'), ('长度', r'lengths?'),
++    ('起点|起始', r'start\w*'), ('概率', r'probabilit\w*|proportion'),
++    ('范围|区间|从多少', r'from|range\w*|between|vary\w*'),
+     ('网格|栅格', r'grids?|lattices?'), ('单元', r'cells?|units?'),
+     ('负责|分配|指派', r'responsibl\w*|assign\w*|allocat\w*'),
+     ('物体|目标物', r'objects?|targets?'), ('检测', r'detect\w*'),
+@@ -249,9 +261,14 @@
+ 
+     def append(row):
+         key = (row['anchor']['chunk_id'], row['quote'])
+-        if key not in seen:
+-            seen.add(key)
+-            result.append(row)
++        if key in seen:
++            return
++        # A complete source window already covers shorter excerpts from
++        # that same anchor. Save the slot for another experimental condition.
++        if len(key[1]) >= 24 and any(key[0] == cid and key[1] in text for cid, text in seen):
++            return
++        seen.add(key)
++        result.append(row)
+ 
+     if ranked:
+         append(ranked[0])
+@@ -262,6 +279,24 @@
+         chunk = bundle['chunks'][i]
+         append(dict(paper_id=chunk['paper_id'], source_order=i, record_type=chunk['type'],
+                     anchor=chunk_anchor(chunk), quote=quote, location=evidence_location(chunk)))
++    # Protect distinct experimental conditions that would otherwise fall
++    # below the cutoff. A number on its own never qualifies a passage.
++    if len(result) + len(ranked) > limit:
++        terms = [re.compile(r'\b(?:' + term + r')\b', re.I)
++                 for hint, term in _TECHNICAL if re.search(hint, question)]
++        terms = set(terms).union(patterns)
++        covered = {p for p in terms if any(p.search(r['quote']) for r in result)}
++        slots = max(1, limit // 8)
++        for row in ranked[1:]:
++            if len(result) >= limit or not slots or covered == terms:
++                break
++            matches = {p:m for p in terms if (m := p.search(row['quote']))}
++            if not matches.keys() - covered:
++                continue
++            if min(m.end() for m in matches.values()) <= max(m.start() for m in matches.values()):
++                append(row)
++                covered.update(matches)
++                slots -= 1
+     # Before filling the remaining budget in rank order, protect specific
+     # name + concept matches. A frequently repeated paper name alone cannot
+     # displace an excerpt discussing a rarer technical term.
+@@ -270,6 +305,8 @@
+         rare = [p for p,n in frequencies if 0 < n <= max(1, len(ranked)//4)]
+         reserved = 0
+         for row in ranked[1:]:
++            if len(result) >= limit:
++                break
+             quote = row['quote']
+             if (any(p.search(quote) for p in rare)
+                     and sum(bool(p.search(quote)) for p in patterns) >= 2

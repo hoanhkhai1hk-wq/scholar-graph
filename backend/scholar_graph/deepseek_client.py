@@ -2,8 +2,11 @@
 import json
 import os
 import re
+import socket
+import ssl
 import time
 import threading
+from contextlib import contextmanager, ExitStack
 from urllib.parse import urlparse
 
 import httpx
@@ -15,8 +18,44 @@ class StreamCancelled(Exception):
     """Local disconnect signal; never serialized as an upstream failure."""
 
 
+def connection_failure(error):
+    """Report the transport layer only. Exception text can contain private URLs."""
+    cause = error
+    for _ in range(8):
+        if isinstance(cause, ssl.SSLCertVerificationError):
+            return 'TLS_CERTIFICATE'
+        if isinstance(cause, ssl.SSLError):
+            return 'TLS_HANDSHAKE'
+        if isinstance(cause, socket.gaierror):
+            return 'DNS'
+        cause = cause.__cause__ or cause.__context__
+        if cause is None:
+            break
+    if isinstance(error, httpx.ProxyError):
+        return 'PROXY'
+    if isinstance(error, httpx.TimeoutException):
+        return 'TIMEOUT'
+    if isinstance(error, httpx.ConnectError):
+        return 'CONNECT'
+    return type(error).__name__
+
+
+def local_https_proxy():
+    """Explicit opt-in only. No environment credentials or remote proxies."""
+    if os.environ.get('SCHOLAR_GRAPH_DEEPSEEK_LOCAL_PROXY') != '1':
+        return None
+    value = os.environ.get('HTTPS_PROXY', '')
+    if not re.fullmatch(r'http://(?:127\.0\.0\.1|localhost|\[::1\]):[1-9]\d{0,4}/?', value, re.I):
+        raise PipelineError('VALIDATION_ERROR', '请配置本机 HTTP 代理的 HTTPS_PROXY 地址和端口。')
+    try:
+        urlparse(value).port
+    except ValueError:
+        raise PipelineError('VALIDATION_ERROR', '本机代理端口无效。') from None
+    return value
+
+
 class DeepSeekClient:
-    def __init__(self, *, key, model, base_url='https://api.deepseek.com', transport=None, timeout=60):
+    def __init__(self, *, key, model, base_url='https://api.deepseek.com', transport=None, timeout=None):
         url = urlparse(base_url)
         if not key or not model:
             raise PipelineError('UPSTREAM_ERROR', 'DeepSeek环境变量未设置，未调用模型。')
@@ -25,10 +64,24 @@ class DeepSeekClient:
                 or url.username or url.password or url.query or url.fragment or url.path.rstrip('/') not in ('', '/v1')):
             raise PipelineError('VALIDATION_ERROR', 'DeepSeek配置不合法。')
         self._key, self.model, self.base_url = key, model, base_url.rstrip('/')
-        self.transport, self.timeout = transport, timeout
+        self.transport = transport
+        self.timeout = 60 if timeout is None else timeout
+        # Allow larger evidence payloads time to start streaming. Explicit
+        # caller timeouts still take precedence; never replay a partial POST.
+        self._research_timeout = 90 if timeout is None else timeout
+        # A healthy stream can keep receiving data beyond one read interval.
+        self._research_deadline = 120 if timeout is None else timeout
         self.calls = []
         self._stopped = threading.Event()
         self._response = None
+
+    def _http(self, timeout=None):
+        # Keep the same verified HTTPS origin for streaming and ordinary calls.
+        # Never resend a POST on a different path after a connection failure.
+        return httpx.Client(timeout=httpx.Timeout(self.timeout if timeout is None else timeout, connect=10),
+                            follow_redirects=False, trust_env=False, verify=True,
+                            proxy=local_https_proxy() if self.transport is None else None,
+                            transport=self.transport)
 
     def cancel(self):
         self._stopped.set()
@@ -38,6 +91,28 @@ class DeepSeekClient:
                 response.close()
             except Exception:
                 pass  # Disconnect cleanup only; not suppression of an answer error.
+
+    @contextmanager
+    def _open_stream(self, client, body, meta):
+        """Only retry establishment, before HTTP request bytes or any response."""
+        with ExitStack() as stack:
+            for attempt in range(2):
+                if self._stopped.is_set():
+                    raise StreamCancelled
+                try:
+                    response = stack.enter_context(client.stream(
+                        'POST', self.base_url + '/chat/completions', json=body,
+                        headers={'Authorization': 'Bearer ' + self._key}))
+                    break
+                except httpx.ConnectTimeout as error:
+                    if (attempt or not meta['phase'].startswith('workspace_research_')
+                            or connection_failure(error) != 'TIMEOUT'):
+                        raise
+                    if self._stopped.wait(0.5):
+                        raise StreamCancelled from None
+                    meta['connect_retries'] = 1
+            # Never replay a response after a read timeout or a partial stream.
+            yield response
 
     def stream_complete(self, messages, *, phase, on_delta, tools=None, tool_choice='none', max_tokens=2400):
         """Forward real content deltas; retain only assembled JSON in memory for validation."""
@@ -52,10 +127,10 @@ class DeepSeekClient:
                     'response_format': {'type': 'json_object'}}
             if tools:
                 body.update(tools=tools, tool_choice=tool_choice)
-            with httpx.Client(timeout=httpx.Timeout(self.timeout, connect=10), follow_redirects=False,
-                              trust_env=False, transport=self.transport) as client:
-                with client.stream('POST', self.base_url + '/chat/completions', json=body,
-                                   headers={'Authorization': 'Bearer ' + self._key}) as response:
+            research = phase.startswith('workspace_research_')
+            deadline = self._research_deadline if research else self.timeout
+            with self._http(self._research_timeout if research else self.timeout) as client:
+                with self._open_stream(client, body, meta) as response:
                     self._response = response
                     meta['http_status'] = response.status_code
                     if response.status_code != 200:
@@ -65,8 +140,8 @@ class DeepSeekClient:
                     for line in response.iter_lines():
                         if self._stopped.is_set():
                             raise StreamCancelled
-                        if time.perf_counter() - started > self.timeout:
-                            raise ValueError
+                        if time.perf_counter() - started > deadline:
+                            raise httpx.ReadTimeout('Stream deadline exceeded')
                         size += len(line.encode('utf-8'))
                         if size > 2 * 1024 * 1024:
                             raise ValueError
@@ -117,10 +192,13 @@ class DeepSeekClient:
             raise
         except PipelineError:
             raise
-        except Exception:
+        except Exception as error:
             if self._stopped.is_set():
                 meta['status'] = 'cancelled'
                 raise StreamCancelled from None
+            meta['failure_kind'] = connection_failure(error)
+            if isinstance(error, httpx.TimeoutException):
+                meta['timeout_type'] = type(error).__name__
             raise PipelineError('UPSTREAM_ERROR', 'DeepSeek流式连接、超时或返回格式错误，未返回未核验答案。') from None
         finally:
             self._response = None
@@ -147,8 +225,7 @@ class DeepSeekClient:
                 body.update(tools=tools, tool_choice=tool_choice)
             if json_mode:
                 body['response_format'] = {'type': 'json_object'}
-            with httpx.Client(timeout=httpx.Timeout(self.timeout, connect=10), follow_redirects=False,
-                              trust_env=False, transport=self.transport) as client:
+            with self._http() as client:
                 response = client.post(self.base_url + '/chat/completions', json=body,
                                        headers={'Authorization': 'Bearer ' + self._key})
                 meta['http_status'] = response.status_code
@@ -189,7 +266,7 @@ class DeepSeekClient:
         except PipelineError:
             raise
         except Exception as error:
-            meta['failure_kind'] = type(error).__name__
+            meta['failure_kind'] = connection_failure(error)
             raise PipelineError('UPSTREAM_ERROR', 'DeepSeek连接、超时或返回格式错误，未生成未核验答案。') from None
         finally:
             meta['elapsed_seconds'] = round(time.perf_counter() - started, 6)

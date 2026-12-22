@@ -1,0 +1,2233 @@
+{
+  "frozen_sha256": "f1ea1e6d066045d4e8efdfdf16282113e3fb0bc7b22470e0325bb32f0b47f8ea",
+  "inputs_sha256": "c44cdd161a42c0c0f8246e47b91082c8473c6e470557549071bd094255eee91c",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-20T03:27:58.919385+00:00",
+  "model": "deepseek-chat",
+  "planned": 50,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "Layer Normalization 直接根据隐藏层内各神经元的求和输入估计归一化统计量，不引入训练样本之间的依赖。具体而言，同一层中的所有隐藏单元共享相同的归一化项 µ 和 σ，而不同训练样本具有不同的归一化项；因此均值和方差是在单个训练样本的该层神经元上计算的，而不是跨多个训练样本计算。",
+          "citations": [
+            {
+              "paper": "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+              "page": 2,
+              "chunk": "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7-p0002-c00018",
+              "quote": "Unlike batch normalization, the proposed method directly estimates the normalization statistics from the summed inputs to the neurons within a hidden layer so the normalization does not introduce any new dependencies between training cases."
+            },
+            {
+              "paper": "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+              "page": 2,
+              "chunk": "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7-p0002-c00027",
+              "quote": "under layer normalization, all the hidden units in a layer share the same normalization terms µ and σ, but different training cases have different normalization terms."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "论文还指出，Layer Normalization 不对 mini-batch 大小施加约束，并可用于 batch size 1 的纯在线情形；这与其统计量不依赖多个训练样本相一致。",
+          "citations": [
+            {
+              "paper": "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+              "page": 2,
+              "chunk": "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7-p0002-c00027",
+              "quote": "Unlike batch normalization, layer normaliztion does not impose any constraint on the size of a mini-batch and it can be used in the pure online regime with batch size 1."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B01",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.727963,
+          "prompt_tokens": 7956,
+          "completion_tokens": 286,
+          "total_tokens": 8242,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:00.792252+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未明确说明 Layer Normalization 在训练阶段与测试阶段采用的计算是否相同。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.213523,
+          "prompt_tokens": 7904,
+          "completion_tokens": 55,
+          "total_tokens": 7959,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:02.084844+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未说明循环神经网络中归一化统计量按什么时间粒度计算，也未说明论文称其对隐藏状态有何作用。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.341134,
+          "prompt_tokens": 7802,
+          "completion_tokens": 96,
+          "total_tokens": 7898,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.98955,
+          "prompt_tokens": 7989,
+          "completion_tokens": 62,
+          "total_tokens": 8051,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:04.497280+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 23
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "标准策略梯度方法对每个数据样本只做一次梯度更新；PPO 则通过新的目标函数，允许对采样得到的数据进行多个 epoch 的优化。具体做法是交替地从策略中采样数据，并在这些采样数据上执行若干轮优化。",
+          "citations": [
+            {
+              "paper": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+              "page": 1,
+              "chunk": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b-p0001-c00002",
+              "quote": "Whereas standard policy gra-\ndient methods perform one gradient update per data sample, we propose a novel objective\nfunction that enables multiple epochs of "
+            },
+            {
+              "paper": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+              "page": 1,
+              "chunk": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b-p0001-c00002",
+              "quote": "To optimize policies, we alternate between\nsampling data from the policy and performing several epochs of optimization on the sampled data."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.504032,
+          "prompt_tokens": 6515,
+          "completion_tokens": 150,
+          "total_tokens": 6665,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:06.087089+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 28
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文摘要指出，在比较多种 surrogate objective 版本后，采用裁剪概率比（clipped probability ratios）的版本表现最好。",
+          "citations": [
+            {
+              "paper": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+              "page": 1,
+              "chunk": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b-p0001-c00002",
+              "quote": "Our experiments compare the performance of various different versions of the surrogate objec-\ntive, and find that the version with the clipped probability ratios performs best."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "实验部分也说明，KL 惩罚的表现不如裁剪式 surrogate objective。",
+          "citations": [
+            {
+              "paper": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+              "page": 4,
+              "chunk": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b-p0004-c00011",
+              "quote": "In our experiments, we found that the KL penalty performed worse than the clipped surrogate objective"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.531207,
+          "prompt_tokens": 7406,
+          "completion_tokens": 145,
+          "total_tokens": 7551,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:07.700937+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 24
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "PPO 论文在 OpenAI Gym 中由 MuJoCo 物理引擎实现的 7 个模拟机器人任务上，每个任务训练 one million timesteps。",
+          "citations": [
+            {
+              "paper": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+              "page": 6,
+              "chunk": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b-p0006-c00020",
+              "quote": "Namely, we used 7 simulated robotics tasks2\nimplemented in OpenAI Gym [Bro+16], which use the MuJoCo [TET12] physics engine. We do\none million timesteps of training on each one."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.570088,
+          "prompt_tokens": 6578,
+          "completion_tokens": 124,
+          "total_tokens": 6702,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.141236,
+          "prompt_tokens": 6793,
+          "completion_tokens": 117,
+          "total_tokens": 6910,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:10.492749+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "ZeRO 摘要报告，其实现可在 400 块 GPU 上训练超过 100B 参数的大模型，并达到 15 Petaflops 的吞吐量。",
+          "citations": [
+            {
+              "paper": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+              "page": 1,
+              "chunk": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e-p0001-c00007",
+              "quote": "We implement and evaluate ZeRO: it trains large models of over 100B parameter with super-linear speedup on 400 GPUs, achieving throughput of 15 Petaflops."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.152416,
+          "prompt_tokens": 7901,
+          "completion_tokens": 114,
+          "total_tokens": 8015,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:11.729587+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "仅启用优化器状态分区（P_os）时，ZeRO-DP 相比普通 DP 可实现 4x 的内存缩减，且通信量与普通 DP 相同，不增加额外通信。",
+          "citations": [
+            {
+              "paper": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+              "page": 2,
+              "chunk": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e-p0002-c00019",
+              "quote": "1) Optimizer State Partitioning (P os ): 4x memory reduction, same communication volume"
+            },
+            {
+              "paper": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+              "page": 13,
+              "chunk": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e-p0013-c00131",
+              "quote": "i) ZeRO-DP incurs no additional communication using P os  and P g , while enabling up to 8x memory reduction"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.163674,
+          "prompt_tokens": 7928,
+          "completion_tokens": 139,
+          "total_tokens": 8067,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:12.978008+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答不能凭空补写尚未核对的公式 LaTeX；请说明未识别并引导查看原文。"
+      },
+      "id": "B09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.849801,
+          "prompt_tokens": 7865,
+          "completion_tokens": 337,
+          "total_tokens": 8202,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.613285,
+          "prompt_tokens": 8279,
+          "completion_tokens": 337,
+          "total_tokens": 8616,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.71742,
+          "prompt_tokens": 8693,
+          "completion_tokens": 337,
+          "total_tokens": 9030,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:18.243987+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "ViT 将图像切分为固定大小的图像块（patches），对每个图像块做线性嵌入，再加上位置嵌入，然后把得到的向量序列送入标准 Transformer 编码器。为进行分类，还会在序列中加入一个额外的可学习“分类 token”。",
+          "citations": [
+            {
+              "paper": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+              "page": 3,
+              "chunk": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6-p0003-c00033",
+              "quote": "We split an image into fixed-size patches, linearly embed each of them, add position embeddings, and feed the resulting sequence of vectors to a standard Transformer encoder. In order to perform classification, we use the standard approach of adding an extra learnable “classification token” to the sequence."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "位置嵌入用于保留位置信息；论文采用标准的可学习一维位置嵌入，得到的嵌入向量序列作为编码器输入。",
+          "citations": [
+            {
+              "paper": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+              "page": 3,
+              "chunk": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6-p0003-c00039",
+              "quote": "Position embeddings are added to the patch embeddings to retain positional information. We use standard learnable 1D position embeddings, since we have not observed significant performance gains from using more advanced 2D-aware position embeddings (Appendix D.4). The resulting sequence of embedding vectors serves as input to the encoder."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.885117,
+          "prompt_tokens": 8128,
+          "completion_tokens": 250,
+          "total_tokens": 8378,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:20.223635+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "ViT 使用标准的可学习一维 position embeddings，并将其加到 patch embeddings 上以保留位置信息；作者表示未观察到更高级的二维感知位置嵌入带来显著性能提升。",
+          "citations": [
+            {
+              "paper": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+              "page": 3,
+              "chunk": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6-p0003-c00039",
+              "quote": "Position embeddings are added to the patch embeddings to retain positional information. We use standard learnable 1D position embeddings, since we have not observed significant performance gains from using more advanced 2D-aware position embeddings (Appendix D.4)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.217926,
+          "prompt_tokens": 9204,
+          "completion_tokens": 120,
+          "total_tokens": 9324,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:21.526435+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "ViT 论文在介绍预训练数据集时指出，JFT 包含 18k 个类别和 303M 张高分辨率图片。",
+          "citations": [
+            {
+              "paper": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+              "page": 4,
+              "chunk": "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6-p0004-c00051",
+              "quote": "JFT (Sun et al., 2017) with 18k classes and 303M high-resolution images"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.365637,
+          "prompt_tokens": 9439,
+          "completion_tokens": 93,
+          "total_tokens": 9532,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:22.983353+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段仅说明 Switch Transformer 简化了 Mixture of Experts，并提到路由器独立路由每个 token，但未明确给出每个 token 被送往几个专家，也未说明该简化对路由计算的具体影响。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.543475,
+          "prompt_tokens": 6377,
+          "completion_tokens": 79,
+          "total_tokens": 6456,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:24.618827+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文摘要报告，基于 T5-Base 和 T5-Large 设计的 Switch Transformer 在相同计算资源下，预训练速度最高提升 7x。",
+          "citations": [
+            {
+              "paper": "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+              "page": 1,
+              "chunk": "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6-p0001-c00013",
+              "quote": "We design models based off T5-Base and T5-Large (Raffel et al., 2019) to obtain up to 7x increases in pre-training speed with the same computational resources."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "正文进一步说明，在固定训练时长和计算预算下，Switch-Base 64 专家模型达到与 T5-Base 相近困惑度所需时间约为后者的七分之一；与 T5-Large 相比，Switch-Base 在墙钟时间上仍更快，并取得 2.5x 加速。",
+          "citations": [
+            {
+              "paper": "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+              "page": 13,
+              "chunk": "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6-p0013-c00118",
+              "quote": "For a fixed training duration and computational budget, Switch Transformers yield a substantial speed-up. In this setting, our Switch-Base 64 expert model trains in one-seventh the time that it would take the T5-Base to get similar perplexity."
+            },
+            {
+              "paper": "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+              "page": 14,
+              "chunk": "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6-p0014-c00125",
+              "quote": "Right Plot: As before, on a wall-clock basis, we find that Switch-Base is still faster, and yields a 2.5x speedup over T5-Large."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.736997,
+          "prompt_tokens": 6938,
+          "completion_tokens": 304,
+          "total_tokens": 7242,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:26.446813+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未包含摘要中将 MoE 难以广泛应用归因于三个问题的表述。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B15",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.391574,
+          "prompt_tokens": 6383,
+          "completion_tokens": 53,
+          "total_tokens": 6436,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:27.928068+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在人工评估中，1.3B 参数的 InstructGPT 模型输出比 175B GPT-3 的输出更受偏好；该结果是在 API 提示分布（API prompt distribution）上得到的。",
+          "citations": [
+            {
+              "paper": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+              "page": 2,
+              "chunk": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98-p0002-c00029",
+              "quote": "Human evaluations of various models on our API prompt distribution, evaluated by how often outputs from each model were preferred to those from the 175B SFT model. Our InstructGPT models (PPO-ptx) as well as its variant trained without pretraining mix (PPO) significantly outperform the GPT-3 baselines (GPT, GPT prompted); outputs from our 1.3B PPO-ptx model are preferred to those from the 175B GPT-3."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "论文还指出，这一偏好结果在测试集上成立，即使给 GPT-3 加上少样本提示以改善其指令遵循能力也是如此。",
+          "citations": [
+            {
+              "paper": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+              "page": 3,
+              "chunk": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98-p0003-c00038",
+              "quote": "On our test set, outputs from the 1.3B parameter InstructGPT model are preferred to outputs from the 175B GPT-3, despite having over 100x fewer parameters. These models have the same architecture, and differ only by the fact that InstructGPT is fine-tuned on our human data. This result holds true even when we add a few-shot prompt to GPT-3 to make it better at following instructions."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B16",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.513012,
+          "prompt_tokens": 7092,
+          "completion_tokens": 319,
+          "total_tokens": 7411,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:30.557610+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未提及研究初期招募的数据标注承包人员数量，也未说明其选拔方式。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B17",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.226727,
+          "prompt_tokens": 7783,
+          "completion_tokens": 54,
+          "total_tokens": 7837,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:31.900353+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "InstructGPT 流程中，在奖励模型上执行强化学习使用的是 PPO（近端策略优化）算法；论文将默认的 InstructGPT 模型称为 PPO-ptx 模型，并说明“PPO”模型是将预训练损失系数设为 0 的变体。",
+          "citations": [
+            {
+              "paper": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+              "page": 9,
+              "chunk": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98-p0009-c00106",
+              "quote": "For \"PPO\" models, γ is set to 0. Unless otherwise specified, in this paper InstructGPT refers to the PPO-ptx models."
+            },
+            {
+              "paper": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+              "page": 61,
+              "chunk": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98-p0061-c00780",
+              "quote": "In this section, we provide some additional samples from both the 175B GPT-3 and 175B InstructGPT (PPO-ptx) models."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B18",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.606097,
+          "prompt_tokens": 7785,
+          "completion_tokens": 174,
+          "total_tokens": 7959,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:33.621608+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "标准版 FlashAttention 是精确注意力，论文标题明确称其为“Exact Attention”；近似注意力是其扩展 block-sparse FlashAttention。",
+          "citations": [
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 1,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0001-c00002",
+              "quote": "FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness"
+            },
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 6,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0006-c00076",
+              "quote": "We extend FlashAttention to approximate attention: we propose block-sparse FlashAttention, whose IO complexity is smaller than FlashAttention by a factor proportional to the sparsity."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "它通过分块（tiling）处理注意力矩阵，并在前向中避免存储大型注意力矩阵、在反向中重计算，从而减少 HBM 访问；论文的 IO 复杂度分析比较的是 HBM 访问量，并提到 SRAM 大小。",
+          "citations": [
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 22,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0022-c00384",
+              "quote": "Conceptually, both FlashAttention and Rabe and Staats [66] operate on blocks of the attention matrix using the well-established technique of tiling (or softmax scaling) [51, 60]. To reduce the memory footprint, both methods avoid storing the large attention matrix in the forward pass and recompute it in the backward pass."
+            },
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 6,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0006-c00068",
+              "quote": "Theorem 2. Let 𝑁 be the sequence length, 𝑑 be the head dimension, and 𝑀 be size of SRAM with 𝑑 ≤ 𝑀 ≤ 𝑁 𝑑. Standard attention (Algorithm 0) requires Θ(𝑁 𝑑 + 𝑁 2 ) HBM accesses, while FlashAttention (Algorithm 1) requires Θ(𝑁 2 𝑑 2 𝑀 −1  ) HBM accesses."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B19",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.071961,
+          "prompt_tokens": 6420,
+          "completion_tokens": 368,
+          "total_tokens": 6788,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:35.794225+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文报告 FlashAttention 训练 BERT-large 比 MLPerf 1.1 的训练速度纪录快 15%，对应序列长度为 512。",
+          "citations": [
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 3,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0003-c00021",
+              "quote": "We train BERT-large (seq. length 512) 15% faster than the training speed record in MLPerf 1.1 [58]"
+            },
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 7,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0007-c00092",
+              "quote": "Our implementation is 15% faster."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B20",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.479207,
+          "prompt_tokens": 7289,
+          "completion_tokens": 118,
+          "total_tokens": 7407,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:37.368949+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文报告，在 Path-256 上，block-sparse FlashAttention 将 Transformer 扩展到序列长度 64K，并取得 63.1 的准确率。",
+          "citations": [
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 9,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0009-c00153",
+              "quote": "Additionally, block-sparse FlashAttention enables the Transformers to scale to sequence length 64K, achieving 63.1 accuracy 4  on Path-256."
+            },
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 7,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0007-c00088",
+              "quote": "block-sparse FlashAttention yields the first sequence model that we know of that can achieve better-than-random performance on Path-256 (sequence length 64K)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B21",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.574538,
+          "prompt_tokens": 7304,
+          "completion_tokens": 150,
+          "total_tokens": 7454,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:39.035739+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文将涌现能力定义为：一种能力若在小模型中不存在、而在大模型中存在，则称为涌现能力；因此它不能仅通过外推小模型的性能改进来预测。",
+          "citations": [
+            {
+              "paper": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+              "page": 2,
+              "chunk": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755-p0002-c00022",
+              "quote": "An ability is emergent if it is not present in smaller models but is present in larger models."
+            },
+            {
+              "paper": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+              "page": 2,
+              "chunk": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755-p0002-c00019",
+              "quote": "Specifically, we define emergent abilities of large language models as abilities that are not present in smaller-scale models but are present in large-scale models; thus they cannot be predicted by simply extrapolating the performance improvements on smaller-scale models (§2)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在少样本提示场景下，论文进一步描述其表现形态：模型在达到某一规模前性能接近随机，超过该规模后性能升至远高于随机；这种定性变化也被称为相变。",
+          "citations": [
+            {
+              "paper": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+              "page": 3,
+              "chunk": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755-p0003-c00036",
+              "quote": "The ability to perform a task via few-shot prompting is emergent when a model has random performance until a certain scale, after which performance increases to well-above random."
+            },
+            {
+              "paper": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+              "page": 2,
+              "chunk": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755-p0002-c00023",
+              "quote": "emergent abilities show a clear pattern—performance is near-random until a certain critical threshold of scale is reached, after which performance increases to substantially above random. This qualitative change is also known as a phase transition"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B22",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.439463,
+          "prompt_tokens": 7980,
+          "completion_tokens": 293,
+          "total_tokens": 8273,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:41.569840+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "作者将 emergent abilities 描述为一种相变式变化：在达到特定规模临界点之前，表现接近随机水平；越过该临界点后，表现上升到显著高于随机水平。",
+          "citations": [
+            {
+              "paper": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+              "page": 2,
+              "chunk": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755-p0002-c00023",
+              "quote": "emergent abilities show a clear pattern—performance is near-random until a certain critical threshold of scale is reached, after which performance increases to substantially above random."
+            },
+            {
+              "paper": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+              "page": 3,
+              "chunk": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755-p0003-c00036",
+              "quote": "The ability to perform a task via few-shot prompting is emergent when a model has random performance until a certain scale, after which performance increases to well-above random."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B23",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.282605,
+          "prompt_tokens": 7208,
+          "completion_tokens": 144,
+          "total_tokens": 7352,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:42.943408+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "该综述将所讨论的涌现能力按场景归类为两类：少样本提示（few-shot prompting，§3）与增强提示策略（augmented prompting strategies，§4）。",
+          "citations": [
+            {
+              "paper": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755",
+              "page": 2,
+              "chunk": "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755-p0002-c00019",
+              "quote": "We survey emergent abilities as observed in a range of prior work, categorizing them in settings such as few-shot prompting (§3) and augmented prompting strategies (§4)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B24",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.474862,
+          "prompt_tokens": 7980,
+          "completion_tokens": 109,
+          "total_tokens": 8089,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:44.506830+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "GLM-130B 的双语是英语和中文（English and Chinese），参数规模为 130 billion（1300 亿）。",
+          "citations": [
+            {
+              "paper": "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+              "page": 1,
+              "chunk": "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4-p0001-c00008",
+              "quote": "We introduce GLM-130B, a bilingual (English and Chinese) pre-trained language model with 130 billion parameters."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B25",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.452362,
+          "prompt_tokens": 8017,
+          "completion_tokens": 91,
+          "total_tokens": 8108,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:46.072766+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "GLM-130B 的预训练集群包含 96 个 NVIDIA DGX-A100 节点；论文将每个节点描述为 8×40G 的 GPU 配置。",
+          "citations": [
+            {
+              "paper": "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+              "page": 2,
+              "chunk": "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4-p0002-c00020",
+              "quote": "pre-trained over 400 billion tokens on a cluster of 96 NVIDIA DGX-A100 (8×40G) GPU nodes"
+            },
+            {
+              "paper": "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+              "page": 4,
+              "chunk": "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4-p0004-c00052",
+              "quote": "GLM-130B is trained on a cluster of 96 DGX-A100 GPU (8×40G) servers"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B26",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.043521,
+          "prompt_tokens": 7889,
+          "completion_tokens": 139,
+          "total_tokens": 8028,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:48.230432+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未包含该论文摘要中关于预训练时与损失和收敛相关的两种技术挑战的表述。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B27",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.135738,
+          "prompt_tokens": 7618,
+          "completion_tokens": 62,
+          "total_tokens": 7680,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.222214,
+          "prompt_tokens": 7772,
+          "completion_tokens": 58,
+          "total_tokens": 7830,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:50.698074+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DPO 用简单的分类损失（classification loss）求解标准 RLHF 问题；论文还将其描述为简单的交叉熵损失（cross-entropy loss），并强调无需强化学习。",
+          "citations": [
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 1,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0001-c00012",
+              "quote": "allowing us to solve the standard RLHF problem with only a simple classification loss."
+            },
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 10,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0010-c00104",
+              "quote": "with a simple cross-entropy loss, without reinforcement learning or loss of generality."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B28",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.319948,
+          "prompt_tokens": 7754,
+          "completion_tokens": 118,
+          "total_tokens": 7872,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:52.112208+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不需要。DPO 摘要称，该算法“eliminating the need for sampling from the LM during fine-tuning”，即在微调过程中无需从语言模型采样。",
+          "citations": [
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 1,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0001-c00012",
+              "quote": "eliminating the need for sampling from the LM during fine-tuning or performing significant hyperparameter tuning"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B29",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.067993,
+          "prompt_tokens": 8699,
+          "completion_tokens": 90,
+          "total_tokens": 8789,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:53.275666+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文报告，在情感调制等从偏好中学习的任务上，DPO 至少与包括基于 PPO 的 RLHF 在内的现有方法同样有效。",
+          "citations": [
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 2,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0002-c00021",
+              "quote": "Our experiments show that DPO is at least as effective as existing methods, including PPO-based RLHF, for learning from preferences in tasks such as sentiment modulation, summarization, and dialogue, using language models with up to 6B parameters."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在受控的情感生成设置中，作者比较了各算法在奖励与 KL 散度之间的权衡前沿，并指出 DPO 产生了最高效的前沿，在保持较低 KL 的同时取得最高奖励；DPO 与 PPO 优化同一目标，但 DPO 明显更高效，其奖励/KL 权衡严格优于 PPO。",
+          "citations": [
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 8,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0008-c00083",
+              "quote": "We find that DPO produces by far the most efficient frontier, achieving the highest reward while still achieving low KL. This result is particularly notable for multiple reasons. First, DPO and PPO optimize the same objective, but DPO is notably more efficient;"
+            },
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 9,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0009-c00086",
+              "quote": "DPO’s reward/KL tradeoff strictly dominates PPO. Second, DPO achieves a better frontier than PPO,"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B30",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.903566,
+          "prompt_tokens": 8014,
+          "completion_tokens": 299,
+          "total_tokens": 8313,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:55.270372+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "Llama 2 摘要指出，该系列预训练与微调大语言模型的参数规模范围为 7 billion 至 70 billion。",
+          "citations": [
+            {
+              "paper": "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+              "page": 1,
+              "chunk": "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91-p0001-c00006",
+              "quote": "In this work, we develop and release Llama 2, a collection of pretrained and fine-tuned large language models (LLMs) ranging in scale from 7 billion to 70 billion parameters."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B31",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.155626,
+          "prompt_tokens": 8122,
+          "completion_tokens": 109,
+          "total_tokens": 8231,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:28:56.883225+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：2；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "B32",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.216144,
+          "prompt_tokens": 7758,
+          "completion_tokens": 117,
+          "total_tokens": 7875,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.325489,
+          "prompt_tokens": 7964,
+          "completion_tokens": 117,
+          "total_tokens": 8081,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.199624,
+          "prompt_tokens": 8170,
+          "completion_tokens": 117,
+          "total_tokens": 8287,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:01.765471+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：1；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "B33",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.536749,
+          "prompt_tokens": 7468,
+          "completion_tokens": 216,
+          "total_tokens": 7684,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.621904,
+          "prompt_tokens": 7773,
+          "completion_tokens": 168,
+          "total_tokens": 7941,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.209232,
+          "prompt_tokens": 8030,
+          "completion_tokens": 150,
+          "total_tokens": 8180,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:07.279075+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DeepSeek-V3 的 MoE 总参数量为 671B，每个 token 激活的参数量为 37B。",
+          "citations": [
+            {
+              "paper": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+              "page": 1,
+              "chunk": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5-p0001-c00005",
+              "quote": "We present DeepSeek-V3, a strong Mixture-of-Experts (MoE) language model with 671B total parameters with 37B activated for each token."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B34",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.438517,
+          "prompt_tokens": 8999,
+          "completion_tokens": 103,
+          "total_tokens": 9102,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:08.817198+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 46
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DeepSeek-V3 摘要报告，完整训练（包括预训练、上下文长度扩展和后训练）仅需 2.788M H800 GPU 小时。",
+          "citations": [
+            {
+              "paper": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+              "page": 1,
+              "chunk": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5-p0001-c00005",
+              "quote": "Despite its excellent performance, DeepSeek-V3 requires only 2.788M H800 GPU hours for its full training."
+            },
+            {
+              "paper": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+              "page": 35,
+              "chunk": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5-p0035-c00302",
+              "quote": "It requires only 2.788M H800 GPU hours for its full training, including pre-training, context length extension, and post-training."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B35",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.15804,
+          "prompt_tokens": 8119,
+          "completion_tokens": 136,
+          "total_tokens": 8255,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:10.075399+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "没有。论文明确说明，在整个训练过程中，DeepSeek-V3 未遇到任何不可恢复的 loss spikes，也无需执行回滚。",
+          "citations": [
+            {
+              "paper": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+              "page": 1,
+              "chunk": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5-p0001-c00005",
+              "quote": "Throughout the entire training process, we did not experience any irrecoverable loss spikes or perform any rollbacks."
+            },
+            {
+              "paper": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+              "page": 4,
+              "chunk": "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5-p0004-c00024",
+              "quote": "Throughout the entire training process, we did not encounter any irrecoverable loss spikes or have to roll back."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B36",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.538823,
+          "prompt_tokens": 7829,
+          "completion_tokens": 121,
+          "total_tokens": 7950,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:11.716935+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文指出，DeepSeek-R1-Zero 存在两类问题：可读性差（poor readability）和语言混用（language mixing）。作者将语言混用归因于其基座模型 DeepSeek-V3-Base 在多语言（尤其是英语和中文）数据上训练。",
+          "citations": [
+            {
+              "paper": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+              "page": 6,
+              "chunk": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4-p0006-c00045",
+              "quote": "Although DeepSeek-R1-Zero exhibits strong reasoning capabilities, it faces several issues. DeepSeek-R1-Zero struggles with challenges like poor readability, and language mixing, as DeepSeek-V3-Base is trained on multiple languages, especially English and Chinese."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B37",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.697178,
+          "prompt_tokens": 8753,
+          "completion_tokens": 150,
+          "total_tokens": 8903,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:13.589092+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DeepSeek-R1 论文采用 Group Relative Policy Optimization（GRPO）作为强化学习算法，以提高大规模 RL 的训练效率。",
+          "citations": [
+            {
+              "paper": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+              "page": 2,
+              "chunk": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4-p0002-c00014",
+              "quote": "To facilitate large-scale RL efficiency, we adopt Group Relative Policy Optimization (GRPO) (Shao et al., 2024)."
+            },
+            {
+              "paper": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+              "page": 2,
+              "chunk": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4-p0002-c00016",
+              "quote": "GRPO (Shao et al., 2024) is the reinforcement learning algorithm that we adopt to train DeepSeek-R1-Zero and DeepSeek-R1."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B38",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.232879,
+          "prompt_tokens": 8241,
+          "completion_tokens": 138,
+          "total_tokens": 8379,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:15.000734+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段仅出现“B.3.2. DeepSeek-R1 Cold Start”等标题，未提供冷启动数据的数量级或其展示的思考过程内容。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B39",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.474351,
+          "prompt_tokens": 8050,
+          "completion_tokens": 71,
+          "total_tokens": 8121,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:16.654967+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 71
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "PPO 论文指出，其策略梯度方法在“与环境交互采样数据”和“用随机梯度上升优化代理目标函数”之间交替进行；文中也表述为在从策略采样数据与对采样数据做若干轮优化之间交替。",
+          "citations": [
+            {
+              "paper": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+              "page": 1,
+              "chunk": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b-p0001-c00002",
+              "quote": "We propose a new family of policy gradient methods for reinforcement learning, which al-\nternate between sampling data through interaction with the environment, and optimizing a\n“surrogate” objective function using stochastic gradient ascent."
+            },
+            {
+              "paper": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+              "page": 1,
+              "chunk": "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b-p0001-c00002",
+              "quote": "To optimize policies, we alternate between\nsampling data from the policy and performing several epochs of optimization on the sampled data."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "InstructGPT 论文把 PPO 用于第三步：以奖励模型的输出作为标量奖励，用 PPO 针对该奖励模型优化策略，即对监督微调后的策略进行微调。",
+          "citations": [
+            {
+              "paper": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+              "page": 6,
+              "chunk": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98-p0006-c00067",
+              "quote": "Step 3: Optimize a policy against the reward model using PPO.  We use the output of the RM as a scalar reward. We fine-tune the supervised policy to optimize this reward using the PPO algorithm (Schulman et al., 2017)."
+            },
+            {
+              "paper": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+              "page": 3,
+              "chunk": "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98-p0003-c00036",
+              "quote": "Figure 2: A diagram illustrating the three steps of our method: (1) supervised fine-tuning (SFT), (2) reward model (RM) training, and (3) reinforcement learning via proximal policy optimization (PPO) on this reward model."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B40",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.260298,
+          "prompt_tokens": 13199,
+          "completion_tokens": 348,
+          "total_tokens": 13547,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:19.035061+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：130000000000；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "B41",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.411012,
+          "prompt_tokens": 13412,
+          "completion_tokens": 202,
+          "total_tokens": 13614,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.271604,
+          "prompt_tokens": 13682,
+          "completion_tokens": 68,
+          "total_tokens": 13750,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.571223,
+          "prompt_tokens": 13842,
+          "completion_tokens": 68,
+          "total_tokens": 13910,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:24.418912+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "ZeRO 主要针对并行训练中的内存冗余：它“eliminates memory redundancies in data- and model-parallel training”，并通过优化器状态、梯度、参数和激活的分区来降低每张 GPU 的内存占用，使更大的模型能装入有限的设备内存。",
+          "citations": [
+            {
+              "paper": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+              "page": 1,
+              "chunk": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e-p0001-c00006",
+              "quote": "ZeRO eliminates memory redundancies in data- and model-parallel training while retaining low communication volume and high computational granularity"
+            },
+            {
+              "paper": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+              "page": 2,
+              "chunk": "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e-p0002-c00023",
+              "quote": "ZeRO-DP eliminates memory redundancies and makes the full aggregate memory capacity of a cluster available."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "FlashAttention 主要针对注意力计算中的数据搬运：它通过减少 HBM 访问来同时改善运行时间和内存占用，并指出标准注意力实现会在 HBM 中反复读写中间矩阵。",
+          "citations": [
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 18,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0018-c00280",
+              "quote": "and the backward passes on GPUs that reduces HBM accesses, leading to both faster runtime and smaller memory footprint."
+            },
+            {
+              "paper": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+              "page": 4,
+              "chunk": "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4-p0004-c00044",
+              "quote": "1: Load Q, K by blocks from HBM, compute S = QK>, write S to HBM. 2: Read S from HBM, compute P = softmax(S), write P to HBM. 3: Load P and V by blocks from HBM, compute O = PV, write O to HBM."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B42",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.904144,
+          "prompt_tokens": 14482,
+          "completion_tokens": 311,
+          "total_tokens": 14793,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:27.438909+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DPO 论文在摘要中提到的两类任务是摘要（summarization）和单轮对话（single-turn dialogue）；证据显示 DPO 在摘要上超过 PPO 的最佳表现，并在摘要与对话上评估其响应质量。",
+          "citations": [
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 9,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0009-c00089",
+              "quote": "Next, we evaluate fine-tuning performance of DPO on summarization and single-turn dialogue."
+            },
+            {
+              "paper": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+              "page": 7,
+              "chunk": "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a-p0007-c00072",
+              "quote": "DPO exceeds PPO’s best-case performance on summarization, while being more robust to changes in the sampling temperature."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "Llama 2-Chat 是 Llama 2 的微调版本，专门针对对话使用场景（dialogue use cases）进行优化。",
+          "citations": [
+            {
+              "paper": "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+              "page": 4,
+              "chunk": "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91-p0004-c00024",
+              "quote": "Llama 2-Chat , a fine-tuned version of Llama 2 that is optimized for dialogue use cases."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B43",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.095593,
+          "prompt_tokens": 13521,
+          "completion_tokens": 217,
+          "total_tokens": 13738,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:30.019859+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 94
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：130000000000；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "B44",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.063268,
+          "prompt_tokens": 14541,
+          "completion_tokens": 281,
+          "total_tokens": 14822,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.991054,
+          "prompt_tokens": 14914,
+          "completion_tokens": 281,
+          "total_tokens": 15195,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.313054,
+          "prompt_tokens": 15287,
+          "completion_tokens": 166,
+          "total_tokens": 15453,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:35.537708+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DeepSeek-R1-Zero 在训练起点上不使用监督微调：论文明确说明其训练“relies exclusively on reinforcement learning without supervised fine-tuning”，并称“we bypass the conventional supervised fine-tuning (SFT) phase before RL training”，直接在 DeepSeek-V3 base 上应用强化学习。",
+          "citations": [
+            {
+              "paper": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+              "page": 2,
+              "chunk": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4-p0002-c00014",
+              "quote": "We begin by elaborating on the training of DeepSeek-R1-Zero, which relies exclusively on reinforcement learning without supervised fine-tuning."
+            },
+            {
+              "paper": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+              "page": 2,
+              "chunk": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4-p0002-c00010",
+              "quote": "Notably, we bypass the conventional supervised fine-tuning (SFT) phase before RL training."
+            },
+            {
+              "paper": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+              "page": 4,
+              "chunk": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4-p0004-c00033",
+              "quote": "Specifically, we apply the RL technique on the DeepSeek-V3 base to train DeepSeek-R1-Zero."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "InstructGPT 则采用先监督微调、再强化学习的顺序流程：论文在讨论 SFT 与 RL 结合时指出，SFT 先以精选示例建立任务基线，RL 再在此基础上优化，并以 InstructGPT 为例说明这一混合做法。",
+          "citations": [
+            {
+              "paper": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+              "page": 14,
+              "chunk": "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4-p0014-c00112",
+              "quote": "The sequential application of SFT and RL combines their complementary strengths. SFT establishes a robust, task-specific baseline by grounding the model in curated examples, while RL refines this foundation to align with broader, human-centric objectives (Ouyang et al., 2022). For example, SFT might ensure grammatical accuracy in a dialogue system, while RL optimizes for engagement and brevity, as demonstrated in the development of InstructGPT (Ouyang et al., 2022)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B45",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.391709,
+          "prompt_tokens": 14461,
+          "completion_tokens": 365,
+          "total_tokens": 14826,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:38.165312+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未报告皮肤病变分割实验的 Dice 系数。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B46",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.459388,
+          "prompt_tokens": 8051,
+          "completion_tokens": 48,
+          "total_tokens": 8099,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:39.704052+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给证据未提及智能手表端部署或单次推理耗电量，无法给出毫焦数值。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B47",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.046963,
+          "prompt_tokens": 6415,
+          "completion_tokens": 56,
+          "total_tokens": 6471,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:40.845003+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索到的原文证据不足以回答；这不能证明论文中没有相关内容。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B48",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.146557,
+          "prompt_tokens": 6071,
+          "completion_tokens": 62,
+          "total_tokens": 6133,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.344762,
+          "prompt_tokens": 6222,
+          "completion_tokens": 57,
+          "total_tokens": 6279,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:44.133961+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：0；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "B49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.151581,
+          "prompt_tokens": 8485,
+          "completion_tokens": 51,
+          "total_tokens": 8536,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.138177,
+          "prompt_tokens": 8625,
+          "completion_tokens": 51,
+          "total_tokens": 8676,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.151566,
+          "prompt_tokens": 8765,
+          "completion_tokens": 51,
+          "total_tokens": 8816,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:47.664661+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给证据未提及自动驾驶车道保持任务，也未报告平均横向偏差的数值。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "B50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.158874,
+          "prompt_tokens": 7915,
+          "completion_tokens": 52,
+          "total_tokens": 7967,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T03:29:48.924400+00:00"
+    }
+  ],
+  "attempted": 50,
+  "calls": 66
+}

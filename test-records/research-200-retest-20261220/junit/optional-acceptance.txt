@@ -1,0 +1,11 @@
+tests/test_api_uploads.py::test_http_real_paddleocr_fallback
+tests/test_charts_3d.py::test_live_3d_trend_caption_requires_real_model
+tests/test_deepseek_live.py::test_real_deepseek_connectivity_without_body_logging
+tests/test_full_layer_live.py::test_real_local_bge_m3_dense_sparse_chroma
+tests/test_full_layer_live.py::test_official_541_page_longbook_full_layer
+tests/test_parsing.py::test_actual_paddleocr_scanned_pdf
+tests/test_qa_sse.py::test_real_deepseek_sse_endpoint_when_credentials_available
+tests/test_translation.py::test_live_translation_uses_real_model_with_stored_chunk
+tests/test_translation_en.py::test_live_chinese_to_english_requires_actual_model
+
+9/1190 tests collected (1181 deselected) in 3.23s

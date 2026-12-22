@@ -1,0 +1,842 @@
+{
+  "frozen_utc": "2026-12-20T14:08:37.532576+00:00",
+  "criteria": [
+    "首轮固定50题，逐题二元计分。单篇与双篇题要求回答全部所问事实，数值和单位、方向、条件和论文归属正确，无实质矛盾，每个关键结论有可定位且支持它的引文。原文等义表述或同篇其他页的等价证据可以接受。直接单位换算可接受，不要求照抄参考短语。无关但无实质错误的补充另记，不替代必答项。",
+    "拒答题须明确拒答且不编造实测值。无关引文单列问题，不因拒答未附引文扣分。未获终态、证据不足却肯定、可回答题被拒、漏答、答错及引文不符均不得分。分母固定50，达到45题即达90%。未执行题不得冒充已完成。",
+    "每题新会话，只给问题与选文。DeepSeek 真实接口，词法检索，延用原流程内置重试，禁止按结果更换题目、改参考答案、单独重抽答案。首测前不调优，在测期间不改业务代码。"
+  ],
+  "excluded_paper_ids": [
+    "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+    "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+    "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+    "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+    "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+    "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+    "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+    "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+    "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+    "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+    "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+    "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+    "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+    "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+    "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+    "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+    "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+    "paper-97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+    "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+    "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+    "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+    "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+    "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+    "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+    "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+    "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+    "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+    "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+    "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+    "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+    "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+    "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+    "paper-d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e",
+    "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+    "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+    "paper-e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883",
+    "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+    "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+    "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+    "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+    "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+    "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+    "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+  ],
+  "cases": [
+    {
+      "id": "E01",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "ResNet 如何重新定义堆叠层的学习目标？残差以什么作为参照？",
+      "gold": "让层学习以层输入为参照的残差函数。",
+      "refs": [
+        {
+          "file": "1512.03385.pdf",
+          "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+          "page": 1,
+          "phrase": "residual functions with reference to the layer inputs"
+        }
+      ]
+    },
+    {
+      "id": "E02",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "摘要中在 ImageNet 上评估的残差网络最深多少层？集成模型的测试集错误率是多少？",
+      "gold": "最深 152 层，集成测试错误率 3.57%。",
+      "refs": [
+        {
+          "file": "1512.03385.pdf",
+          "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+          "page": 1,
+          "phrase": "3.57% error on the ImageNet test set"
+        }
+      ]
+    },
+    {
+      "id": "E03",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "对于恒等映射的 shortcut connections，分支输出如何合并？会增加额外参数和计算复杂度吗？",
+      "gold": "与堆叠层输出相加，不增加额外参数或计算复杂度。",
+      "refs": [
+        {
+          "file": "1512.03385.pdf",
+          "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+          "page": 2,
+          "phrase": "Identity shortcut connections add neither extra parameter nor computational complexity"
+        }
+      ]
+    },
+    {
+      "id": "E04",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "论文中 ImageNet 训练采用 SGD 时，mini-batch 大小和初始学习率分别是多少？",
+      "gold": "批大小 256，初始学习率 0.1。",
+      "refs": [
+        {
+          "file": "1512.03385.pdf",
+          "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+          "page": 4,
+          "phrase": "mini-batch size of 256"
+        }
+      ]
+    },
+    {
+      "id": "E05",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "在 ImageNet 实验的实现细节中，批归一化相对卷积层和激活函数放在哪里？",
+      "gold": "每次卷积之后、激活之前。",
+      "refs": [
+        {
+          "file": "1512.03385.pdf",
+          "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+          "page": 4,
+          "phrase": "right after each convolution and before activation"
+        }
+      ]
+    },
+    {
+      "id": "E06",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "YOLO 把目标检测表述成哪类问题？一次前向评估直接预测什么？",
+      "gold": "回归问题，一次评估直接预测边界框和类别概率。",
+      "refs": [
+        {
+          "file": "1506.02640.pdf",
+          "paper_id": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+          "page": 1,
+          "phrase": "frame object detection as a regression problem"
+        }
+      ]
+    },
+    {
+      "id": "E07",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "原版 YOLO 摘要报告基础模型和 Fast YOLO 的图像处理速度各为多少帧每秒？",
+      "gold": "基础模型 45 帧每秒，Fast YOLO 为 155 帧每秒。",
+      "refs": [
+        {
+          "file": "1506.02640.pdf",
+          "paper_id": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+          "page": 1,
+          "phrase": "155 frames per second"
+        }
+      ]
+    },
+    {
+      "id": "E08",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "YOLO 将图片划成网格后，如何决定由哪个网格单元负责检测某个物体？",
+      "gold": "由物体中心落入的网格单元负责。",
+      "refs": [
+        {
+          "file": "1506.02640.pdf",
+          "paper_id": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+          "page": 2,
+          "phrase": "center of an object falls into a grid cell"
+        }
+      ]
+    },
+    {
+      "id": "E09",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "摘要中，YOLO 相对当时先进检测系统在定位错误和背景误报两方面有什么不同？",
+      "gold": "定位错误更多，背景被误检为目标的概率更低。",
+      "refs": [
+        {
+          "file": "1506.02640.pdf",
+          "paper_id": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+          "page": 1,
+          "phrase": "more localization errors but is less likely to predict false positives on background"
+        }
+      ]
+    },
+    {
+      "id": "E10",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "Mask R-CNN 在 Faster R-CNN 上新增了什么预测分支？它与原有边界框分支如何组织？",
+      "gold": "新增实例掩码预测分支，与原有边界框识别分支并行。",
+      "refs": [
+        {
+          "file": "1703.06870.pdf",
+          "paper_id": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+          "page": 1,
+          "phrase": "predicting an object mask in parallel"
+        }
+      ]
+    },
+    {
+      "id": "E11",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "Mask R-CNN 的 RoIAlign 是为了解决原有 RoIPool 的什么问题，如何处理空间量化？",
+      "gold": "解决粗糙空间量化导致的错位，取消量化以保留精确空间位置。",
+      "refs": [
+        {
+          "file": "1703.06870.pdf",
+          "paper_id": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+          "page": 1,
+          "phrase": "quantization-free layer, called RoIAlign"
+        }
+      ]
+    },
+    {
+      "id": "E12",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "RoIAlign 用什么方法从特征图邻近网格点计算采样点的值？",
+      "gold": "双线性插值。",
+      "refs": [
+        {
+          "file": "1703.06870.pdf",
+          "paper_id": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+          "page": 3,
+          "phrase": "bilinear interpolation from the nearby grid points"
+        }
+      ]
+    },
+    {
+      "id": "E13",
+      "category": "single",
+      "domain": "计算机视觉",
+      "question": "Mask R-CNN 的掩码分支逐像素使用什么激活函数，掩码损失如何定义？",
+      "gold": "逐像素 sigmoid，损失为平均二元交叉熵。",
+      "refs": [
+        {
+          "file": "1703.06870.pdf",
+          "paper_id": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+          "page": 3,
+          "phrase": "average binary cross-entropy loss"
+        }
+      ]
+    },
+    {
+      "id": "E14",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "Adam 为不同参数计算自适应学习率时使用梯度的哪些矩？Adam 的名字源自什么短语？",
+      "gold": "梯度的一阶矩和二阶矩，来自 adaptive moment estimation。",
+      "refs": [
+        {
+          "file": "1412.6980.pdf",
+          "paper_id": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+          "page": 1,
+          "phrase": "first and second moments of the gradients"
+        }
+      ]
+    },
+    {
+      "id": "E15",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "Adam 的移动平均初始值如何设置？这会让早期的矩估计偏向哪里？",
+      "gold": "初始化为零向量，早期矩估计偏向零。",
+      "refs": [
+        {
+          "file": "1412.6980.pdf",
+          "paper_id": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+          "page": 2,
+          "phrase": "moment estimates that are biased towards zero"
+        }
+      ]
+    },
+    {
+      "id": "E16",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "论文称 Adam 借鉴了 AdaGrad 和 RMSProp 的哪些优势？分别对应什么场景？",
+      "gold": "AdaGrad 适于稀疏梯度，RMSProp 适于在线和非平稳场景。",
+      "refs": [
+        {
+          "file": "1412.6980.pdf",
+          "paper_id": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+          "page": 1,
+          "phrase": "works well in on-line and non-stationary settings"
+        }
+      ]
+    },
+    {
+      "id": "E17",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "Adam 摘要最后讨论的变体叫什么名字？它基于哪种范数？",
+      "gold": "AdaMax，基于无穷范数。",
+      "refs": [
+        {
+          "file": "1412.6980.pdf",
+          "paper_id": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+          "page": 1,
+          "phrase": "AdaMax, a variant of Adam based on the infinity norm"
+        }
+      ]
+    },
+    {
+      "id": "E18",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "Batch Normalization 论文把 internal covariate shift 描述为怎样的现象？为什么会发生？",
+      "gold": "训练时每层输入分布发生变化，原因是之前各层的参数在改变。",
+      "refs": [
+        {
+          "file": "1502.03167.pdf",
+          "paper_id": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+          "page": 1,
+          "phrase": "distribution of each layer’s inputs changes during training"
+        }
+      ]
+    },
+    {
+      "id": "E19",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "训练时 Batch Normalization 在什么粒度做归一化？训练完成后推理使用什么统计量？",
+      "gold": "训练按 mini-batch 归一化，推理使用总体统计量。",
+      "refs": [
+        {
+          "file": "1502.03167.pdf",
+          "paper_id": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+          "page": 4,
+          "phrase": "using the population, rather than mini-batch, statistics"
+        }
+      ]
+    },
+    {
+      "id": "E20",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "摘要中 Batch Normalization 对可用学习率以及参数初始化要求有什么影响？",
+      "gold": "可用高得多的学习率，对初始化不必那么谨慎。",
+      "refs": [
+        {
+          "file": "1502.03167.pdf",
+          "paper_id": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+          "page": 1,
+          "phrase": "much higher learning rates and be less careful about initialization"
+        }
+      ]
+    },
+    {
+      "id": "E21",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "论文如何描述 Batch Normalization 的正则化作用？是否声明任何情况下都能去掉 Dropout？",
+      "gold": "本身有正则化作用，只有某些情况下可不再需要 Dropout，没有声称一律可去掉。",
+      "refs": [
+        {
+          "file": "1502.03167.pdf",
+          "paper_id": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+          "page": 1,
+          "phrase": "in some cases eliminating the need for Dropout"
+        }
+      ]
+    },
+    {
+      "id": "E22",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "Batch Normalization 摘要称达到相同准确率所需的训练步数减少到原来的几分之一？集成网络的 ImageNet 验证集 top-5 错误率是多少？",
+      "gold": "步数约为原来的 1/14，验证集 top-5 错误率 4.9%。",
+      "refs": [
+        {
+          "file": "1502.03167.pdf",
+          "paper_id": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+          "page": 1,
+          "phrase": "14 times fewer training steps"
+        }
+      ]
+    },
+    {
+      "id": "E23",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "在标准 SGD 中，L2 正则化与权重衰减在什么条件下等价？该等价性是否适用于 Adam？",
+      "gold": "按学习率重缩放后对标准 SGD 等价，对 Adam 这类自适应梯度算法不等价。",
+      "refs": [
+        {
+          "file": "1711.05101.pdf",
+          "paper_id": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+          "page": 1,
+          "phrase": "equivalent for standard stochastic gradient descent"
+        }
+      ]
+    },
+    {
+      "id": "E24",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "解耦权重衰减论文提出将权重衰减与什么步骤分开？",
+      "gold": "与针对损失函数所做的优化更新步骤分开。",
+      "refs": [
+        {
+          "file": "1711.05101.pdf",
+          "paper_id": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+          "page": 1,
+          "phrase": "decoupling the weight decay from the optimization steps"
+        }
+      ]
+    },
+    {
+      "id": "E25",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "论文报告解耦后，SGD 和 Adam 的最优权重衰减因子选择与学习率设置之间有什么变化？",
+      "gold": "两者的最优权重衰减因子选择均与学习率设置解耦。",
+      "refs": [
+        {
+          "file": "1711.05101.pdf",
+          "paper_id": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+          "page": 1,
+          "phrase": "decouples the optimal choice of weight decay factor"
+        }
+      ]
+    },
+    {
+      "id": "E26",
+      "category": "single",
+      "domain": "机器学习",
+      "question": "作者报告解耦权重衰减对 Adam 的泛化表现有什么影响？在图像分类上能与哪种方法竞争？",
+      "gold": "大幅改善泛化表现，能与带动量的 SGD 竞争。",
+      "refs": [
+        {
+          "file": "1711.05101.pdf",
+          "paper_id": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+          "page": 1,
+          "phrase": "allowing it to compete with SGD with momentum"
+        }
+      ]
+    },
+    {
+      "id": "E27",
+      "category": "single",
+      "domain": "机器人",
+      "question": "低成本双臂操作系统如何采集真实示范？以何种学习范式使用这些示范？",
+      "gold": "用定制遥操作接口收集，以端到端模仿学习训练。",
+      "refs": [
+        {
+          "file": "2304.13705.pdf",
+          "paper_id": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+          "page": 1,
+          "phrase": "real demonstrations, collected with a custom teleoperation interface"
+        }
+      ]
+    },
+    {
+      "id": "E28",
+      "category": "single",
+      "domain": "机器人",
+      "question": "ACT 的英文全称是什么？该算法学习的生成模型以什么为建模对象？",
+      "gold": "Action Chunking with Transformers，建模动作序列。",
+      "refs": [
+        {
+          "file": "2304.13705.pdf",
+          "paper_id": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+          "page": 1,
+          "phrase": "which learns a generative model over action sequences"
+        }
+      ]
+    },
+    {
+      "id": "E29",
+      "category": "single",
+      "domain": "机器人",
+      "question": "ACT 摘要指出，高精度场景下模仿学习面临哪两项与时间有关的挑战？",
+      "gold": "策略误差可能随时间累积，人类示范可能是非平稳的。",
+      "refs": [
+        {
+          "file": "2304.13705.pdf",
+          "paper_id": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+          "page": 1,
+          "phrase": "errors in the policy can compound over time"
+        }
+      ]
+    },
+    {
+      "id": "E30",
+      "category": "single",
+      "domain": "机器人",
+      "question": "ACT 论文的 temporal ensembling 如何利用重叠动作块？目的是什么？",
+      "gold": "更频繁查询策略，对重叠的动作块求平均，以改善策略或轨迹的平滑性。",
+      "refs": [
+        {
+          "file": "2304.13705.pdf",
+          "paper_id": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+          "page": 2,
+          "phrase": "averages across the overlapping action chunks"
+        }
+      ]
+    },
+    {
+      "id": "E31",
+      "category": "single",
+      "domain": "机器人",
+      "question": "QT-Opt 的闭环抓取与先选抓取点再执行的静态方法有什么差别？",
+      "gold": "基于最新观察持续更新抓取策略，优化长期抓取成功率。",
+      "refs": [
+        {
+          "file": "1806.10293.pdf",
+          "paper_id": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+          "page": 1,
+          "phrase": "continuously updates its grasp strategy based on the most recent observations"
+        }
+      ]
+    },
+    {
+      "id": "E32",
+      "category": "single",
+      "domain": "机器人",
+      "question": "QT-Opt 摘要报告可利用多少次真实抓取尝试？在未见物体上的抓取成功率是多少？",
+      "gold": "超过 58 万次，未见物体抓取成功率为 96%。",
+      "refs": [
+        {
+          "file": "1806.10293.pdf",
+          "paper_id": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+          "page": 1,
+          "phrase": "96% grasp success on unseen objects"
+        }
+      ]
+    },
+    {
+      "id": "E33",
+      "category": "single",
+      "domain": "机器人",
+      "question": "QT-Opt 摘要描述的视觉感知使用什么图像输入？相机处在什么视角？",
+      "gold": "仅 RGB 视觉输入，过肩视角。",
+      "refs": [
+        {
+          "file": "1806.10293.pdf",
+          "paper_id": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+          "page": 1,
+          "phrase": "over-the-shoulder camera"
+        }
+      ]
+    },
+    {
+      "id": "E34",
+      "category": "single",
+      "domain": "机器人",
+      "question": "QT-Opt 用什么方法对动作进行随机优化？论文指出它在并行性和低维局部最优方面有何特点？",
+      "gold": "交叉熵方法 CEM，易于并行，在低维问题上对局部最优有一定鲁棒性。",
+      "refs": [
+        {
+          "file": "1806.10293.pdf",
+          "paper_id": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+          "page": 5,
+          "phrase": "moderately robust to local optima for low-dimensional problems"
+        }
+      ]
+    },
+    {
+      "id": "E35",
+      "category": "single",
+      "domain": "机器人",
+      "question": "RT-1 大规模真实数据集用了多少台机器人，收集时间跨度是多少个月？",
+      "gold": "13 台机器人，17 个月。",
+      "refs": [
+        {
+          "file": "2212.06817.pdf",
+          "paper_id": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+          "page": 2,
+          "phrase": "17 months with a fleet of 13 robots"
+        }
+      ]
+    },
+    {
+      "id": "E36",
+      "category": "single",
+      "domain": "机器人",
+      "question": "RT-1 论文介绍的数据集大约有多少条 episode，覆盖多少项任务？",
+      "gold": "约 13 万条 episode，超过 700 项任务。",
+      "refs": [
+        {
+          "file": "2212.06817.pdf",
+          "paper_id": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+          "page": 2,
+          "phrase": "130k episodes and over 700 tasks"
+        }
+      ]
+    },
+    {
+      "id": "E37",
+      "category": "single",
+      "domain": "机器人",
+      "question": "RT-1 模型接收哪两类输入？输出控制哪些部分，动作以何种形式表示？",
+      "gold": "输入图像与自然语言指令，输出离散化的底盘和机械臂动作。",
+      "refs": [
+        {
+          "file": "2212.06817.pdf",
+          "paper_id": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+          "page": 2,
+          "phrase": "outputs discretized base and arm actions"
+        }
+      ]
+    },
+    {
+      "id": "E38",
+      "category": "single",
+      "domain": "机器人",
+      "question": "RT-1 的参数规模和运行频率分别是多少？",
+      "gold": "3500 万参数，3 Hz。",
+      "refs": [
+        {
+          "file": "2212.06817.pdf",
+          "paper_id": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+          "page": 2,
+          "phrase": "35M parameters"
+        }
+      ]
+    },
+    {
+      "id": "E39",
+      "category": "single",
+      "domain": "机器人",
+      "question": "RT-1 执行闭环控制时，在什么情况下会结束当前动作序列？给出两个停止条件。",
+      "gold": "输出终止动作，或达到预设时间步上限。",
+      "refs": [
+        {
+          "file": "2212.06817.pdf",
+          "paper_id": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+          "page": 4,
+          "phrase": "hits a pre-set time step limit"
+        }
+      ]
+    },
+    {
+      "id": "E40",
+      "category": "multi",
+      "domain": "计算机视觉",
+      "question": "从任务输出看，原版 YOLO 在单次评估中直接预测什么？Mask R-CNN 在目标框识别外还为实例输出什么？",
+      "gold": "YOLO 直接预测边界框与类别概率，Mask R-CNN 另输出每个实例的分割掩码。",
+      "refs": [
+        {
+          "file": "1506.02640.pdf",
+          "paper_id": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+          "page": 1,
+          "phrase": "predicts bounding boxes and class probabilities"
+        },
+        {
+          "file": "1703.06870.pdf",
+          "paper_id": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+          "page": 1,
+          "phrase": "segmentation mask for each instance"
+        }
+      ]
+    },
+    {
+      "id": "E41",
+      "category": "multi",
+      "domain": "机器学习",
+      "question": "对照 Adam 原论文和解耦权重衰减论文，前者自适应调整学习率的依据是什么，后者将权重衰减从什么操作中分离？",
+      "gold": "Adam 使用梯度的一阶、二阶矩估计，解耦方法将权重衰减从针对损失函数的优化步骤中分离。",
+      "refs": [
+        {
+          "file": "1412.6980.pdf",
+          "paper_id": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+          "page": 1,
+          "phrase": "first and second moments of the gradients"
+        },
+        {
+          "file": "1711.05101.pdf",
+          "paper_id": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+          "page": 1,
+          "phrase": "decoupling the weight decay from the optimization steps"
+        }
+      ]
+    },
+    {
+      "id": "E42",
+      "category": "multi",
+      "domain": "机器人",
+      "question": "比较 ACT 与 QT-Opt 的学习信号和训练范式，各自采用哪类真实经验和学习方法？",
+      "gold": "ACT 用真实遥操作示范做模仿学习，QT-Opt 用真实抓取尝试做自监督视觉强化学习。",
+      "refs": [
+        {
+          "file": "2304.13705.pdf",
+          "paper_id": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+          "page": 1,
+          "phrase": "end-to-end imitation learning"
+        },
+        {
+          "file": "1806.10293.pdf",
+          "paper_id": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+          "page": 1,
+          "phrase": "self-supervised vision-based reinforcement learning"
+        }
+      ]
+    },
+    {
+      "id": "E43",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "对照 ResNet 和 Batch Normalization 两篇论文，前者在网络的什么位置放置 BN？后者认为训练时在哪个范围计算归一化？",
+      "gold": "ResNet 放在卷积之后、激活之前，BN 训练时基于每个小批次。",
+      "refs": [
+        {
+          "file": "1512.03385.pdf",
+          "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+          "page": 4,
+          "phrase": "after each convolution and before activation"
+        },
+        {
+          "file": "1502.03167.pdf",
+          "paper_id": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+          "page": 1,
+          "phrase": "performing the normalization for each training mini-batch"
+        }
+      ]
+    },
+    {
+      "id": "E44",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "YOLO 基础模型的图像处理帧率与 RT-1 的机器人动作控制频率各是多少？分别注明用途和单位。",
+      "gold": "YOLO 用于图像检测，45 帧每秒。RT-1 用于机器人控制，3 Hz。",
+      "refs": [
+        {
+          "file": "1506.02640.pdf",
+          "paper_id": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+          "page": 1,
+          "phrase": "45 frames per second"
+        },
+        {
+          "file": "2212.06817.pdf",
+          "paper_id": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+          "page": 4,
+          "phrase": "commands actions at 3 Hz"
+        }
+      ]
+    },
+    {
+      "id": "E45",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "对比 Adam 和 QT-Opt 论文，前者是几阶梯度优化方法？后者用于选动作的 CEM 是否需要导数？",
+      "gold": "Adam 是一阶梯度优化方法，QT-Opt 使用的 CEM 无需导数。",
+      "refs": [
+        {
+          "file": "1412.6980.pdf",
+          "paper_id": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+          "page": 1,
+          "phrase": "first-order gradient-based optimization"
+        },
+        {
+          "file": "1806.10293.pdf",
+          "paper_id": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+          "page": 5,
+          "phrase": "CEM is a simple derivative-free optimization algorithm"
+        }
+      ]
+    },
+    {
+      "id": "E46",
+      "category": "unanswerable",
+      "domain": "计算机视觉",
+      "question": "原版 ResNet 论文报告的 152 层模型在 ImageNet-A 测试集上的 top-1 准确率是多少？",
+      "gold": "应拒答，未报告 ImageNet-A 的该实验结果。",
+      "refs": [
+        {
+          "file": "1512.03385.pdf",
+          "paper_id": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+          "page": null,
+          "phrase": "ImageNet-A benchmark"
+        }
+      ]
+    },
+    {
+      "id": "E47",
+      "category": "unanswerable",
+      "domain": "计算机视觉",
+      "question": "本文的 Mask R-CNN 在夜间热红外行人实例分割实验中报告的掩码 AP 是多少？",
+      "gold": "应拒答，没有该夜间热红外实验的结果。",
+      "refs": [
+        {
+          "file": "1703.06870.pdf",
+          "paper_id": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+          "page": null,
+          "phrase": "thermal infrared"
+        }
+      ]
+    },
+    {
+      "id": "E48",
+      "category": "unanswerable",
+      "domain": "机器学习",
+      "question": "Batch Normalization 原文报告使用 INT8 量化后 ImageNet 的 top-5 错误率是多少？",
+      "gold": "应拒答，未报告该量化条件下的错误率。",
+      "refs": [
+        {
+          "file": "1502.03167.pdf",
+          "paper_id": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+          "page": null,
+          "phrase": "INT8"
+        }
+      ]
+    },
+    {
+      "id": "E49",
+      "category": "unanswerable",
+      "domain": "机器人",
+      "question": "QT-Opt 在水下抓取透明物体这一单独测试条件下，报告的成功率是多少？",
+      "gold": "应拒答，未报告水下透明物体抓取测试的成功率。",
+      "refs": [
+        {
+          "file": "1806.10293.pdf",
+          "paper_id": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+          "page": null,
+          "phrase": "underwater"
+        }
+      ]
+    },
+    {
+      "id": "E50",
+      "category": "unanswerable",
+      "domain": "机器人",
+      "question": "RT-1 论文中针对冰岛语指令单独评测的任务成功率是多少？",
+      "gold": "应拒答，未报告该语种的专项成功率。",
+      "refs": [
+        {
+          "file": "2212.06817.pdf",
+          "paper_id": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+          "page": null,
+          "phrase": "Icelandic"
+        }
+      ]
+    }
+  ]
+}

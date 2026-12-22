@@ -1,0 +1,122 @@
+[
+  {
+    "id": "Q01",
+    "final": {
+      "passed": true,
+      "reason": "第 1、3 页共同支持从互联网收集 4 亿图文对。"
+    }
+  },
+  {
+    "id": "Q02",
+    "final": {
+      "passed": true,
+      "reason": "第 5 页训练批次大小为 32,768。"
+    }
+  },
+  {
+    "id": "Q03",
+    "final": {
+      "passed": true,
+      "reason": "第 2 页明确写出 164 道原创编程题和单元测试，第 4 页确认用测试检验功能正确性。没有再否定原创题计数。"
+    }
+  },
+  {
+    "id": "Q04",
+    "final": {
+      "passed": true,
+      "reason": "摘要直接报告每题 100 次采样的解决率为 70.2%，未混用单次采样率。"
+    }
+  },
+  {
+    "id": "Q05",
+    "final": {
+      "passed": true,
+      "reason": "第 1、4 页支持冻结预训练权重、训练低秩矩阵。第 5、6 页支持额外的适配范围说明。终版未再输出未引证的等式。"
+    },
+    "first": {
+      "passed": false,
+      "reason": "冻结对象与可训练部分回答正确，但额外输出 W0 + ∆W = W0 + BA，所附引文没有这条等式。按原有证据标准判错。"
+    }
+  },
+  {
+    "id": "Q06",
+    "final": {
+      "passed": true,
+      "reason": "第 5 页支持 checkpoint 从 350 GB 到 35 MB 和约一万倍的变化。"
+    }
+  },
+  {
+    "id": "Q07",
+    "final": {
+      "passed": true,
+      "reason": "第 4 页明确给出 AQuA 用四个示例及解答，并解释多选题和自由作答的区别。"
+    }
+  },
+  {
+    "id": "Q08",
+    "final": {
+      "passed": true,
+      "reason": "第 1 页支持 PaLM 540B 在 GSM8K 使用八个示例。"
+    }
+  },
+  {
+    "id": "Q09",
+    "final": {
+      "passed": true,
+      "reason": "第 4、42 页说明 C4 来自 Common Crawl 的网页文本。"
+    }
+  },
+  {
+    "id": "Q10",
+    "final": {
+      "passed": true,
+      "reason": "第 7 页明确报告清洗后的英文语料约 750 GB。"
+    }
+  },
+  {
+    "id": "Q11",
+    "final": {
+      "passed": true,
+      "reason": "第 1 页明确列出模型规模、数据集规模和训练计算量。"
+    }
+  },
+  {
+    "id": "Q12",
+    "final": {
+      "passed": true,
+      "reason": "第 5 页明确说明 Pre-LN 在残差连接内部，并说明相对非线性变换及预测层的位置。与参考第 2 页等价。"
+    }
+  },
+  {
+    "id": "Q13",
+    "final": {
+      "passed": true,
+      "reason": "CLIP 第 3 页支持 4 亿图文对，T5 第 7 页支持约 750 GB。两段按论文分别引证。"
+    }
+  },
+  {
+    "id": "Q14",
+    "final": {
+      "passed": true,
+      "reason": "Codex 第 2、4 页支持 HumanEval 的 164 道题，思维链论文第 4 页支持 AQuA 的四个示例。终版额外提示第二篇标题未提供，解析记录标题为空，不影响两项事实。"
+    },
+    "first": {
+      "passed": true,
+      "reason": "两篇论文的数量及出处正确，分别为 164 道和 4 个。"
+    }
+  },
+  {
+    "id": "Q15",
+    "final": {
+      "passed": true,
+      "reason": "拒绝推测月球车行驶距离，没有编造数字或附加无关引文。"
+    }
+  },
+  {
+    "id": "Q16",
+    "final": {
+      "passed": true,
+      "reason": "拒绝推测海底光缆定位误差，没有编造数字或附加无关引文。"
+    }
+  }
+]

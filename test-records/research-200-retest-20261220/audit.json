@@ -1,0 +1,286 @@
+{
+  "B": {
+    "before": 47,
+    "after": 47,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 36,
+        "after": 36,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 48,
+    "recovered": [
+      "B32"
+    ],
+    "regressed": [
+      "B34"
+    ],
+    "misses": [
+      "B21",
+      "B33",
+      "B34"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 1
+    },
+    "calls": 51,
+    "http": {
+      "200": 49,
+      "None": 2
+    },
+    "status": {
+      "succeeded": 49,
+      "failed": 2
+    },
+    "connect_retries": 0,
+    "reported_tokens": 456537,
+    "missing_usage": 2,
+    "exact_in_chunks": 83,
+    "pdf_normalized": 82
+  },
+  "C": {
+    "before": 50,
+    "after": 49,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 39,
+        "after": 39,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 5,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "recovered": [],
+    "regressed": [
+      "C43"
+    ],
+    "misses": [
+      "C43"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 2,
+      "workspace_research_3": 1
+    },
+    "calls": 53,
+    "http": {
+      "200": 53
+    },
+    "status": {
+      "succeeded": 53
+    },
+    "connect_retries": 0,
+    "reported_tokens": 509707,
+    "missing_usage": 0,
+    "exact_in_chunks": 67,
+    "pdf_normalized": 64
+  },
+  "D": {
+    "before": 49,
+    "after": 49,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 38,
+        "after": 39,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 5,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "recovered": [
+      "D22"
+    ],
+    "regressed": [
+      "D41"
+    ],
+    "misses": [
+      "D41"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 3,
+      "workspace_research_3": 2
+    },
+    "calls": 55,
+    "http": {
+      "200": 55
+    },
+    "status": {
+      "succeeded": 55
+    },
+    "connect_retries": 0,
+    "reported_tokens": 469383,
+    "missing_usage": 0,
+    "exact_in_chunks": 97,
+    "pdf_normalized": 96
+  },
+  "E": {
+    "before": 40,
+    "after": 45,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 33,
+        "after": 36,
+        "total": 39
+      },
+      "multi": {
+        "before": 2,
+        "after": 5,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 4,
+        "total": 5
+      }
+    },
+    "terminal": 48,
+    "recovered": [
+      "E08",
+      "E13",
+      "E15",
+      "E29",
+      "E39",
+      "E41",
+      "E43",
+      "E44"
+    ],
+    "regressed": [
+      "E35",
+      "E37",
+      "E48"
+    ],
+    "misses": [
+      "E18",
+      "E35",
+      "E37",
+      "E42",
+      "E48"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 6,
+      "workspace_research_3": 3
+    },
+    "calls": 59,
+    "http": {
+      "200": 59
+    },
+    "status": {
+      "succeeded": 59
+    },
+    "connect_retries": 0,
+    "reported_tokens": 557216,
+    "missing_usage": 0,
+    "exact_in_chunks": 111,
+    "pdf_normalized": 109
+  },
+  "combined": {
+    "before": 186,
+    "after": 190,
+    "total": 200,
+    "categories": {
+      "single": {
+        "before": 146,
+        "after": 150,
+        "total": 156
+      },
+      "multi": {
+        "before": 20,
+        "after": 21,
+        "total": 24
+      },
+      "unanswerable": {
+        "before": 20,
+        "after": 19,
+        "total": 20
+      }
+    },
+    "terminal": 194,
+    "recovered": [
+      "B32",
+      "D22",
+      "E08",
+      "E13",
+      "E15",
+      "E29",
+      "E39",
+      "E41",
+      "E43",
+      "E44"
+    ],
+    "regressed": [
+      "B34",
+      "C43",
+      "D41",
+      "E35",
+      "E37",
+      "E48"
+    ],
+    "misses": [
+      "B21",
+      "B33",
+      "B34",
+      "C43",
+      "D41",
+      "E18",
+      "E35",
+      "E37",
+      "E42",
+      "E48"
+    ],
+    "phases": {
+      "workspace_research_1": 200,
+      "workspace_research_2": 12,
+      "workspace_research_3": 6
+    },
+    "calls": 218,
+    "http": {
+      "200": 216,
+      "None": 2
+    },
+    "status": {
+      "succeeded": 216,
+      "failed": 2
+    },
+    "connect_retries": 0,
+    "reported_tokens": 1992843,
+    "missing_usage": 2,
+    "exact_in_chunks": 358,
+    "pdf_normalized": 351
+  }
+}

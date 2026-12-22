@@ -97,7 +97,8 @@ def main():
             old_adopted = True
         except PipelineError:
             old_adopted = False
-        assessment = assess_formula(after[region_id]["passes"], after[region_id]["native_source_text"])
+        assessment = assess_formula(after[region_id]["passes"], after[region_id]["native_source_text"],
+                                    after[region_id].get("native_subscripts"))
         old_correct = same_expression(raw, gold)
         new_correct = same_expression(assessment["latex"], gold) if assessment["latex"] else False
         before_rows.append({"adopted": old_adopted, "correct": old_correct})
@@ -124,7 +125,7 @@ def main():
             "Missing or unsupported formulas count as unrecognized in the six-case denominator.",
             "Same-model multi-crop agreement can repeat an error; native glyph bags do not verify 2-D script roles.",
             "No calibrated probability is available. All automatic formulas remain ineligible for QA evidence.",
-            "The recognizer was not retrained; improved adopted precision is selective abstention, not improved full-set recall.",
+            "The recognizer was not retrained. New runs can use native glyph positions for a single subscript correction. Historical recordings without positions retain the previous checks.",
         ],
         "cases": cases,
     }

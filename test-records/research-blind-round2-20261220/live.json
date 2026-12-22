@@ -1,0 +1,496 @@
+{
+  "frozen_sha256": "fe51f93eba1a8cd1feac6f124e7adcb1491f01f25522bfeedea049381119aa16",
+  "inputs_sha256": "79c59b374aae4616a633bb0eaa2850e7c74503cd691f556ffa37aa411a76ca29",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-20T04:13:14.567776+00:00",
+  "model": "deepseek-chat",
+  "planned": 50,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文说明 BLOOM 是仅解码器的 Transformer 语言模型，训练语料库为 ROOTS。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 3,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0003-c00031",
+              "quote": "BLOOM is a decoder-only Transformer language model that was trained on the ROOTS corpus, a dataset comprising hundreds of sources in 46 natural and 13 programming languages (59 in total)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C01",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.50813,
+          "prompt_tokens": 7526,
+          "completion_tokens": 100,
+          "total_tokens": 7626,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:16.210812+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，BLOOM 的训练语料 ROOTS 覆盖 46 种自然语言和 13 种编程语言。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 3,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0003-c00031",
+              "quote": "BLOOM is a decoder-only Transformer language model that was trained on the ROOTS corpus, a dataset comprising hundreds of sources in 46 natural and 13 programming languages (59 in total)."
+            },
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 7,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0007-c00067",
+              "quote": "BLOOM was trained on the ROOTS corpus (Lauren¸con et al., 2022), a composite collection of 498 Hugging Face datasets (Lhoest et al., 2021) amounting to 1.61 terabytes of text that span 46 natural languages and 13 programming languages."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.307799,
+          "prompt_tokens": 8385,
+          "completion_tokens": 173,
+          "total_tokens": 8558,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:17.656344+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，ROOTS 语料库汇集了 498 个 Hugging Face 数据集，文本体积为 1.61 terabytes。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 7,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0007-c00067",
+              "quote": "BLOOM was trained on the ROOTS corpus (Lauren¸con et al., 2022), a composite collection of 498 Hugging Face datasets (Lhoest et al., 2021) amounting to 1.61 terabytes of text that span 46 natural languages and 13 programming languages."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.573486,
+          "prompt_tokens": 6576,
+          "completion_tokens": 131,
+          "total_tokens": 6707,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:19.362471+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料仅显示 BLOOM 架构图中出现“ALIBI mask”及斜率参数说明，未明确说明 ALiBi 依据什么调整注意力分数，也未说明对分数具体做什么处理。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.179455,
+          "prompt_tokens": 5754,
+          "completion_tokens": 78,
+          "total_tokens": 5832,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:20.661881+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，BLOOM 的训练在 48 个节点上进行，每个节点配备 8 块 NVIDIA A100 80GB GPU，即单块显存为 80GB；此外还保留了 4 个备用节点。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 18,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0018-c00166",
+              "quote": "Training was conducted on 48 nodes, each having 8 NVIDIA A100 80GB GPUs (a total of 384 GPUs); due to possible hardware failures during training, we also maintained a reserve of 4 spare nodes."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.297412,
+          "prompt_tokens": 6286,
+          "completion_tokens": 136,
+          "total_tokens": 6422,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:22.086204+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要指出，模型在 680,000 小时的多语种、多任务监督数据上训练；在标准基准上，模型以零样本迁移方式取得有竞争力的结果，无需任何微调。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 1,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0001-c00005",
+              "quote": "When scaled to 680,000 hours of multilingual and multitask supervision, the resulting models generalize well to standard benchmarks and are often competitive with prior fully supervised results but in a zeroshot transfer setting without the need for any finetuning."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.612556,
+          "prompt_tokens": 9051,
+          "completion_tokens": 130,
+          "total_tokens": 9181,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:23.804025+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未说明训练音频按多少秒分段，也未说明每段音频如何与转写文本配对。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.593527,
+          "prompt_tokens": 9331,
+          "completion_tokens": 58,
+          "total_tokens": 9389,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:25.501516+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未说明 Whisper 如何处理没有人声的音频片段，也未说明这些片段在训练中的用途。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.330501,
+          "prompt_tokens": 9328,
+          "completion_tokens": 58,
+          "total_tokens": 9386,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:26.934672+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文将所有音频重采样到 16,000 Hz，并计算 80 通道的对数幅度 Mel 频谱图。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 3,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0003-c00036",
+              "quote": "All audio is re-sampled to 16,000 Hz, and an 80-channel logmagnitude Mel spectrogram representation is computed on 25-millisecond windows with a stride of 10 milliseconds."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.562731,
+          "prompt_tokens": 9058,
+          "completion_tokens": 106,
+          "total_tokens": 9164,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:28.604003+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的纯英语模型使用与 GPT-2 相同的字节级 BPE 文本 tokenizer；多语种模型则重新拟合词表，但保持词表大小不变，以避免其他语言出现过度碎片化，因为 GPT-2 的 BPE 词表仅面向英语。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 3,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0003-c00037",
+              "quote": "We use the same byte-level BPE text tokenizer used in GPT-2 (Sennrich et al., 2015; Radford et al., 2019) for the Englishonly models and refit the vocabulary (but keep the same size) for the multilingual models to avoid excessive fragmentation on other languages since the GPT-2 BPE vocabulary is English only."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.266521,
+          "prompt_tokens": 9243,
+          "completion_tokens": 169,
+          "total_tokens": 9412,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:29.974074+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文使用仅接受文本输入的 GPT-4 或 ChatGPT 作为教师模型来生成多模态指令跟随数据；为把图像信息输入这类纯文本模型，本文采用两种符号化表示：图像描述（captions）和边界框（bounding boxes）。",
+          "citations": [
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 3,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0003-c00039",
+              "quote": "To mitigate this issue, we leverage language-only GPT-4 or ChatGPT as the strong teacher (both accept only text as input), to create instruction-following data involving visual content. Specifically, in order to encode an image into its visual features to prompt a text-only GPT, we use two types of symbolic representations: (i) Captions typically describe the visual scene from various perspectives; (ii) Bounding boxes usually localize the objects in the scene, and each box encodes the object concept and its spatial location."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.431644,
+          "prompt_tokens": 8607,
+          "completion_tokens": 192,
+          "total_tokens": 8799,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:31.505517+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "UPSTREAM_ERROR",
+        "message": "DeepSeek流式连接、超时或返回格式错误，未返回未核验答案。"
+      },
+      "id": "C12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 10.02903,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "http_status": null,
+          "status": "failed",
+          "failure_kind": "TIMEOUT"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:41.633233+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "UPSTREAM_ERROR",
+        "message": "DeepSeek流式连接、超时或返回格式错误，未返回未核验答案。"
+      },
+      "id": "C13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 10.027768,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "http_status": null,
+          "status": "failed",
+          "failure_kind": "TIMEOUT"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:13:51.760237+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "UPSTREAM_ERROR",
+        "message": "DeepSeek流式连接、超时或返回格式错误，未返回未核验答案。"
+      },
+      "id": "C14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 10.045266,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "http_status": null,
+          "status": "failed",
+          "failure_kind": "TIMEOUT"
+        }
+      ],
+      "completed_utc": "2026-12-20T04:14:01.897538+00:00"
+    }
+  ],
+  "attempted": 14,
+  "calls": 14
+}

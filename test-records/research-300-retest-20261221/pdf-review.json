@@ -1,0 +1,68 @@
+[
+  {
+    "id": "B05",
+    "paragraph": 2,
+    "citation": 1,
+    "note": "第 6 页表格中 epsilon 符号缺失，原行裁剪系数 0.2、分数 0.82 可见。"
+  },
+  {
+    "id": "B10",
+    "paragraph": 2,
+    "citation": 1,
+    "note": "第 3 页分类标记的上下标重排，核实标记位于图块前及输出的作用。"
+  },
+  {
+    "id": "C10",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 3 页 English-only 跨行，核对英文与多语分词器设置。"
+  },
+  {
+    "id": "C23",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 5 页浮点精度上下标错序，确认二次量化以第一次量化的常数为输入。"
+  },
+  {
+    "id": "C26",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 2 页表 1 解析为 HTML，原图窗口 4096、上下文长度 8192。"
+  },
+  {
+    "id": "E15",
+    "paragraph": 1,
+    "citation": 2,
+    "note": "第 2 页零初始化与早期偏向零的正文被上标打断。"
+  },
+  {
+    "id": "E23",
+    "paragraph": 1,
+    "citation": 2,
+    "note": "第 2 页正则系数的分式被拆行，SGD 等价需按学习率重缩放。"
+  },
+  {
+    "id": "G03",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 2 页随机重置的内嵌公式上下标错序，重置后不再匹配原网络的原句可见。"
+  },
+  {
+    "id": "G19",
+    "paragraph": 1,
+    "citation": 1,
+    "note": "第 4 页右栏分式与求和上下标干扰，TVD 对应输出，JSD 对应注意力分布。"
+  },
+  {
+    "id": "G28",
+    "paragraph": 1,
+    "citation": 2,
+    "note": "第 4 页图 3 有两处分开的标签，波形 24 kHz、嵌入 75 Hz。另有直接句支持每秒 75 帧。"
+  },
+  {
+    "id": "G30",
+    "paragraph": 1,
+    "citation": 3,
+    "note": "第 6 页损失符号的上下标分离，原文包含特征与多尺度频谱重建损失。"
+  }
+]

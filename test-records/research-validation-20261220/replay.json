@@ -1,0 +1,114 @@
+[
+  {
+    "case": "S1",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "S2",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "S3",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "S4",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 4,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "S5",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "M1",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 4,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "M2",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 8,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "M3",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 3,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "M4",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 3,
+    "accepted": false,
+    "reason": "回答不能凭空补写尚未核对的公式 LaTeX；请说明未识别并引导查看原文。"
+  },
+  {
+    "case": "H1",
+    "historical_response": true,
+    "historical_refusal": true,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "H2",
+    "historical_response": true,
+    "historical_refusal": true,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "P1",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "F1",
+    "historical_response": true,
+    "historical_refusal": false,
+    "checked_spans": 1,
+    "accepted": true,
+    "same_paragraphs": true
+  },
+  {
+    "case": "H3",
+    "historical_response": true,
+    "historical_refusal": true,
+    "checked_spans": 2,
+    "accepted": true,
+    "same_paragraphs": true
+  }
+]

@@ -1,0 +1,271 @@
+[
+  {
+    "id": "D04",
+    "file": "1606.05250.pdf",
+    "live_count": 34,
+    "offline_count": 34,
+    "formula_blocked": 0,
+    "terms": [
+      {
+        "phrase": "punctuations",
+        "pdf_pages": [
+          7
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "articles",
+        "pdf_pages": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          9
+        ],
+        "candidate_ranks": [
+          2,
+          17,
+          21,
+          27
+        ],
+        "in_citations": false
+      },
+      {
+        "phrase": "Exact match",
+        "pdf_pages": [
+          7,
+          8
+        ],
+        "candidate_ranks": [
+          1,
+          4,
+          5,
+          6
+        ],
+        "in_citations": true
+      }
+    ]
+  },
+  {
+    "id": "D08",
+    "file": "1806.03822.pdf",
+    "live_count": 0,
+    "offline_count": 0,
+    "formula_blocked": 0,
+    "terms": [
+      {
+        "phrase": "threshold",
+        "pdf_pages": [
+          4
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "maximizes F1",
+        "pdf_pages": [
+          4
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "development set",
+        "pdf_pages": [
+          4,
+          5,
+          7
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      }
+    ]
+  },
+  {
+    "id": "D12",
+    "file": "1809.09600.pdf",
+    "live_count": 21,
+    "offline_count": 21,
+    "formula_blocked": 0,
+    "terms": [
+      {
+        "phrase": "bigram",
+        "pdf_pages": [
+          4,
+          7,
+          12
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "tf-idf",
+        "pdf_pages": [
+          4,
+          7
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "using the question as the query",
+        "pdf_pages": [
+          4
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      }
+    ]
+  },
+  {
+    "id": "D16",
+    "file": "1903.00161.pdf",
+    "live_count": 48,
+    "offline_count": 48,
+    "formula_blocked": 0,
+    "terms": [
+      {
+        "phrase": "three answer types",
+        "pdf_pages": [
+          4
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "specific unit of measurement",
+        "pdf_pages": [
+          4
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "a date",
+        "pdf_pages": [
+          4
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      }
+    ]
+  },
+  {
+    "id": "D19",
+    "file": "1508.05326.pdf",
+    "live_count": 30,
+    "offline_count": 30,
+    "formula_blocked": 0,
+    "terms": [
+      {
+        "phrase": "Flickr30k",
+        "pdf_pages": [
+          3,
+          5
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "image captioning",
+        "pdf_pages": [
+          1
+        ],
+        "candidate_ranks": [
+          3
+        ],
+        "in_citations": false
+      }
+    ]
+  },
+  {
+    "id": "D30",
+    "file": "1905.07830.pdf",
+    "live_count": 48,
+    "offline_count": 48,
+    "formula_blocked": 0,
+    "terms": [
+      {
+        "phrase": "WikiHow",
+        "pdf_pages": [
+          1,
+          2,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          11,
+          12,
+          13
+        ],
+        "candidate_ranks": [
+          10,
+          13
+        ],
+        "in_citations": true
+      },
+      {
+        "phrase": "context diversity",
+        "pdf_pages": [
+          2
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "generation length",
+        "pdf_pages": [
+          2
+        ],
+        "candidate_ranks": [],
+        "in_citations": false
+      }
+    ]
+  },
+  {
+    "id": "D46",
+    "file": "1606.05250.pdf",
+    "live_count": 31,
+    "offline_count": 31,
+    "formula_blocked": 0,
+    "terms": [
+      {
+        "phrase": "Icelandic",
+        "pdf_pages": [],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "Iceland",
+        "pdf_pages": [],
+        "candidate_ranks": [],
+        "in_citations": false
+      },
+      {
+        "phrase": "51.0%",
+        "pdf_pages": [
+          1,
+          2,
+          8,
+          9
+        ],
+        "candidate_ranks": [
+          2,
+          11,
+          12,
+          13,
+          16,
+          17,
+          21,
+          22
+        ],
+        "in_citations": true
+      }
+    ]
+  }
+]

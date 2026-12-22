@@ -1,0 +1,685 @@
+{
+  "frozen_sha256": "b7344b65ae8689f2d1e89893ea941db8e3cf0cc7644021fbb353622ab5a14e38",
+  "model": "deepseek-chat",
+  "planned": 16,
+  "attempted": 16,
+  "calls": 22,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "CLIP 从互联网公开数据中构建了包含 400 million 个（图像，文本）对的新数据集用于预训练。",
+          "citations": [
+            {
+              "paper": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+              "page": 2,
+              "chunk": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5-p0002-c00019",
+              "quote": "Enabled by the large amounts of publicly available data of this form on the internet, we create a new dataset of 400 million (image, text) pairs and demonstrate that a simplified version of ConVIRT trained from scratch, which we call CLIP, for Contrastive Language-Image Pre-training, is an efficient method of learning from natural language supervision."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q01",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.259354,
+          "prompt_tokens": 8245,
+          "completion_tokens": 136,
+          "total_tokens": 8381,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 46
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文在训练 CLIP 时使用的 minibatch size 是 32,768。",
+          "citations": [
+            {
+              "paper": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+              "page": 5,
+              "chunk": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5-p0005-c00055",
+              "quote": "We use a very large minibatch size of 32,768."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.946287,
+          "prompt_tokens": 7161,
+          "completion_tokens": 71,
+          "total_tokens": 7232,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 40
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "HumanEval 包含 164 道手写编程题；论文说明这些题是手写的，并非从现有来源程序化复制，但未给出“原创题”的单独计数。程序正确性通过一组单元测试检验，论文称每个问题包含若干单元测试，平均每题 7.7 个测试。",
+          "citations": [
+            {
+              "paper": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+              "page": 4,
+              "chunk": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855-p0004-c00036",
+              "quote": "We evaluate functional correctness on a set of 164 handwritten programming problems, which we call the HumanEval dataset. Each problem includes a function signature, docstring, body, and several unit tests, with an average of 7.7 tests per problem."
+            },
+            {
+              "paper": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+              "page": 3,
+              "chunk": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855-p0003-c00027",
+              "quote": "Though not a guarantee for problem novelty, all problems were hand-written and not programmatically copied from existing sources."
+            },
+            {
+              "paper": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+              "page": 9,
+              "chunk": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855-p0009-c00111",
+              "quote": "When we benchmark our code generation models, we measure pass@k on the HumanEval dataset, where correctness is defined by passing a set of unit tests."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.909666,
+          "prompt_tokens": 7662,
+          "completion_tokens": 230,
+          "total_tokens": 7892,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答段落格式不正确。"
+      },
+      "id": "Q04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.310107,
+          "prompt_tokens": 8446,
+          "completion_tokens": 80,
+          "total_tokens": 8526,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.328807,
+          "prompt_tokens": 8587,
+          "completion_tokens": 80,
+          "total_tokens": 8667,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.270115,
+          "prompt_tokens": 8728,
+          "completion_tokens": 80,
+          "total_tokens": 8808,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "LoRA 在适配时冻结预训练参数，只优化注入的、规模小得多的低秩矩阵；因此无需为大多数参数计算梯度或维护优化器状态。",
+          "citations": [
+            {
+              "paper": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "page": 2,
+              "chunk": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a-p0002-c00024",
+              "quote": "Instead, we only optimize the injected, much smaller low-rank matrices."
+            },
+            {
+              "paper": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "page": 5,
+              "chunk": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a-p0005-c00057",
+              "quote": "we do not need to store the optimizer states for the frozen parameters."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.675486,
+          "prompt_tokens": 8099,
+          "completion_tokens": 106,
+          "total_tokens": 8205,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "LoRA 论文指出，在 GPT-3 175B 上，checkpoint 大小从 350GB 缩小到 35MB，约缩小 10,000×。",
+          "citations": [
+            {
+              "paper": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "page": 5,
+              "chunk": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a-p0005-c00057",
+              "quote": "On GPT-3 175B, we reduce the VRAM consumption during training from 1.2TB to 350GB. With r = 4 and only the query and value projection matrices being adapted, the checkpoint size is reduced by roughly 10,000× (from 350GB to 35MB) 4 ."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.943943,
+          "prompt_tokens": 8125,
+          "completion_tokens": 145,
+          "total_tokens": 8270,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答段落格式不正确。"
+      },
+      "id": "Q07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.445823,
+          "prompt_tokens": 7573,
+          "completion_tokens": 196,
+          "total_tokens": 7769,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.599796,
+          "prompt_tokens": 7830,
+          "completion_tokens": 196,
+          "total_tokens": 8026,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.914072,
+          "prompt_tokens": 8087,
+          "completion_tokens": 196,
+          "total_tokens": 8283,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，PaLM 540B 仅用八个思维链示例进行提示，就在 GSM8K 数学应用题基准上取得了最先进准确率。",
+          "citations": [
+            {
+              "paper": "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+              "page": 1,
+              "chunk": "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12-p0001-c00015",
+              "quote": "For instance, prompting a PaLM 540B with just eight chain-of-thought exemplars achieves state-of-the-art accuracy on the GSM8K benchmark of math word problems, surpassing even finetuned GPT-3 with a verifier."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.928521,
+          "prompt_tokens": 9645,
+          "completion_tokens": 114,
+          "total_tokens": 9759,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "T5 论文中的 C4（Colossal Clean Crawled Corpus）是以 Common Crawl 的网页抓取数据为基础构建的：论文称其为“the Common Crawl-based data set”，并说明 C4 由来自 Common Crawl 网页转储、经启发式清洗的文本组成。",
+          "citations": [
+            {
+              "paper": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+              "page": 4,
+              "chunk": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f-p0004-c00044",
+              "quote": "describe our “Colossal Clean Crawled Corpus” (C4), the Common Crawl-based data set we created as a source of unlabeled text data."
+            },
+            {
+              "paper": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+              "page": 42,
+              "chunk": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f-p0042-c00370",
+              "quote": "We introduced the “Colossal Clean Crawled Corpus” (C4), which comprises heuristically-cleaned text from the Common Crawl web dump."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.37801,
+          "prompt_tokens": 8145,
+          "completion_tokens": 168,
+          "total_tokens": 8313,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "论文称，C4 是从 Common Crawl 网页提取文本中经启发式清洗得到的英文语料，规模约为 750 GB，并描述为“hundreds of gigabytes of clean English text”。",
+          "citations": [
+            {
+              "paper": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+              "page": 7,
+              "chunk": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f-p0007-c00078",
+              "quote": "This produces a collection of text that is not only orders of magnitude larger than most data sets used for pre-training (about 750 GB) but also comprises reasonably clean and natural English text."
+            },
+            {
+              "paper": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+              "page": 3,
+              "chunk": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f-p0003-c00039",
+              "quote": "we introduce the “Colossal Clean Crawled Corpus” (C4), a data set consisting of hundreds of gigabytes of clean English text scraped from the web."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.436039,
+          "prompt_tokens": 8534,
+          "completion_tokens": 161,
+          "total_tokens": 8695,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 46
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "该论文指出，交叉熵损失与模型规模、数据集规模以及训练所用计算量这三个因素呈幂律关系。",
+          "citations": [
+            {
+              "paper": "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+              "page": 1,
+              "chunk": "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494-p0001-c00025",
+              "quote": "We study empirical scaling laws for language model performance on the cross-entropy loss. The loss scales as a power-law with model size, dataset size, and the amount of compute used for training, with some trends spanning more than seven orders of magnitude."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.516901,
+          "prompt_tokens": 7600,
+          "completion_tokens": 107,
+          "total_tokens": 7707,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答段落格式不正确。"
+      },
+      "id": "Q12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.625395,
+          "prompt_tokens": 6134,
+          "completion_tokens": 142,
+          "total_tokens": 6276,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.401798,
+          "prompt_tokens": 6337,
+          "completion_tokens": 142,
+          "total_tokens": 6479,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.181397,
+          "prompt_tokens": 6540,
+          "completion_tokens": 142,
+          "total_tokens": 6682,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 94
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "T5 论文说明，其 C4 数据集由 Common Crawl 网页文本经启发式清洗得到，规模约为 750 GB。",
+          "citations": [
+            {
+              "paper": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+              "page": 7,
+              "chunk": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f-p0007-c00078",
+              "quote": "This produces a collection of text that is not only orders of magnitude larger than most data sets used for pre-training (about 750 GB) but also comprises reasonably clean and natural English text. We dub this data set the “Colossal Clean Crawled Corpus” (or C4 for short)"
+            }
+          ]
+        },
+        {
+          "kind": "limitation",
+          "text": "检索到的 CLIP 论文证据未给出其图文对数量，因此无法说明该数值及单位。",
+          "citations": [
+            {
+              "paper": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+              "page": 8,
+              "chunk": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5-p0008-c00084",
+              "quote": "Zero-shot CLIP outperforms this baseline slightly more of-"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.805878,
+          "prompt_tokens": 14624,
+          "completion_tokens": 182,
+          "total_tokens": 14806,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 38
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "《Evaluating Large Language Models Trained on Code》说明 HumanEval 是手写编程题集合，共 164 道题（“a set of 164 handwritten programming problems”）。",
+          "citations": [
+            {
+              "paper": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+              "page": 4,
+              "chunk": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855-p0004-c00036",
+              "quote": "We evaluate functional correctness on a set of 164 handwritten programming problems, which we call the HumanEval dataset."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "另一篇论文说明，AQuA 的提示使用了 4 个示例及其解答（“For AQuA, we used four exemplars and solutions from the training set”）。",
+          "citations": [
+            {
+              "paper": "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+              "page": 4,
+              "chunk": "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12-p0004-c00046",
+              "quote": "For AQuA, we used four exemplars and solutions from the training set, as given in Appendix Table 21."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.402439,
+          "prompt_tokens": 8155,
+          "completion_tokens": 186,
+          "total_tokens": 8341,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "检索到的证据未提及月球车导航实验，也未给出平均行驶距离，因此无法回答该问题。",
+          "citations": [
+            {
+              "paper": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+              "page": 8,
+              "chunk": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5-p0008-c00084",
+              "quote": "Zero-shot CLIP outperforms this baseline slightly more of-"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q15",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.179978,
+          "prompt_tokens": 8373,
+          "completion_tokens": 72,
+          "total_tokens": 8445,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "检索到的证据未提及海底光缆故障定位或相关平均误差，因此无法给出以米为单位的数值。",
+          "citations": [
+            {
+              "paper": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+              "page": 1,
+              "chunk": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a-p0001-c00001",
+              "quote": "LORA: LOW-RANK ADAPTATION OF LARGE LAN-GUAGE MODELS"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "Q16",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.204847,
+          "prompt_tokens": 7965,
+          "completion_tokens": 82,
+          "total_tokens": 8047,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "F03": {
+    "2002.05709.pdf": [
+      "as negative examples"
+    ]
+  },
+  "F06": {
+    "2102.05918.pdf": [
+      "frequency-based filtering"
+    ]
+  },
+  "F09": {
+    "2201.12086.pdf": [
+      "generate captions",
+      "image-grounded text decoder"
+    ]
+  },
+  "F18": {
+    "1911.05722.pdf": [
+      "200 epochs"
+    ],
+    "2002.05709.pdf": [
+      "128 TPU v3 cores"
+    ]
+  },
+  "F20": {
+    "2106.07447.pdf": [
+      "test-other"
+    ],
+    "2006.11477.pdf": [
+      "53k hours"
+    ]
+  },
+  "F21": {
+    "2002.05709.pdf": [
+      "16382"
+    ]
+  },
+  "F33": {
+    "2006.11477.pdf": [
+      "M = 10 time-steps"
+    ]
+  },
+  "F34": {
+    "2006.11477.pdf": [
+      "other masked time steps of the same utterance"
+    ]
+  }
+}

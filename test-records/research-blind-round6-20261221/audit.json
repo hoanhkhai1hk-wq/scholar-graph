@@ -1,0 +1,158 @@
+{
+  "frozen_utc": "2026-12-21T08:17:11.013765+00:00",
+  "first_call_run_started": "2026-12-21T08:17:24.175930+00:00",
+  "finished": "2026-12-21T08:21:01.141589+00:00",
+  "model": "deepseek-chat",
+  "papers": 12,
+  "excluded": 63,
+  "domains": {
+    "语言模型规模": {
+      "passed": 7,
+      "total": 10,
+      "single_passed": 3,
+      "single_total": 4
+    },
+    "网络剪枝": {
+      "passed": 8,
+      "total": 9,
+      "single_passed": 2,
+      "single_total": 2
+    },
+    "注意力解释": {
+      "passed": 6,
+      "total": 8,
+      "single_passed": 1,
+      "single_total": 1
+    },
+    "网络扩展": {
+      "passed": 6,
+      "total": 8,
+      "single_passed": 2,
+      "single_total": 2
+    },
+    "移动网络": {
+      "passed": 6,
+      "total": 7,
+      "single_passed": 3,
+      "single_total": 3
+    },
+    "音频编码": {
+      "passed": 5,
+      "total": 8,
+      "single_passed": 1,
+      "single_total": 3
+    }
+  },
+  "retrieval": {
+    "no_final": 3,
+    "lexical_with_source_overview": 2,
+    "lexical": 43,
+    "lexical_bilingual_query": 2
+  },
+  "phases": {
+    "workspace_research_1": 50,
+    "workspace_research_2": 11,
+    "workspace_research_3": 4,
+    "workspace_query_rewrite": 3
+  },
+  "rows": 50,
+  "passed": 38,
+  "categories": {
+    "multi": {
+      "passed": 22,
+      "total": 30
+    },
+    "single": {
+      "passed": 12,
+      "total": 15
+    },
+    "unanswerable": {
+      "passed": 4,
+      "total": 5
+    }
+  },
+  "final_results": 47,
+  "failures": {
+    "validation": 2,
+    "incomplete": 7,
+    "refused": 2,
+    "upstream": 1
+  },
+  "calls": 68,
+  "status": {
+    "succeeded": 67,
+    "failed": 1
+  },
+  "http": {
+    "200": 68
+  },
+  "reported_tokens": 937160,
+  "missing_usage": 1,
+  "citations": 131,
+  "exact_in_chunk": 131,
+  "normalized_in_pdf": 126,
+  "offline_all_reference_phrases_found": 29,
+  "connection_retries": 0,
+  "misses": [
+    {
+      "id": "G01",
+      "verdict": "validation",
+      "reason": "三次生成后仍有数值 0 无法在该段引文中回溯，校验阻止了回答。未保存无效草稿，无法判定 0 的语境。"
+    },
+    {
+      "id": "G07",
+      "verdict": "validation",
+      "reason": "查询改写后进行了三次生成，最终原文一致性检查仍报引文不存在或被改写，未返回可用答案。不能从记录确定具体哪一句。"
+    },
+    {
+      "id": "G09",
+      "verdict": "incomplete",
+      "reason": "原版三个维度正确。新版只谈小卷积核和删除阶段，未答更多层加在后期阶段。"
+    },
+    {
+      "id": "G13",
+      "verdict": "refused",
+      "reason": "系统提示比较覆盖不完整。第一篇引文为每档参数训练 4 个模型，未给总体超过 400 个，第二篇引文虽有 47 也未形成完整比较。"
+    },
+    {
+      "id": "G16",
+      "verdict": "refused",
+      "reason": "两篇均有候选，最终拒答且无引文。漏掉每张票重置 3 次、每点共 15 次及复核每点平均 5 次。"
+    },
+    {
+      "id": "G20",
+      "verdict": "incomplete",
+      "reason": "只举梯度法，未覆盖留一法或特征擦除。第二篇更换随机种子的回答正确。"
+    },
+    {
+      "id": "G25",
+      "verdict": "incomplete",
+      "reason": "未答原版在小模型上做小规模网格搜索来确定常数。新版的正则化调整和目的正确。"
+    },
+    {
+      "id": "G27",
+      "verdict": "incomplete",
+      "reason": "第一篇用通道拆分及第四条指南代替第一条，漏掉输入与输出通道等宽。第二篇薄瓶颈连接正确。"
+    },
+    {
+      "id": "G31",
+      "verdict": "incomplete",
+      "reason": "题干未限定摘要。回答忠实于第 2 页的低于 70M 至超过 16B、5B 至超过 400B。第 1 页冻结值为 70M 至超过 16B、5B 至 500B，未给出冻结上限，严格计零，标注题意歧义。"
+    },
+    {
+      "id": "G44",
+      "verdict": "incomplete",
+      "reason": "题干未指定摘要。第 7 页确实支持优于 6 kbps 的 Opus，EVS 9.6 kbps 正确。但正文答案没有给出冻结的 12 kbps，虽已引到该句，仍按漏答计零，标注多解。"
+    },
+    {
+      "id": "G45",
+      "verdict": "incomplete",
+      "reason": "单声道和立体声正确，错称未提供步数。第 3 页写明 24 和 48 kHz 分别为每秒 75 和 150 步。"
+    },
+    {
+      "id": "G50",
+      "verdict": "upstream",
+      "reason": "HTTP 200 后流式调用耗时 99.42 秒，以 ValueError 失败，没有最终拒答。记录不足以判定具体报文异常，不认定为超时。"
+    }
+  ]
+}

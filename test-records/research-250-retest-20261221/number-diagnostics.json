@@ -1,0 +1,90 @@
+{
+  "scope": "仅探测 values()，输入是原问题及另列的合成短语。没有被拦模型草稿，不能断言实际失败来自这些短语。",
+  "questions": [
+    {
+      "id": "B33",
+      "unverified": [
+        "1"
+      ],
+      "extracted_from_question": [
+        "1",
+        "2"
+      ],
+      "matching_fragments": {
+        "1": [
+          "1"
+        ]
+      }
+    },
+    {
+      "id": "E18",
+      "unverified": [
+        "1"
+      ],
+      "extracted_from_question": [],
+      "matching_fragments": {}
+    },
+    {
+      "id": "F17",
+      "unverified": [
+        "1"
+      ],
+      "extracted_from_question": [
+        "1%",
+        "50"
+      ],
+      "matching_fragments": {}
+    },
+    {
+      "id": "F18",
+      "unverified": [
+        "1000000"
+      ],
+      "extracted_from_question": [
+        "100",
+        "1000000",
+        "200",
+        "4096",
+        "50"
+      ],
+      "matching_fragments": {
+        "IN-1M": [
+          "1000000"
+        ]
+      }
+    },
+    {
+      "id": "F20",
+      "unverified": [
+        "2"
+      ],
+      "extracted_from_question": [
+        "10",
+        "1000000000",
+        "2",
+        "53000"
+      ],
+      "matching_fragments": {
+        "2.0": [
+          "2"
+        ]
+      }
+    }
+  ],
+  "synthetic": {
+    "上一层": [
+      "1"
+    ],
+    "上游层": [],
+    "多了一倍": [
+      "1"
+    ],
+    "翻倍": [],
+    "top-1": [
+      "1"
+    ],
+    "1%": [
+      "1%"
+    ]
+  }
+}

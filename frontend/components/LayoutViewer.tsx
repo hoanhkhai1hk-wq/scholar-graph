@@ -799,7 +799,7 @@ export default function LayoutViewer({
           <button className="sg-btn sg-btn--ghost" onClick={() => { const page = Number(jumpInput); if (Number.isInteger(page) && page >= 1 && page <= (numPages ?? 1)) void locateAndJump(page, [], "指定页"); }}>前往</button>
           {activeRef && citationOrigin.current.has(activeRef) ? <button className="sg-btn sg-btn--ghost" onClick={() => jumpToCitation(activeRef)}>返回刚才引用处</button> : null}
           {timing ? (
-            <span className="sg-mono">
+            <span className="sg-mono sg-render-time">
               载入 {timing.load.toFixed(0)} ms
               {timing.first > 0 ? ` · 首屏渲染 ${timing.first.toFixed(0)} ms` : ""}
             </span>

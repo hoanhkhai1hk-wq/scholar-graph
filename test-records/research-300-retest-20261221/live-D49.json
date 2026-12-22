@@ -1,0 +1,74 @@
+{
+  "frozen_sha256": "856b64b1804505cceca9b954fe28d2ac8043eccca2d975c22780e8034678c776",
+  "inputs_sha256": "11ca5cbf3a4f0230ae89de85f2dec71527a507d60dd6922acca4a610ff9953a9",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-21T08:44:40.043290+00:00",
+  "model": "deepseek-chat",
+  "planned": 2,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 22
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给证据未报告在真实机械臂上执行候选方案的抓取成功率。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.648192,
+          "prompt_tokens": 4665,
+          "completion_tokens": 51,
+          "total_tokens": 4716,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:40.894667+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给段落未提及芬兰语回译增强，也未报告加入该增强前后的准确率，因此无法确定提升了多少个百分点。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.69813,
+          "prompt_tokens": 8547,
+          "completion_tokens": 61,
+          "total_tokens": 8608,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:41.824006+00:00"
+    }
+  ],
+  "attempted": 2,
+  "calls": 2
+}

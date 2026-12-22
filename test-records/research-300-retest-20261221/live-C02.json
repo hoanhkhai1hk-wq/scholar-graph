@@ -1,0 +1,2079 @@
+{
+  "frozen_sha256": "fe51f93eba1a8cd1feac6f124e7adcb1491f01f25522bfeedea049381119aa16",
+  "inputs_sha256": "aac95b4ce69140f982a1ded26eb02bc9ada69b9dc238541a4d04c005ffd4ecf7",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-21T08:50:52.678116+00:00",
+  "model": "deepseek-chat",
+  "planned": 49,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，BLOOM 的训练语料 ROOTS 覆盖 46 种自然语言和 13 种编程语言。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 7,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0007-c00067",
+              "quote": "BLOOM was trained on the ROOTS corpus (Lauren¸con et al., 2022), a composite collection of 498 Hugging Face datasets (Lhoest et al., 2021) amounting to 1.61 terabytes of text that span 46 natural languages and 13 programming languages."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.825593,
+          "prompt_tokens": 8525,
+          "completion_tokens": 129,
+          "total_tokens": 8654,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:53.634258+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，ROOTS 语料库是由 498 个 Hugging Face 数据集组成的复合集合，文本总量为 1.61 terabytes。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 7,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0007-c00067",
+              "quote": "BLOOM was trained on the ROOTS corpus (Lauren¸con et al., 2022), a composite collection of 498 Hugging Face datasets (Lhoest et al., 2021) amounting to 1.61 terabytes of text that span 46 natural languages and 13 programming languages."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.824338,
+          "prompt_tokens": 6999,
+          "completion_tokens": 133,
+          "total_tokens": 7132,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:54.580057+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文说明，ALiBi 不把位置信息加入嵌入层，而是根据键与查询相距多远来直接衰减注意力分数。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 16,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0016-c00144",
+              "quote": "Instead of adding positional information to the embedding layer, ALiBi directly attenuates the attention scores based on how far away the keys and queries are (Press et al., 2021)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.775497,
+          "prompt_tokens": 7214,
+          "completion_tokens": 104,
+          "total_tokens": 7318,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:55.483279+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，BLOOM 的训练在 48 个节点上进行，每个节点配备 8 块 NVIDIA A100 80GB GPU，即单块显存为 80GB；此外还保留了 4 个备用节点。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 18,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0018-c00166",
+              "quote": "Training was conducted on 48 nodes, each having 8 NVIDIA A100 80GB GPUs (a total of 384 GPUs); due to possible hardware failures during training, we also maintained a reserve of 4 spare nodes."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.785965,
+          "prompt_tokens": 6613,
+          "completion_tokens": 136,
+          "total_tokens": 6749,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:56.389638+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要指出，模型在 680,000 小时的多语种、多任务监督数据上训练。摘要还说明，模型在标准基准上以零样本迁移方式泛化，无需任何微调。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 1,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0001-c00005",
+              "quote": "When scaled to 680,000 hours of multilingual and multitask supervision, the resulting models generalize well to standard benchmarks and are often competitive with prior fully supervised results but in a zeroshot transfer setting without the need for any finetuning."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.809836,
+          "prompt_tokens": 9435,
+          "completion_tokens": 131,
+          "total_tokens": 9566,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:57.316035+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文把音频文件切成 30 秒的片段，并将每段与在该时间段内出现的转写文本子集配对。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 2,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0002-c00028",
+              "quote": "We break audio files into 30-second segments paired with the subset of the transcript that occurs within that time segment."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.03561,
+          "prompt_tokens": 9419,
+          "completion_tokens": 87,
+          "total_tokens": 9506,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:58.474382+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在训练时使用所有音频，包括没有人声的片段，但这些片段以较低的概率被采样；这些片段被用作语音活动检测的训练数据。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 2,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0002-c00028",
+              "quote": "We train on all audio, including segments where there is no speech (though with sub-sampled probability) and use these segments as training data for voice activity detection."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在预测时，如果音频片段中没有人声，模型被训练为预测一个表示无语音的标记。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 3,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0003-c00041",
+              "quote": "In the case where there is no speech in an audio segment, the model is trained to predict a <|nospeech|> token indicating this."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.841975,
+          "prompt_tokens": 9404,
+          "completion_tokens": 177,
+          "total_tokens": 9581,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:50:59.432948+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文将所有音频重采样到 16,000 Hz，并计算 80 通道的对数幅度 Mel 频谱图。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 3,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0003-c00036",
+              "quote": "All audio is re-sampled to 16,000 Hz, and an 80-channel logmagnitude Mel spectrogram representation is computed on 25-millisecond windows with a stride of 10 milliseconds."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.744286,
+          "prompt_tokens": 9413,
+          "completion_tokens": 106,
+          "total_tokens": 9519,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:00.304397+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的纯英语模型使用与 GPT-2 相同的字节级 BPE 文本 tokenizer；多语种模型则重新拟合词表，但保持词表大小不变，以避免 GPT-2 的纯英语词表在其他语言上造成过度碎片化。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 3,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0003-c00037",
+              "quote": "We use the same byte-level BPE text tokenizer used in GPT-2 (Sennrich et al., 2015; Radford et al., 2019) for the Englishonly models and refit the vocabulary (but keep the same size) for the multilingual models to avoid excessive fragmentation on other languages since the GPT-2 BPE vocabulary is English only."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.93916,
+          "prompt_tokens": 9278,
+          "completion_tokens": 169,
+          "total_tokens": 9447,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:01.354134+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文使用仅接受文本输入的 GPT-4 或 ChatGPT 作为教师模型来生成多模态指令跟随数据；为把图像信息传给这些纯文本模型，作者采用两种符号化表示：图像描述（captions）和边界框（bounding boxes）。",
+          "citations": [
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 3,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0003-c00039",
+              "quote": "To mitigate this issue, we leverage language-only GPT-4 or ChatGPT as the strong teacher (both accept only text as input), to create instruction-following data involving visual content. Specifically, in order to encode an image into its visual features to prompt a text-only GPT, we use two types of symbolic representations: (i) Captions typically describe the visual scene from various perspectives; (ii) Bounding boxes usually localize the objects in the scene, and each box encodes the object concept and its spatial location."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.361112,
+          "prompt_tokens": 8801,
+          "completion_tokens": 192,
+          "total_tokens": 8993,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:02.826187+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，在合成多模态指令跟随数据集上，LLaVA 相对 GPT-4 的分数为 85.1%。",
+          "citations": [
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 1,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0001-c00005",
+              "quote": "yields a 85.1% relative score compared with GPT-4 on a synthetic multimodal instruction-following dataset"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.765779,
+          "prompt_tokens": 8749,
+          "completion_tokens": 91,
+          "total_tokens": 8840,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:03.690351+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文用两类符号表示来把图像编码成视觉特征，以提示仅接受文本输入的 GPT：Captions 通常从多个视角描述视觉场景；Bounding boxes 通常定位场景中的物体，每个框编码物体概念及其空间位置。",
+          "citations": [
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 3,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0003-c00039",
+              "quote": "Specifically, in order to encode an image into its visual features to prompt a text-only GPT, we use two types of symbolic representations: (i) Captions typically describe the visual scene from various perspectives; (ii) Bounding boxes usually localize the objects in the scene, and each box encodes the object concept and its spatial location."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.877219,
+          "prompt_tokens": 8517,
+          "completion_tokens": 151,
+          "total_tokens": 8668,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:04.661544+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文第一阶段预训练时，视觉编码器和语言模型的权重都保持冻结，只有投影矩阵可训练。",
+          "citations": [
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 5,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0005-c00061",
+              "quote": "In training, we keep both the visual encoder and LLM weights frozen, and maximize the likelihood of (3) with trainable parameters θ = W (the projection matrix) only."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.773502,
+          "prompt_tokens": 8622,
+          "completion_tokens": 96,
+          "total_tokens": 8718,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:05.540041+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在第二阶段端到端微调中，本文始终冻结视觉编码器的权重，并继续更新投影层的预训练权重和 LLM。",
+          "citations": [
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 5,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0005-c00062",
+              "quote": "Stage 2: Fine-tuning End-to-End.  We always keep the visual encoder weights frozen, and continue to update both the pre-trained weights of the projection layer and LLM in LLaVA; i.e., the trainable parameters are θ = {W, ϕ} in (3)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C15",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.858868,
+          "prompt_tokens": 8453,
+          "completion_tokens": 127,
+          "total_tokens": 8580,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:06.502221+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "RWKV 的英文全称是 Receptance Weighted Key Value。本文指出，该架构将 Transformer 高效、可并行化的训练与 RNN 高效的推理结合起来。",
+          "citations": [
+            {
+              "paper": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+              "page": 1,
+              "chunk": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0-p0001-c00007",
+              "quote": "We propose a novel model architecture, Receptance Weighted Key Value (RWKV), that combines the efficient parallelizable training of transformers with the efficient inference of RNNs."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C16",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.752785,
+          "prompt_tokens": 7350,
+          "completion_tokens": 106,
+          "total_tokens": 7456,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:07.351396+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，本文把模型扩展到 14 billion 参数，并发现 RWKV 与同等规模的 Transformer 表现相当。",
+          "citations": [
+            {
+              "paper": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+              "page": 1,
+              "chunk": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0-p0001-c00008",
+              "quote": "We scale our models as large as 14 billion parameters, by far the largest dense RNN ever trained, and find RWKV performs on par with similarly sized Transformers, suggesting future work can leverage this architecture to create more efficient models."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C17",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.837389,
+          "prompt_tokens": 8111,
+          "completion_tokens": 111,
+          "total_tokens": 8222,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:08.294722+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，RWKV 由堆叠的残差块组成，每个残差块包含两个子块：时间混合子块（time-mixing）和通道混合子块（channel-mixing）。",
+          "citations": [
+            {
+              "paper": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+              "page": 3,
+              "chunk": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0-p0003-c00047",
+              "quote": "The RWKV model is composed of stacked residual blocks. Each block consists of a time-mixing and a channel-mixing sub-block, embodying recurrent structures to leverage past information."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C18",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.650835,
+          "prompt_tokens": 6345,
+          "completion_tokens": 116,
+          "total_tokens": 6461,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:09.035836+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的 RWKV 模型在 Pile 数据集上训练，训练 1 个 epoch，约 330 billion tokens。",
+          "citations": [
+            {
+              "paper": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+              "page": 5,
+              "chunk": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0-p0005-c00081",
+              "quote": "All models are trained for one epoch (330 billion tokens) on the Pile (Gao et al., 2020; Biderman et al., 2022)."
+            },
+            {
+              "paper": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+              "page": 6,
+              "chunk": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0-p0006-c00095",
+              "quote": "All RWKV models were trained for one epoch on the Pile (330B tokens)"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C19",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.033006,
+          "prompt_tokens": 7702,
+          "completion_tokens": 127,
+          "total_tokens": 7829,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:10.173323+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要指出，QLoRA 可将显存占用降低到足以在单块 48GB GPU 上微调 65B 参数模型，同时保持完整的 16-bit 微调任务性能。",
+          "citations": [
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 1,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0001-c00009",
+              "quote": "We present QLORA, an efficient finetuning approach that reduces memory usage enough to finetune a 65B parameter model on a single 48GB GPU while preserving full 16-bit finetuning task performance."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C20",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.847846,
+          "prompt_tokens": 9682,
+          "completion_tokens": 128,
+          "total_tokens": 9810,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:11.122218+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，QLoRA 在反向传播时让梯度穿过一个冻结的、4 位量化的预训练语言模型，传入低秩适配器（LoRA）。",
+          "citations": [
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 1,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0001-c00009",
+              "quote": "QLORA backpropagates gradients through a frozen, 4-bit quantized pretrained language model into Low Rank Adapters (LoRA)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "关于 LoRA 的机制，本文说明其只使用一小部分可训练参数（适配器），而不更新保持固定的完整模型参数；随机梯度下降中的梯度穿过固定的预训练模型权重传到适配器，由适配器更新以优化损失函数。",
+          "citations": [
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 3,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0003-c00030",
+              "quote": "Low-rank Adapter (LoRA) finetuning [28] is a method that reduces memory requirements by using a small set of trainable parameters, often termed adapters, while not updating the full model parameters which remain fixed. Gradients during stochastic gradient descent are passed through the fixed pretrained model weights to the adapter, which is updated to optimize the loss function."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C21",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.585078,
+          "prompt_tokens": 9361,
+          "completion_tokens": 253,
+          "total_tokens": 9614,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:12.827439+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文作者将其表现最好的模型家族命名为 Guanaco。在 Vicuna 基准上，该家族达到 ChatGPT 表现水平的 99.3%。",
+          "citations": [
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 1,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0001-c00009",
+              "quote": "Our best model family, which we name  Guanaco , outperforms all previous openly released models on the Vicuna benchmark, reaching 99.3% of the performance level of ChatGPT while only requiring 24 hours of finetuning on a single GPU."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C22",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.877374,
+          "prompt_tokens": 8428,
+          "completion_tokens": 114,
+          "total_tokens": 8542,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:13.832879+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "Double Quantization 进一步量化的是第一次量化产生的量化常数：它把第一次量化的量化常数作为输入进行第二次量化，得到量化后的量化常数和第二级量化常数。",
+          "citations": [
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 5,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0005-c00049",
+              "quote": "More specifically, Double Quantization treats quantization constants cFP32 of the first quantization 2 as inputs to a second quantization. This second step yields the quantized quantization constants cFP8 2 and the second level of quantization constants cFP32."
+            },
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 5,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0005-c00048",
+              "quote": "Double Quantization  We introduce Double Quantization (DQ), the process of quantizing the quantization constants for additional memory savings."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "平均每个参数节省约 0.37 比特；在块大小为 64 时，作者报告该量化把每参数内存占用从 0.5 比特降到 0.127 比特，减少 0.373 比特。",
+          "citations": [
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 2,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0002-c00019",
+              "quote": "Double Quantization , a method that quantizes the quantization constants, saving an average of about 0.37 bits per parameter (approximately 3 GB for a 65B model)."
+            },
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 5,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0005-c00049",
+              "quote": "On average, for a blocksize of 64, this quantization reduces the memory footprint per parameter from 32/64 = 0.5 bits, to 8/64 + 32/(64 · 256) = 0.127 bits, a reduction of 0.373 bits per parameter."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C23",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.375422,
+          "prompt_tokens": 9817,
+          "completion_tokens": 340,
+          "total_tokens": 10157,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:15.318011+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 42
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，GQA 用于加快推理；SWA 则用于以更低的推理成本有效处理任意长度的序列。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 1,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0001-c00005",
+              "quote": "Our model leverages grouped-query attention (GQA) for faster inference, coupled with sliding window attention (SWA) to effectively handle sequences of arbitrary length with a reduced inference cost."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "正文进一步说明：GQA 显著加速推理，并降低解码时的内存需求，从而允许更大的批大小、提高吞吐量；SWA 旨在以更低的计算成本更有效地处理更长序列。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 1,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0001-c00010",
+              "quote": "GQA significantly accelerates the inference speed, and also reduces the memory requirement during decoding, allowing for higher batch sizes hence higher throughput, a crucial factor for real-time applications. In addition, SWA is designed to handle longer sequences more effectively at a reduced computational cost, thereby alleviating a common limitation in LLMs."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C24",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.488335,
+          "prompt_tokens": 8640,
+          "completion_tokens": 227,
+          "total_tokens": 8867,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:16.884582+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 39
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告 Mistral 7B 及其指令微调模型采用 Apache 2.0 许可发布。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 1,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0001-c00005",
+              "quote": "Our models are released under the Apache 2.0 license."
+            },
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 2,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0002-c00011",
+              "quote": "Mistral 7B is released under the Apache 2.0 license."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C25",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.744367,
+          "prompt_tokens": 8102,
+          "completion_tokens": 99,
+          "total_tokens": 8201,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:17.704022+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "根据本文的模型架构表，window_size 为 4096，context_len 为 8192。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 2,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0002-c00016",
+              "quote": "<td>window_size</td><td>4096</td></tr><tr><td>context_len</td><td>8192</td>"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C26",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.696573,
+          "prompt_tokens": 9854,
+          "completion_tokens": 93,
+          "total_tokens": 9947,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:18.485297+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 44
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，固定注意力跨度使缓存大小可以受限：滚动缓冲区缓存具有固定大小 W，时间步 i 的键和值存放在缓存的位置 i mod W。因此当位置 i 大于 W 时，缓存中的旧值会被覆盖，缓存大小不再增长。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 2,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0002-c00017",
+              "quote": "A fixed attention span means that we can limit our cache size using a rolling buffer cache. The cache has a fixed size of W, and the keys and values for the timestep i are stored in position i mod W of the cache. As a result, when the position i is larger than W, past values in the cache are overwritten, and the size of the cache stops increasing."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "图 2 的说明同样表述为：缓存固定大小为 W = 4，位置 i 的键和值存入缓存的位置 i mod W，当位置 i 大于 W 时缓存中的过去值被覆盖。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 3,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0003-c00022",
+              "quote": "The cache has a fixed size of W = 4. Keys and values for position i are stored in position i mod W of the cache. When the position i is larger than W, past values in the cache are overwritten."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C27",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.222592,
+          "prompt_tokens": 9175,
+          "completion_tokens": 284,
+          "total_tokens": 9459,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:19.805655+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "Instruction Pre-Training 不直接只用原始语料预训练，而是用指令合成器为每段原始文本生成一组指令-回答对，把原始语料扩充为指令增强语料；实验中合成了覆盖 40+ 任务类别的 200M 指令-回答对。",
+          "citations": [
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 1,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0001-c00015",
+              "quote": "Instruction Pre-Training augments each raw text with a set of instruction-response pairs 1  generated by an instruction synthesizer, and then pre-trains LMs using the augmented corpora."
+            },
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 1,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0001-c00011",
+              "quote": "we synthesize 200M instruction-response pairs covering 40+ task categories"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "这些生成内容交给语言模型用于预训练阶段：模型在扩充后的语料上预训练，实验涵盖从零开始的通用预训练和领域自适应持续预训练，并保持下一词预测目标不变。",
+          "citations": [
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 1,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0001-c00008",
+              "quote": "Instruction Pre-Training augments the corpora with instruction-response pairs generated by an instruction synthesizer, then pre-trains LMs on the augmented corpora."
+            },
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 3,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0003-c00040",
+              "quote": "Instruction Pre-Training keeps all other pre-training settings the same as Vanilla Pre-Training: training with the next-token prediction objective (Radford et al., 2018) and computing loss on all tokens. We conduct both general pre-training from scratch and domain-adaptive continual pre-training"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C28",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.578078,
+          "prompt_tokens": 7617,
+          "completion_tokens": 328,
+          "total_tokens": 7945,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:21.492928+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在实验中合成了 200M 组指令与回答，覆盖 40+ 类任务。",
+          "citations": [
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 1,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0001-c00011",
+              "quote": "In our experiments, we synthesize 200M instruction-response pairs covering 40+ task categories to verify the effectiveness of Instruction Pre-Training."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C29",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.687724,
+          "prompt_tokens": 7462,
+          "completion_tokens": 87,
+          "total_tokens": 7549,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:22.272098+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文为开发 instruction synthesizer 转换已有数据集时，每个样本由一组 instruction-response pairs 和这些配对所依据的一段原始文本组成。",
+          "citations": [
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 2,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0002-c00018",
+              "quote": "To develop the instruction synthesizer, we convert a wide range of existing datasets into our required format: each example consists of a set of instruction-response pairs and a piece of raw text that these pairs condition on."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C30",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.188991,
+          "prompt_tokens": 7932,
+          "completion_tokens": 104,
+          "total_tokens": 8036,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:23.569408+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在持续预训练中，Instruction Pre-Training 使 Llama3-8B 的表现可与 Llama3-70B 相媲美，甚至超过后者。",
+          "citations": [
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 1,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0001-c00011",
+              "quote": "In continual pre-training, Instruction Pre-Training enables Llama3-8B to be comparable to or even outperform Llama3-70B."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C31",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.973092,
+          "prompt_tokens": 7762,
+          "completion_tokens": 103,
+          "total_tokens": 7865,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:24.644845+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文最大的模型是稠密 Transformer，拥有 405B 参数，支持最长 128K tokens 的上下文窗口。",
+          "citations": [
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 1,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0001-c00008",
+              "quote": "Our largest model is dense Transformer with 405B parameters, processing information in a context window of up to 128K tokens."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "该 128K 上下文窗口是在预训练后期通过继续预训练逐步扩展得到的：初始预训练使用 8K tokens 的上下文窗口，随后将支持的上下文窗口提升至 128K tokens。",
+          "citations": [
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 3,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0003-c00134",
+              "quote": "we pre-train a model with 405B parameters on 15.6T tokens using a context window of 8K tokens. This standard pre-training stage is followed by a continued pre-training stage that increases the supported context window to 128K tokens."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C32",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.080698,
+          "prompt_tokens": 8868,
+          "completion_tokens": 207,
+          "total_tokens": 9075,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:25.923775+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在标准预训练阶段用 15.6T token 预训练 405B 参数模型，上下文窗口为 8K token；随后通过继续预训练将支持的上下文窗口扩展到 128K token。",
+          "citations": [
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 3,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0003-c00134",
+              "quote": "we pre-train a model with 405B parameters on 15.6T tokens using a context window of 8K tokens."
+            },
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 3,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0003-c00134",
+              "quote": "This standard pre-training stage is followed by a continued pre-training stage that increases the supported context window to 128K tokens."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C33",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.828263,
+          "prompt_tokens": 8544,
+          "completion_tokens": 145,
+          "total_tokens": 8689,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:26.978476+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文采用分组查询注意力（GQA），使用 8 个键值头。论文指出，这样做是为了提高推理速度，并减小解码期间键值缓存的大小。",
+          "citations": [
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 6,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0006-c00182",
+              "quote": "• We use grouped query attention (GQA; Ainslie et al. (2023)) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C34",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.871686,
+          "prompt_tokens": 7110,
+          "completion_tokens": 116,
+          "total_tokens": 7226,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:28.044361+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文通过组合方式将图像、视频和语音能力接入 Llama 3，并报告该方式在图像、视频和语音识别任务上表现具有竞争力。",
+          "citations": [
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 1,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0001-c00004",
+              "quote": "The paper also presents the results of experiments in which we integrate image, video, and speech capabilities into Llama 3 via a compositional approach. We observe this approach performs competitively with the state-of-the-art on image, video, and speech recognition tasks."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C35",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.912216,
+          "prompt_tokens": 6842,
+          "completion_tokens": 123,
+          "total_tokens": 6965,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:29.108384+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告称，高质量预训练数据集从之前的 7 trillion tokens 扩大到 18 trillion tokens。",
+          "citations": [
+            {
+              "paper": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+              "page": 1,
+              "chunk": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3-p0001-c00006",
+              "quote": "In terms of pre-training, we have scaled the high-quality pre-training datasets from the previous 7 trillion tokens to 18 trillion tokens."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C36",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.760954,
+          "prompt_tokens": 9469,
+          "completion_tokens": 86,
+          "total_tokens": 9555,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:29.983985+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，Qwen2.5 在后训练中采用多阶段强化学习，其中离线学习使用 DPO，在线学习使用 GRPO。",
+          "citations": [
+            {
+              "paper": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+              "page": 1,
+              "chunk": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3-p0001-c00006",
+              "quote": "In terms of post-training, we implement intricate supervised finetuning with over 1 million samples, as well as multistage reinforcement learning, including offline learning DPO and online learning GRPO."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在线强化学习框架具体采用 Group Relative Policy Optimization（GRPO）。",
+          "citations": [
+            {
+              "paper": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+              "page": 7,
+              "chunk": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3-p0007-c00079",
+              "quote": "In our online reinforcement learning (RL) framework, we employ Group Relative Policy Optimization (GRPO, Shao et al., 2024)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C37",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.992455,
+          "prompt_tokens": 8831,
+          "completion_tokens": 168,
+          "total_tokens": 8999,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:31.083586+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告称，相比 Qwen2，Qwen2.5 的生成长度上限从 2K tokens 增至 8K tokens。",
+          "citations": [
+            {
+              "paper": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+              "page": 2,
+              "chunk": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3-p0002-c00018",
+              "quote": "•  Better in Use : Several key limitations of Qwen2 in use have been eliminated, including larger generation length (from 2K tokens to 8K tokens), better support for structured input and output, (e.g., tables and JSON), and easier tool use."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C38",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.953659,
+          "prompt_tokens": 8477,
+          "completion_tokens": 124,
+          "total_tokens": 8601,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:32.142471+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文采用 Qwen 的分词器，其词表包含 151,643 个常规 token。与之前的 Qwen 版本相比，控制 token 的数量从 3 个扩充到 22 个。",
+          "citations": [
+            {
+              "paper": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+              "page": 3,
+              "chunk": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3-p0003-c00027",
+              "quote": "For tokenization, we utilize Qwen’s tokenizer (Bai et al., 2023), which implements byte-level byte-pair encoding (BBPE, Brown et al., 2020; Wang et al., 2020; Sennrich et al., 2016) with a vocabulary of 151,643 regular tokens. We have expanded the set of control tokens from 3 to 22 compared to previous Qwen versions, adding two new tokens for tool functionality and allocating the remainder for other model capabilities."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C39",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.995206,
+          "prompt_tokens": 8586,
+          "completion_tokens": 191,
+          "total_tokens": 8777,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:33.241593+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中的 BLOOM 是仅使用解码器的 Transformer 语言模型。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 3,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0003-c00031",
+              "quote": "BLOOM is a decoder-only Transformer language model that was trained on the ROOTS corpus"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中的 Whisper 采用编码器—解码器 Transformer 架构。",
+          "citations": [
+            {
+              "paper": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+              "page": 3,
+              "chunk": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566-p0003-c00036",
+              "quote": "We chose an encoder-decoder Transformer (Vaswani et al., 2017) as this architecture has been well validated to scale reliably."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C40",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.834486,
+          "prompt_tokens": 14595,
+          "completion_tokens": 141,
+          "total_tokens": 14736,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:34.263443+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，LLaVA 的指令数据生成器使用仅处理语言的 GPT-4：作者称其首次尝试用 language-only GPT-4 生成多模态语言-图像指令跟随数据，并以人工设计的少量示例作为上下文学习种子来查询 GPT-4。",
+          "citations": [
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 1,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0001-c00005",
+              "quote": "We present the first attempt to use language-only GPT-4 to generate multimodal language-image instruction-following data."
+            },
+            {
+              "paper": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+              "page": 3,
+              "chunk": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf-p0003-c00040",
+              "quote": "They are the only human annotations we have during data collection, and are used as seed examples in in-context-learning to query GPT-4."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，Instruction Pre-Training 的指令合成器基于开源模型构建，典型参数规模为 7B；具体而言，该合成器由开源的 Mistral-7Bv0.1（7B 参数）微调而来，作者强调这比使用大规模或闭源模型生成合成数据更具成本效益。",
+          "citations": [
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 2,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0002-c00018",
+              "quote": "we build our instruction synthesizer based on open-source models (typically with 7B parameters), which is much more cost-effective."
+            },
+            {
+              "paper": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+              "page": 4,
+              "chunk": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f-p0004-c00046",
+              "quote": "Our synthesizer is fine-tuned from Mistral-7Bv0.1 (Jiang et al., 2023), an open-source model with 7B parameters."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C41",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.428978,
+          "prompt_tokens": 15443,
+          "completion_tokens": 321,
+          "total_tokens": 15764,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:35.839976+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文报告，GQA 显著加快推理速度，并降低解码期间的内存需求，从而允许更大的批大小和更高的吞吐量。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 1,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0001-c00010",
+              "quote": "GQA significantly accelerates the inference speed, and also reduces the memory requirement during decoding, allowing for higher batch sizes hence higher throughput, a crucial factor for real-time applications."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文报告，其采用带 8 个键值头的分组查询注意力，以提高推理速度并减小解码期间的键值缓存大小。",
+          "citations": [
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 6,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0006-c00182",
+              "quote": "We use grouped query attention (GQA; Ainslie et al. (2023)) with 8 key-value heads to improve inference speed and to reduce the size of key-value caches during decoding."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C42",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.032651,
+          "prompt_tokens": 18452,
+          "completion_tokens": 194,
+          "total_tokens": 18646,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:37.107524+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，RWKV 通过线性注意力机制缓解 Transformer 的内存瓶颈与二次方扩展问题，并在推理阶段保持恒定的计算与内存复杂度；其训练阶段仍可并行化。",
+          "citations": [
+            {
+              "paper": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+              "page": 1,
+              "chunk": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0-p0001-c00008",
+              "quote": "Our approach leverages a linear attention mechanism and allows us to formulate the model as either a Transformer or an RNN, thus parallelizing computations during training and maintains constant computational and memory complexity during inference."
+            },
+            {
+              "paper": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+              "page": 2,
+              "chunk": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0-p0002-c00018",
+              "quote": "RWKV alleviates memory bottleneck and quadratic scaling associated with Transformers (Katharopoulos et al., 2020) with efficient linear scaling, while maintaining the expressive properties of the Transformer, such as parallelized training and robust scalability."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文说明，QLoRA 通过 4-bit NormalFloat 量化、Double Quantization 量化量化常数，以及 Paged Optimizers 管理内存峰值来节省存储；其中 Paged Optimizers 在 GPU 内存不足时将优化器状态换出到 CPU RAM，并在优化器更新需要时换回 GPU 内存。",
+          "citations": [
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 1,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0001-c00009",
+              "quote": "QLORA introduces a number of innovations to save memory without sacrificing performance: (a) 4-bit NormalFloat (NF4), a new data type that is information theoretically optimal for normally distributed weights (b) Double Quantization to reduce the average memory footprint by quantizing the quantization constants, and (c) Paged Optimizers to manage memory spikes."
+            },
+            {
+              "paper": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+              "page": 5,
+              "chunk": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1-p0005-c00050",
+              "quote": "We use this feature to allocate paged memory for the optimizer states which are then automatically evicted to CPU RAM when the GPU runs out-of-memory and paged back into GPU memory when the memory is needed in the optimizer update step."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C43",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.736911,
+          "prompt_tokens": 14752,
+          "completion_tokens": 394,
+          "total_tokens": 15146,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:38.981489+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文报告 Llama 3 使用 SwiGLU 激活函数和 RoPE 位置编码。",
+          "citations": [
+            {
+              "paper": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+              "page": 7,
+              "chunk": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083-p0007-c00185",
+              "quote": "Activation Function               SwiGLU\nVocabulary Size                   128,000\nPositional Embeddings       RoPE (θ = 500, 000) Table 3 Overview of the key hyperparameters of Llama 3. We display settings for 8B, 70B, and 405B language models."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文报告 Qwen2.5 的稠密模型使用 SwiGLU 激活函数和 Rotary Positional Embeddings（RoPE）位置编码。",
+          "citations": [
+            {
+              "paper": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+              "page": 2,
+              "chunk": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3-p0002-c00021",
+              "quote": "For dense models, we maintain the Transformer-based decoder architecture (Vaswani et al., 2017; Radford et al., 2018) as Qwen2 (Yang et al., 2024a). The architecture incorporates several key components: Grouped Query Attention (GQA, Ainslie et al., 2023) for efficient KV cache utilization, SwiGLU activation function (Dauphin et al., 2017) for non-linear activation, Rotary Positional Embeddings (RoPE, Su"
+            },
+            {
+              "paper": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+              "page": 3,
+              "chunk": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3-p0003-c00025",
+              "quote": "et al., 2024) for encoding position information, QKV bias (Su, 2023) in the attention mechanism and RMSNorm (Jiang et al., 2023b) with pre-normalization to ensure stable training."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C44",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.631265,
+          "prompt_tokens": 16208,
+          "completion_tokens": 350,
+          "total_tokens": 16558,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:40.825427+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 92
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文声明，为促进未来研究与应用，其模型和代码以 Responsible AI License 公开发布。",
+          "citations": [
+            {
+              "paper": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+              "page": 3,
+              "chunk": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065-p0003-c00031",
+              "quote": "To facilitate future research and applications using LLMs, we publicly release our models and code under the Responsible AI License."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文声明，其模型以 Apache 2.0 许可证发布。",
+          "citations": [
+            {
+              "paper": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+              "page": 1,
+              "chunk": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae-p0001-c00005",
+              "quote": "Our models are released under the Apache 2.0 license."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C45",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.008323,
+          "prompt_tokens": 14084,
+          "completion_tokens": 133,
+          "total_tokens": 14217,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:41.973394+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告 Whisper 在水下声呐目标分类基准上的宏平均 F1。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C46",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.689671,
+          "prompt_tokens": 9823,
+          "completion_tokens": 55,
+          "total_tokens": 9878,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:42.766343+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告 LLaVA 在工业焊缝缺陷定位实验中的平均交并比。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C47",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.062373,
+          "prompt_tokens": 9273,
+          "completion_tokens": 55,
+          "total_tokens": 9328,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:43.927195+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给证据未提及无人机飞行控制任务或平均着陆误差。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C48",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.642354,
+          "prompt_tokens": 6271,
+          "completion_tokens": 48,
+          "total_tokens": 6319,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:44.670544+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给证据未报告 QLoRA 在光伏组件发电量预测实验中的均方根误差。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.58227,
+          "prompt_tokens": 9181,
+          "completion_tokens": 56,
+          "total_tokens": 9237,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:45.347554+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给段落未提及地震震中定位任务或其平均距离误差。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "C50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.549261,
+          "prompt_tokens": 8594,
+          "completion_tokens": 49,
+          "total_tokens": 8643,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:51:47.004604+00:00"
+    }
+  ],
+  "attempted": 49,
+  "calls": 49
+}

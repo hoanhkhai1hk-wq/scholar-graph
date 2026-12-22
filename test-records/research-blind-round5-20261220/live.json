@@ -1,0 +1,2484 @@
+{
+  "frozen_sha256": "f381e308ef3826b10112468dbc5391910362e83712f9e0c7e769ada4f7ab2f1d",
+  "inputs_sha256": "186f6443675836b9bd4f5aeaacbe010322afae24e3a94e1170a33536abe58ea2",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-21T00:29:59.881352+00:00",
+  "model": "deepseek-chat",
+  "planned": 50,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文（SimCLR）明确表示不使用 memory bank：作者称其方法“without requiring specialized architectures or a memory bank”，并说明“we do not train the model with a memory bank”，而是通过增大批量来获得负例，例如批量 8192 时每个正例对可从两个增强视图得到 16382 个负例。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 1,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0001-c00005",
+              "quote": "We simplify recently proposed contrastive self-supervised learning algorithms without requiring specialized architectures or a memory bank."
+            },
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 3,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0003-c00036",
+              "quote": "To keep it simple, we do not train the model with a memory bank (Wu et al., 2018; He et al., 2019). Instead, we vary the training batch size N from 256 to 8192. A batch size of 8192 gives us 16382 negative examples per positive pair from both augmentation views."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文（MoCo）则用队列而非 memory bank 来扩大字典：新键由动量更新的编码器即时编码，字典以队列形式维护，当前小批量入队、最旧小批量出队，从而把字典容量与当前小批量大小解耦。",
+          "citations": [
+            {
+              "paper": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+              "page": 1,
+              "chunk": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe-p0001-c00017",
+              "quote": "The dictionary is built as a queue, with the current mini-batch enqueued and the oldest mini-batch dequeued, decoupling it from the mini-batch size."
+            },
+            {
+              "paper": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+              "page": 3,
+              "chunk": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe-p0003-c00036",
+              "quote": "MoCo encodes the new keys on-the-fly by a momentum-updated encoder, and maintains a queue (not illustrated in this figure) of keys."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F01",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.472739,
+          "prompt_tokens": 18353,
+          "completion_tokens": 367,
+          "total_tokens": 18720,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:01.490854+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，MoCo 的缓慢更新编码器是键编码器，它由查询编码器的动量更新驱动，用于编码字典中的键；这些键构成对比损失中的字典，使来自前若干小批次的键保持一致。",
+          "citations": [
+            {
+              "paper": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+              "page": 1,
+              "chunk": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe-p0001-c00017",
+              "quote": "The keys are encoded by a slowly progressing encoder, driven by a momentum update with the query encoder. This method enables a large and consistent dictionary for learning visual representations."
+            },
+            {
+              "paper": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+              "page": 1,
+              "chunk": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe-p0001-c00019",
+              "quote": "a slowly progressing key encoder, implemented as a momentum-based moving average of the query encoder, is proposed to maintain consistency."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，BYOL 的缓慢更新网络是目标网络，它由在线网络的慢速移动平均更新，用于产生预测目标；在线网络从同一图像的另一增强视图预测该目标表示，目标网络的作用是稳定自举步骤。",
+          "citations": [
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 1,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0001-c00009",
+              "quote": "From an augmented view of an image, we train the online network to predict the target network representation of the same image under a different augmented view. At the same time, we update the target network with a slow-moving average of the online network."
+            },
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 3,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0003-c00028",
+              "quote": "Instead, BYOL uses a moving average network to produce prediction targets as a means of stabilizing the bootstrap step."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.236169,
+          "prompt_tokens": 17117,
+          "completion_tokens": 307,
+          "total_tokens": 17424,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:05.028076+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，SimCLR 对每个样本施加两次数据增强得到两个相关视图，并用对比损失最大化二者的一致性；论文指出对比学习受益于更大的批大小，但所给证据未具体说明批内负样本的选取规则。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 2,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0002-c00026",
+              "quote": "Two separate data augmentation operators are sampled from the same family of augmentations (t ∼ T and t 0  ∼ T ) and applied to each data example to obtain two correlated views. A base encoder network f(·) and a projection head g(·) are trained to maximize agreement using a contrastive loss."
+            },
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 1,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0001-c00005",
+              "quote": "contrastive learning benefits from larger batch sizes and more training steps compared to supervised learning."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文明确说明，BYOL 不依赖负样本对：它用在线网络预测目标网络对同一图像另一增强视图的表示，并让目标网络以在线网络的慢速移动平均更新。",
+          "citations": [
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 1,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0001-c00009",
+              "quote": "While state-of-the art methods rely on negative pairs, BYOL achieves a new state of the art without them."
+            },
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 1,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0001-c00009",
+              "quote": "From an augmented view of an image, we train the online network to predict the target network representation of the same image under a different augmented view. At the same time, we update the target network with a slow-moving average of the online network."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 5.341896,
+          "prompt_tokens": 16521,
+          "completion_tokens": 327,
+          "total_tokens": 16848,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:10.660960+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 119
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，BYOL 从图像的一个增强视图出发，训练在线网络预测目标网络对同一图像在另一个增强视图下的表示；目标网络由在线网络的慢速移动平均更新。",
+          "citations": [
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 1,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0001-c00009",
+              "quote": "From an augmented view of an image, we train the online network to predict the target network representation of the same image under a different augmented view. At the same time, we update the target network with a slow-moving average of the online network."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，MAE 随机遮蔽输入图像的图像块，并重建缺失的像素；其解码器从潜在表示和掩码标记重建原始图像。",
+          "citations": [
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 1,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0001-c00006",
+              "quote": "Our MAE approach is simple: we mask random patches of the input image and reconstruct the missing pixels."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 1,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0001-c00006",
+              "quote": "a lightweight decoder that reconstructs the original image from the latent representation and mask tokens."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical_with_source_overview",
+      "id": "F04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.728595,
+          "prompt_tokens": 17912,
+          "completion_tokens": 230,
+          "total_tokens": 18142,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:14.722174+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，SimCLR 在预训练完成后会丢弃 projection head，仅保留编码器及其表示用于下游任务。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 2,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0002-c00026",
+              "quote": "After training is completed, we throw away the projection head g(·) and use encoder f(·) and representation h for downstream tasks."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，MAE 的 decoder 在预训练后被丢弃，识别任务只使用编码器。",
+          "citations": [
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 1,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0001-c00011",
+              "quote": "After pre-training, the decoder is discarded and the encoder is applied to uncorrupted images (full sets of patches) for recognition tasks."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 4,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0004-c00038",
+              "quote": "The MAE decoder is only used during pre-training to perform the image reconstruction task (only the encoder is used to produce image representations for recognition)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "因此，两者都保留了编码器：SimCLR 保留 base encoder，MAE 保留 encoder。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 2,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0002-c00026",
+              "quote": "After training is completed, we throw away the projection head g(·) and use encoder f(·) and representation h for downstream tasks."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 4,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0004-c00038",
+              "quote": "The MAE decoder is only used during pre-training to perform the image reconstruction task (only the encoder is used to produce image representations for recognition)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 5.413841,
+          "prompt_tokens": 16020,
+          "completion_tokens": 316,
+          "total_tokens": 16336,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:20.310880+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，ALIGN 在有噪声的网络图文数据上训练时只使用非常简单的过滤器，且这些过滤器都不是语言特定的；其数据来自超过十亿的图像 alt-text 对，未经过昂贵的过滤或后处理步骤。",
+          "citations": [
+            {
+              "paper": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+              "page": 9,
+              "chunk": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4-p0009-c00101",
+              "quote": "One advantage of ALIGN is that the model is trained on noisy web image text data with very simple filters, and none of the filters are language specific."
+            },
+            {
+              "paper": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+              "page": 1,
+              "chunk": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4-p0001-c00005",
+              "quote": "In this paper, we leverage a noisy dataset of over one billion image alt-text pairs, obtained without expensive filtering or post-processing steps in the Conceptual Captions dataset."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的 BLIP 通过 CapFilt 处理描述：captioner 是图像接地的文本解码器，为网络图像生成合成描述；filter 是图像接地的文本编码器，用 ITC 和 ITM 目标微调，用于判断文本是否与图像匹配，并同时从原始网络文本和合成文本中移除噪声文本——若 ITM 头预测文本与图像不匹配，就视为噪声。",
+          "citations": [
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 4,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0004-c00049",
+              "quote": "Specifically, the captioner is an image-grounded text decoder. It is finetuned with the LM objective to decode texts given images. Given the web images I w , the captioner generates synthetic captions T s  with one caption per image. The filter is an image-grounded text encoder. It is finetuned with the ITC and ITM objectives to learn whether a text matches an image. The filter removes noisy texts in both the original web texts T w  and the synthetic texts T s , where a text is considered to be noisy if the ITM head predicts it as unmatched to the image."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.454878,
+          "prompt_tokens": 17381,
+          "completion_tokens": 398,
+          "total_tokens": 17779,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:24.016747+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，ALIGN 采用双编码器架构，用对比损失学习对齐图像与文本（视觉与语言）的表示。",
+          "citations": [
+            {
+              "paper": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+              "page": 1,
+              "chunk": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4-p0001-c00005",
+              "quote": "A simple dual-encoder architecture learns to align visual and language representations of the image and text pairs using a contrastive loss."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，DPR 为开放域问答编码两类文本：问题与段落（passage），并最大化问题与相关段落向量的内积。",
+          "citations": [
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 3,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0003-c00026",
+              "quote": "At run-time, DPR applies a different encoder EQ(·) that maps the input question to a d-dimensional vector, and retrieves k passages of which vectors are the closest to the question vector."
+            },
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 2,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0002-c00015",
+              "quote": "the embedding is optimized for maximizing inner products of the question and relevant passage vectors"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.2969,
+          "prompt_tokens": 17451,
+          "completion_tokens": 212,
+          "total_tokens": 17663,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:25.551126+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文报告，ALIGN 预训练使用 1024 个 Cloud TPUv3 核心、每核 16 对正样本，因此总有效批量大小为 16384。",
+          "citations": [
+            {
+              "paper": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+              "page": 4,
+              "chunk": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4-p0004-c00045",
+              "quote": "We train the model on 1024 Cloud TPUv3 cores with 16 positive pairs on each core. Therefore the total effective batch size is 16384."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文报告，BLIP 预训练使用批量大小 2880（ViT-B）/ 2400（ViT-L），因此使用 ViT-L 时为 2400。",
+          "citations": [
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 4,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0004-c00053",
+              "quote": "We pre-train the model for 20 epochs using a batch size of 2880 (ViT-B) /"
+            },
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 4,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0004-c00054",
+              "quote": "2400 (ViT-L)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.225327,
+          "prompt_tokens": 16519,
+          "completion_tokens": 215,
+          "total_tokens": 16734,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:27.044256+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，BLIP 的图像描述生成属于视觉-语言生成任务，其生成模型以图像为条件输入；论文将图像描述生成列为视觉-语言任务，并说明其图像接地文本解码器用于生成。",
+          "citations": [
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 6,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0006-c00084",
+              "quote": "We consider two datasets for image captioning: No-Caps (Agrawal et al., 2019) and COCO, both evaluated using the model finetuned on COCO with the LM loss."
+            },
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 2,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0002-c00019",
+              "quote": "(3) Image-grounded text decoder replaces the bi-di"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，RAG 的生成器除输入问题外，还利用检索器根据输入检索到的文本段落作为额外上下文；这些段落来自以维基百科构建的稠密向量索引。",
+          "citations": [
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 2,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0002-c00018",
+              "quote": "We explore RAG models, which use the input sequence x to retrieve text documents z and use them as additional context when generating the target sequence y."
+            },
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 1,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0001-c00009",
+              "quote": "the non-parametric memory is a dense vector index of Wikipedia, accessed with a pre-trained neural retriever."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.425663,
+          "prompt_tokens": 17420,
+          "completion_tokens": 277,
+          "total_tokens": 17697,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:28.760579+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文（wav2vec 2.0）采用联合学习：它在潜在空间遮蔽语音输入，并在潜在表示的量化上求解对比任务，而这些量化表示是联合学习的；训练中通过 gumbel softmax 学习离散语音单元，量化后的潜在表示仅用于对比损失作为目标，而不作为 Transformer 的输入。",
+          "citations": [
+            {
+              "paper": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+              "page": 1,
+              "chunk": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff-p0001-c00010",
+              "quote": "wav2vec 2.0 masks the speech input in the latent space and solves a contrastive task defined over a quantization of the latent representations which are jointly learned."
+            },
+            {
+              "paper": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+              "page": 1,
+              "chunk": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff-p0001-c00015",
+              "quote": "As part of training, we learn discrete speech units [53, 32, 7, 18] via a gumbel softmax [24, 5] to represent the latent representations in the contrastive task (Figure 1) which we find to be more effective than non-quantized targets."
+            },
+            {
+              "paper": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+              "page": 8,
+              "chunk": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff-p0008-c00090",
+              "quote": "A difference to previous work [5, 4] is that we quantize the latent audio representations only for the contrastive loss, i.e., when latents are used as targets, but not when the latents are input to the Transformer network."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文（HuBERT）采用离线聚类：它利用离线聚类步骤为类 BERT 的预测损失提供对齐的目标标签，即预测被遮蔽连续输入片段的 K-means 聚类分配；聚类分配可在学习过程中通过在新一代潜在表示上训练离散潜在模型来细化。",
+          "citations": [
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 1,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0001-c00005",
+              "quote": "we propose the Hidden-Unit BERT (HuBERT) approach for self-supervised speech representation learning, which utilizes an offline clustering step to provide aligned target labels for a BERT-like prediction loss."
+            },
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 8,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0008-c00213",
+              "quote": "This paper presents HuBERT, a speech representation learning approach that relies on predicting K-means cluster assignments of masked segments of continuous input."
+            },
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 3,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0003-c00038",
+              "quote": "Since we expect a pre-trained model to provide better representations than the raw acoustic feature such as MFCCs, we can create a new generation of clusters by training a discrete latent model over the learned latent representations. The learning process then proceeds with the newly discovered units."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.029283,
+          "prompt_tokens": 17327,
+          "completion_tokens": 497,
+          "total_tokens": 17824,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:32.199800+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，HuBERT 的预测损失只覆盖掩码区域。作者明确写道，预测损失仅施加于掩码区域，以迫使模型学习未掩码输入的高层表示来推断被掩码位置的目标。",
+          "citations": [
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 2,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0002-c00018",
+              "quote": "The predictive loss is only applied over the masked regions, forcing the model to learn good high-level representations of unmasked inputs to infer the targets of masked ones correctly."
+            },
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 1,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0001-c00005",
+              "quote": "A key ingredient of our approach is applying the prediction loss over the masked regions only, which forces the model to learn a combined acoustic and language model over the continuous inputs."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，MAE 的重建损失同样只覆盖掩码部分。作者说明，MAE 通过预测每个被掩码 patch 的像素值来重建输入，损失函数在像素空间计算重建图像与原图之间的均方误差，并且只在被掩码的 patch 上计算损失。",
+          "citations": [
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 4,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0004-c00039",
+              "quote": "Our MAE reconstructs the input by predicting the pixel values for each masked patch."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 4,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0004-c00039",
+              "quote": "We compute the loss only on masked patches, similar to BERT [14]."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.35283,
+          "prompt_tokens": 15379,
+          "completion_tokens": 291,
+          "total_tokens": 15670,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:33.839841+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 64
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不是同一类数据。第一篇论文的 MAE 面向计算机视觉，遮挡的是输入图像中的随机图像块（patches），并在像素空间重建缺失像素。",
+          "citations": [
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 1,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0001-c00006",
+              "quote": "This paper shows that masked autoencoders (MAE) are scalable self-supervised learners for computer vision. Our MAE approach is simple: we mask random patches of the input image and reconstruct the missing pixels."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 2,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0002-c00020",
+              "quote": "Our MAE masks random patches from the input image and reconstructs the missing patches in the pixel space."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的 wav2vec 2.0 面向语音，遮挡的是潜在空间中的语音表示，而不是原始波形；其对比任务建立在联合学习的潜在表示量化之上。",
+          "citations": [
+            {
+              "paper": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+              "page": 1,
+              "chunk": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff-p0001-c00010",
+              "quote": "wav2vec 2.0 masks the speech input in the latent space and solves a contrastive task defined over a quantization of the latent representations which are jointly learned."
+            },
+            {
+              "paper": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+              "page": 8,
+              "chunk": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff-p0008-c00093",
+              "quote": "We presented wav2vec 2.0, a framework for self-supervised learning of speech representations which masks latent representations of the raw waveform and solves a contrastive task over quantized speech representations."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.498243,
+          "prompt_tokens": 10929,
+          "completion_tokens": 289,
+          "total_tokens": 11218,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:35.627056+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文（DPR）将每篇 Wikipedia 文章切成互不重叠的文本块，每段 100 词，作为基本检索单元，最终得到 21,015,324 段；每段还会在前面加上所属文章标题和 [SEP] 标记。",
+          "citations": [
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 4,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0004-c00042",
+              "quote": "We then split each article into multiple, disjoint text blocks of 100 words as passages, serving as our basic retrieval units, following (Wang et al., 2019), which results in 21,015,324 passages in the end. 5  Each passage is also prepended with the title of the Wikipedia article where the passage is from, along with an [SEP] token."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文（RAG）同样把每篇 Wikipedia 文章切成互不重叠的 100 词块，总计约 21M 个文档，并为每个文档计算嵌入以建立检索索引。",
+          "citations": [
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 4,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0004-c00041",
+              "quote": "Each Wikipedia article is split into disjoint 100-word chunks, to make a total of 21M documents. We use the document encoder to compute an embedding for each document, and build a single MIPS index using FAISS [23] with a Hierarchical Navigable Small World approximation for fast retrieval [37]."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.267129,
+          "prompt_tokens": 18147,
+          "completion_tokens": 305,
+          "total_tokens": 18452,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:37.149217+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 120
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，DPR 在运行时用问题编码器把问题映射为向量，并检索向量与问题向量最接近的段落；问题与段落的相似度定义为两者向量的点积。",
+          "citations": [
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 3,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0003-c00026",
+              "quote": "At run-time, DPR applies a different encoder EQ(·) that maps the input question to a d-dimensional vector, and retrieves k passages of which vectors are the closest to the question vector. We define the similarity between the question and the passage using the dot product of their vectors:"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文说明，RAG 的检索组件基于 DPR，采用双编码器架构；它用预训练的 DPR 双编码器初始化检索器，并用该编码器构建文档索引，即非参数记忆。",
+          "citations": [
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 3,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0003-c00028",
+              "quote": "The retrieval component p η (z|x) is based on DPR [26]. DPR follows a bi-encoder architecture:"
+            },
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 3,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0003-c00029",
+              "quote": "We use a pre-trained bi-encoder from DPR to initialize our retriever and to build the document index."
+            },
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 3,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0003-c00029",
+              "quote": "We refer to the document index as the non-parametric memory."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical_with_source_overview",
+      "id": "F14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.442847,
+          "prompt_tokens": 21907,
+          "completion_tokens": 289,
+          "total_tokens": 22196,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:39.876713+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，SimCLR 不显式采样负例，而是把同一小批次内其他增强样本作为负例：给定一个正样本对，将小批次中其余 2(N − 1) 个增强样本视为负例。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 2,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0002-c00030",
+              "quote": "We do not sample negative examples explicitly. Instead, given a positive pair, similar to (Chen et al., 2017), we treat the other 2(N − 1) augmented examples within a minibatch as negative examples."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，DPR 的最佳模型使用同一小批次中其他问题的金标段落作为批内负例，并额外增加 1 个 BM25 负例；该负例是 BM25 返回的、不含答案但匹配问题词项的高分段落。",
+          "citations": [
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 3,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0003-c00035",
+              "quote": "Our best model uses gold passages from the same mini-batch and one BM25 negative passage."
+            },
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 6,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0006-c00074",
+              "quote": "we explore in-batch negative training with additional “hard” negative passages that have high BM25 scores given the question, but do not contain the answer string"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F15",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.300491,
+          "prompt_tokens": 18838,
+          "completion_tokens": 280,
+          "total_tokens": 19118,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:41.511662+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的摘要报告，SimCLR 在自监督表示上训练的线性分类器达到 76.5% 的 ImageNet top-1 准确率；这是绝对成绩，摘要同时称其为相对此前最佳结果 7% 的相对提升。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 1,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0001-c00005",
+              "quote": "A linear classifier trained on self-supervised representations learned by Sim-CLR achieves 76.5% top-1 accuracy, which is a 7% relative improvement over previous state-of-the-art, matching the performance of a supervised ResNet-50."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的摘要报告，BLIP 在图文检索上的 average recall@1 提升为 +2.7%；这是提升幅度，而非绝对成绩。",
+          "citations": [
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 1,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0001-c00006",
+              "quote": "We achieve state-of-the-art results on a wide range of vision-language tasks, such as image-text retrieval (+2.7% in average recall@1), image captioning (+2.8% in CIDEr), and VQA (+1.6% in VQA score)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F16",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.534697,
+          "prompt_tokens": 18214,
+          "completion_tokens": 256,
+          "total_tokens": 18470,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:43.353157+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文报告，BYOL 在 ImageNet 上使用标准 ResNet-50 做线性评估时，top-1 准确率为 74.3%，top-5 准确率为 91.6%。",
+          "citations": [
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 6,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0006-c00066",
+              "quote": "With a standard ResNet-50 (×1) BYOL obtains 74.3% top-1 accuracy (91.6% top-5 accuracy)"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文报告，SimCLR 在仅用 1% 的 ImageNet 标签微调时，top-5 准确率为 85.8%。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 1,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0001-c00005",
+              "quote": "When fine-tuned on only 1% of the labels, we achieve 85.8% top-5 accuracy"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F17",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.258645,
+          "prompt_tokens": 18819,
+          "completion_tokens": 347,
+          "total_tokens": 19166,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.432262,
+          "prompt_tokens": 19364,
+          "completion_tokens": 198,
+          "total_tokens": 19562,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:46.315167+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：1000000；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "F18",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.946067,
+          "prompt_tokens": 18821,
+          "completion_tokens": 204,
+          "total_tokens": 19025,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.640768,
+          "prompt_tokens": 19169,
+          "completion_tokens": 183,
+          "total_tokens": 19352,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 0.777347,
+          "prompt_tokens": 19542,
+          "completion_tokens": 183,
+          "total_tokens": 19725,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:49.923456+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，BLIP 的自举过程由 captioner 为网络图像生成合成文本，即合成字幕（synthetic captions），再由 filter 去除噪声文本。",
+          "citations": [
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 1,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0001-c00006",
+              "quote": "BLIP effectively utilizes the noisy web data by bootstrapping the captions, where a captioner generates synthetic captions and a filter removes the noisy ones."
+            },
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 4,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0004-c00049",
+              "quote": "Given the web images I w , the captioner generates synthetic captions T s  with one caption per image."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，HuBERT 在后续迭代对上一轮预训练（未微调）的 HuBERT 模型在某个中间 transformer 层提取的潜在特征重新进行 k-means 聚类，以生成后续迭代的目标。",
+          "citations": [
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 4,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0004-c00059",
+              "quote": "To generate better targets for the subsequent iterations, we run k-means clustering with 500 clusters on the latent features extracted from the HuBERT model pre-trained in the previous iteration (not fine-tuned) at some intermediate transformer layer."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F19",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.804595,
+          "prompt_tokens": 16591,
+          "completion_tokens": 256,
+          "total_tokens": 16847,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:51.998924+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：2；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "F20",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.851953,
+          "prompt_tokens": 19758,
+          "completion_tokens": 253,
+          "total_tokens": 20011,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.077622,
+          "prompt_tokens": 20199,
+          "completion_tokens": 253,
+          "total_tokens": 20452,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.510117,
+          "prompt_tokens": 20640,
+          "completion_tokens": 253,
+          "total_tokens": 20893,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:56.734484+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在双视图增强下，每个小批量包含 N 个样本，经两次增强得到 2N 个数据点；对每个正样本对，作者将同一小批量中其余 2(N − 1) 个增强样本视为负例。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 2,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0002-c00030",
+              "quote": "We randomly sample a minibatch of N examples and define the contrastive prediction task on pairs of augmented examples derived from the minibatch, resulting in 2N data points. We do not sample negative examples explicitly. Instead, given a positive pair, similar to (Chen et al., 2017), we treat the other 2(N − 1) augmented examples within a minibatch as negative examples."
+            }
+          ]
+        },
+        {
+          "kind": "limitation",
+          "text": "检索证据未给出训练批量 N 从多少变到多少的明确范围；附录表 C.1 仅列出 SimCLR 的批量大小为 4096。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 19,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0019-c00304",
+              "quote": "<td>SimCLR</td><td>Crop+color+blur</td><td>ResNet-50 (4×)</td><td>Non-linear MLP</td><td>Xent w/ `2,τ</td><td>4096</td><td>1000</td>"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F21",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.633184,
+          "prompt_tokens": 8934,
+          "completion_tokens": 304,
+          "total_tokens": 9238,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:58.569775+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的训练耗时示例指出，使用 128 个 TPU v3 核心训练 ResNet-50，batch size 为 4096、训练 100 epochs 时约需 1.5 小时。因此所用 TPU 版本为 TPU v3，核心数为 128。",
+          "citations": [
+            {
+              "paper": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+              "page": 3,
+              "chunk": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105-p0003-c00037",
+              "quote": "2 With 128 TPU v3 cores, it takes ∼1.5 hours to train our ResNet-50 with a batch size of 4096 for 100 epochs."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F22",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.945568,
+          "prompt_tokens": 9102,
+          "completion_tokens": 137,
+          "total_tokens": 9239,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:30:59.797668+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告：在 IN-1M 上训练时，mini-batch size 为 256，初始学习率为 0.03；转到 IG-1B 后，mini-batch size 改为 1024，学习率改为 0.12。",
+          "citations": [
+            {
+              "paper": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+              "page": 5,
+              "chunk": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe-p0005-c00073",
+              "quote": "For IN-1M, we use a mini-batch size of 256 (N in Algorithm 1) in 8 GPUs, and an initial learning rate of 0.03."
+            },
+            {
+              "paper": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+              "page": 5,
+              "chunk": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe-p0005-c00073",
+              "quote": "For IG-1B, we use a mini-batch size of 1024 in 64 GPUs, and a learning rate of 0.12 which is exponentially decayed by 0.9× after every 62.5k iterations (64M images)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F23",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.89331,
+          "prompt_tokens": 10120,
+          "completion_tokens": 199,
+          "total_tokens": 10319,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:00.946748+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在 IN-1M 上训练 200 轮，学习率在第 120 轮和第 160 轮各衰减一次，每次乘以 0.1。",
+          "citations": [
+            {
+              "paper": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+              "page": 5,
+              "chunk": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe-p0005-c00073",
+              "quote": "For IN-1M, we use a mini-batch size of 256 (N in Algorithm 1) in 8 GPUs, and an initial learning rate of 0.03. We train for 200 epochs with the learning rate multiplied by 0.1 at 120 and 160 epochs [61]"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F24",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.799864,
+          "prompt_tokens": 9290,
+          "completion_tokens": 100,
+          "total_tokens": 9390,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.892079,
+          "prompt_tokens": 9580,
+          "completion_tokens": 140,
+          "total_tokens": 9720,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:03.914875+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的预训练优化使用 LARS 优化器，并采用无重启的余弦衰减学习率安排，覆盖 1000 轮，其中预热期为 10 轮。",
+          "citations": [
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 5,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0005-c00061",
+              "quote": "We use the LARS optimizer [70] with a cosine decay learning rate schedule [71], without restarts, over 1000 epochs, with a warm-up period of 10 epochs."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F25",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.79872,
+          "prompt_tokens": 7950,
+          "completion_tokens": 114,
+          "total_tokens": 8064,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:05.969127+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在 ImageNet 线性评估中，BYOL 使用标准 ResNet-50 达到 74.3% 的 top-1 准确率，使用更大的 ResNet 达到 79.6% 的 top-1 准确率。",
+          "citations": [
+            {
+              "paper": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+              "page": 2,
+              "chunk": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94-p0002-c00018",
+              "quote": "Under the linear evaluation protocol on ImageNet, consisting in training a linear classifier on top of the frozen representation, BYOL reaches 74.3% top-1 accuracy with a standard ResNet-50 and 79.6% top-1 accuracy with a larger ResNet (Figure 1)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F26",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.096063,
+          "prompt_tokens": 9328,
+          "completion_tokens": 147,
+          "total_tokens": 9475,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:08.312533+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不能。本文的 MAE 编码器只处理可见的、未被遮挡的块，被遮挡的块会被移除，编码器输入中不使用 mask tokens；作者指出，把 mask token 从编码器中去掉后，编码器始终只看到真实块，准确率更高。",
+          "citations": [
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 3,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0003-c00034",
+              "quote": "Our encoder is a ViT [16] but applied only on visible, unmasked patches."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 3,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0003-c00034",
+              "quote": "Masked patches are removed; no mask tokens are used."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 5,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0005-c00149",
+              "quote": "By removing the mask token from the encoder, we constrain the encoder to always see real patches and thus improve accuracy."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "解码器的输入是完整的一组 token，由两类输入组成：编码后的可见块，以及 mask tokens。",
+          "citations": [
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 3,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0003-c00035",
+              "quote": "The input to the MAE decoder is the full set of tokens consisting of (i) encoded visible patches, and (ii) mask tokens."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F27",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 4.490792,
+          "prompt_tokens": 7761,
+          "completion_tokens": 241,
+          "total_tokens": 8002,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:13.063114+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要举例的高遮挡比例为 75%。作者指出，将掩码 token 移到轻量解码器、使编码器只处理可见 patch 的非对称设计，可把整体预训练时间减少 3× 或更多。",
+          "citations": [
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 1,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0001-c00006",
+              "quote": "Second, we find that masking a high proportion of the input image, e.g., 75%, yields a nontrivial and meaningful self-supervisory task. Coupling these two designs enables us to train large models efficiently and effectively: we accelerate training (by 3× or more) and improve accuracy."
+            },
+            {
+              "paper": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+              "page": 2,
+              "chunk": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b-p0002-c00021",
+              "quote": "Shifting the mask tokens to the small decoder in our asymmetric encoder-decoder results in a large reduction in computation. Under this design, a very high masking ratio (e.g., 75%) can achieve a win-win scenario: it optimizes accuracy while allowing the encoder to process only a small portion (e.g., 25%) of patches. This can reduce overall pre-training time by 3× or more and likewise reduce memory consumption, enabling us to easily scale our MAE to large models."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F28",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.812735,
+          "prompt_tokens": 7542,
+          "completion_tokens": 254,
+          "total_tokens": 7796,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:15.107938+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在图文检索微调时将 global batch size 从 16384 降到 2048，原因是 batch size 与训练样本总数相当时可能出现 false negatives。微调时 Flickr30K 训练 3K 步，MSCOCO 训练 6K 步。",
+          "citations": [
+            {
+              "paper": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+              "page": 4,
+              "chunk": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4-p0004-c00048",
+              "quote": "So we reduce the global batch size from 16384 to 2048. We also reduce the initial learning rate to 1e-5 and train for 3K and 6K steps (with linear decay) respectively on Flickr30K and MSCOCO."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F29",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.954298,
+          "prompt_tokens": 9236,
+          "completion_tokens": 152,
+          "total_tokens": 9388,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:17.289354+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文为 BERT 设置的 wordpiece 序列最大长度为 64 tokens；作者解释这是因为输入文本不超过 20 个 unigram。",
+          "citations": [
+            {
+              "paper": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+              "page": 4,
+              "chunk": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4-p0004-c00045",
+              "quote": "For BERT we use wordpiece sequence of maximum 64 tokens since the input texts are no longer than 20 unigrams."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F30",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.428876,
+          "prompt_tokens": 8541,
+          "completion_tokens": 92,
+          "total_tokens": 8633,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:19.958959+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文预训练使用 20 个 epoch；batch size 在 ViT-B 下为 2880，在 ViT-L 下为 2400。",
+          "citations": [
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 4,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0004-c00053",
+              "quote": "We pre-train the model for 20 epochs using a batch size of 2880 (ViT-B) /"
+            },
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 4,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0004-c00054",
+              "quote": "2400 (ViT-L)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F31",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.795366,
+          "prompt_tokens": 9040,
+          "completion_tokens": 114,
+          "total_tokens": 9154,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:20.970860+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要报告：图像描述生成使用 CIDEr 指标，提升 +2.8%；视觉问答使用 VQA score 指标，提升 +1.6%。",
+          "citations": [
+            {
+              "paper": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+              "page": 1,
+              "chunk": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a-p0001-c00006",
+              "quote": "image captioning (+2.8% in CIDEr), and VQA (+1.6% in VQA score)"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F32",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.19108,
+          "prompt_tokens": 9309,
+          "completion_tokens": 96,
+          "total_tokens": 9405,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:22.383273+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文说明，预训练时从全部时间步中不放回地随机抽取一定比例 p 作为遮挡起点，并从每个被抽中的起点开始遮挡随后的 M 个连续时间步，遮挡区间可以重叠。附录图注给出的具体设置为 p = 0.065、M = 10。",
+          "citations": [
+            {
+              "paper": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+              "page": 3,
+              "chunk": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff-p0003-c00034",
+              "quote": "To mask the latent speech representations output by the encoder, we randomly sample without replacement a certain proportion p of all time steps to be starting indices and then mask the subsequent M consecutive time steps from every sampled index; spans may overlap."
+            },
+            {
+              "paper": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+              "page": 12,
+              "chunk": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff-p0012-c00168",
+              "quote": "Figure 2: Mask length distribution for a 15 second sample with p = 0.065 and M = 10."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F33",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.903775,
+          "prompt_tokens": 8734,
+          "completion_tokens": 182,
+          "total_tokens": 8916,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:23.481467+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 16
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未说明对比任务使用了多少个干扰项，也未说明这些干扰项是跨语句抽取还是从同一语句的哪些位置抽取。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F34",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.934993,
+          "prompt_tokens": 4330,
+          "completion_tokens": 81,
+          "total_tokens": 4411,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.881212,
+          "prompt_tokens": 4599,
+          "completion_tokens": 64,
+          "total_tokens": 4663,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:25.483087+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在 960 小时 LibriSpeech 训练集上，本文为 HuBERT 首轮训练生成标签时，对 39 维 MFCC 特征运行 k-means 聚类，划分为 100 个簇。",
+          "citations": [
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 4,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0004-c00058",
+              "quote": "To generate labels for the first iteration HuBERT training over the 960 hour LibriSpeech training set, we run k-means clustering with 100 clusters on 39-dimensional MFCC features, which are 13 coefficients with the first and the second-order derivatives."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F35",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.809811,
+          "prompt_tokens": 10243,
+          "completion_tokens": 138,
+          "total_tokens": 10381,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:26.499628+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要报告，使用 1B 参数模型时，HuBERT 在更具挑战性的 dev-other 和 test-other 评估子集上分别实现了最高 19% 和 13% 的相对 WER 降幅。",
+          "citations": [
+            {
+              "paper": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+              "page": 1,
+              "chunk": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9-p0001-c00005",
+              "quote": "Using a 1B parameter model, HuBERT shows up to 19% and 13% relative WER reduction on the more challenging dev-other and test-other evaluation subsets."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F36",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.766477,
+          "prompt_tokens": 7990,
+          "completion_tokens": 127,
+          "total_tokens": 8117,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:27.486040+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，DPR 在 top-20 段落检索准确率上比强 Lucene-BM25 系统绝对高出 9%-19%。",
+          "citations": [
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 1,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0001-c00006",
+              "quote": "When evaluated on a wide range of open-domain QA datasets, our dense retriever outperforms a strong Lucene-BM25 system greatly by 9%-19% absolute in terms of top-20 passage retrieval accuracy, and helps our end-to-end QA system establish new state-of-the-art on multiple open-domain QA benchmarks."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F37",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.314556,
+          "prompt_tokens": 9164,
+          "completion_tokens": 135,
+          "total_tokens": 9299,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:29.011908+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文把每篇文章切成不重叠的 100 词文本块作为段落，并在每个段落前加上该段落所属 Wikipedia 文章的标题以及一个 [SEP] 标记。最终共得到 21,015,324 个段落。",
+          "citations": [
+            {
+              "paper": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+              "page": 4,
+              "chunk": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f-p0004-c00042",
+              "quote": "We then split each article into multiple, disjoint text blocks of 100 words as passages, serving as our basic retrieval units, following (Wang et al., 2019), which results in 21,015,324 passages in the end. 5  Each passage is also prepended with the title of the Wikipedia article where the passage is from, along with an [SEP] token."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F38",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.859803,
+          "prompt_tokens": 9723,
+          "completion_tokens": 168,
+          "total_tokens": 9891,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:30.088025+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在微调时保持文档编码器和文档索引固定，不更新它们；作者指出更新文档编码器代价高昂，需要像 REALM 那样周期性更新索引，而他们发现这一步对强性能并非必要。实际微调的是查询编码器和 BART 生成器。",
+          "citations": [
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 4,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0004-c00035",
+              "quote": "Updating the document encoder BERT d  during training is costly as it requires the document index to be periodically updated as REALM does during pre-training [20]. We do not find this step necessary for strong performance, and keep the document encoder (and index) fixed, only fine-tuning the query encoder BERT q  and the BART generator."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F39",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.861404,
+          "prompt_tokens": 9518,
+          "completion_tokens": 162,
+          "total_tokens": 9680,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:31.092927+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 41
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "RAG-Sequence 在整个生成序列中使用同一个检索文档：它把检索到的文档视为单个潜变量，对每个文档分别生成完整输出序列的概率，再对这些概率做边缘化。",
+          "citations": [
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 3,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0003-c00024",
+              "quote": "The RAG-Sequence model uses the same retrieved document to generate the complete sequence. Technically, it treats the retrieved document as a single latent variable that is marginalized to get the seq2seq probability p(y|x) via a top-K approximation."
+            },
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 3,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0003-c00022",
+              "quote": "In one approach, RAG-Sequence, the model uses the same document to predict each target token."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "RAG-Token 则允许为每个目标 token 抽取不同的潜文档并相应边缘化，因此生成器可以在生成答案时从多个文档中选取内容；具体做法是先检索 top K 文档，再对每个文档生成下一个输出 token 的分布并边缘化，然后对后续 token 重复该过程。",
+          "citations": [
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 3,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0003-c00025",
+              "quote": "In the RAG-Token model we can draw a different latent document for each target token and marginalize accordingly. This allows the generator to choose content from several documents when producing an answer."
+            },
+            {
+              "paper": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+              "page": 3,
+              "chunk": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233-p0003-c00022",
+              "quote": "The second approach, RAG-Token, can predict each target token based on a different document."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F40",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.295324,
+          "prompt_tokens": 9049,
+          "completion_tokens": 313,
+          "total_tokens": 9362,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:32.485334+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：5；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "F41",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.793415,
+          "prompt_tokens": 9978,
+          "completion_tokens": 65,
+          "total_tokens": 10043,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.097255,
+          "prompt_tokens": 10231,
+          "completion_tokens": 60,
+          "total_tokens": 10291,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 0.778549,
+          "prompt_tokens": 10479,
+          "completion_tokens": 60,
+          "total_tokens": 10539,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:35.451090+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：1；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "F42",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.633656,
+          "prompt_tokens": 9415,
+          "completion_tokens": 77,
+          "total_tokens": 9492,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.777967,
+          "prompt_tokens": 9685,
+          "completion_tokens": 65,
+          "total_tokens": 9750,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 0.69538,
+          "prompt_tokens": 9938,
+          "completion_tokens": 65,
+          "total_tokens": 10003,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:37.812185+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：1；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "F43",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.779009,
+          "prompt_tokens": 8928,
+          "completion_tokens": 79,
+          "total_tokens": 9007,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.684122,
+          "prompt_tokens": 9198,
+          "completion_tokens": 60,
+          "total_tokens": 9258,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.043851,
+          "prompt_tokens": 9446,
+          "completion_tokens": 60,
+          "total_tokens": 9506,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:40.605111+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告 MAE 预训练 ViT-Huge 后在水下图像数据集 UIEB 上微调的 PSNR 和 SSIM。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F44",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.964028,
+          "prompt_tokens": 7877,
+          "completion_tokens": 76,
+          "total_tokens": 7953,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.588967,
+          "prompt_tokens": 8141,
+          "completion_tokens": 69,
+          "total_tokens": 8210,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:42.351929+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足，无法回答该问题。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F45",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.006922,
+          "prompt_tokens": 9292,
+          "completion_tokens": 71,
+          "total_tokens": 9363,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.078177,
+          "prompt_tokens": 9551,
+          "completion_tokens": 48,
+          "total_tokens": 9599,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 0.535966,
+          "prompt_tokens": 9787,
+          "completion_tokens": 39,
+          "total_tokens": 9826,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:45.306086+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告 BLIP 的 ViT-L 在 MIMIC-CXR 上仅保留正位胸片并生成描述时的 CIDEr，也未给出未过滤数据的对应值。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F46",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.097558,
+          "prompt_tokens": 10703,
+          "completion_tokens": 76,
+          "total_tokens": 10779,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:46.611613+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告该模型在手机上离线识别语音的耗电量。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F47",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.827562,
+          "prompt_tokens": 10278,
+          "completion_tokens": 56,
+          "total_tokens": 10334,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.64732,
+          "prompt_tokens": 10525,
+          "completion_tokens": 50,
+          "total_tokens": 10575,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:48.334783+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告该模型在指定微调数据量下、仅含苏格兰口音说话者的 test-other 子集上的 WER。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F48",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.555272,
+          "prompt_tokens": 8642,
+          "completion_tokens": 76,
+          "total_tokens": 8718,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.590129,
+          "prompt_tokens": 8912,
+          "completion_tokens": 66,
+          "total_tokens": 8978,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:49.582648+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告该设置下 DPR 的 P99 延迟。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.563929,
+          "prompt_tokens": 10032,
+          "completion_tokens": 69,
+          "total_tokens": 10101,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.570101,
+          "prompt_tokens": 10289,
+          "completion_tokens": 51,
+          "total_tokens": 10340,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:50.844630+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告更换文档索引并冻结生成器时，Natural Questions 的 EM 相对原索引的提升幅度。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "F50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.849578,
+          "prompt_tokens": 9560,
+          "completion_tokens": 81,
+          "total_tokens": 9641,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.759635,
+          "prompt_tokens": 9833,
+          "completion_tokens": 60,
+          "total_tokens": 9893,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T00:31:52.645697+00:00"
+    }
+  ],
+  "attempted": 50,
+  "calls": 70
+}

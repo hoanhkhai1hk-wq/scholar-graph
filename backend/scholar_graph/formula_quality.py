@@ -153,7 +153,42 @@ def source_glyphs(value):
     return Counter(c for c in value if c.isalnum() or c in "+-=·×≤≥≠∑∏∫∂∇")
 
 
-def assess_formula(passes, source_text):
+def _align_lowered_run(latex, scripts):
+    """Repair at most one simple subscript, at a matching native base and ordinal."""
+    if not isinstance(latex, str) or len(latex) > 12000 or re.search(FORBIDDEN, latex):
+        return None
+    slots = list(re.finditer(r'(?<!\\)_\{', latex))
+    if not slots or len(slots) != len(scripts):
+        return None
+    repairs = []
+    for slot, native in zip(slots, scripts):
+        base = latex[:slot.start()].rstrip(' }')
+        if not base or base[-1] != native['base'] or not re.fullmatch(r'[A-Za-z0-9]{1,16}', native['value']):
+            return None
+        # A stray backslash before a closing brace can swallow the group terminator.
+        depth = 1
+        for i in range(slot.end(), min(len(latex), slot.end()+80)):
+            depth += (latex[i] == '{') - (latex[i] == '}')
+            if depth == 0:
+                break
+        if depth:
+            return None
+        body = latex[slot.end():i]
+        if not re.fullmatch(r'[a-zA-Z0-9{}_\s\\]*', body):
+            return None
+        try:
+            if canonical_latex(body) == native['value']:
+                continue
+        except (PipelineError, ValueError):
+            pass
+        repairs.append((slot.end(), i, native['value']))
+    if len(repairs) == 1:
+        start, stop, word = repairs[0]
+        return latex[:start] + word + latex[stop:]
+    return None
+
+
+def assess_formula(passes, source_text, native_subscripts=None):
     reasons, groups = [], {}
     if not isinstance(passes, list) or len(passes) > 12:
         passes = []
@@ -180,6 +215,23 @@ def assess_formula(passes, source_text):
         reasons.append("NO_NATIVE_SOURCE_GLYPHS")
     elif winner is None or source_glyphs(winner) != source_glyphs(source_text):
         reasons.append("SOURCE_GLYPH_MISMATCH")
+    if reasons and native_subscripts and source_text:
+        repaired = []
+        for row in passes:
+            if isinstance(row, dict):
+                latex = _align_lowered_run(row.get('latex'), native_subscripts)
+                if latex:
+                    repaired.append({**row, 'latex': latex})
+        # Require distinct crops to agree on everything outside the repaired slot.
+        # The same syntax and whole-expression native glyph checks still apply.
+        if len(repaired) >= 2:
+            review = assess_formula(repaired, source_text)
+            if review['status'] == 'recognized_checked':
+                review['validation'].update(original_reasons=reasons, original_views=views,
+                                            total_views=len(passes), native_subscripts=native_subscripts)
+                review['confidence']['basis'] = 'native_subscript_geometry_and_crop_consensus'
+                review['notice'] = '根据原文字符位置校正了一处下标。多次裁切结果一致，数学含义仍需核对。'
+                return review
     accepted = not reasons
     return {
         "review_version": REVIEW_VERSION, "status": "recognized_checked" if accepted else "unrecognized",

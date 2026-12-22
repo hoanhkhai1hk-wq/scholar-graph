@@ -1,0 +1,149 @@
+{
+  "B": {
+    "before": 48,
+    "after": 47,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 38,
+        "after": 36,
+        "total": 39
+      },
+      "multi": {
+        "before": 5,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 48,
+    "recovered": [
+      "B45"
+    ],
+    "regressed": [
+      "B32",
+      "B33"
+    ],
+    "misses": [
+      "B21",
+      "B32",
+      "B33"
+    ],
+    "calls": 55,
+    "http": {
+      "200": 55
+    },
+    "status": {
+      "succeeded": 55
+    },
+    "connect_retries": 0,
+    "reported_tokens": 505464,
+    "missing_usage": 0,
+    "exact_in_chunks": 83,
+    "pdf_normalized": 81
+  },
+  "C": {
+    "before": 43,
+    "after": 50,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 32,
+        "after": 39,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 50,
+    "recovered": [
+      "C04",
+      "C07",
+      "C08",
+      "C12",
+      "C13",
+      "C14",
+      "C23"
+    ],
+    "regressed": [],
+    "misses": [],
+    "calls": 53,
+    "http": {
+      "200": 53
+    },
+    "status": {
+      "succeeded": 53
+    },
+    "connect_retries": 0,
+    "reported_tokens": 498608,
+    "missing_usage": 0,
+    "exact_in_chunks": 70,
+    "pdf_normalized": 67
+  },
+  "combined": {
+    "before": 91,
+    "after": 97,
+    "total": 100,
+    "categories": {
+      "single": {
+        "before": 70,
+        "after": 75,
+        "total": 78
+      },
+      "multi": {
+        "before": 11,
+        "after": 12,
+        "total": 12
+      },
+      "unanswerable": {
+        "before": 10,
+        "after": 10,
+        "total": 10
+      }
+    },
+    "terminal": 98,
+    "recovered": [
+      "B45",
+      "C04",
+      "C07",
+      "C08",
+      "C12",
+      "C13",
+      "C14",
+      "C23"
+    ],
+    "regressed": [
+      "B32",
+      "B33"
+    ],
+    "misses": [
+      "B21",
+      "B32",
+      "B33"
+    ],
+    "calls": 108,
+    "http": {
+      "200": 108
+    },
+    "status": {
+      "succeeded": 108
+    },
+    "connect_retries": 0,
+    "reported_tokens": 1004072,
+    "missing_usage": 0,
+    "exact_in_chunks": 153,
+    "pdf_normalized": 148
+  }
+}

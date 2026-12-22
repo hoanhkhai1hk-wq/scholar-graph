@@ -1,0 +1,67 @@
+{
+  "initial_integration_failures": [
+    [
+      "tests.test_qa_sse",
+      "test_real_deepseek_sse_endpoint_when_credentials_available"
+    ],
+    [
+      "tests.test_translation",
+      "test_live_translation_uses_real_model_with_stored_chunk"
+    ],
+    [
+      "tests.test_translation_en",
+      "test_live_chinese_to_english_requires_actual_model"
+    ]
+  ],
+  "model_recheck": 5,
+  "fast_in_full": 223,
+  "regular": 1191,
+  "integration": 9,
+  "new_tests": [
+    [
+      "tests.test_research_evidence_selection",
+      "test_containment_is_anchor_local"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_exact_technical_window[\\u4f20\\u611f\\u5668\\u600e\\u6837\\u8fc7\\u6ee4\\u566a\\u58f0\\uff1f-We filter acoustic noise before calibration.]"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_exact_technical_window[\\u56fe\\u50cf\\u63cf\\u8ff0\\u600e\\u6837\\u751f\\u6210\\uff1f-A recurrent module generates descriptions.]"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_exact_technical_window[\\u5c0f\\u6279\\u91cf\\u6837\\u672c\\u5982\\u4f55\\u9009\\u62e9\\uff1f-We select a mini-batch of samples by altitude.]"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_exact_technical_window[\\u5e72\\u6270\\u9879\\u5982\\u4f55\\u62bd\\u53d6\\uff1f-Distractors were sampled from a pool of notes.]"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_exact_technical_window[\\u6570\\u636e\\u589e\\u5f3a\\u7684\\u6837\\u672c\\u6765\\u81ea\\u54ea\\u91cc\\uff1f-Samples were retained for augmentation.]"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_exact_technical_window[\\u906e\\u6321\\u8d77\\u70b9\\u5728\\u54ea\\u91cc\\uff1f-Masking starts after the calibration signal.]"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_explicit_refusal_does_not_authorize_unsupported_digits"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_repeated_term_does_not_create_evidence"
+    ],
+    [
+      "tests.test_research_evidence_selection",
+      "test_reserve_distinct_query_condition_under_pressure"
+    ]
+  ],
+  "total_unique": 1200,
+  "historical_matched": 1190,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0
+}

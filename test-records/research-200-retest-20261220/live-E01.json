@@ -1,0 +1,2498 @@
+{
+  "frozen_sha256": "fdd16ba0cf042c36e3e3e2ade28a943f5afa57477a85e696e1f24ff6e059f702",
+  "inputs_sha256": "142eb1a7afac7e1efafe26796e6280e061c1b9a78152c3b1b7b726f4c4ef3f12",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-20T14:29:13.028605+00:00",
+  "model": "deepseek-chat",
+  "planned": 50,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文明确将各层重新表述为学习残差函数，而不是学习没有参照的函数；残差以该层的输入为参照。",
+          "citations": [
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 1,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0001-c00010",
+              "quote": "We explicitly reformulate the layers as learning residual functions with reference to the layer inputs, instead of learning unreferenced functions."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E01",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.132431,
+          "prompt_tokens": 11252,
+          "completion_tokens": 90,
+          "total_tokens": 11342,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:15.264580+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，本文在 ImageNet 上评估的残差网络最深达 152 层；这些残差网络的集成模型在 ImageNet 测试集上取得 3.57% 的错误率。",
+          "citations": [
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 1,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0001-c00010",
+              "quote": "On the ImageNet dataset we evaluate residual nets with a depth of up to 152 layers—8× deeper than VGG nets [41] but still having lower complexity. An ensemble of these residual nets achieves 3.57% error on the ImageNet test set."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.270044,
+          "prompt_tokens": 9093,
+          "completion_tokens": 136,
+          "total_tokens": 9229,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:16.652404+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，恒等映射的 shortcut connections 将分支输出与堆叠层的输出相加，即通过逐元素相加完成合并。",
+          "citations": [
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 2,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0002-c00025",
+              "quote": "In our case, the shortcut connections simply perform identity mapping, and their outputs are added to the outputs of the stacked layers (Fig. 2)."
+            },
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 3,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0003-c00045",
+              "quote": "The operation F + x is performed by a shortcut connection and element-wise addition."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "本文明确说明，恒等 shortcut connections 不增加额外参数，也不增加计算复杂度；唯一的额外开销是逐元素相加，作者称其可忽略。",
+          "citations": [
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 2,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0002-c00025",
+              "quote": "Identity shortcut connections add neither extra parameter nor computational complexity."
+            },
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 3,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0003-c00046",
+              "quote": "The shortcut connections in Eqn.(1) introduce neither extra parameter nor computation complexity."
+            },
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 3,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0003-c00046",
+              "quote": "We can fairly compare plain/residual networks that simultaneously have the same number of parameters, depth, width, and computational cost (except for the negligible element-wise addition)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.494797,
+          "prompt_tokens": 9599,
+          "completion_tokens": 250,
+          "total_tokens": 9849,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:18.341843+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在 ImageNet 分类训练中使用 SGD，mini-batch 大小为 256，初始学习率为 0.1。",
+          "citations": [
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 4,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0004-c00059",
+              "quote": "We use SGD with a mini-batch size of 256. The learning rate starts from 0.1 and is divided by 10 when the error plateaus, and the models are trained for up to 60 × 10 4  iterations."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.883114,
+          "prompt_tokens": 8581,
+          "completion_tokens": 115,
+          "total_tokens": 8696,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:19.404945+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在 ImageNet 实验的实现细节中，本文采用批归一化（BN），并将其放在每个卷积层之后、激活函数之前。",
+          "citations": [
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 4,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0004-c00059",
+              "quote": "We adopt batch normalization (BN) [16] right after each convolution and before activation, following [16]."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.188271,
+          "prompt_tokens": 9658,
+          "completion_tokens": 88,
+          "total_tokens": 9746,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:20.752024+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文把目标检测表述为一个回归问题，即从图像像素直接回归到边界框坐标和类别概率；作者称其为“a single regression problem, straight from image pixels to bounding box coordinates and class probabilities”。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 1,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0001-c00015",
+              "quote": "We reframe object detection as a single regression problem, straight from image pixels to bounding box coordinates and class probabilities."
+            },
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 1,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0001-c00007",
+              "quote": "Instead, we frame object detection as a regression problem to spatially separated bounding boxes and associated class probabilities."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在一次前向评估中，单个神经网络直接从完整图像预测边界框及其类别概率；作者指出测试图像只需一次网络评估，在 PASCAL VOC 上每张图像预测 98 个边界框及每个框的类别概率。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 1,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0001-c00007",
+              "quote": "A single neural network pre-dicts bounding boxes and class probabilities directly from full images in one evaluation."
+            },
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 4,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0004-c00068",
+              "quote": "Just like in training, predicting detections for a test image only requires one network evaluation. On PASCAL VOC the network predicts 98 bounding boxes per image and class probabilities for each box."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.569011,
+          "prompt_tokens": 7391,
+          "completion_tokens": 274,
+          "total_tokens": 7665,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:22.469995+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要报告，基础 YOLO 模型以 45 帧每秒实时处理图像，较小的 Fast YOLO 版本则达到 155 帧每秒。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 1,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0001-c00008",
+              "quote": "Our base YOLO model processes images in real-time at 45 frames per second. A smaller version of the network, Fast YOLO, processes an astounding 155 frames per second while still achieving double the mAP of other real-time detectors."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.953461,
+          "prompt_tokens": 7474,
+          "completion_tokens": 123,
+          "total_tokens": 7597,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:23.584572+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文把输入图像划分为 S × S 的网格；如果某个物体的中心落入某个网格单元，该网格单元就负责检测这个物体。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 2,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0002-c00026",
+              "quote": "Our system divides the input image into an S × S grid. If the center of an object falls into a grid cell, that grid cell is responsible for detecting that object."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在训练时，每个网格单元会预测多个边界框，但只让一个边界框预测器对每个物体负责：根据哪个预测与真实框具有最高的当前 IOU，将该预测器指定为负责者。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 3,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0003-c00048",
+              "quote": "YOLO predicts multiple bounding boxes per grid cell. At training time we only want one bounding box predictor to be responsible for each object. We assign one predictor to be “responsible” for predicting an object based on which prediction has the highest current IOU with the ground truth."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.168671,
+          "prompt_tokens": 7398,
+          "completion_tokens": 220,
+          "total_tokens": 7618,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:24.899003+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，与当时最先进的检测系统相比，YOLO 会产生更多定位错误，但更不容易在背景上预测出误报。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 1,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0001-c00008",
+              "quote": "Compared to state-of-the-art detection systems, YOLO makes more localization errors but is less likely to predict false positives on background."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.001508,
+          "prompt_tokens": 7474,
+          "completion_tokens": 95,
+          "total_tokens": 7569,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:26.021595+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，Mask R-CNN 在 Faster R-CNN 的基础上新增了一个预测对象掩码的分支，该分支与原有的边界框识别分支并行组织。具体而言，Faster R-CNN 对每个候选对象有两个输出——类别标签和边界框偏移，Mask R-CNN 在此基础上增加第三个分支来输出对象掩码；掩码分支是一个应用于每个 RoI 的小型 FCN，以逐像素方式预测分割掩码。",
+          "citations": [
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 1,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0001-c00009",
+              "quote": "The method, called Mask R-CNN, extends Faster R-CNN by adding a branch for predicting an object mask in parallel with the existing branch for bounding box recognition."
+            },
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00032",
+              "quote": "Faster R-CNN has two outputs for each candidate object, a class label and a bounding-box offset; to this we add a third branch that outputs the object mask."
+            },
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 1,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0001-c00015",
+              "quote": "Our method, called Mask R-CNN, extends Faster R-CNN [36] by adding a branch for predicting segmentation masks on each Region of Interest (RoI), in parallel with the existing branch for classification and bounding box regression (Figure 1). The mask branch is a small FCN applied to each RoI, predicting a segmentation mask in a pixel-to-pixel manner."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.098933,
+          "prompt_tokens": 8937,
+          "completion_tokens": 292,
+          "total_tokens": 9229,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:27.261273+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，RoIPool 会先把浮点 RoI 量化到特征图的离散粒度，再把量化后的 RoI 划分为空间 bin，并对这些 bin 再次量化，最后聚合每个 bin 覆盖的特征值；这些量化会在 RoI 与提取出的特征之间引入错位，对像素级精确掩码预测造成较大负面影响。",
+          "citations": [
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00042",
+              "quote": "RoIPool first quantizes a floating-number RoI to the discrete granularity of the feature map, this quantized RoI is then subdivided into spatial bins which are themselves quantized, and finally feature values covered by each bin are aggregated (usually by max pooling)."
+            },
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00042",
+              "quote": "These quantizations introduce misalignments between the RoI and the extracted features. While this may not impact classification, which is robust to small translations, it has a large negative effect on predicting pixel-accurate masks."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "为修复这种错位，本文提出 RoIAlign：它去除 RoIPool 的严苛量化，避免对 RoI 边界进行任何量化，从而让提取的特征与输入正确对齐，并忠实保留精确的空间位置。",
+          "citations": [
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00043",
+              "quote": "To address this, we propose an RoIAlign layer that removes the harsh quantization of RoIPool, properly aligning the extracted features with the input. Our proposed change is simple: we avoid any quantization of the RoI boundaries"
+            },
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 1,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0001-c00016",
+              "quote": "To fix the misalignment, we propose a simple, quantization-free layer, called RoIAlign, that faithfully preserves exact spatial locations."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.679322,
+          "prompt_tokens": 8423,
+          "completion_tokens": 370,
+          "total_tokens": 8793,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:30.083303+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 38
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "RoIAlign 通过双线性插值，从特征图上邻近的网格点计算每个采样点的值；并且对 RoI、其分箱以及采样点所涉及的坐标都不做量化。",
+          "citations": [
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00037",
+              "quote": "RoIAlign computes the value of each sampling point by bilinear interpolation from the nearby grid points on the feature map. No quantization is performed on any coordinates involved in the RoI, its bins, or the sampling points."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.614741,
+          "prompt_tokens": 7576,
+          "completion_tokens": 118,
+          "total_tokens": 7694,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:30.844359+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的掩码分支对每个 RoI 输出 K 个类别的二值掩码，并在输出上逐像素应用 sigmoid；掩码损失定义为平均二元交叉熵损失。训练时，对于与真实类别 k 关联的 RoI，掩码损失只在第 k 个掩码上定义，其他掩码输出不参与损失；该损失仅对正 RoI 定义，掩码目标是 RoI 与其对应真实掩码的交集。",
+          "citations": [
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00035",
+              "quote": "The mask branch has a Km 2 - dimensional output for each RoI, which encodes K binary masks of resolution m × m, one for each of the K classes. To this we apply a per-pixel sigmoid, and define L mask  as the average binary cross-entropy loss."
+            },
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00035",
+              "quote": "For an RoI associated with ground-truth class k, L mask  is only defined on the k-th mask (other mask outputs do not contribute to the loss)."
+            },
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 4,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0004-c00055",
+              "quote": "The mask loss L mask  is defined only on positive RoIs. The mask target is the intersection between an RoI and its associated ground-truth mask."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.216351,
+          "prompt_tokens": 8830,
+          "completion_tokens": 276,
+          "total_tokens": 9106,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:32.243757+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 46
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，Adam 为不同参数计算各自的自适应学习率，依据的是梯度的一阶矩和二阶矩的估计。",
+          "citations": [
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 1,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0001-c00003",
+              "quote": "The method computes individual adaptive learning rates for\ndifferent parameters from estimates of first and second moments of the gradients; the name Adam\nis derived from adaptive moment estimation."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "Adam 这一名称源自短语“adaptive moment estimation”。",
+          "citations": [
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 1,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0001-c00003",
+              "quote": "the name Adam\nis derived from adaptive moment estimation."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.820386,
+          "prompt_tokens": 10334,
+          "completion_tokens": 141,
+          "total_tokens": 10475,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:33.176236+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 44
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文把一阶矩和二阶矩的移动平均初始化为零向量，即 m0 ← 0、v0 ← 0。作者指出，这会使矩估计偏向零，尤其在初始时间步以及衰减率较小（即 βs 接近 1）时更明显。",
+          "citations": [
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 2,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0002-c00006",
+              "quote": "The moving averages themselves are estimates of the 1st moment (the mean) and the\nnd raw moment (the uncentered variance) of the gradient. However, these moving averages are\n2\ninitialized as (vectors of) 0’s, leading to moment estimates that are biased towards zero, especially\nduring the initial timesteps, and especially when the decay rates are small (i.e. the βs are close to 1)."
+            },
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 2,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0002-c00006",
+              "quote": "m0 ← 0 (Initialize 1st moment vector)\nv0 ← 0 (Initialize 2nd moment vector)"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E15",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.989871,
+          "prompt_tokens": 10522,
+          "completion_tokens": 228,
+          "total_tokens": 10750,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:34.296626+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 45
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文称 Adam 旨在结合两种方法的优势：AdaGrad 擅长处理稀疏梯度，RMSProp 擅长处理在线和非平稳场景。",
+          "citations": [
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 1,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0001-c00003",
+              "quote": "Our method is designed to combine the advantages\nof two recently popular methods: AdaGrad (Duchi et al., 2011), which works well with sparse gra-\ndients, and RMSProp (Tieleman & Hinton, 2012), which works well in on-line and non-stationary\nsettings"
+            },
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 10,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0010-c00044",
+              "quote": "The method combines the advantages of\ntwo recently popular optimization methods: the ability of AdaGrad to deal with sparse gradients,\nand the ability of RMSProp to deal with non-stationary objectives."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E16",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.883891,
+          "prompt_tokens": 10455,
+          "completion_tokens": 179,
+          "total_tokens": 10634,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:35.331101+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 37
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要最后讨论的变体叫 AdaMax，它是基于无穷范数的 Adam 变体。",
+          "citations": [
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 1,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0001-c00003",
+              "quote": "Finally,\nwe discuss AdaMax, a variant of Adam based on the infinity norm."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E17",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.553256,
+          "prompt_tokens": 9003,
+          "completion_tokens": 75,
+          "total_tokens": 9078,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:35.996667+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：1；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "E18",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.547753,
+          "prompt_tokens": 8007,
+          "completion_tokens": 412,
+          "total_tokens": 8419,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.410061,
+          "prompt_tokens": 8607,
+          "completion_tokens": 412,
+          "total_tokens": 9019,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.332312,
+          "prompt_tokens": 9207,
+          "completion_tokens": 408,
+          "total_tokens": 9615,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:40.429757+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "训练时，本文在随机梯度训练中使用小批量，每个小批量给出各激活的均值和方差估计，并用这些统计量做归一化；对卷积层，则把同一特征图在小批量内所有空间位置上的激活联合归一化，等效小批量大小为 m′ = |B| = m · p q。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 3,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0003-c00035",
+              "quote": "since we use mini-batches in stochastic gradient training, each mini-batch produces estimates of the mean and variance of each activation."
+            },
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 5,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0005-c00084",
+              "quote": "we jointly normalize all the activations in a minibatch, over all locations. In Alg. 1, we let B be the set of all values in a feature map across both the elements of a mini-batch and spatial locations – so for a mini-batch of size m and feature maps of size  p × q , we use the effective mini-batch of size  m′ = |B| = m · p q ."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "推理时不再依赖小批量统计量，而是使用总体统计量；文中给出用训练小批量样本方差的无偏方差估计，也可用移动平均来跟踪。由于推理时均值和方差固定，归一化成为对每个激活施加的线性变换。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 4,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0004-c00052",
+              "quote": "using the population, rather than mini-batch, statistics."
+            },
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 4,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0004-c00052",
+              "quote": "We use the unbiased variance estimate Var [x] =  m  m−1  · E B[σ 2   B   ] , where the expectation is over training mini-batches of size m and  σB  2 are their sample variances. Using moving averages instead, we can track the accuracy of a model as it trains. Since the means and variances are fixed during inference, the normalization is simply a linear transform applied to each activation."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E19",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.641855,
+          "prompt_tokens": 7965,
+          "completion_tokens": 420,
+          "total_tokens": 8385,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:42.170010+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，Batch Normalization 允许使用高得多的学习率，并且对参数初始化不必那么谨慎。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 1,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0001-c00008",
+              "quote": "Batch Normalization allows us to use much higher learning rates and be less careful about initialization."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E20",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.576883,
+          "prompt_tokens": 8148,
+          "completion_tokens": 78,
+          "total_tokens": 8226,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:42.851923+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文称 Batch Normalization 具有正则化作用：它“acts as a regularizer, in some cases eliminating the need for Dropout”，并指出训练时一个样本与其他小批量样本一起出现，使网络不再对给定训练样本产生确定性输出，这一效应有利于泛化；因此 Dropout 可以“either removed or reduced in strength”。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 1,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0001-c00008",
+              "quote": "It also acts as a regularizer, in some cases eliminating the need for Dropout."
+            },
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 5,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0005-c00094",
+              "quote": "Whereas Dropout (Srivastava et al., 2014) is typically used to reduce overfitting, in a batch-normalized network we found that it can be either removed or reduced in strength."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "本文并未声明任何情况下都能去掉 Dropout；其表述限于“in some cases”和“often do not require Dropout for regularization”，并在实验中说明从 Modified BN-Inception 移除 Dropout 可加快训练且不增加过拟合。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 1,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0001-c00008",
+              "quote": "It also acts as a regularizer, in some cases eliminating the need for Dropout."
+            },
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 8,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0008-c00150",
+              "quote": "The resulting networks can be trained with saturating nonlinearities, are more tolerant to increased training rates, and often do not require Dropout for regularization."
+            },
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 6,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0006-c00115",
+              "quote": "Removing Dropout from Modified BN-Inception speeds up training, without increasing overfitting."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E21",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.796572,
+          "prompt_tokens": 8037,
+          "completion_tokens": 335,
+          "total_tokens": 8372,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:44.753155+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要称，Batch Normalization 在达到相同准确率时所需的训练步数减少到原来的十四分之一。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 1,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0001-c00008",
+              "quote": "Applied to a state-of-the-art image classification model, Batch Normalization achieves the same accuracy with 14 times fewer training steps, and beats the original model by a significant margin."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "摘要报告，使用经 Batch Normalization 训练的集成网络，ImageNet 验证集 top-5 错误率为 4.9%。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 1,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0001-c00008",
+              "quote": "Using an ensemble of batchnormalized networks, we improve upon the best published result on ImageNet classification: reaching 4.9% top-5 validation error (and 4.8% test error), exceeding the accuracy of human raters."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E22",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.810361,
+          "prompt_tokens": 8054,
+          "completion_tokens": 208,
+          "total_tokens": 8262,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.162582,
+          "prompt_tokens": 8403,
+          "completion_tokens": 197,
+          "total_tokens": 8600,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:46.838915+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，L2 正则化与权重衰减在标准随机梯度下降中并不天然相同，但可以通过按学习率重新缩放权重衰减因子而变得等价；也就是说，等价性成立需要把 L2 正则化系数与学习率耦合起来设置。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 1,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0001-c00007",
+              "quote": "L 2  regularization and weight decay regularization are equivalent for standard stochastic gradient descent (when rescaled by the learning rate), but as we demonstrate this is not the case for adaptive gradient algorithms, such as Adam."
+            },
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 1,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0001-c00011",
+              "quote": "L 2   regularization and weight decay are not identical.  The two techniques can be made equivalent for SGD by a reparameterization of the weight decay factor based on the learning rate; however, as is often overlooked, this is not the case for Adam."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "该等价性不适用于 Adam。本文说明，在自适应梯度算法中，L2 正则化会把损失函数梯度与正则项梯度之和一起纳入自适应缩放，而解耦权重衰减只对损失函数梯度进行自适应缩放，并把权重衰减步骤与自适应梯度机制分开；因此 Adam 中 L2 正则化与权重衰减不等价。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 3,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0003-c00036",
+              "quote": "However, for adaptive gradient algorithms they differ: with L 2  regularization, the sums of the gradient of the loss function and the gradient of the regularizer (i.e., the L 2  norm of the weights) are adapted, whereas with decoupled weight decay, only the gradients of the loss function are adapted (with the weight decay step separated from the adaptive gradient mechanism)."
+            },
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 2,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0002-c00016",
+              "quote": "Weight decay is equally effective in both SGD and Adam.  For SGD, it is equivalent to L 2  regularization, while for Adam it is not."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E23",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.442733,
+          "prompt_tokens": 8804,
+          "completion_tokens": 413,
+          "total_tokens": 9217,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:48.385821+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 8
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文提出将权重衰减与针对损失函数所采取的优化步骤分开，并进一步将其与基于梯度的更新解耦。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 1,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0001-c00007",
+              "quote": "we propose a simple modification to recover the original formulation of weight decay regularization by decoupling the weight decay from the optimization steps taken w.r.t. the loss function."
+            },
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 2,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0002-c00019",
+              "quote": "The main contribution of this paper is to improve regularization in Adam by decoupling the weight decay from the gradient-based update."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E24",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.628082,
+          "prompt_tokens": 2394,
+          "completion_tokens": 129,
+          "total_tokens": 2523,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:49.161819+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，解耦权重衰减使 SGD 和 Adam 的最优权重衰减因子选择与学习率设置相互分离：作者称其修改“decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam”，并指出解耦后学习率与权重衰减因子的最优设置“much more independent”，从而简化超参数优化。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 1,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0001-c00007",
+              "quote": "We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam"
+            },
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 2,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0002-c00019",
+              "quote": "We also demonstrate that our decoupled weight decay renders the optimal settings of the learning rate and the weight decay factor much more independent, thereby easing hyperparameter optimization (see Figure 2)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "具体而言，在 SGD 中，采用 L2 正则化时最优设置区域沿对角线分布，说明其与学习率耦合；改用解耦权重衰减后，权重衰减与初始学习率解耦，即使学习率尚未调好，也可固定学习率而只优化权重衰减因子。在 Adam 中，AdamW 的结果显示其“largely decouples weight decay and learning rate”，且最佳超参数设置明显优于带 L2 正则化的 Adam。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 6,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0006-c00067",
+              "quote": "In SGD (Figure 2, top left), L 2  regularization is not decoupled from the learning rate (the common way as described in Algorithm 1), and the figure clearly shows that the basin of best hyperparameter settings (depicted by color and top-10 hyperparameter settings by black circles) is not aligned with the x-axis or y-axis but lies on the diagonal."
+            },
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 6,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0006-c00068",
+              "quote": "In contrast, the results for SGD with decoupled weight decay (SGDW) in Figure 2 (top right) show that weight decay and initial learning rate are decoupled. The proposed approach renders the two hyperparameters more separable: even if the learning rate is not well tuned yet (e.g., consider the value of 1/1024 in Figure 2, top right), leaving it fixed and only optimizing the weight decay factor"
+            },
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 7,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0007-c00074",
+              "quote": "In contrast, the results for our new variant of Adam with decoupled weight decay (AdamW) in Figure 2 (bottom right) show that AdamW largely decouples weight decay and learning rate. The results for the best hyperparameter settings were substantially better than the best ones of Adam with L 2  regularization and rivaled those of SGD and SGDW."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E25",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.811325,
+          "prompt_tokens": 9079,
+          "completion_tokens": 583,
+          "total_tokens": 9662,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:51.089618+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，解耦权重衰减使 Adam 的泛化表现显著改善：与使用 L2 正则化的 Adam 相比，测试误差相对改善 15%，且这一结果在多种图像识别数据集、训练预算和学习率调度下均成立。作者还指出，该修改使权重衰减因子的最优选择与学习率设置解耦。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 2,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0002-c00019",
+              "quote": "In a comprehensive analysis, we show that Adam generalizes substantially better with decoupled weight decay than with L 2  regularization, achieving 15% relative improvement in test error (see Figures 2 and 3); this holds true for various image recognition datasets (CIFAR-10 and ImageNet32x32), training budgets (ranging from 100 to 1800 epochs), and learning rate schedules (fixed, drop-step, and cosine annealing; see Figure 1)."
+            },
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 1,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0001-c00007",
+              "quote": "We provide empirical evidence that our proposed modification (i) decouples the optimal choice of weight decay factor from the setting of the learning rate for both standard SGD and Adam and (ii) substantially improves Adam’s generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在图像分类数据集上，这种改进使 Adam 能够与带动量的 SGD 竞争；此前 Adam 通常被后者超越。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 1,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0001-c00007",
+              "quote": "substantially improves Adam’s generalization performance, allowing it to compete with SGD with momentum on image classification datasets (on which it was previously typically outperformed by the latter)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E26",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.797946,
+          "prompt_tokens": 8212,
+          "completion_tokens": 373,
+          "total_tokens": 8585,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:52.989008+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 8
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的低成本系统通过定制的遥操作接口采集真实示范，并直接以这些真实示范进行端到端模仿学习。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 1,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0001-c00011",
+              "quote": "We present a low-cost system that performs end-to-end imitation learning directly from real demonstrations, collected with a custom teleoperation interface."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在真实任务中，示范由 ALOHA 遥操作采集；每个任务记录 50 条示范（Thread Velcro 为 100 条），每任务约 10-20 分钟数据。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 8,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0008-c00078",
+              "quote": "For all 6 real-world tasks, we collect demonstrations using ALOHA teleoperation."
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 8,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0008-c00078",
+              "quote": "We record 50 demonstrations for each task, except for Thread Velcro which has 100. The total amount for demonstrations is thus around 10-20 minutes of data for each task"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "学习范式为模仿学习：本文用 Transformer 实现动作分块策略，并将其训练为条件 VAE（CVAE），以捕捉人类数据中的变异性。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 2,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0002-c00019",
+              "quote": "We implement action chunking policy with Transformers [65], an architecture designed for sequence modeling, and train it as a conditional VAE (CVAE) [55, 33] to capture the variability in human data."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E27",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.179595,
+          "prompt_tokens": 2614,
+          "completion_tokens": 323,
+          "total_tokens": 2937,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:54.270237+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "ACT 的英文全称是 Action Chunking with Transformers。该算法学习的生成模型以动作序列为建模对象。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 2,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0002-c00019",
+              "quote": "We name our method Action Chunking with Transformers (ACT)"
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 1,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0001-c00012",
+              "quote": "Chunking with Transformers (ACT), which learns a generative"
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 1,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0001-c00013",
+              "quote": "model over action sequences."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E28",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.682739,
+          "prompt_tokens": 9894,
+          "completion_tokens": 115,
+          "total_tokens": 10009,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:55.066171+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要指出，在高精度场景下，模仿学习面临两项与时间有关的挑战：策略中的误差会随时间累积，以及人类示范可能是不平稳的。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 1,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0001-c00011",
+              "quote": "Imitation learning, however, presents its own challenges, particularly in highprecision domains: errors in the policy can compound over time, and human demonstrations can be non-stationary."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E29",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.959029,
+          "prompt_tokens": 9873,
+          "completion_tokens": 106,
+          "total_tokens": 9979,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:56.142713+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的 temporal ensembling 在每个时间步都查询策略，使不同动作块相互重叠，因此同一时间步会有多个预测动作；随后对这些预测做加权平均，以聚合针对同一时间步的动作预测。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 5,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0005-c00055",
+              "quote": "To improve smoothness and avoid discrete switching between executing and observing, we query the policy at every timestep. This makes different action chunks overlap with each other, and at a given timestep there will be more than one predicted action. We illustrate this in Figure 5 and propose a temporal ensemble to combine these predictions. Our temporal ensemble performs a weighted average over these predi"
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 5,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0005-c00055",
+              "quote": "we aggregate actions predicted for the same timestep."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "其目的是提高策略的平滑性，避免执行与观察之间的离散切换，并缓解建模误差；作者指出动作分块与 temporal ensembling 对 ACT 的成功都很重要，使运动精确而平滑。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 2,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0002-c00019",
+              "quote": "To further improve the smoothness of the policy, we propose temporal ensembling, which queries the policy more frequently and averages across the overlapping action chunks."
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 5,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0005-c00055",
+              "quote": "A naïve implementation of action chunking can be suboptimal: a new environment observation is incorporated abruptly every k steps and can result in jerky robot motion. To improve smoothness and avoid discrete switching between executing and observing, we query the policy at every timestep."
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 9,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0009-c00091",
+              "quote": "We hypothesize that a temporal ensemble mostly benefits parametric methods by smoothing out the modeling errors."
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 5,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0005-c00055",
+              "quote": "In practice, we find both action chunking and temporal ensembling to be important for the success of ACT, which produces precise and smooth motion."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E30",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.545498,
+          "prompt_tokens": 9749,
+          "completion_tokens": 402,
+          "total_tokens": 10151,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:57.800604+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 46
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，静态学习方法先选定一个抓取点，再执行预定的抓取动作；QT-Opt 则采用闭环视觉控制，机器人根据最新观测持续更新抓取策略，以优化长时程的抓取成功。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 1,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0001-c00005",
+              "quote": "In contrast to static learning behaviors that choose a grasp point and then execute the desired grasp, our method enables closed-loop vision-based control, whereby the robot continuously updates its grasp strategy based on the most recent observations to optimize long-horizon grasp success."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "这种闭环控制使 QT-Opt 能在任意时刻重新定位、张开或闭合夹爪，并自动学会重新抓取、探测物体、进行非抓取式预抓取操作，以及对扰动作出动态响应。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 7,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0007-c00061",
+              "quote": "In contrast to most grasping systems, our method performs general closed-loop control with image observations, and can choose to reposition, open, or close the gripper at any time."
+            },
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 1,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0001-c00005",
+              "quote": "our method automatically learns regrasping strategies, probes objects to find the most effective grasps, learns to reposition objects and perform other non-prehensile pre-grasp manipulations, and responds dynamically to disturbances and perturbations."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E31",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 5.114583,
+          "prompt_tokens": 8782,
+          "completion_tokens": 292,
+          "total_tokens": 9074,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:03.030560+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要报告，QT-Opt 可利用超过 580k 次真实世界抓取尝试进行训练，并在未见物体上达到 96% 的抓取成功率。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 1,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0001-c00005",
+              "quote": "To that end, we introduce QT-Opt, a scalable self-supervised vision-based reinforcement learning framework that can leverage over 580k real-world grasp attempts to train a deep neural network Q-function with over 1.2M parameters to perform closed-loop, real-world grasping that generalizes to 96% grasp success on unseen objects."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E32",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.647251,
+          "prompt_tokens": 9066,
+          "completion_tokens": 141,
+          "total_tokens": 9207,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:05.790991+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要说明，QT-Opt 仅使用来自过肩相机的 RGB 视觉感知，即图像输入为 RGB 视觉信息，相机位于过肩视角。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 1,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0001-c00005",
+              "quote": "using only RGB visionbased perception from an over-the-shoulder camera"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E33",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.117201,
+          "prompt_tokens": 9002,
+          "completion_tokens": 85,
+          "total_tokens": 9087,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:08.016070+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "QT-Opt 不训练显式 actor，而是对 Q 函数做随机优化来隐式诱导策略；具体使用交叉熵方法（CEM）对动作进行优化，并以 Q 值作为目标值。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 2,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0002-c00018",
+              "quote": "QT-Opt dispenses with the need to train an explicit actor, instead using stochastic optimization over the critic to select actions and target values"
+            },
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 5,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0005-c00040",
+              "quote": "We use the cross-entropy method (CEM) to perform this optimization, which is easy to parallelize and moderately robust to local optima for low-dimensional problems [38]."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "论文指出，CEM 易于并行化，并且对低维问题中的局部最优具有中等程度的鲁棒性。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 5,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0005-c00040",
+              "quote": "We use the cross-entropy method (CEM) to perform this optimization, which is easy to parallelize and moderately robust to local optima for low-dimensional problems [38]."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E34",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.277041,
+          "prompt_tokens": 9006,
+          "completion_tokens": 240,
+          "total_tokens": 9246,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:10.400816+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未说明大规模真实数据集使用了多少台机器人，也未给出数据收集的时间跨度。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E35",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.883918,
+          "prompt_tokens": 7451,
+          "completion_tokens": 61,
+          "total_tokens": 7512,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.886087,
+          "prompt_tokens": 7700,
+          "completion_tokens": 54,
+          "total_tokens": 7754,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:13.288033+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文介绍的最大数据集包含超过 130k 条单独演示，构成超过 700 条不同的任务指令。",
+          "citations": [
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 4,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0004-c00035",
+              "quote": "Our largest dataset contains over 130k individual demonstrations constituting over 700 distinct task instructions using a large variety of objects (see Fig. 2 (f))."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E36",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.055692,
+          "prompt_tokens": 7670,
+          "completion_tokens": 94,
+          "total_tokens": 7764,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:15.450212+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "RT-1 接收两类输入：一段图像序列（视觉观测）和自然语言指令（任务描述）。",
+          "citations": [
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 4,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0004-c00036",
+              "quote": "RT-1 takes a short sequence of images and a natural language instruction as input and outputs an action for the robot at each time step."
+            },
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 5,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0005-c00044",
+              "quote": "takes a history of images and task description as input and directly outputs tokenized actions"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "RT-1 在每个时间步输出一个机器人动作，动作以离散的 token 化形式表示，即模型直接输出 tokenized actions。",
+          "citations": [
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 5,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0005-c00044",
+              "quote": "directly outputs tokenized actions"
+            },
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 6,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0006-c00051",
+              "quote": "fed into a decoder-only Transformer, which outputs tokenized actions."
+            },
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 4,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0004-c00036",
+              "quote": "RT-1 takes a short sequence of images and a natural language instruction as input and outputs an action for the robot at each time step."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E37",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.564426,
+          "prompt_tokens": 7204,
+          "completion_tokens": 195,
+          "total_tokens": 7399,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:17.136000+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告该模型有 35M 参数，并以 3 Hz 的频率运行。",
+          "citations": [
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 2,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0002-c00015",
+              "quote": "Despite its size (35M parameters), it does this at 3 Hz, due to its efficient yet high-capacity architecture"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E38",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.474294,
+          "prompt_tokens": 7462,
+          "completion_tokens": 84,
+          "total_tokens": 7546,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.498036,
+          "prompt_tokens": 7734,
+          "completion_tokens": 82,
+          "total_tokens": 7816,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:20.249651+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "RT-1 以 3 Hz 的频率执行闭环控制并发出动作，直到出现“terminate”动作，或达到预设的时间步上限，此时当前动作序列结束。",
+          "citations": [
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 4,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0004-c00036",
+              "quote": "RT-1 performs closed-loop control and commands actions at 3 Hz until it either yields a “terminate” action or hits a pre-set time step limit."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E39",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.371567,
+          "prompt_tokens": 7316,
+          "completion_tokens": 108,
+          "total_tokens": 7424,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:21.748063+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，单个神经网络在单次评估中直接从完整图像预测边界框和类别概率。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 1,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0001-c00007",
+              "quote": "A single neural network pre-dicts bounding boxes and class probabilities directly from full images in one evaluation."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文指出，Mask R-CNN 在预测类别和边界框偏移的同时，还为每个 RoI 输出一个二值掩码。",
+          "citations": [
+            {
+              "paper": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+              "page": 3,
+              "chunk": "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8-p0003-c00034",
+              "quote": "In the second stage, in parallel to predicting the class and box offset, Mask R-CNN also outputs a binary mask for each RoI."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E40",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.5134,
+          "prompt_tokens": 14832,
+          "completion_tokens": 160,
+          "total_tokens": 14992,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:24.389781+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 93
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，Adam 根据梯度一阶矩和二阶矩的估计，为不同参数计算各自的自适应学习率。",
+          "citations": [
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 1,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0001-c00003",
+              "quote": "The method computes individual adaptive learning rates for\ndifferent parameters from estimates of first and second moments of the gradients; the name Adam\nis derived from adaptive moment estimation."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文提出，将权重衰减从针对损失函数所采取的优化步骤中分离，以恢复权重衰减正则化的原始形式。",
+          "citations": [
+            {
+              "paper": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+              "page": 1,
+              "chunk": "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8-p0001-c00007",
+              "quote": "we propose a simple modification to recover the original formulation of weight decay regularization by decoupling the weight decay from the optimization steps taken w.r.t. the loss function."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E41",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.825686,
+          "prompt_tokens": 18476,
+          "completion_tokens": 180,
+          "total_tokens": 18656,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:26.349288+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的 ACT 采用模仿学习：它从人类遥操作演示中学习，记录操作者控制的主机器人关节位置作为动作，并以从属机器人关节位置和摄像头图像作为观测，训练策略预测未来动作序列。ACT 以条件变分自编码器（CVAE）形式训练，用重构损失和编码器正则项来建模含噪声、多模态的人类演示；作者指出，去掉 CVAE 目标后，人类数据上的成功率从 35.3% 降到 2%。",
+          "citations": [
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 4,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0004-c00049",
+              "quote": "To train ACT on a new task, we first collect human demonstrations using ALOHA. We record the joint positions of the leader robots (i.e. input from the human operator) and use them as actions."
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 2,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0002-c00019",
+              "quote": "We implement action chunking policy with Transformers [65], an architecture designed for sequence modeling, and train it as a conditional VAE (CVAE) [55, 33] to capture the variability in human data."
+            },
+            {
+              "paper": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+              "page": 10,
+              "chunk": "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a-p0010-c00095",
+              "quote": "While for human data, there is a significant drop from 35.3% to 2%. This illustrates that the CVAE objective is crucial when learning from human demonstrations."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的 QT-Opt 采用自监督的视觉强化学习：它使用真实机器人自主采集的抓取尝试，奖励是抓取成功与否的二元信号，不依赖人工演示。QT-Opt 是离策略的连续动作 Q 学习，只训练 Q 函数，并通过随机优化最大化 Q 函数来隐式导出策略；它先进行离策略训练，再用少量在策略联合微调提升性能。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 1,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0001-c00005",
+              "quote": "we introduce QT-Opt, a scalable self-supervised vision-based reinforcement learning framework that can leverage over 580k real-world grasp attempts to train a deep neural network Q-function"
+            },
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 3,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0003-c00023",
+              "quote": "Our method is also entirely self-supervised, using only grasp outcome labels that are obtained automatically by the robot."
+            },
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 2,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0002-c00018",
+              "quote": "QT-Opt dispenses with the need to train an explicit actor, instead using stochastic optimization over the critic to select actions and target values"
+            },
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 22,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0022-c00236",
+              "quote": "In practice, we begin with off-policy training to initialize a good policy, and then switch to onpolicy joint finetuning."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E42",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.285704,
+          "prompt_tokens": 16010,
+          "completion_tokens": 542,
+          "total_tokens": 16552,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:28.825868+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文在 ImageNet 实现中把 BN 放在每个卷积之后、激活之前。",
+          "citations": [
+            {
+              "paper": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+              "page": 4,
+              "chunk": "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a-p0004-c00059",
+              "quote": "We adopt batch normalization (BN) [16] right after each convolution and before activation, following [16]."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文认为，训练时归一化针对每个训练小批量进行，即用每个小批量估计各激活的均值和方差。",
+          "citations": [
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 1,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0001-c00008",
+              "quote": "Our method draws its strength from making normalization a part of the model architecture and performing the normalization for each training mini-batch."
+            },
+            {
+              "paper": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+              "page": 3,
+              "chunk": "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655-p0003-c00035",
+              "quote": "since we use mini-batches in stochastic gradient training, each mini-batch produces estimates of the mean and variance of each activation."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E43",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.890792,
+          "prompt_tokens": 15941,
+          "completion_tokens": 189,
+          "total_tokens": 16130,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:29.890165+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文报告，YOLO 基础模型以 45 frames per second 实时处理图像，用于目标检测。",
+          "citations": [
+            {
+              "paper": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+              "page": 1,
+              "chunk": "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678-p0001-c00008",
+              "quote": "Our base YOLO model processes images in real-time at 45 frames per second."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文报告，RT-1 以 3 Hz 的频率进行闭环控制并下发机器人动作，用于实际机器人控制。",
+          "citations": [
+            {
+              "paper": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+              "page": 4,
+              "chunk": "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767-p0004-c00036",
+              "quote": "RT-1 performs closed-loop control and commands actions at 3 Hz until it either yields a “terminate” action or hits a pre-set time step limit."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E44",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.879762,
+          "prompt_tokens": 13341,
+          "completion_tokens": 162,
+          "total_tokens": 13503,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:30.935628+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 92
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文将 Adam 定义为一种基于一阶梯度的随机目标函数优化算法，并明确说明本文只讨论一阶方法。",
+          "citations": [
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 1,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0001-c00003",
+              "quote": "We introduce Adam, an algorithm for first-order gradient-based optimization of\nstochastic objective functions, based on adaptive estimates of lower-order mo-\nments."
+            },
+            {
+              "paper": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+              "page": 1,
+              "chunk": "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31-p0001-c00003",
+              "quote": "In\nthese cases, higher-order optimization methods are ill-suited, and discussion in this paper will be\nrestricted to first-order methods."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，QT-Opt 用交叉熵方法（CEM）在动作空间上做随机优化以选择动作；作者明确称 CEM 是一种无导数优化算法，因此不需要导数。",
+          "citations": [
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 5,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0005-c00040",
+              "quote": "In our algorithm, which we call QT-Opt, πθ¯1 (s) is instead evaluated by running a stochastic optimization over a, using Qθ¯1 (s, a) as the objective value. We use the cross-entropy method (CEM) to perform this optimization"
+            },
+            {
+              "paper": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+              "page": 5,
+              "chunk": "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75-p0005-c00040",
+              "quote": "CEM is a simple derivative-free optimization algorithm that samples a batch of N values at each iteration, fits a Gaussian distribution to the best M < N of these samples, and then samples the next batch of N from that Gaussian. In our implementation, we use N = 64 and M = 6, and perform two iterations of CEM. This is used both to compute targets at training time, and to choose actions in the real world."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E45",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.422157,
+          "prompt_tokens": 17934,
+          "completion_tokens": 357,
+          "total_tokens": 18291,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:32.510359+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足，无法回答所问的准确率。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E46",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.55754,
+          "prompt_tokens": 10636,
+          "completion_tokens": 66,
+          "total_tokens": 10702,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.017545,
+          "prompt_tokens": 10893,
+          "completion_tokens": 56,
+          "total_tokens": 10949,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 0.647781,
+          "prompt_tokens": 11137,
+          "completion_tokens": 42,
+          "total_tokens": 11179,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:34.895115+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给证据未报告 Mask R-CNN 在夜间热红外行人实例分割实验中的掩码 AP。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E47",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.142563,
+          "prompt_tokens": 8799,
+          "completion_tokens": 57,
+          "total_tokens": 8856,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:36.221439+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：5；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "E48",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.672784,
+          "prompt_tokens": 7755,
+          "completion_tokens": 60,
+          "total_tokens": 7815,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.478532,
+          "prompt_tokens": 8003,
+          "completion_tokens": 57,
+          "total_tokens": 8060,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 0.598424,
+          "prompt_tokens": 8248,
+          "completion_tokens": 57,
+          "total_tokens": 8305,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:38.084409+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告 QT-Opt 在水下抓取透明物体这一单独测试条件下的成功率。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.545021,
+          "prompt_tokens": 8968,
+          "completion_tokens": 55,
+          "total_tokens": 9023,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:38.816630+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未提及针对冰岛语指令的单独评测，也未给出相应任务成功率。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "E50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.485876,
+          "prompt_tokens": 7289,
+          "completion_tokens": 54,
+          "total_tokens": 7343,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:30:39.439868+00:00"
+    }
+  ],
+  "attempted": 50,
+  "calls": 59
+}

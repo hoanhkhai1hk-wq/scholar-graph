@@ -1,5 +1,6 @@
 """Rank real published Chunks; transport wrappers never alter frozen records."""
 
+from collections import Counter
 import math
 
 from .errors import PipelineError
@@ -23,8 +24,10 @@ def lexical_ranking(chunks, question):
     documents = [tokens(chunk["text"]) for chunk in chunks]
     if not chunks or not query:
         return []
-    vocab = set().union(query, *documents)
-    idf = {word: 1 + math.log((len(chunks) + 1) / (1 + sum(word in doc for doc in documents))) for word in vocab}
+    # Each document is a set. Count each word once per document in one pass.
+    frequencies = Counter(word for doc in documents for word in doc)
+    idf = {word: 1 + math.log((len(chunks) + 1) / (1 + frequencies[word]))
+           for word in frequencies.keys() | query}
     qnorm = math.sqrt(sum(idf[word] ** 2 for word in query))
     result = []
     for chunk, document in zip(chunks, documents, strict=True):

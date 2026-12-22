@@ -1,0 +1,806 @@
+[
+  {
+    "id": "E01",
+    "papers": [
+      {
+        "file": "1512.03385.pdf",
+        "page": 1,
+        "candidates": 46,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E02",
+    "papers": [
+      {
+        "file": "1512.03385.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": 25
+      }
+    ]
+  },
+  {
+    "id": "E03",
+    "papers": [
+      {
+        "file": "1512.03385.pdf",
+        "page": 2,
+        "candidates": 47,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 8,
+        "before_filter": 8,
+        "before_supplement": 4
+      }
+    ]
+  },
+  {
+    "id": "E04",
+    "papers": [
+      {
+        "file": "1512.03385.pdf",
+        "page": 4,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 8,
+        "before_filter": 8,
+        "before_supplement": 2
+      }
+    ]
+  },
+  {
+    "id": "E05",
+    "papers": [
+      {
+        "file": "1512.03385.pdf",
+        "page": 4,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 11,
+        "before_filter": 11,
+        "before_supplement": 5
+      }
+    ]
+  },
+  {
+    "id": "E06",
+    "papers": [
+      {
+        "file": "1506.02640.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": 38
+      }
+    ]
+  },
+  {
+    "id": "E07",
+    "papers": [
+      {
+        "file": "1506.02640.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": 38
+      }
+    ]
+  },
+  {
+    "id": "E08",
+    "papers": [
+      {
+        "file": "1506.02640.pdf",
+        "page": 2,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      }
+    ]
+  },
+  {
+    "id": "E09",
+    "papers": [
+      {
+        "file": "1506.02640.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E10",
+    "papers": [
+      {
+        "file": "1703.06870.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": 38
+      }
+    ]
+  },
+  {
+    "id": "E11",
+    "papers": [
+      {
+        "file": "1703.06870.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 8,
+        "before_filter": 8,
+        "before_supplement": 13
+      }
+    ]
+  },
+  {
+    "id": "E12",
+    "papers": [
+      {
+        "file": "1703.06870.pdf",
+        "page": 3,
+        "candidates": 38,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 8,
+        "before_filter": 8,
+        "before_supplement": 4
+      }
+    ]
+  },
+  {
+    "id": "E13",
+    "papers": [
+      {
+        "file": "1703.06870.pdf",
+        "page": 3,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": 111
+      }
+    ]
+  },
+  {
+    "id": "E14",
+    "papers": [
+      {
+        "file": "1412.6980.pdf",
+        "page": 1,
+        "candidates": 45,
+        "blocked": 3,
+        "phrase_in_chunks": true,
+        "rank": 8,
+        "before_filter": 8,
+        "before_supplement": 4
+      }
+    ]
+  },
+  {
+    "id": "E15",
+    "papers": [
+      {
+        "file": "1412.6980.pdf",
+        "page": 2,
+        "candidates": 44,
+        "blocked": 4,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      }
+    ]
+  },
+  {
+    "id": "E16",
+    "papers": [
+      {
+        "file": "1412.6980.pdf",
+        "page": 1,
+        "candidates": 45,
+        "blocked": 3,
+        "phrase_in_chunks": true,
+        "rank": 13,
+        "before_filter": 13,
+        "before_supplement": 12
+      }
+    ]
+  },
+  {
+    "id": "E17",
+    "papers": [
+      {
+        "file": "1412.6980.pdf",
+        "page": 1,
+        "candidates": 37,
+        "blocked": 4,
+        "phrase_in_chunks": true,
+        "rank": 4,
+        "before_filter": 4,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E18",
+    "papers": [
+      {
+        "file": "1502.03167.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": 15
+      }
+    ]
+  },
+  {
+    "id": "E19",
+    "papers": [
+      {
+        "file": "1502.03167.pdf",
+        "page": 4,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 12,
+        "before_filter": 12,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E20",
+    "papers": [
+      {
+        "file": "1502.03167.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": 3
+      }
+    ]
+  },
+  {
+    "id": "E21",
+    "papers": [
+      {
+        "file": "1502.03167.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": 26
+      }
+    ]
+  },
+  {
+    "id": "E22",
+    "papers": [
+      {
+        "file": "1502.03167.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": 15
+      }
+    ]
+  },
+  {
+    "id": "E23",
+    "papers": [
+      {
+        "file": "1711.05101.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": 34
+      }
+    ]
+  },
+  {
+    "id": "E24",
+    "papers": [
+      {
+        "file": "1711.05101.pdf",
+        "page": 1,
+        "candidates": 0,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      }
+    ]
+  },
+  {
+    "id": "E25",
+    "papers": [
+      {
+        "file": "1711.05101.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 4,
+        "before_filter": 4,
+        "before_supplement": 14
+      }
+    ]
+  },
+  {
+    "id": "E26",
+    "papers": [
+      {
+        "file": "1711.05101.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 4,
+        "before_filter": 4,
+        "before_supplement": 8
+      }
+    ]
+  },
+  {
+    "id": "E27",
+    "papers": [
+      {
+        "file": "2304.13705.pdf",
+        "page": 1,
+        "candidates": 0,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      }
+    ]
+  },
+  {
+    "id": "E28",
+    "papers": [
+      {
+        "file": "2304.13705.pdf",
+        "page": 1,
+        "candidates": 47,
+        "blocked": 0,
+        "phrase_in_chunks": false,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      }
+    ]
+  },
+  {
+    "id": "E29",
+    "papers": [
+      {
+        "file": "2304.13705.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      }
+    ]
+  },
+  {
+    "id": "E30",
+    "papers": [
+      {
+        "file": "2304.13705.pdf",
+        "page": 2,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 6,
+        "before_filter": 6,
+        "before_supplement": 9
+      }
+    ]
+  },
+  {
+    "id": "E31",
+    "papers": [
+      {
+        "file": "1806.10293.pdf",
+        "page": 1,
+        "candidates": 46,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": 30
+      }
+    ]
+  },
+  {
+    "id": "E32",
+    "papers": [
+      {
+        "file": "1806.10293.pdf",
+        "page": 1,
+        "candidates": 46,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": 31
+      }
+    ]
+  },
+  {
+    "id": "E33",
+    "papers": [
+      {
+        "file": "1806.10293.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 4,
+        "before_filter": 4,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E34",
+    "papers": [
+      {
+        "file": "1806.10293.pdf",
+        "page": 5,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 7,
+        "before_filter": 7,
+        "before_supplement": 34
+      }
+    ]
+  },
+  {
+    "id": "E35",
+    "papers": [
+      {
+        "file": "2212.06817.pdf",
+        "page": 2,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": 142
+      }
+    ]
+  },
+  {
+    "id": "E36",
+    "papers": [
+      {
+        "file": "2212.06817.pdf",
+        "page": 2,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": 146
+      }
+    ]
+  },
+  {
+    "id": "E37",
+    "papers": [
+      {
+        "file": "2212.06817.pdf",
+        "page": 2,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": 47,
+        "extended_raw_rank": 47
+      }
+    ]
+  },
+  {
+    "id": "E38",
+    "papers": [
+      {
+        "file": "2212.06817.pdf",
+        "page": 2,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 7,
+        "before_filter": 7,
+        "before_supplement": 4
+      }
+    ]
+  },
+  {
+    "id": "E39",
+    "papers": [
+      {
+        "file": "2212.06817.pdf",
+        "page": 4,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": 126
+      }
+    ]
+  },
+  {
+    "id": "E40",
+    "papers": [
+      {
+        "file": "1506.02640.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": null
+      },
+      {
+        "file": "1703.06870.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E41",
+    "papers": [
+      {
+        "file": "1412.6980.pdf",
+        "page": 1,
+        "candidates": 41,
+        "blocked": 3,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      },
+      {
+        "file": "1711.05101.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": 18
+      }
+    ]
+  },
+  {
+    "id": "E42",
+    "papers": [
+      {
+        "file": "2304.13705.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": null
+      },
+      {
+        "file": "1806.10293.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E43",
+    "papers": [
+      {
+        "file": "1512.03385.pdf",
+        "page": 4,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 8,
+        "before_filter": 8,
+        "before_supplement": 2
+      },
+      {
+        "file": "1502.03167.pdf",
+        "page": 1,
+        "candidates": 47,
+        "blocked": 1,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": null
+      }
+    ]
+  },
+  {
+    "id": "E44",
+    "papers": [
+      {
+        "file": "1506.02640.pdf",
+        "page": 1,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 3,
+        "before_filter": 3,
+        "before_supplement": null
+      },
+      {
+        "file": "2212.06817.pdf",
+        "page": 4,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": null,
+        "before_filter": null,
+        "before_supplement": null,
+        "extended_raw_rank": 126
+      }
+    ]
+  },
+  {
+    "id": "E45",
+    "papers": [
+      {
+        "file": "1412.6980.pdf",
+        "page": 1,
+        "candidates": 42,
+        "blocked": 6,
+        "phrase_in_chunks": true,
+        "rank": 2,
+        "before_filter": 2,
+        "before_supplement": 32
+      },
+      {
+        "file": "1806.10293.pdf",
+        "page": 5,
+        "candidates": 48,
+        "blocked": 0,
+        "phrase_in_chunks": true,
+        "rank": 8,
+        "before_filter": 8,
+        "before_supplement": 8
+      }
+    ]
+  },
+  {
+    "id": "E46",
+    "papers": [
+      {
+        "file": "1512.03385.pdf",
+        "page": null,
+        "candidates": 48,
+        "blocked": 0
+      }
+    ]
+  },
+  {
+    "id": "E47",
+    "papers": [
+      {
+        "file": "1703.06870.pdf",
+        "page": null,
+        "candidates": 48,
+        "blocked": 0
+      }
+    ]
+  },
+  {
+    "id": "E48",
+    "papers": [
+      {
+        "file": "1502.03167.pdf",
+        "page": null,
+        "candidates": 48,
+        "blocked": 0
+      }
+    ]
+  },
+  {
+    "id": "E49",
+    "papers": [
+      {
+        "file": "1806.10293.pdf",
+        "page": null,
+        "candidates": 47,
+        "blocked": 0
+      }
+    ]
+  },
+  {
+    "id": "E50",
+    "papers": [
+      {
+        "file": "2212.06817.pdf",
+        "page": null,
+        "candidates": 48,
+        "blocked": 0
+      }
+    ]
+  }
+]

@@ -58,6 +58,7 @@ class SessionRequest(BaseModel):
 
 
 class MessageRequest(BaseModel):
+    independent_review: bool = Field(default=False, strict=True)
     request_id: Annotated[str, StringConstraints(pattern=r'^[a-zA-Z0-9_-]{1,80}$')] | None = None
     model_config = ConfigDict(extra='forbid')
     question: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=2000)]
@@ -250,7 +251,10 @@ def workspace_routes(workspace):
         try:
             if os.environ.get('SCHOLAR_GRAPH_QA_MODE') == 'deepseek' and os.environ.get('DEEPSEEK_API_KEY') and os.environ.get('DEEPSEEK_MODEL'):
                 from .workspace_research import research_stream
-                stream = research_stream(workspace, repository, ids, question, intent_question=body.question)
+                stream = research_stream(workspace, repository, ids, question, intent_question=body.question,
+                                         independent_review=body.independent_review)
+            elif body.independent_review:
+                raise PipelineError('VALIDATION_ERROR', '当前服务未启用模型复核。可关闭独立复核后使用原文摘录。')
             else:
                 stream = comparison_stream(repository, ids, question) if len(ids) > 1 else answer_stream(repository, ids[0], question)
         except BaseException:

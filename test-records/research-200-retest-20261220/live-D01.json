@@ -1,0 +1,2346 @@
+{
+  "frozen_sha256": "856b64b1804505cceca9b954fe28d2ac8043eccca2d975c22780e8034678c776",
+  "inputs_sha256": "142eb1a7afac7e1efafe26796e6280e061c1b9a78152c3b1b7b726f4c4ef3f12",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-20T14:27:59.888343+00:00",
+  "model": "deepseek-chat",
+  "planned": 50,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 22
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "SQuAD 的问题由众包工作者（crowdworkers）在维基百科文章上提出。每个问题的答案是相应阅读材料中的一段文本（span）。",
+          "citations": [
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 1,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0001-c00007",
+              "quote": "We present the Stanford Question Answering Dataset (SQuAD), a new reading comprehension dataset consisting of 100,000+ questions posed by crowdworkers on a set of Wikipedia articles, where the answer to each question is a segment of text from the corresponding reading passage."
+            },
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 2,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0002-c00023",
+              "quote": "consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D01",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.751431,
+          "prompt_tokens": 5047,
+          "completion_tokens": 170,
+          "total_tokens": 5217,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:00.736868+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 22
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文正文给出的确切数量是：SQuAD 包含 107,785 个问答对，分布在 536 篇文章上。",
+          "citations": [
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 2,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0002-c00023",
+              "quote": "SQuAD contains 107,785 question-answer pairs on 536 articles, and is almost two orders of magnitude larger than previous manually labeled RC datasets such as MCTest (Richardson et al., 2013)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.633096,
+          "prompt_tokens": 5048,
+          "completion_tokens": 112,
+          "total_tokens": 5160,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:01.460819+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 15
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要报告，逻辑回归模型的 F1 为 51.0%，人类表现为 86.8%。",
+          "citations": [
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 1,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0001-c00007",
+              "quote": "We build a strong logistic regression model, which achieves an F1 score of 51.0%, a significant improvement over a simple baseline (20%)."
+            },
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 1,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0001-c00007",
+              "quote": "However, human performance (86.8%) is much higher, indicating that the dataset presents a good challenge problem for future research."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.792817,
+          "prompt_tokens": 4344,
+          "completion_tokens": 125,
+          "total_tokens": 4469,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:02.355828+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 35
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文对 Exact match 的定义是：该指标衡量预测与任一标准答案完全匹配的百分比。",
+          "citations": [
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 7,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0007-c00084",
+              "quote": "Exact match.  This metric measures the percentage of predictions that match any one of the ground truth answers exactly."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "本文使用两种指标评估模型准确率，并说明两种指标都忽略标点符号和冠词（a、an、the）。",
+          "citations": [
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 7,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0007-c00083",
+              "quote": "We use two different metrics to evaluate model accuracy. Both metrics ignore punctuations and articles (a, an, the)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.074735,
+          "prompt_tokens": 7618,
+          "completion_tokens": 155,
+          "total_tokens": 7773,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:04.536527+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的不可回答问题由众包工人对抗性地撰写：工人针对每段提出至多五个仅凭该段无法回答的问题，同时引用段中的实体并确保存在一个看似合理的答案；为作参考，还向工人展示了既有 SQuAD 数据中对应段落的问题，这进一步促使不可回答问题看起来与可回答问题相似。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 3,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0003-c00042",
+              "quote": "For each paragraph in the article, workers were asked to pose up to five questions that were impossible to answer based on the paragraph alone, while referencing entities in the paragraph and ensuring that a plausible answer is present. As inspiration, we also showed questions from SQuAD 1.1 for each paragraph; this further encouraged unanswerable questions to look similar to answerable ones."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "论文摘要也概括说，本文数据集将既有 SQuAD 数据与超过 50,000 个由众包工人对抗性撰写的不可回答问题结合，这些问题的设计目标是看起来与可回答问题相似。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 1,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0001-c00008",
+              "quote": "SQuAD 2.0 combines existing SQuAD data with over 50,000 unanswerable questions written adversarially by crowdworkers to look similar to answerable ones."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.131758,
+          "prompt_tokens": 9522,
+          "completion_tokens": 303,
+          "total_tokens": 9825,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.826155,
+          "prompt_tokens": 10013,
+          "completion_tokens": 288,
+          "total_tokens": 10301,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:09.601082+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "SQuAD 2.0 的新问题与段落之间需满足两个条件：一是问题与段落相关；二是段落中包含一个看似合理的答案，即与问题所询问内容类型相同的答案。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 2,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0002-c00018",
+              "quote": "Crowdworkers crafted these questions so that (1) they are relevant to the paragraph, and (2) the paragraph contains a plausible answer—something of the same type as what the question asks for."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "对 plausible answer 的类型要求是：段落中应存在某个片段，其类型与问题所要求的答案类型相匹配。例如，若问题问“What company was founded in 1992?”，段落中就应出现某家公司；否则，基于类型匹配的启发式方法就可能区分可回答与不可回答的问题。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 2,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0002-c00023",
+              "quote": "Existence of plausible answers.  There should be some span in the context whose type matches the type of answer the question asks for. For example, if the question asks, “What company was founded in 1992?”, then some company should appear in the context. Otherwise, type-matching heuristics could distinguish answerable and unanswerable questions (Weissenborn et al., 2017)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.798089,
+          "prompt_tokens": 8862,
+          "completion_tokens": 290,
+          "total_tokens": 9152,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:11.502653+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要指出，同一强神经系统在 SQuAD 1.1 上取得 86% F1，在 SQuAD 2.0 上仅取得 66% F1。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 1,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0001-c00008",
+              "quote": "a strong neural system that gets 86% F1 on SQuAD 1.1 achieves only 66% F1 on SQuAD 2.0."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.987792,
+          "prompt_tokens": 9787,
+          "completion_tokens": 113,
+          "total_tokens": 9900,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:12.600753+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 7
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在开发集上为每个模型分别调优拒答阈值，并在测试集评估时采用在开发集上使 F1 分数最大化的阈值。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 4,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0004-c00054",
+              "quote": "We tune this threshold separately for each model on the development set. When evaluating on the test set, we use the threshold that maximizes F1 score on the development set."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.184783,
+          "prompt_tokens": 2586,
+          "completion_tokens": 105,
+          "total_tokens": 2691,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:13.909385+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 21
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要报告，HotpotQA 是一个包含 113k 个基于维基百科的问答对的新数据集，即规模约为 113k 个问答对。",
+          "citations": [
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 1,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0001-c00014",
+              "quote": "We introduce HOTPOTQA, a new dataset with 113k Wikipedia-based question-answer pairs with four key features"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "依据的资料来自维基百科文章：摘要称这些问答对是 Wikipedia-based，正文进一步说明该数据集是通过众包方式基于维基百科文章收集的。",
+          "citations": [
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 1,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0001-c00014",
+              "quote": "We introduce HOTPOTQA, a new dataset with 113k Wikipedia-based question-answer pairs with four key features"
+            },
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 2,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0002-c00024",
+              "quote": "HOTPOTQA is collected by crowdsourcing based on Wikipedia articles, where crowd workers are shown multiple supporting context documents and asked explicitly to come up with questions requiring reasoning about all of the documents."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.536316,
+          "prompt_tokens": 4815,
+          "completion_tokens": 227,
+          "total_tokens": 5042,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:15.582319+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文提供的 supporting facts 是句子级粒度：作者明确称其为“sentence-level supporting facts”，并说明这些事实是从众包工人那里收集的、用于确定答案的句子。",
+          "citations": [
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 1,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0001-c00014",
+              "quote": "(3) we provide sentence-level supporting facts required for reasoning, allowing QA systems to reason with strong supervision and explain the predictions;"
+            },
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 3,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0003-c00038",
+              "quote": "To this end, we also collect the sentences that determine the answers from crowd workers."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在训练方面，这些 supporting facts 可作为强监督，告诉模型应关注哪些句子；作者报告，加入这种监督能提升模型表现，并称 supporting facts 使模型能够改进性能。在预测解释方面，作者要求系统在生成答案时输出一组得出答案所必需的 supporting facts，并可通过将预测的 supporting facts 与真实标注比较来检验模型的可解释性。",
+          "citations": [
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 3,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0003-c00038",
+              "quote": "These supporting facts can serve as strong supervision for what sentences to pay attention to. Moreover, we can now test the explainability of a model by comparing the predicted supporting facts to the ground truth ones."
+            },
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 1,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0001-c00014",
+              "quote": "We show that HOTPOTQA is challenging for the latest QA systems, and the supporting facts enable models to improve performance and make explainable predictions."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.990585,
+          "prompt_tokens": 8624,
+          "completion_tokens": 304,
+          "total_tokens": 8928,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:17.707182+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 39
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在 distractor 设置中，本文用问题作为查询从维基百科检索 8 个段落作为干扰段落，并将它们与 2 个正确段落（用于收集问题和答案的段落）混合，构成该设置的输入。",
+          "citations": [
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 4,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0004-c00049",
+              "quote": "to retrieve 8 paragraphs from Wikipedia as distractors, using the question as the query. We mix them with the 2 gold paragraphs (the ones used to collect the question and answer) to construct the  distractor  setting."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "输入模型前，这 2 个正确段落和 8 个干扰段落会被打乱次序。",
+          "citations": [
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 4,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0004-c00049",
+              "quote": "The 2 gold paragraphs and the 8 distractors are shuffled before they are fed to the model."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.899218,
+          "prompt_tokens": 7993,
+          "completion_tokens": 199,
+          "total_tokens": 8192,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:18.709072+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 29
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在干扰段落设置中，用 bigram tf-idf 从维基百科检索 8 个段落作为干扰段落，并以问题作为查询。",
+          "citations": [
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 4,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0004-c00048",
+              "quote": "for each example we employ bigram tf-idf (Chen et al., 2017)"
+            },
+            {
+              "paper": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+              "page": 4,
+              "chunk": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023-p0004-c00049",
+              "quote": "to retrieve 8 paragraphs from Wikipedia as distractors, using the question as the query."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.779669,
+          "prompt_tokens": 5997,
+          "completion_tokens": 116,
+          "total_tokens": 6113,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:19.591609+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DROP 摘要指出，系统需要执行诸如加法、计数或排序之类的离散操作。",
+          "citations": [
+            {
+              "paper": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+              "page": 1,
+              "chunk": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5-p0001-c00009",
+              "quote": "perform discrete operations over them (such as addition, counting, or sorting)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.03029,
+          "prompt_tokens": 8673,
+          "completion_tokens": 71,
+          "total_tokens": 8744,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:21.718851+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DROP 摘要报告，最佳系统在广义准确率指标上的 F1 为 32.7%，人类专家为 96.4%。",
+          "citations": [
+            {
+              "paper": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+              "page": 1,
+              "chunk": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5-p0001-c00009",
+              "quote": "We apply state-of-the-art methods from both the reading comprehension and semantic parsing literatures on this dataset and show that the best systems only achieve 32.7% F 1  on our generalized accuracy metric, while expert human performance is 96.4%."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.264728,
+          "prompt_tokens": 8830,
+          "completion_tokens": 121,
+          "total_tokens": 8951,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:23.081316+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在众包筛题环节使用实时问答模型 BiDAF：作者采用对抗式标注设置，只允许工人提交 BiDAF 无法解答的问题。",
+          "citations": [
+            {
+              "paper": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+              "page": 4,
+              "chunk": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5-p0004-c00038",
+              "quote": "In addition, to further increase the difficulty of the questions in DROP, we employed a novel adverserial annotation setting, where workers were only allowed to submit questions which a real-time QA model BiDAF could not solve."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D15",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.983068,
+          "prompt_tokens": 8679,
+          "completion_tokens": 111,
+          "total_tokens": 8790,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:24.190814+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "DROP 标注者回答自己所出问题时，可使用三类答案：来自问题或段落的文本片段、日期，以及数字。数字答案仅允许用于明确写出具体计量单位的问题（例如“How many yards did Brady run?”）。",
+          "citations": [
+            {
+              "paper": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+              "page": 4,
+              "chunk": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5-p0004-c00039",
+              "quote": "Next, each worker answered their own question with one of three answer types: spans of text from either question or passage, a date (which was common in history and open-domain text) and numbers, allowed only for questions which explicitly stated a specific unit of measurement (e.g., “How many yards did Brady run?”), in an attempt to simplify the evaluation process."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D16",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.72399,
+          "prompt_tokens": 8768,
+          "completion_tokens": 159,
+          "total_tokens": 8927,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:25.084686+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 37
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要所说的约 570K 个样本，其数据单元是带标签的句子对（sentence pairs），即约 570K 对。摘要称这些句子对由人类撰写，任务基于图像描述（image captioning）。",
+          "citations": [
+            {
+              "paper": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+              "page": 1,
+              "chunk": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516-p0001-c00016",
+              "quote": "a new, freely available collection of labeled sentence pairs, written by humans doing a novel grounded task based on image captioning. At 570K pairs"
+            },
+            {
+              "paper": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+              "page": 1,
+              "chunk": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516-p0001-c00018",
+              "quote": "all of its sentences and labels were written by humans in a grounded, naturalistic context"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D17",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.851052,
+          "prompt_tokens": 7768,
+          "completion_tokens": 140,
+          "total_tokens": 7908,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:26.114272+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 32
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文说明，SNLI 的句子对标注了三种关系：蕴含（entailment）、矛盾（contradiction）和语义独立（semantic independence）。",
+          "citations": [
+            {
+              "paper": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+              "page": 1,
+              "chunk": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516-p0001-c00018",
+              "quote": "this paper introduces the Stanford Natural Language Inference (SNLI) corpus, a collection of sentence pairs labeled for entailment, contradiction, and semantic independence."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D18",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.124272,
+          "prompt_tokens": 7060,
+          "completion_tokens": 101,
+          "total_tokens": 7161,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:27.343787+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 38
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的前提句取自 Flickr30k 语料库，使用的是该语料库中的图像说明文字（captions）。这些说明文字由众包人员撰写，而非拍摄源图像的摄影师所写，通常是对场景较为字面的描述。",
+          "citations": [
+            {
+              "paper": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+              "page": 3,
+              "chunk": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516-p0003-c00039",
+              "quote": "For the premises, we used captions from the Flickr30k corpus (Young et al., 2014), a collection of approximately 160k captions (corresponding to about 30k images) collected in an earlier crowdsourced effort. 3  The captions were not authored by the photographers who took the source images, and they tend to contain relatively literal scene descriptions that are suited to our approach, rather than those typically associated with personal photographs (as in their example: Our trip to the Olympic Peninsula)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D19",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.062578,
+          "prompt_tokens": 7998,
+          "completion_tokens": 188,
+          "total_tokens": 8186,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:28.552731+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 32
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在单独的验证阶段为 56,941 个样本收集了额外判断，每个标签增加 4 份判断。",
+          "citations": [
+            {
+              "paper": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+              "page": 1,
+              "chunk": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516-p0001-c00018",
+              "quote": "In a separate validation phase, we collected four additional judgments for each label for 56,941 of the examples."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D20",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.878868,
+          "prompt_tokens": 7068,
+          "completion_tokens": 87,
+          "total_tokens": 7155,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:29.534418+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 43
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要给出的样本规模为 433k examples，英语体裁数量为 ten distinct genres of written and spoken English。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 1,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0001-c00013",
+              "quote": "At 433k examples, this resource is one of the largest corpora available for natural language inference (a.k.a. recognizing textual entailment), improving upon available resources in both its coverage and difficulty. MultiNLI accomplishes this by offering data from ten distinct genres of written and spoken English"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D21",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.61193,
+          "prompt_tokens": 8215,
+          "completion_tokens": 120,
+          "total_tokens": 8335,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:30.267639+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 44
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，MultiNLI 的数据来自十种不同的书面和口语英语体裁，使系统能够在接近语言全部复杂性的范围内接受评估，并为跨体裁领域适应评估提供了明确设置。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 1,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0001-c00013",
+              "quote": "MultiNLI accomplishes this by offering data from ten distinct genres of written and spoken English, making it possible to evaluate systems on nearly the full complexity of the language, while supplying an explicit setting for evaluating cross-genre domain adaptation."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在语言表达形式方面，本文说明 NLI 模型需要处理词汇蕴含、量化、共指、时态、信念、情态以及词汇和句法歧义等现象；作者还通过标注标签分析语料，以考察比较级等语言现象，以及量化词、信念动词、时间词、话语标记、预设触发词和条件句等较难的语言现象。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 1,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0001-c00015",
+              "quote": "In particular, a model must handle phenomena like lexical entailment, quantification, coreference, tense, belief, modality, and lexical and syntactic ambiguity."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 7,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0007-c00097",
+              "quote": "we analyze the collected corpus using a set of annotation tags chosen to reflect linguistic phenomena which are known to be potentially difficult."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 7,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0007-c00098",
+              "quote": "The hand-chosen tag set covers the following phenomena: QUANTIFIERS contains single words with quantificational force (see, for example, Heim and Kratzer, 1998; Szabolcsi, 2010, e.g., many, all, few, some); BELIEF VERBS contains sentence-embedding verbs denoting mental states (e.g., know, believe, think), including irregular past tense forms; TIME TERMS contains single words with abstract temporal interpretation, (e.g., then, today) and month names and days of the week; DISCOURSE MARKERS contains words that facilitate discourse coherence (e.g., yet, however, but, thus, desp"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "跨域评估的设置是：十种体裁都出现在测试集和开发集中，但训练集只包含其中五种；因此模型既可在与训练来源相同的匹配测试样本上评估，也可在与训练时所见来源不相似的失配样本上评估。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 2,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0002-c00025",
+              "quote": "All of the genres appear in the test and development sets, but only five are included in the training set."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 2,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0002-c00025",
+              "quote": "Models thus can be evaluated on both the matched test examples, which are derived from the same sources as those in the training set, and on the mismatched examples, which do not closely resemble any of those seen at training time."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D22",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.22409,
+          "prompt_tokens": 8387,
+          "completion_tokens": 591,
+          "total_tokens": 8978,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:32.601923+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文说明，MultiNLI 的 matched 测试样本与训练集来自相同来源，而 mismatched 样本与训练时见过的来源不相似。语料共涵盖十种体裁，全部出现在测试集和开发集中，但训练集只包含其中五种；因此前五种体裁构成 matched 部分，其余五种构成 mismatched 部分。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 2,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0002-c00025",
+              "quote": "Models thus can be evaluated on both the matched test examples, which are derived from the same sources as those in the training set, and on the mismatched examples, which do not closely resemble any of those seen at training time."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 2,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0002-c00025",
+              "quote": "All of the genres appear in the test and development sets, but only five are included in the training set."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 5,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0005-c00067",
+              "quote": "The first five genres represent the matched section of the development and test sets, and the remaining five represent the mismatched section."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D23",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.930562,
+          "prompt_tokens": 8126,
+          "completion_tokens": 216,
+          "total_tokens": 8342,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:33.648271+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在论文评估的现有模型上，MultiNLI 明显比 SNLI 更难：作者指出，三个基线模型在各自数据集上训练时，在 SNLI 上的表现比在 MultiNLI 上高约 15%，且三个模型在 SNLI 测试集上准确率均超过 80%，而在 MultiNLI 上只有 ESIM 超过 70%。作者将这一难度差异归因于 MultiNLI 语言现象更多样、平均句长更长。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 7,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0007-c00094",
+              "quote": "As expected, both the increase in the diversity of linguistic phenomena in MultiNLI and its longer average sentence length conspire to make MultiNLI dramatically more difficult than SNLI. Our three baseline models perform better on SNLI than MultiNLI by about 15% when trained on the respective datasets. All three models achieve accuracy above 80% on the SNLI test set when trained only on SNLI. However, when trained on MultiNLI, only ESIM surpasses 70% accuracy on MultiNLI’s test sets."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "标注者一致性并没有明显不同。作者明确表示，尽管 MultiNLI 文本更多样，其标签可靠性与 SNLI 大致相当，两者的标注者间一致性水平相近；验证统计也显示，SNLI 与 MultiNLI 中个体标签与金标签一致的比例分别为 89.0% 和 88.7%。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 1,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0001-c00013",
+              "quote": "an evaluation using existing machine learning models designed for the Stanford NLI corpus shows that it represents a substantially more difficult task than does that corpus, despite the two showing similar levels of inter-annotator agreement."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 4,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0004-c00049",
+              "quote": "These statistics indicate that the labels included in MultiNLI are about as reliable as those included in SNLI, despite MultiNLI’s more diverse text contents."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 4,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0004-c00043",
+              "quote": "<td>Individual label = gold label</td><td>89.0%</td><td>88.7%</td>"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D24",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.647432,
+          "prompt_tokens": 8771,
+          "completion_tokens": 464,
+          "total_tokens": 9235,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:35.417701+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 35
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "RACE 的英文考试面向中国的中学生和高中生，年龄范围为 12 至 18 岁。",
+          "citations": [
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 1,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0001-c00009",
+              "quote": "Collected from the English exams for middle and high school Chinese students in the age range between 12 to 18"
+            },
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 4,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0004-c00048",
+              "quote": "RACE is collected from English examinations designed for 12–15 year-old middle school students, and 15–18 yearold high school students in China."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D25",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.783029,
+          "prompt_tokens": 7640,
+          "completion_tokens": 126,
+          "total_tokens": 7766,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:36.305848+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 35
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "RACE 的题目和候选项均由人类专家生成；论文摘要称题目由英语教师等人类专家生成，正文也明确说明所有题目和候选项都由人类专家生成。",
+          "citations": [
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 1,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0001-c00009",
+              "quote": "RACE consists of near 28,000 passages and near 100,000 questions generated by human experts (English instructors)"
+            },
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 2,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0002-c00021",
+              "quote": "All questions and candidate options are generated by human experts, which are intentionally designed to test human agent’s ability in reading comprehension."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "候选项不必直接出现在原文中。论文指出，候选项是人类生成的句子，可能不出现在原始文章中；题目和候选项都不限于原文中的文本片段，可以用任意措辞表达。",
+          "citations": [
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 2,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0002-c00024",
+              "quote": "candidate options in RACE are human generated sentences which may not appear in the original passage."
+            },
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 2,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0002-c00017",
+              "quote": "both the questions and candidate answers in RACE are not restricted to be the text spans in the original passage; instead, they can be described in any words."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D26",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.951503,
+          "prompt_tokens": 7646,
+          "completion_tokens": 257,
+          "total_tokens": 7903,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:37.364723+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 35
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要报告，RACE 上当时先进模型的表现为 43%，人类表现上限为 95%。",
+          "citations": [
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 1,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0001-c00009",
+              "quote": "there is a significant gap between the performance of the state-of-the-art models (43%) and the ceiling human performance (95%)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D27",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.611427,
+          "prompt_tokens": 7643,
+          "completion_tokens": 85,
+          "total_tokens": 7728,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:38.133965+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 19
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文说明，RACE-M 对应初中阶段的英语考试，RACE-H 对应高中阶段的英语考试。",
+          "citations": [
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 4,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0004-c00048",
+              "quote": "To distinguish the two subgroups with drastic difficulty gap, RACE-M denotes the middle school examinations and RACE-H denotes high school exami-"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D28",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.718214,
+          "prompt_tokens": 5312,
+          "completion_tokens": 88,
+          "total_tokens": 5400,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:38.940610+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文用 Adversarial Filtering（AF）构造 HellaSwag：一系列判别器迭代地挑选一组对抗性的机器生成错误答案，使数据集对模型具有挑战性。具体做法是，每轮在虚拟训练集上训练新的分类器，用它替换虚拟测试集中容易被分类的负例结尾，换成当前尚未纳入的对抗性结尾，并反复迭代。",
+          "citations": [
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 1,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0001-c00009",
+              "quote": "We achieve this via Adversarial Filtering (AF), a data collection paradigm wherein a series of discriminators iteratively select an adversarial set of machine-generated wrong answers."
+            },
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 2,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0002-c00023",
+              "quote": "On each iteration, a new classifier is trained on a dummy training set D train  to replace easily-classified negative endings on the dummy test set D test  with adversarial endings. This process is repeated iteratively, to obtain a challenging dataset regardless of the final split."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "因此，选择者是充当判别器的分类器（本文最终使用 BERT-Large 作为对抗过滤器），被选择的内容是机器生成的错误结尾；这些结尾被选入以替换容易被识别的负例，目标是让生成文本对人类显得荒谬、却常被最先进模型误判。",
+          "citations": [
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 6,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0006-c00082",
+              "quote": "Surprisingly, despite BERT-Large having been used as the adversarial filter, it still performs the strongest at 47.3% overall."
+            },
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 1,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0001-c00009",
+              "quote": "The key insight is to scale up the length and complexity of the dataset examples towards a critical ‘Goldilocks’ zone wherein generated text is ridiculous to humans, yet often misclassified by state-of-the-art models."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D29",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.458933,
+          "prompt_tokens": 8704,
+          "completion_tokens": 376,
+          "total_tokens": 9080,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:40.523887+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在 SWAG 原有的视频描述领域之外，引入了 WikiHow 文章作为新的文章来源。作者表示，这大大增加了上下文的多样性和生成长度。",
+          "citations": [
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 2,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0002-c00020",
+              "quote": "We expand on the SWAG’s original video-captioning domain by using WikiHow articles, greatly increasing the context diversity and generation length."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D30",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.666772,
+          "prompt_tokens": 7617,
+          "completion_tokens": 99,
+          "total_tokens": 7716,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:41.317023+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "作者在 HellaSwag 中描述的 Goldilocks zone 大约需要三句上下文和两句生成文本。",
+          "citations": [
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 2,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0002-c00020",
+              "quote": "Our investigation reveals a Goldilocks zone – roughly three sentences of context, and two generated sentences – wherein generations are largely nonsensical, even though state-of-the-art discriminators cannot reliably tell the difference between these generations and the ground truth."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D31",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.637148,
+          "prompt_tokens": 7904,
+          "completion_tokens": 110,
+          "total_tokens": 8014,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:42.060323+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，HellaSwag 的 Goldilocks zone 是这样一个文本复杂度区间：生成的文本对人类而言荒谬、无意义，但现有最先进的判别模型却无法可靠地区分这些生成文本与真实文本。",
+          "citations": [
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 1,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0001-c00009",
+              "quote": "The key insight is to scale up the length and complexity of the dataset examples towards a critical ‘Goldilocks’ zone wherein generated text is ridiculous to humans, yet often misclassified by state-of-the-art models."
+            },
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 2,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0002-c00020",
+              "quote": "Our investigation reveals a Goldilocks zone – roughly three sentences of context, and two generated sentences – wherein generations are largely nonsensical, even though state-of-the-art discriminators cannot reliably tell the difference between these generations and the ground truth."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "因此，人类能轻易识别这些生成文本的问题，而判别模型往往误判；作者报告人类准确率超过 95%，而最先进模型低于 50%。",
+          "citations": [
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 5,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0005-c00065",
+              "quote": "Particularly in the two-sentence case, we find ourselves in a Goldilocks zone wherein generations are challenging for deep models, yet as we shall soon see, easy for humans."
+            },
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 6,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0006-c00082",
+              "quote": "Our results, shown in Table 1, hint at the difficulty of the dataset: human performance is over 95%, while overall model performance is below 50% for every model."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D32",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.294669,
+          "prompt_tokens": 8525,
+          "completion_tokens": 325,
+          "total_tokens": 8850,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:43.460390+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 42
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "PIQA 的全称是 Physical Interaction: Question Answering。它考查的是物理常识（physical commonsense），即关于日常物体物理属性与操作的知识，例如物体是否柔韧、弯曲或多孔，以及如何用日常材料完成物理目标。",
+          "citations": [
+            {
+              "paper": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+              "page": 1,
+              "chunk": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b-p0001-c00018",
+              "quote": "we introduce  Physical Interaction: Question Answering , or  PIQA  to evaluate language representations on their knowledge of physical commonsense."
+            },
+            {
+              "paper": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+              "page": 2,
+              "chunk": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b-p0002-c00022",
+              "quote": "Left  are examples that require knowledge of basic properties of the objects (flexibility, curvature, and being porous)"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D33",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.963691,
+          "prompt_tokens": 8035,
+          "completion_tokens": 148,
+          "total_tokens": 8183,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:44.533695+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 22
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "PIQA 的每道选择题有两个候选解决方案，其中恰好一个正确。",
+          "citations": [
+            {
+              "paper": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+              "page": 2,
+              "chunk": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b-p0002-c00026",
+              "quote": "The underlying task is multiple choice question answering: given a question q and two possible solutions s 1 , s 2 , a model or a human must choose the most appropriate solution, of which exactly one is correct."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D34",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.668544,
+          "prompt_tokens": 4606,
+          "completion_tokens": 97,
+          "total_tokens": 4703,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:45.304691+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "PIQA 摘要指出，人类在该数据集上表现容易，准确率为 95%；大型预训练模型则表现吃力，准确率约为 77%。",
+          "citations": [
+            {
+              "paper": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+              "page": 1,
+              "chunk": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b-p0001-c00012",
+              "quote": "Though humans find the dataset easy (95% accuracy), large pretrained models struggle (∼77%)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D35",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.666417,
+          "prompt_tokens": 9076,
+          "completion_tokens": 90,
+          "total_tokens": 9166,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:46.071603+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 24
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "作者认为，在更偏物理的领域中，文本本身因报告偏差而受到限制；许多物理常识属性很少被直接报告，例如“用牙签涂眼影是个坏主意”这类事实。",
+          "citations": [
+            {
+              "paper": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+              "page": 1,
+              "chunk": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b-p0001-c00010",
+              "quote": "in more physical domains, text is inherently limited due to reporting bias."
+            },
+            {
+              "paper": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+              "page": 1,
+              "chunk": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b-p0001-c00015",
+              "quote": "However, due to issues of reporting bias, these commonsense properties - facts like ‘it is a bad idea to apply eyeshadow with a toothpick’ are rarely directly reported."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D36",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.775636,
+          "prompt_tokens": 4434,
+          "completion_tokens": 134,
+          "total_tokens": 4568,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:46.976036+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "原版 WSC 包含 273 个由专家编写的指代消解问题；本文提出的 WinoGrande 则扩展到约 44k 个问题。",
+          "citations": [
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 1,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0001-c00007",
+              "quote": "The Winograd Schema Challenge (WSC) (Levesque, Davis, and Morgenstern 2011), a benchmark for commonsense reasoning, is a set of 273 expert-crafted pronoun resolution problems originally designed to be unsolvable for statistical models that rely on selectional preferences or word associations."
+            },
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 1,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0001-c00007",
+              "quote": "To investigate this question, we introduce  WINOGRANDE , a large-scale dataset of 44k problems, inspired by the original WSC design, but adjusted to improve both the scale and the hardness of the dataset."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D37",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.744878,
+          "prompt_tokens": 8638,
+          "completion_tokens": 191,
+          "total_tokens": 8829,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:47.834916+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在众包收集之后，使用名为 AFLITE 的对抗过滤算法进行系统性偏差削减。其目的是把人类可察觉的、基于词出现的偏差推广为机器可察觉的、基于嵌入的偏差，从而去除数据中的虚假偏差，使数据集对依赖虚假相关性的统计模型更具挑战性。",
+          "citations": [
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 1,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0001-c00013",
+              "quote": "The key steps in WINOGRANDE construction consist of (1) a carefully designed crowdsourcing procedure, followed by (2) a novel algorithm AFLITE that generalizes human-detectable biases based on word occurrences to machine-detectable biases based on embedding occurrences."
+            },
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 8,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0008-c00143",
+              "quote": "To create a dataset that is robust against spurious dataset-specific bias, we also present AFLITE – a novel light-weight adversarial filtering algorithm for systematic bias reduction."
+            },
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 4,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0004-c00075",
+              "quote": "On the other hand, in WINOGRANDE debiased , AFLITE reduces the KL divergence dramatically (→ 0.12) which suggests that this debiased dataset should be challenging for statistical models that solely rely on spurious correlation."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D38",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.046957,
+          "prompt_tokens": 9046,
+          "completion_tokens": 253,
+          "total_tokens": 9299,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:49.021905+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文的众包指南要求工人将 twin sentence 的长度保持在 15 到 30 个词之间，同时要求一对 twin 之间保持至少 70% 的词汇重叠。",
+          "citations": [
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 2,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0002-c00022",
+              "quote": "Additionally, workers were instructed to keep twin sentence length in between 15 and 30 words while maintaining at least 70% word overlap between a pair of twins."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D39",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.922158,
+          "prompt_tokens": 8781,
+          "completion_tokens": 110,
+          "total_tokens": 8891,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:50.075042+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 70
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文介绍的原版 SQuAD 设定为：每个问题的答案都是对应阅读段落中的一段文本，且 SQuAD 聚焦于答案可由段落蕴含的问题。",
+          "citations": [
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 2,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0002-c00023",
+              "quote": "consisting of questions posed by crowdworkers on a set of Wikipedia articles, where the answer to every question is a segment of text, or span, from the corresponding reading passage."
+            },
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 3,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0003-c00038",
+              "quote": "Another difference is that SQuAD focuses on questions whose answers are entailed by the passage, whereas the answers to cloze-style queries are merely suggested by the passage."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文说明，SQuAD 2.0 在原有 SQuAD 数据基础上加入了超过 50,000 个由众包工人对抗性编写的不可回答问题，使其看起来与可回答问题相似。因此系统除了在可能时作答，还必须判断段落是否支持答案，并在没有答案支持时拒绝作答。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 1,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0001-c00008",
+              "quote": "SQuAD 2.0 combines existing SQuAD data with over 50,000 unanswerable questions written adversarially by crowdworkers to look similar to answerable ones. To do well on SQuAD 2.0, systems must not only answer questions when possible, but also determine when no answer is supported by the paragraph and abstain from answering."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文还指出，原版 SQuAD 聚焦于保证上下文中存在正确答案的问题，模型只需选出与问题最相关的片段，而不必检查答案是否确实由文本蕴含；SQuAD 2.0 则迫使模型理解段落是否蕴含某个片段就是问题的答案。",
+          "citations": [
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 1,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0001-c00013",
+              "quote": "One root cause of these problems is SQuAD’s focus on questions for which a correct answer is guaranteed to exist in the context document. Therefore, models only need to select the span that seems most related to the question, instead of checking that the answer is actuall"
+            },
+            {
+              "paper": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+              "page": 5,
+              "chunk": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e-p0005-c00066",
+              "quote": "SQuAD 2.0 forces models to understand whether a paragraph entails that a certain span is the answer to a question."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D40",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.715042,
+          "prompt_tokens": 13513,
+          "completion_tokens": 491,
+          "total_tokens": 14004,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:51.950233+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 69
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答引用了不存在或改写的原文。"
+      },
+      "id": "D41",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.298929,
+          "prompt_tokens": 12386,
+          "completion_tokens": 330,
+          "total_tokens": 12716,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.158147,
+          "prompt_tokens": 12832,
+          "completion_tokens": 330,
+          "total_tokens": 13162,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.158399,
+          "prompt_tokens": 13278,
+          "completion_tokens": 329,
+          "total_tokens": 13607,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:55.686398+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 87
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的 SNLI 以图像描述作为前提材料：前提取自 Flickr30k 语料库的说明文字，这些文字由众包人员撰写而非拍摄者本人，倾向于较字面的场景描述，而非个人照片常见的叙述。第二篇论文也指出，SNLI 的句子只来自图像描述这一种文本体裁，局限于具体视觉场景的描述。",
+          "citations": [
+            {
+              "paper": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+              "page": 3,
+              "chunk": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516-p0003-c00039",
+              "quote": "For the premises, we used captions from the Flickr30k corpus (Young et al., 2014), a collection of approximately 160k captions (corresponding to about 30k images) collected in an earlier crowdsourced effort. 3  The captions were not authored by the photographers who took the source images, and they tend to contain relatively literal scene descriptions that are suited to our approach, rather than those typically associated with personal photographs (as in their example: Our trip to the Olympic Peninsula)."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 2,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0002-c00021",
+              "quote": "First, the sentences in SNLI are derived from only a single text genre—image captions—and are thus limited to descriptions of concrete visual scenes, rendering the hypothesis sentences used to describe these scenes short and simple, and rendering many important phenomena—like temporal reasoning (e.g., yesterday), belief (e.g., know), and modality (e.g., should)—rare enough to be irrelevant to task performance."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的 MultiNLI 前提来自十个自由获取的文本来源，旨在尽可能多样并大致代表美式英语的全貌；其中九个选自 Open American National Corpus 第二版，按体裁大致均衡地选取，并避开对未受训标注者过难的体裁。该语料覆盖书面与口语英语，包含十种不同体裁，在风格、正式程度和主题上范围广泛。",
+          "citations": [
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 3,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0003-c00034",
+              "quote": "Premise Text Sources  The MultiNLI premise sentences are derived from ten sources of freely available text which are meant to be maximally diverse and roughly represent the full range of American English. We selected nine sources from the second release of the Open American National Corpus (OANC; Fillmore et al., 1998; Macleod et al., 2000; Ide and Macleod, 2001; Ide and Suderman, 2006, downloaded 12/2016 1 ), balancing the volume of source text roughly evenly across genres, and avoiding genres with content that would be too difficult for untrained annotators."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 2,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0002-c00023",
+              "quote": "While its size (433k pairs) and mode of collection are modeled closely on SNLI, unlike that corpus, MultiNLI represents both written and spoken speech in a wide range of styles, degrees of formality, and topics."
+            },
+            {
+              "paper": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+              "page": 1,
+              "chunk": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5-p0001-c00013",
+              "quote": "MultiNLI accomplishes this by offering data from ten distinct genres of written and spoken English, making it possible to evaluate systems on nearly the full complexity of the language, while supplying an explicit setting for evaluating cross-genre domain adaptation."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D42",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.361031,
+          "prompt_tokens": 15754,
+          "completion_tokens": 660,
+          "total_tokens": 16414,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:58.193901+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 71
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不是。第一篇论文指出，RACE 的候选答案并不要求是原文中的文本片段，可以用任意措辞表述；其候选选项是由人工生成的句子，可能不出现在原文中。",
+          "citations": [
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 2,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0002-c00017",
+              "quote": "Unlike existing datasets, both the questions and candidate answers in RACE are not restricted to be the text spans in the original passage; instead, they can be described in any words."
+            },
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 2,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0002-c00024",
+              "quote": "Unlike existing large-scale datasets, candidate options in RACE are human generated sentences which may not appear in the original passage."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文则说明，原版 SQuAD 中每个问题的答案都是对应阅读段落中的一段文本（span），系统需从段落的所有可能片段中选择答案。",
+          "citations": [
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 2,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0002-c00023",
+              "quote": "where the answer to every question is a segment of text, or span, from the corresponding reading passage."
+            },
+            {
+              "paper": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+              "page": 2,
+              "chunk": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c-p0002-c00024",
+              "quote": "SQuAD does not provide a list of answer choices for each question. Rather, systems must select the answer from all possible spans in the passage"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D43",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.047567,
+          "prompt_tokens": 13770,
+          "completion_tokens": 263,
+          "total_tokens": 14033,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:28:59.345493+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 82
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文（HellaSwag）采用对抗过滤（Adversarial Filtering，AF）：由一系列判别器迭代地选出机器生成的对抗性错误答案。其目标是构造一个对人类简单、但对当时最先进模型困难的常识推理数据集，把生成文本的难度推向“Goldilocks”区间——对人类荒谬、却常被模型误判。",
+          "citations": [
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 1,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0001-c00009",
+              "quote": "We achieve this via Adversarial Filtering (AF), a data collection paradigm wherein a series of discriminators iteratively select an adversarial set of machine-generated wrong answers."
+            },
+            {
+              "paper": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+              "page": 1,
+              "chunk": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37-p0001-c00009",
+              "quote": "The key insight is to scale up the length and complexity of the dataset examples towards a critical ‘Goldilocks’ zone wherein generated text is ridiculous to humans, yet often misclassified by state-of-the-art models."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文（WinoGrande）采用 AFLITE 算法进行系统性偏差削减：它把人类可察觉的词关联推广为机器可察觉的嵌入关联，从而移除数据中的虚假偏差。其目标是检验模型是否真正具备稳健的常识能力，而非依赖数据集中的虚假偏差，并提升数据集的规模与难度。",
+          "citations": [
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 1,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0001-c00007",
+              "quote": "The key steps of the dataset construction consist of (1) a carefully designed crowdsourcing procedure, followed by (2) systematic bias reduction using a novel AFLITE algorithm that generalizes human-detectable word associations to machine-detectable embedding associations."
+            },
+            {
+              "paper": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+              "page": 1,
+              "chunk": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a-p0001-c00007",
+              "quote": "This raises an important question whether these models have truly acquired robust commonsense capabilities or whether they rely on spurious biases in the datasets that lead to an overestimation of the true capabilities of machine commonsense."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D44",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.891052,
+          "prompt_tokens": 14779,
+          "completion_tokens": 388,
+          "total_tokens": 15167,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:01.351257+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 57
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的摘要报告，PIQA 上人类准确率为 95% accuracy。",
+          "citations": [
+            {
+              "paper": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+              "page": 1,
+              "chunk": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b-p0001-c00012",
+              "quote": "Though humans find the dataset easy (95% accuracy), large pretrained models struggle (∼77%)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的摘要报告，RACE 的人类表现上限为 95%。",
+          "citations": [
+            {
+              "paper": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+              "page": 1,
+              "chunk": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb-p0001-c00009",
+              "quote": "there is a significant gap between the performance of the state-of-the-art models (43%) and the ceiling human performance (95%)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D45",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.746429,
+          "prompt_tokens": 11197,
+          "completion_tokens": 141,
+          "total_tokens": 11338,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:02.237243+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 31
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给引文未同时明确说明该 F1 数值对应的测试集条件。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D46",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.964878,
+          "prompt_tokens": 7022,
+          "completion_tokens": 143,
+          "total_tokens": 7165,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.315811,
+          "prompt_tokens": 7306,
+          "completion_tokens": 142,
+          "total_tokens": 7448,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 0.559506,
+          "prompt_tokens": 7589,
+          "completion_tokens": 52,
+          "total_tokens": 7641,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:07.186827+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 21
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告关闭支持事实监督后 HotpotQA 的单题推理能耗。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D47",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.404087,
+          "prompt_tokens": 4819,
+          "completion_tokens": 53,
+          "total_tokens": 4872,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:08.701570+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未报告 MultiNLI matched 测试集在 INT4 量化前后的准确率，因此无法确定损失了几个准确率百分点。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D48",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.188403,
+          "prompt_tokens": 9005,
+          "completion_tokens": 64,
+          "total_tokens": 9069,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:10.030963+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 22
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料只报告了 PIQA 数据集上语言模型与人类的问答准确率，未提及在真实机械臂上执行候选方案或抓取成功率。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.124733,
+          "prompt_tokens": 4610,
+          "completion_tokens": 68,
+          "total_tokens": 4678,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:12.259129+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给段落未提及芬兰语回译增强，也未报告加入该增强前后的准确率，因此无法确定提升的百分点。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "D50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.659462,
+          "prompt_tokens": 8437,
+          "completion_tokens": 61,
+          "total_tokens": 8498,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-20T14:29:13.018635+00:00"
+    }
+  ],
+  "attempted": 50,
+  "calls": 55
+}

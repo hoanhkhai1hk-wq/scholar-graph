@@ -1,0 +1,62 @@
+--- a/backend/scholar_graph/workspace_research.py
++++ b/backend/scholar_graph/workspace_research.py
+@@ -104,6 +104,37 @@
+     return output
+ 
+ 
++_BETA_NAME = r'(?:β|beta)\s*_(?:[12]|\{[12]\})'
++_BETA_PAIR = rf'{_BETA_NAME}\s*=\s*0?\.\d+'
++_BETA_LIST = re.compile(rf'\s*{_BETA_PAIR}(?:\s*[,，、;；]\s*{_BETA_PAIR})*\s*[。.]?\s*', re.I)
++
++
++def _verified_parameter_list(text, citations, lookup):
++    """Normalize only a whole list of source-bound scalar settings, never math."""
++    if not _BETA_LIST.fullmatch(text):
++        return text
++    # Require one contiguous, already verified quote to support the full list.
++    # Reject ambiguous labels, percentages and prefixes of longer expressions.
++    pairs = beta_settings(text)
++    if any(len(v) != 1 for v in pairs.values()):
++        reject('同一参数包含冲突的数值。')
++    def supports(source):
++        quote = unicodedata.normalize('NFKC', source)
++        found = {}
++        for label, literal in re.findall(
++                r'(?<!\w)(?:β|beta)\s*([12])\s*(?:=|:|为|是)\s*(0?\.\d+)'
++                r'(?=\s*(?:$|[，,、;；。]|\.(?!\d)|\band\b))', quote, re.I):
++            found.setdefault(label, set()).add(Decimal(literal))
++        return pairs and all(found.get(k) == v for k, v in pairs.items())
++
++    for citation in citations:
++        full = lookup[citation['evidence_id']]['quote']
++        if supports(citation['quote']) and supports(full):
++            return re.sub(_BETA_NAME, lambda m: 'β' + ('₁' if '1' in m[0] else '₂'),
++                          text, flags=re.I)
++    reject('命名参数与原文不一致或缺少同一条直接引文，不能交换不同参数的数字。')
++
++
+ def checked_citation(citation, lookup, bundles, gate, *, attach_source=False):
+     if attach_source and isinstance(citation, dict) and set(citation) == {'evidence_id'}:
+         source = lookup.get(citation['evidence_id'])
+@@ -178,6 +209,11 @@
+             reject(f'第{index}段 kind 必须是单个字符串。事实填 "answer"，证据不足的说明填 "limitation"。')
+         if not isinstance(paragraph['citations'], list):
+             reject(f'第{index}段 citations 必须为数组，事实段落至少附一条原文引用。')
++        citations = None
++        if paragraph['kind'] == 'answer' and not value['refused'] and _BETA_LIST.fullmatch(paragraph['text']):
++            citations = [checked_citation(c, lookup, bundles, gate, attach_source=allow_source_ids)
++                         for c in paragraph['citations']]
++            paragraph = {**paragraph, 'text': _verified_parameter_list(paragraph['text'], citations, lookup)}
+         if _INLINE_EQUATION.search(unicodedata.normalize('NFKC', paragraph['text'])):
+             reject('回答中含未经核对的行内公式。请删除等式和推导，仅用文字回答有原文支持的事实，保留原文引用。')
+         if suspected_formula(paragraph['text']):
+@@ -186,7 +222,8 @@
+         # values individually pass the set-based number check below.
+         if re.search(r'(?<![\d.,])\d{1,3}\s+\d{3,}(?!\d)', unicodedata.normalize('NFKC', paragraph['text'])):
+             reject('回答有空格分隔的歧义数字，可能混入公式上下标。请删除非必要参数，所问数值须另找清晰原句，不能拼接或猜测。')
+-        citations = [checked_citation(c, lookup, bundles, gate, attach_source=allow_source_ids) for c in paragraph['citations']]
++        if citations is None:
++            citations = [checked_citation(c, lookup, bundles, gate, attach_source=allow_source_ids) for c in paragraph['citations']]
+         if paragraph['kind'] == 'answer' and not citations:
+             reject('事实回答缺少原文依据。')
+         paragraphs.append({**paragraph, 'citations': citations})

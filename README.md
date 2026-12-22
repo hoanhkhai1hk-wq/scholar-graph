@@ -6,7 +6,9 @@
 
 团队：**黄伟浩 / 广州商学院 / B 组个人赛**。公开仓库：[hoanhkhai1hk-wq/scholar-graph](https://github.com/hoanhkhai1hk-wq/scholar-graph)。本项目代码采用[MIT](LICENSE)；第三方引擎和模型分别遵循各自许可证，见[组件登记](docs/open-source-register.md)。
 
-材料版本：**2026-12-11，代码基线 `0db94a0082d8b52994b86cf87f1a4975274194b4`**。五版的代码实现、本机验证和云端验证分列在[版本能力表](docs/version-capabilities.md)，机器可读登记见[版本标识](docs/version-capabilities.json)。本次仅对齐文档，没有部署云端。
+**2026-12-22 国赛交付版**基于 `1c320c62` 整理，包含科研问答证据核验、实验可比性检查、公式校验与引用时间线。未部署云端。2026-12-11 的[版本能力表](docs/version-capabilities.md)和[版本登记](docs/version-capabilities.json)仅记录当时的五个历史版本。
+
+本机使用 DeepSeek 和词法检索完成[六轮固定题集复测](test-records/research-300-retest-20261221/README.md)，通过 278/300（92.67%），其中跨篇比较通过 67/74。题集参与过调优，结果不能代表独立盲测准确率。复测中途调整了读取超时，所有失败均计入分母。详见[逐题记录](test-records/research-300-retest-20261221/per-question.md)和[12 月 21 日回归记录](test-records/research-300-retest-20261221/regression.md)。运行完整评测需另备论文、解析产物、本地模型及 API 凭据，源码包不含这些资源。
 
 当前结论：官方 Attention 单篇样本的参考文献已补验 **40/40**（原件与解析均核验）；累计验收提交 **`a39c2c8`，223/223 回归通过**，原补齐实现提交为 `135e024`。详见[40 条逐项审计与 8 条诊断](test-records/item04-recovery-20261209/README.md)。后续已实现论文库/阅读器精修、证据笔记与导出、研究分组与比较矩阵，均有本机证据，不能据此宣布云端具备这些能力。自动公式识别仍有边界，低置信度标“未识别”并拦截进入回答；**尚不能宣布完全符合命题**。以[版本能力表](docs/version-capabilities.md)、[逐项报告](test-records/)和[技术文档](docs/technical-document.pdf)为准。
 

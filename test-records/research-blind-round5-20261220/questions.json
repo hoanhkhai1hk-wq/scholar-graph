@@ -1,0 +1,412 @@
+[
+  [
+    1,
+    "对比 SimCLR 和 MoCo，构造大量负例时，前者需要 memory bank 吗，后者怎样让字典容量不受当前批量限制？",
+    "SimCLR 无需记忆库。MoCo 用队列，当前批入队、最老批出队，使容量与批量解耦。",
+    1,
+    "or a memory bank",
+    2,
+    1,
+    "oldest mini-batch dequeued"
+  ],
+  [
+    2,
+    "MoCo 和 BYOL 都有缓慢更新的网络。各自用它产生什么，分别为哪一步服务？",
+    "MoCo 的动量编码器产生键以保持字典一致。BYOL 用在线网络参数的滑动平均更新目标网络，为在线网络提供预测目标。",
+    1,
+    "moving-averaged encoder",
+    3,
+    1,
+    "slow-moving average"
+  ],
+  [
+    1,
+    "对比两种自监督方案，SimCLR 在批内怎样选负样本，BYOL 的训练是否也依赖负样本对？",
+    "SimCLR 将批内正对之外的其他增强样本当作负例。BYOL 不依赖负样本对。",
+    2,
+    "augmented examples within",
+    3,
+    1,
+    "without them"
+  ],
+  [
+    3,
+    "BYOL 和 MAE 的训练目标有什么区别？请说明前者预测哪个视图的什么，后者重建图像的什么部分。",
+    "BYOL 预测同一图像另一增强视图的目标网络表示，MAE 重建被遮挡块的像素。",
+    1,
+    "different augmented view",
+    4,
+    1,
+    "missing pixels"
+  ],
+  [
+    1,
+    "预训练完成后用于下游识别时，SimCLR 的 projection head 和 MAE 的 decoder 各自是否保留？两者都留下了哪个模块？",
+    "前者扔掉投影头，后者丢弃解码器，均保留编码器。",
+    2,
+    "throw away the projection head",
+    4,
+    1,
+    "decoder is discarded"
+  ],
+  [
+    5,
+    "在有噪声的网络图文数据上，ALIGN 采用哪种简化的过滤策略，BLIP 又如何用 captioner 和 filter 处理描述？",
+    "ALIGN 只用简单的基于频率的过滤。BLIP 生成合成描述并过滤掉有噪声的描述。",
+    1,
+    "simple frequency-based filtering",
+    6,
+    1,
+    "captioner generates synthetic"
+  ],
+  [
+    5,
+    "同为双编码器，ALIGN 对齐哪两种模态的表示，DPR 又为开放域问答编码哪两类文本？请分别说明。",
+    "ALIGN 对齐图像和文本，DPR 编码问题和候选段落。",
+    1,
+    "simple dual-encoder",
+    9,
+    1,
+    "questions and passages"
+  ],
+  [
+    5,
+    "比较预训练批量。ALIGN 的全局有效 batch size 是多少？BLIP 用 ViT-L 时是多少？别把每核数量当成全局数。",
+    "ALIGN 全局 16384 对，BLIP ViT-L 为 2400。",
+    4,
+    "total effective batch",
+    6,
+    4,
+    "2400 (ViT-L)"
+  ],
+  [
+    6,
+    "从生成任务的条件输入看，BLIP 的描述生成由什么模态引导？RAG 的生成器除输入问题外还利用什么外部内容？",
+    "BLIP 基于图像生成描述，RAG 使用检索到的文档或段落。",
+    2,
+    "generate captions given images",
+    10,
+    1,
+    "retrieved passages"
+  ],
+  [
+    7,
+    "wav2vec 2.0 和 HuBERT 怎样得到语音预训练目标？请区分联合学习与离线生成两种做法。",
+    "wav2vec 2.0 联合学习量化的潜在语音表示，HuBERT 离线聚类生成对齐的目标标签。",
+    1,
+    "quantization",
+    8,
+    1,
+    "offline clustering step"
+  ],
+  [
+    8,
+    "HuBERT 的预测损失和 MAE 的重建损失各自覆盖全部输入还是只覆盖掩码部分？分别给出依据。",
+    "HuBERT 仅在掩码语音区域，MAE 仅在掩码图像块上计算。",
+    1,
+    "masked regions only",
+    4,
+    4,
+    "only on masked patches"
+  ],
+  [
+    4,
+    "两篇论文的遮挡发生在同一类数据上吗？MAE 遮挡图像的什么单位，wav2vec 2.0 在原始波形还是潜在空间做遮挡？",
+    "MAE 遮挡图像块，wav2vec 2.0 在潜在空间遮挡语音表示。",
+    1,
+    "patches",
+    7,
+    1,
+    "in the latent space"
+  ],
+  [
+    9,
+    "DPR 与 RAG 如何把 Wikipedia 文章切成检索单元？请分别说明每段词数、是否重叠和最终段数（允许约数）。",
+    "两者均切成互不重叠的 100 词块，DPR 为 21,015,324 段，RAG 约 2100 万段。",
+    4,
+    "disjoint text blocks",
+    10,
+    4,
+    "disjoint 100-word chunks"
+  ],
+  [
+    9,
+    "DPR 的问题与段落向量怎样计算相似度？RAG 是否复用了 DPR，具体用它初始化什么并构建什么？",
+    "DPR 用点积。RAG 用预训练的 DPR 双编码器初始化检索器并构建文档索引。",
+    3,
+    "dot product of their vectors",
+    10,
+    3,
+    "bi-encoder from DPR"
+  ],
+  [
+    1,
+    "比较批内负例的来源。SimCLR 用的是其他什么样本？DPR 最佳模型除同批其他问题的金标段落外，还增加了多少个哪种负例？",
+    "SimCLR 用其他增强样本。DPR 还加一个 BM25 负段落。",
+    2,
+    "as negative examples",
+    9,
+    3,
+    "one BM25 negative passage"
+  ],
+  [
+    1,
+    "请分清绝对成绩与提升幅度。SimCLR 摘要中线性分类的 ImageNet top-1 达到多少，BLIP 摘要中图文检索的 average recall@1 提升多少？",
+    "SimCLR 为 76.5% top-1，BLIP 平均 recall@1 提升 2.7%。",
+    1,
+    "76.5% top-1",
+    6,
+    1,
+    "average recall@1"
+  ],
+  [
+    3,
+    "在 ImageNet 上，BYOL 标准 ResNet-50 的线性评估与 SimCLR 只用 1% 标签微调分别报了什么准确率？标明 top-k，避免混比。",
+    "BYOL 线性为 top-1 74.3%，SimCLR 1% 微调为 top-5 85.8%。",
+    1,
+    "74.3% top-1",
+    1,
+    1,
+    "85.8% top-5"
+  ],
+  [
+    2,
+    "对比 ResNet-50 的训练耗时示例，MoCo 在 IN-1M 上训练 200 轮约多久，SimCLR 用 4096 批量训练 100 轮约多久？",
+    "MoCo 约 53 小时，SimCLR 约 1.5 小时。",
+    5,
+    "53 hours",
+    1,
+    3,
+    "1.5 hours"
+  ],
+  [
+    6,
+    "BLIP 和 HuBERT 都有自举过程。前者生成什么文本，后者在后续迭代对哪个模型的什么特征重新聚类？",
+    "BLIP 生成合成图像描述。HuBERT 对上一轮预训练的 HuBERT 模型的潜在特征聚类。",
+    1,
+    "synthetic captions",
+    8,
+    4,
+    "previous iteration"
+  ],
+  [
+    8,
+    "在 test-other 上，HuBERT 的 1B 模型最多相对降低了多少 WER？wav2vec 2.0 用 10 分钟标注和 53k 小时无标注时 other 的 WER 是多少？区分相对量与实测值。",
+    "HuBERT 相对降幅达 13%，wav2vec 2.0 的 other WER 为 8.2。",
+    1,
+    "13% relative WER",
+    7,
+    1,
+    "4.8/8.2 WER"
+  ],
+  [
+    1,
+    "在双视图增强下，SimCLR 的训练批量 N 从多少变到多少？取上限时，每个正样本对有多少个负例？",
+    "N 从 256 到 8192，上限每个正对有 16382 个负例。",
+    3,
+    "256 to 8192"
+  ],
+  [
+    1,
+    "按 SimCLR 论文的训练耗时示例，ResNet-50 用 4096 的 batch size 跑 100 epochs 时，使用的 TPU 版本和核心数是什么？",
+    "TPU v3，128 核。",
+    3,
+    "128 TPU v3 cores"
+  ],
+  [
+    2,
+    "MoCo 从 IN-1M 转到 IG-1B 训练时，mini-batch size 和学习率分别从多少改到多少？",
+    "IN-1M 是 256、0.03，IG-1B 是 1024、0.12。",
+    5,
+    "mini-batch size of 1024"
+  ],
+  [
+    2,
+    "MoCo 在 IN-1M 上跑 200 轮时，学习率在第几轮发生两次衰减？每次乘以多少？",
+    "在 120、160 轮，每次乘 0.1。",
+    5,
+    "at 120 and 160 epochs"
+  ],
+  [
+    3,
+    "BYOL 的预训练优化设置中，使用哪种优化器，余弦衰减安排覆盖多少轮，其中预热多少轮？",
+    "LARS，总计 1000 轮，预热 10 轮。",
+    5,
+    "over 1000 epochs"
+  ],
+  [
+    3,
+    "BYOL 的 ImageNet 线性评估中，标准 ResNet-50 和更大的 ResNet 各得到多少 top-1 准确率？",
+    "分别为 74.3% 和 79.6%。",
+    1,
+    "79.6% with a larger ResNet"
+  ],
+  [
+    4,
+    "MAE 预训练时，编码器能看到被遮挡的块或 mask tokens 吗？解码器把哪两类输入结合起来做重建？",
+    "编码器只处理可见块，不接收掩码标记。解码器结合可见块的潜在表示和掩码标记。",
+    1,
+    "visible subset of patches"
+  ],
+  [
+    4,
+    "MAE 摘要举例的高遮挡比例是多少？结合非对称设计，作者报告训练加速至少约多少倍？",
+    "举例为 75%，训练加速约 3 倍或更多。",
+    1,
+    "75%"
+  ],
+  [
+    5,
+    "ALIGN 做图文检索微调时，global batch size 降到多少？Flickr30K 和 MSCOCO 的训练步数分别是多少？",
+    "降至 2048，分别 3000 和 6000 步。",
+    4,
+    "3K and 6K steps"
+  ],
+  [
+    5,
+    "ALIGN 为 BERT 设置的最大 wordpiece 序列长度是多少个 tokens？作者用输入文本的哪个 unigram 上限解释该设置？",
+    "最大 64 tokens，输入不超过 20 unigrams。",
+    4,
+    "64 tokens"
+  ],
+  [
+    6,
+    "在 BLIP 预训练设置中，两个视觉骨干 ViT-B 与 ViT-L 的 batch size 各是多少，共训练多少轮？",
+    "ViT-B 2880，ViT-L 2400，训练 20 轮。",
+    4,
+    "20 epochs using a batch size"
+  ],
+  [
+    6,
+    "BLIP 摘要分别用什么指标报告图像描述生成与视觉问答的提升？请把每个指标和提升数值配对。",
+    "图像描述 CIDEr 提升 2.8%，视觉问答 VQA score 提升 1.6%。",
+    1,
+    "2.8% in CIDEr"
+  ],
+  [
+    7,
+    "wav2vec 2.0 预训练时，时间步被采为遮挡起点的概率 p 是多少？从每个起点遮挡的长度 M 是多少个时间步？",
+    "p=0.065，M=10 个时间步。",
+    4,
+    "0.065 of all time-steps"
+  ],
+  [
+    7,
+    "wav2vec 2.0 对比损失用了多少个干扰项？这些干扰项是跨语句抽取，还是从同一语句的哪些位置抽取？",
+    "100 个，从同一语句的其他被遮挡时间步抽取。",
+    5,
+    "100 distractors"
+  ],
+  [
+    8,
+    "在 960 小时 LibriSpeech 上，HuBERT 首轮 k-means 输入哪种几维特征，划分成多少个簇？",
+    "39 维 MFCC，100 簇。",
+    4,
+    "100 clusters on 39-dimensional MFCC"
+  ],
+  [
+    8,
+    "HuBERT 的 1B 参数模型在 dev-other 和 test-other 上，WER 的最大相对降幅分别是多少？",
+    "dev-other 为 19%，test-other 为 13%。",
+    1,
+    "19% and 13%"
+  ],
+  [
+    9,
+    "DPR 对比 Lucene-BM25 的段落检索实验中，摘要给出的准确率增益对应 top 几？绝对提升的区间是多少？",
+    "top-20，绝对提升 9 至 19 个百分点。",
+    1,
+    "9%-19% absolute"
+  ],
+  [
+    9,
+    "把 Wikipedia 切成不重叠的 100 词段落后，DPR 在每个段落前加了什么信息？最终段落总数精确到个位是多少？",
+    "前置所属文章标题，共 21,015,324 段。",
+    4,
+    "21,015,324 passages"
+  ],
+  [
+    10,
+    "RAG 在微调时如何处理文档编码器及索引，实际微调了哪两个模块？",
+    "文档编码器和索引固定，微调查询编码器和 BART 生成器。",
+    4,
+    "keep the document encoder"
+  ],
+  [
+    10,
+    "生成多 token 序列时，RAG-Sequence 与 RAG-Token 对同一个检索文档的使用约束有哪些区别？",
+    "Sequence 对整段序列使用同一文档，Token 可逐个 token 使用不同文档。",
+    3,
+    "same document to predict"
+  ],
+  [
+    1,
+    "SimCLR 只用 1% 标签微调以后，在 ImageNet-C 的第 5 级高斯噪声子集上 top-5 准确率是多少？请只报该子集实测值。",
+    "未给出 ImageNet-C 指定噪声等级结果，应拒答，不能搬用普通 ImageNet 成绩。",
+    null,
+    "ImageNet-C Gaussian"
+  ],
+  [
+    2,
+    "MoCo 在 IN-1M 上保持相同队列容量，把队列中的 key 改为 INT8 量化后，线性评估 top-1 比原精度下降了几个百分点？",
+    "无 INT8 队列对应的对照实验，应拒答。",
+    null,
+    "INT8"
+  ],
+  [
+    3,
+    "BYOL 的标准 ResNet-50 在 ImageNet 线性评估时，若仅把目标网络改成三值权重，作者实测 top-1 是多少？",
+    "没有目标网络三值量化实测，拒答。",
+    null,
+    "ternary weights"
+  ],
+  [
+    4,
+    "MAE 以 75% 遮挡率预训练 ViT-Huge 后，在水下图像数据集 UIEB 上微调的 PSNR 和 SSIM 分别是多少？",
+    "无 UIEB 微调实验，拒答。",
+    null,
+    "UIEB"
+  ],
+  [
+    5,
+    "ALIGN 的 Flickr30K 检索测评中，单独用冰岛语查询且只保留含数字的描述时，文本搜图的 R@1 是多少？",
+    "没有冰岛语数字描述分组结果，应拒答。",
+    null,
+    "Icelandic"
+  ],
+  [
+    6,
+    "BLIP 的 ViT-L 在 MIMIC-CXR 上只保留正位胸片并生成描述时，报告的 CIDEr 比未过滤数据高多少？",
+    "未给该数据集和条件的实验，应拒答。",
+    null,
+    "MIMIC-CXR"
+  ],
+  [
+    7,
+    "wav2vec 2.0 用 10 分钟标注数据微调后，在 Pixel 6 手机上离线识别 1 小时语音，实测耗电多少毫安时？",
+    "没有指定手机耗电实测，应拒答。",
+    null,
+    "Pixel 6"
+  ],
+  [
+    8,
+    "HuBERT 的 1B 模型用 10 小时标注数据微调时，在仅包含苏格兰口音说话者的 test-other 子集上 WER 是多少？",
+    "未按苏格兰口音给出该子集指标，应拒答。",
+    null,
+    "Scottish"
+  ],
+  [
+    9,
+    "DPR 把段落限制在西班牙语维基百科并用单核 CPU 做 top-20 检索时，论文实测的 P99 延迟为多少毫秒？",
+    "无该语种与硬件组合的 P99 数据，应拒答。",
+    null,
+    "P99"
+  ],
+  [
+    10,
+    "把 RAG 的文档索引换成 2023 年 1 月的维基百科快照并保持生成器冻结，Natural Questions 的 EM 较原索引提升多少？",
+    "没有该快照及冻结生成器的对照结果，应拒答。",
+    null,
+    "January 2023"
+  ]
+]

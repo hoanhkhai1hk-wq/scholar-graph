@@ -1,0 +1,93 @@
+{
+  "summary": {
+    "evidence": 439,
+    "before_bytes": 421442,
+    "after_bytes": 227754
+  },
+  "rows": [
+    {
+      "question": "编码器有多少层？",
+      "evidence": 30,
+      "before_bytes": 30842,
+      "after_bytes": 17383
+    },
+    {
+      "question": "解码器有几层？",
+      "evidence": 26,
+      "before_bytes": 26619,
+      "after_bytes": 14700
+    },
+    {
+      "question": "预热步数是多少？",
+      "evidence": 1,
+      "before_bytes": 2696,
+      "after_bytes": 842
+    },
+    {
+      "question": "训练使用的显卡是什么？",
+      "evidence": 36,
+      "before_bytes": 34017,
+      "after_bytes": 18443
+    },
+    {
+      "question": "采用了哪种子词分词？",
+      "evidence": 7,
+      "before_bytes": 8739,
+      "after_bytes": 4496
+    },
+    {
+      "question": "掩码比例是多少？",
+      "evidence": 48,
+      "before_bytes": 46608,
+      "after_bytes": 25630
+    },
+    {
+      "question": "预训练使用的训练语料是什么？",
+      "evidence": 48,
+      "before_bytes": 42163,
+      "after_bytes": 21677
+    },
+    {
+      "question": "词表扩展到多大？",
+      "evidence": 4,
+      "before_bytes": 5954,
+      "after_bytes": 2994
+    },
+    {
+      "question": "训练数据有哪些？",
+      "evidence": 48,
+      "before_bytes": 48164,
+      "after_bytes": 28988
+    },
+    {
+      "question": "上下文窗口长度是多少？",
+      "evidence": 48,
+      "before_bytes": 38578,
+      "after_bytes": 17900
+    },
+    {
+      "question": "模型参数规模是多少？",
+      "evidence": 48,
+      "before_bytes": 49404,
+      "after_bytes": 27825
+    },
+    {
+      "question": "预训练语料是什么？",
+      "evidence": 48,
+      "before_bytes": 43104,
+      "after_bytes": 23095
+    },
+    {
+      "question": "最大学习率是多少？",
+      "evidence": 46,
+      "before_bytes": 41601,
+      "after_bytes": 22770
+    },
+    {
+      "question": "微调批次大小是多少？",
+      "evidence": 1,
+      "before_bytes": 2953,
+      "after_bytes": 1011
+    }
+  ]
+}

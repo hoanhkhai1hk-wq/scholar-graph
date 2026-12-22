@@ -1,0 +1,74 @@
+{
+  "total_unique": 1214,
+  "fast_in_full": 223,
+  "regular": 1205,
+  "model": 5,
+  "local": 4,
+  "after_qa": [
+    "regular-final.xml",
+    "model.xml",
+    "offline.xml"
+  ],
+  "prior_matches": 1200,
+  "new_tests": [
+    [
+      "tests.test_research_context_windows",
+      "test_caption_number_alone_is_not_evidence"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_explicit_stream_deadline_is_respected_and_not_replayed"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_multiple_terms_support_deep_excerpts[\\u5404\\u9636\\u6bb5\\u5982\\u4f55\\u5206\\u914d\\u5c42\\uff1f-The last stage consists of three hidden layers.]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_multiple_terms_support_deep_excerpts[\\u7279\\u5f81\\u7684\\u91cd\\u8981\\u6027\\u600e\\u4e48\\u8bc4\\u4f30\\uff1f-The importance of each feature depends on sensor drift.]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_multiple_terms_support_deep_excerpts[\\u8868 13 \\u91cc\\u7684\\u91cd\\u590d\\u6b21\\u6570\\uff1f-Table 13 reports individual runs.]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_multiple_terms_support_deep_excerpts[\\u8fd9\\u4e9b\\u6f5c\\u5728\\u53d8\\u91cf\\u6bcf\\u79d2\\u66f4\\u65b0\\u591a\\u5c11\\u6b21\\uff1f-We update the latent state twice per second.]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_multiple_terms_support_deep_excerpts[\\u901a\\u9053\\u7684\\u8bbf\\u5b58\\u5982\\u4f55\\u53d8\\u5316\\uff1f-The memory access time varies with channel counts.]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_only_adjacent_numeric_continuation_keeps_both_exact_anchors[change0]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_only_adjacent_numeric_continuation_keeps_both_exact_anchors[change1]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_only_adjacent_numeric_continuation_keeps_both_exact_anchors[change2]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_only_adjacent_numeric_continuation_keeps_both_exact_anchors[change3]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_only_adjacent_numeric_continuation_keeps_both_exact_anchors[change4]"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_progressing_stream_can_finish_after_one_read_interval"
+    ],
+    [
+      "tests.test_research_context_windows",
+      "test_unlabelled_opening_is_reserved_but_cannot_trigger_unrelated_answer"
+    ]
+  ],
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0
+}

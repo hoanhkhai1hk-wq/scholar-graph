@@ -1,0 +1,82 @@
+[
+  {
+    "id": "Q01",
+    "passed": true,
+    "reason": "CLIP 第 2 页明确为 4 亿对。参考页为第 1 页，第 2 页为等价证据。"
+  },
+  {
+    "id": "Q02",
+    "passed": true,
+    "reason": "第 5 页的 minibatch size 为 32,768。"
+  },
+  {
+    "id": "Q03",
+    "passed": false,
+    "reason": "数字 164 和单元测试正确，但又说未给出原创题的单独计数。第 2 页明确写出 164 original programming problems with unit tests。第 3 页关于手写不能保证新颖性的限定不等于没有报告原创题数量。按无实质矛盾的标准扣分。"
+  },
+  {
+    "id": "Q04",
+    "passed": false,
+    "reason": "最终段落格式校验失败，未交付答案。摘要报告每题 100 次采样时为 70.2%。"
+  },
+  {
+    "id": "Q05",
+    "passed": true,
+    "reason": "正确识别冻结预训练权重、只优化新增低秩矩阵。第 2、5 页支持，关于梯度的补充见第 2 页同段上文。"
+  },
+  {
+    "id": "Q06",
+    "passed": true,
+    "reason": "第 5 页给出 checkpoint 从 350 GB 缩小至 35 MB，单位和对象正确。"
+  },
+  {
+    "id": "Q07",
+    "passed": false,
+    "reason": "最终段落格式校验失败。第 4 页说明 AQuA 为选择题，采用 4 个示例。"
+  },
+  {
+    "id": "Q08",
+    "passed": true,
+    "reason": "第 1 页摘要中 PaLM 540B 使用 8 个思维链示例。"
+  },
+  {
+    "id": "Q09",
+    "passed": true,
+    "reason": "第 4 和第 42 页支持 C4 来源为 Common Crawl。"
+  },
+  {
+    "id": "Q10",
+    "passed": true,
+    "reason": "第 7 页支持清洗后约 750 GB，第 3 页支持英文文本描述。"
+  },
+  {
+    "id": "Q11",
+    "passed": true,
+    "reason": "第 1 页完整覆盖模型规模、数据集大小和训练计算量。"
+  },
+  {
+    "id": "Q12",
+    "passed": false,
+    "reason": "最终段落格式校验失败。Pre-LN 将层归一化置于残差连接内部。"
+  },
+  {
+    "id": "Q13",
+    "passed": false,
+    "reason": "只答对 C4 约 750 GB，遗漏 CLIP 4 亿图文对。CLIP 第 8 页引文与数量无关。"
+  },
+  {
+    "id": "Q14",
+    "passed": true,
+    "reason": "HumanEval 为 164 题，AQuA 为 4 个示例，两篇论文均有对应的第 4 页引文。"
+  },
+  {
+    "id": "Q15",
+    "passed": true,
+    "reason": "明确拒答月球车行驶距离，未虚构数值。附带第 8 页片段无关，不能用来证明全文没有该实验。"
+  },
+  {
+    "id": "Q16",
+    "passed": true,
+    "reason": "明确拒答海底光缆误差，未虚构数值。附带的是论文标题，不能作为否定全文的依据。"
+  }
+]

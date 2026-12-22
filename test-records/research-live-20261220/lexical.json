@@ -1,0 +1,218 @@
+[
+  {
+    "id": "Q01",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2103.00020v1.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null,
+        "extended_raw_rank": 61,
+        "chunk_contains_phrase": true
+      }
+    ]
+  },
+  {
+    "id": "Q02",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2103.00020v1.pdf",
+        "candidates": 46,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 2
+      }
+    ]
+  },
+  {
+    "id": "Q03",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2107.03374v2.pdf",
+        "candidates": 40,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null,
+        "extended_raw_rank": null,
+        "chunk_contains_phrase": true
+      }
+    ]
+  },
+  {
+    "id": "Q04",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2107.03374v2.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 26
+      }
+    ]
+  },
+  {
+    "id": "Q05",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2106.09685v2.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null,
+        "extended_raw_rank": 66,
+        "chunk_contains_phrase": true
+      }
+    ]
+  },
+  {
+    "id": "Q06",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2106.09685v2.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 10
+      }
+    ]
+  },
+  {
+    "id": "Q07",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2201.11903v6.pdf",
+        "candidates": 47,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 9
+      }
+    ]
+  },
+  {
+    "id": "Q08",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2201.11903v6.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 7
+      }
+    ]
+  },
+  {
+    "id": "Q09",
+    "category": "single",
+    "papers": [
+      {
+        "file": "1910.10683v4.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 4
+      }
+    ]
+  },
+  {
+    "id": "Q10",
+    "category": "single",
+    "papers": [
+      {
+        "file": "1910.10683v4.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 26
+      }
+    ]
+  },
+  {
+    "id": "Q11",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2001.08361v1.pdf",
+        "candidates": 46,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 16
+      }
+    ]
+  },
+  {
+    "id": "Q12",
+    "category": "single",
+    "papers": [
+      {
+        "file": "2002.04745v2.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null,
+        "extended_raw_rank": 92,
+        "chunk_contains_phrase": true
+      }
+    ]
+  },
+  {
+    "id": "Q13",
+    "category": "multi",
+    "papers": [
+      {
+        "file": "2103.00020v1.pdf",
+        "candidates": 46,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null,
+        "extended_raw_rank": null,
+        "chunk_contains_phrase": true
+      },
+      {
+        "file": "1910.10683v4.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 46
+      }
+    ]
+  },
+  {
+    "id": "Q14",
+    "category": "multi",
+    "papers": [
+      {
+        "file": "2107.03374v2.pdf",
+        "candidates": 25,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null,
+        "extended_raw_rank": null,
+        "chunk_contains_phrase": true
+      },
+      {
+        "file": "2201.11903v6.pdf",
+        "candidates": 13,
+        "needs_model_query_rewrite": false,
+        "reference_rank": 5
+      }
+    ]
+  },
+  {
+    "id": "Q15",
+    "category": "unanswerable",
+    "papers": [
+      {
+        "file": "2103.00020v1.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null
+      }
+    ]
+  },
+  {
+    "id": "Q16",
+    "category": "unanswerable",
+    "papers": [
+      {
+        "file": "2106.09685v2.pdf",
+        "candidates": 48,
+        "needs_model_query_rewrite": false,
+        "reference_rank": null
+      }
+    ]
+  }
+]

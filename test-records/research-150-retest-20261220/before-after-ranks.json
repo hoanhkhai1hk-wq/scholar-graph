@@ -1,0 +1,82 @@
+[
+  {
+    "id": "B21",
+    "previous": "incomplete",
+    "old_candidates": 48,
+    "old_rank": 5,
+    "new_rank": 5,
+    "reference_expected": true
+  },
+  {
+    "id": "B32",
+    "previous": "validation",
+    "old_candidates": 48,
+    "old_rank": 19,
+    "new_rank": 19,
+    "reference_expected": true
+  },
+  {
+    "id": "B33",
+    "previous": "validation",
+    "old_candidates": 48,
+    "old_rank": 6,
+    "new_rank": 6,
+    "reference_expected": true
+  },
+  {
+    "id": "D04",
+    "previous": "incomplete",
+    "old_candidates": 34,
+    "old_rank": null,
+    "new_rank": 2,
+    "reference_expected": true
+  },
+  {
+    "id": "D08",
+    "previous": "refused",
+    "old_candidates": 0,
+    "old_rank": null,
+    "new_rank": 1,
+    "reference_expected": true
+  },
+  {
+    "id": "D12",
+    "previous": "refused",
+    "old_candidates": 21,
+    "old_rank": null,
+    "new_rank": 2,
+    "reference_expected": true
+  },
+  {
+    "id": "D16",
+    "previous": "refused",
+    "old_candidates": 48,
+    "old_rank": null,
+    "new_rank": 2,
+    "reference_expected": true
+  },
+  {
+    "id": "D19",
+    "previous": "refused",
+    "old_candidates": 30,
+    "old_rank": null,
+    "new_rank": 3,
+    "reference_expected": true
+  },
+  {
+    "id": "D30",
+    "previous": "incomplete",
+    "old_candidates": 48,
+    "old_rank": null,
+    "new_rank": 2,
+    "reference_expected": true
+  },
+  {
+    "id": "D46",
+    "previous": "unsupported",
+    "old_candidates": 31,
+    "old_rank": null,
+    "new_rank": null,
+    "reference_expected": false
+  }
+]

@@ -1,0 +1,50 @@
+{
+  "groups": {
+    "fast": {
+      "passed": 223,
+      "seconds": 30.338,
+      "baseline_ids_verified": true
+    },
+    "special": {
+      "passed": 112,
+      "seconds": 34.913,
+      "baseline_ids_verified": true
+    },
+    "coverage": {
+      "passed": 26,
+      "seconds": 3.368,
+      "baseline_ids_verified": true
+    },
+    "improvements": {
+      "passed": 81,
+      "seconds": 3.305,
+      "baseline_ids_verified": true
+    },
+    "validation": {
+      "passed": 27,
+      "seconds": 1.388,
+      "baseline_ids_verified": true
+    },
+    "focused": {
+      "passed": 57,
+      "seconds": 3.242,
+      "baseline_ids_verified": true
+    },
+    "reliability": {
+      "passed": 16,
+      "seconds": 2.909,
+      "baseline_ids_verified": true
+    },
+    "conditions": {
+      "passed": 15,
+      "seconds": 0.989,
+      "baseline_ids_verified": false
+    }
+  },
+  "regression": 542,
+  "additional": 15,
+  "unique": 557,
+  "failed": 0,
+  "errors": 0,
+  "skipped": 0
+}

@@ -1,0 +1,2245 @@
+{
+  "frozen_sha256": "050eda489ac1b3d95387b776607ed827610ea93920894c6e943a07563a1b4c71",
+  "inputs_sha256": "11ca5cbf3a4f0230ae89de85f2dec71527a507d60dd6922acca4a610ff9953a9",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-21T08:30:32.927142+00:00",
+  "model": "deepseek-chat",
+  "planned": 50,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，在固定训练算力下，Chinchilla 发现计算最优训练时模型规模与训练 token 数应等比例扩展：模型规模每翻倍，训练 token 数也应翻倍。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "for compute-optimal training, the model size and the number of training tokens should be scaled equally: for every doubling of model size the number of training tokens should also be doubled."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文指出，Chinchilla 的扩展律只计入训练成本；在推理需求很高时，其修正方法预测应训练比 Chinchilla 最优模型小得多、训练时间长得多的模型，可达每参数数千个 token。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 1,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0001-c00012",
+              "quote": "However, the Chinchilla scaling laws only account for the computational costs of training."
+            },
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 2,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0002-c00020",
+              "quote": "In inference-heavy regimes, our modification predicts that it is optimal to train a model far smaller and longer than Chinchilla predicts, up to thousands of tokens per parameter."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "两种建议针对的成本不同：Chinchilla 只考虑训练算力，而第二篇论文把推理成本纳入总成本，优化训练与推理的总 FLOPs 或真实成本。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 1,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0001-c00005",
+              "quote": "However, these formulas, including the popular Deepmind Chinchilla scaling laws, neglect to include the cost of inference."
+            },
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 7,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0007-c00106",
+              "quote": "Our method introduced in Section 2 optimizes purely for minimum total (training + inference) FLOPs."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G01",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.27223,
+          "prompt_tokens": 17529,
+          "completion_tokens": 368,
+          "total_tokens": 17897,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:30:35.349051+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 113
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文并非完全没提推理。它指出，预训练之外，下游微调和推理也占用大量计算，并因 Chinchilla 比 Gopher 小 4 倍，其内存占用和推理成本也更小；摘要还称 Chinchilla 在微调和推理上使用显著更少的计算，并提到大语言模型的能源成本会通过推理和微调的使用被摊销。不过，它没有把推理成本纳入缩放律的优化目标。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 9,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0009-c00067",
+              "quote": "While pre-training a large language model has a considerable compute cost, downstream finetuning and inference also make up substantial compute usage (Rae et al., 2021). Due to being 4× smaller than Gopher, both the memory footprint and inference cost of Chinchilla are also smaller."
+            },
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "This also means that Chinchilla uses substantially less compute for fine-tuning and inference, greatly facilitating downstream usage."
+            },
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 2,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0002-c00016",
+              "quote": "The energy cost of a large language model is amortized through its usage for inference an fine-tuning."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文则明确把推理成本纳入缩放律：它称包括 Chinchilla 缩放律在内的公式忽略了推理成本，并修改 Chinchilla 缩放律，以在给定模型质量和推理需求下计算最优参数量与预训练数据量；其分析同时考虑计算预算和现实成本，并指出推理成本取决于模型大小和用户查询量。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 1,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0001-c00005",
+              "quote": "However, these formulas, including the popular Deepmind Chinchilla scaling laws, neglect to include the cost of inference. We modify the Chinchilla scaling laws to calculate the optimal LLM parameter count and pre-training data size to train and deploy a model of a given quality and inference demand."
+            },
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 1,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0001-c00007",
+              "quote": "Similarly, inference costs depend on the size of the model and the volume of user queries over the lifetime"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "区别在于：第一篇论文把推理视为预训练之外的下游计算成本，并用更小模型带来的推理成本下降来论证 Chinchilla 的优势；第二篇论文则把推理成本作为缩放律优化中的显式因素，研究推理需求如何改变最优模型大小和训练数据量。因此，“Chinchilla 完全没提推理、后续论文才首次提出推理有成本”的说法不准确。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 9,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0009-c00067",
+              "quote": "While pre-training a large language model has a considerable compute cost, downstream finetuning and inference also make up substantial compute usage (Rae et al., 2021). Due to being 4× smaller than Gopher, both the memory footprint and inference cost of Chinchilla are also smaller."
+            },
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 1,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0001-c00005",
+              "quote": "However, these formulas, including the popular Deepmind Chinchilla scaling laws, neglect to include the cost of inference. We modify the Chinchilla scaling laws to calculate the optimal LLM parameter count and pre-training data size to train and deploy a model of a given quality and inference demand."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical_with_source_overview",
+      "id": "G02",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.00411,
+          "prompt_tokens": 19642,
+          "completion_tokens": 677,
+          "total_tokens": 20319,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:30:38.730374+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文（彩票假说）发现，中奖子网的参数被随机重新初始化后，其表现不再能匹配原网络，说明这些较小的网络若没有合适的初始化就无法有效训练。",
+          "citations": [
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 2,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0002-c00025",
+              "quote": "When their parameters are randomly reinitialized (f(x; m θ0 ) where θ00 0 ∼ Dθ), our winning tickets no longer match the performance of the original network, offering evidence that these smaller networks do not train effectively unless they are appropriately initialized."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文（Rethinking）报告，在最优学习率下，彩票假说所用的“中奖票”初始化相对于随机初始化并不带来提升。",
+          "citations": [
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 1,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0001-c00006",
+              "quote": "We also compare with the “Lottery Ticket Hypothesis” (Frankle & Carbin, 2019), and find that with optimal learning rate, the “winning ticket” initialization as used in Frankle & Carbin (2019) does not bring improvement over random initialization."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G03",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.916499,
+          "prompt_tokens": 16670,
+          "completion_tokens": 241,
+          "total_tokens": 16911,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:30:40.974383+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：2；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "G04",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.435801,
+          "prompt_tokens": 20188,
+          "completion_tokens": 571,
+          "total_tokens": 20759,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 2.520691,
+          "prompt_tokens": 21042,
+          "completion_tokens": 662,
+          "total_tokens": 21704,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.969667,
+          "prompt_tokens": 21983,
+          "completion_tokens": 662,
+          "total_tokens": 22645,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:30:48.248406+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不够。第一篇论文的彩票假说认为，获胜票不仅在于子网络结构，还在于其保留的原始初始化：剪枝后把未剪连接重置为训练前的初始值，再单独训练，才能达到与原网络相当的测试精度；若保留结构但随机重新初始化，网络会随剪枝越来越慢并损失测试精度。",
+          "citations": [
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 1,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0001-c00011",
+              "quote": "The winning tickets we find have won the initialization lottery: their connections have initial weights that make training particularly effective."
+            },
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 2,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0002-c00026",
+              "quote": "Unique to our work, each unpruned connection’s value is then reset to its initialization from original network before it was trained."
+            },
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 4,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0004-c00056",
+              "quote": "We find that initialization is crucial for the efficacy of a winning ticket."
+            },
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 4,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0004-c00057",
+              "quote": "Unlike winning tickets, the reinitialized networks learn increasingly slower than the original network and lose test accuracy after little pruning."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文则针对预定义目标架构的结构化剪枝给出不同建议：既然剪枝后的模型从随机初始化直接训练也能达到相当或更好的性能，就可以省去完整的三阶段流程，直接从头训练目标网络；继承大模型的权重并非必然最优，甚至可能使剪枝模型陷入较差的局部极小值。",
+          "citations": [
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 1,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0001-c00006",
+              "quote": "For pruning algorithms which assume a predefined target network architecture, one can get rid of the full pipeline and directly train the target network from scratch."
+            },
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 2,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0002-c00018",
+              "quote": "directly training the small target model from random initialization can achieve the same, if not better, performance, as the model obtained from the three-stage pipeline."
+            },
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 2,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0002-c00019",
+              "quote": "inheriting weights from a large model is not necessarily optimal, and might trap the pruned model into a bad local minimum"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G05",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.054427,
+          "prompt_tokens": 16237,
+          "completion_tokens": 415,
+          "total_tokens": 16652,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:30:50.630853+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的结论是：标准注意力模块并不提供有意义的解释，不应被当作解释。作者报告，在文本分类、问答和自然语言推理任务中，带标准注意力机制的 BiLSTM 并未一致表现出“注意力权重与特征重要性相关”和“改变注意力会相应改变预测”这两项性质。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 1,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0001-c00013",
+              "quote": "Our findings show that standard attention modules do not provide meaningful explanations and should not be treated as though they do."
+            },
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 1,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0001-c00012",
+              "quote": "We report that neither property is consistently observed by a BiLSTM with a standard attention mechanism in the context of text classification, question answering (QA), and Natural Language Inference (NLI) tasks."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第一篇论文还指出，注意力权重常与基于梯度的特征重要性度量不相关，且可以找到与原始注意力差异很大却产生等效预测的注意力分布。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 1,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0001-c00013",
+              "quote": "For example, learned attention weights are frequently uncorrelated with gradient-based measures of feature importance, and one can identify very different attention distributions that nonetheless yield equivalent predictions."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文认为，“注意力是否是解释”取决于所采用的解释定义：若把解释理解为提供合理但不一定忠实的理由，则第一篇论文以“不具排他性”为由否定注意力并不成立，且需要人工评估来检验理由的合理性。",
+          "citations": [
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 8,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0008-c00094",
+              "quote": "If we accept the Rudin and Riedl definitions of explainability as providing a plausible, but not necessarily faithful rationale for model prediction, then the argument against attention mechanisms because they are not exclusive as claimed by Jain and Wallace is invalid, and human evaluation (which they do not consult) is necessary to evaluate the plausibility of generated rationales."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 9,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0009-c00099",
+              "quote": "Whether or not attention is explanation depends on the definition of explainability one is looking for: plausible or faithful explanations (or both)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文对模型范围提出要求：它指出第一篇论文把注意力分布和输出层从计算它们的参数中分离出来，并把每个注意力分数当作独立单元、为每个实例单独计算对抗分布，因此没有展示出一个能产生所称对抗分布的对抗模型，不能把这些对抗注意力视为同样合理或忠实的解释。",
+          "citations": [
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 3,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0003-c00033",
+              "quote": "Notably, Jain and Wallace detach the attention distribution and output layer of their pretrained network from the parameters that compute them (see Figure 1), treating each attention score as a standalone unit independent of the model. In addition, they compute an independent adversarial distribution for each instance."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 4,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0004-c00041",
+              "quote": "In summary, due to the per-instance nature of the demonstration and the fact that model parameters have not been learned or manipulated directly, Jain and Wallace have  not shown the existence of an adversarial model  that produces the claimed adversarial distributions. Thus, we cannot treat these adversarial attentions as equally plausible or faithful explanations for model prediction."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文主张检验应纳入模型的全部要素，并提出了包括均匀权重基线、多种随机种子下的方差校准、冻结预训练权重和端到端对抗注意力训练在内的替代测试。",
+          "citations": [
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 1,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0001-c00013",
+              "quote": "We challenge many of the assumptions underlying this work, arguing that such a claim depends on one’s definition of explanation, and that testing it needs to take into account all elements of the model. We propose four alternative tests to determine when/whether attention can be used as explanation: a simple uniform-weights baseline; a variance calibration based on multiple random seed runs; a diagnostic framework using frozen weights from pretrained models; and an end-to-end adversarial attention training protocol."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G06",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.320841,
+          "prompt_tokens": 14008,
+          "completion_tokens": 797,
+          "total_tokens": 14805,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 3.007782,
+          "prompt_tokens": 14951,
+          "completion_tokens": 820,
+          "total_tokens": 15771,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:30:57.256403+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 26
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文发现，注意力权重通常并不提供有意义的解释：它们常与基于梯度的特征重要性度量不相关，而且可以找到差异很大却产生等效预测的注意力分布。作者据此认为，标准注意力模块不应被当作解释来对待。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 1,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0001-c00013",
+              "quote": "We find that they largely do not. For example, learned attention weights are frequently uncorrelated with gradient-based measures of feature importance, and one can identify very different attention distributions that nonetheless yield equivalent predictions. Our findings show that standard attention modules do not provide meaningful explanations and should not be treated as though they do."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的保留意见是：这类反例不足以否定注意力的解释价值。作者用诊断测试检验注意力分布：把预训练模型的注意力权重冻结为权重，用于一个非上下文的多层感知机；若这些权重表现良好，就认为它们有帮助且一致，具有某种解释性。作者还指出，若对抗性分布真是等价的替代解释，它们在该诊断中应表现相当；但结果显示，对抗训练找到的替代分布表现较差，而传统注意力机制学到的权重表现更好，因此这些结果不能轻易被对抗性地“破解”。",
+          "citations": [
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 2,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0002-c00019",
+              "quote": "In §3.4, we present a simple yet effective  diagnostic tool  which tests attention distributions for their usefulness by using them as frozen weights in a non-contextual multi-layered perceptron (MLP) architecture. The favorable performance of LSTM-trained weights provides additional support for the coherence of trained attention scores. This demonstrates a sense in which attention components indeed provide a meaningful model-agnostic interpretation of tokens in an instance."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 5,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0005-c00066",
+              "quote": "In addition, this setup serves as an effective diagnostic tool for assessing the utility of adversarial attention distributions: if such distributions are truly alternative, they should be equally useful as guides as their base equivalent, and thus perform comparably."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 9,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0009-c00101",
+              "quote": "We’ve shown that alternative attention distributions found via adversarial training methods perform poorly relative to traditional attention mechanisms when used in our diagnostic MLP model. These results indicate that trained attention mechanisms in RNNs on our datasets do in fact learn something meaningful about the relationship between tokens and prediction which cannot be easily ‘hacked’ adversarially."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G07",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.168656,
+          "prompt_tokens": 5498,
+          "completion_tokens": 510,
+          "total_tokens": 6008,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:30:59.650845+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 78
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不是同一种测试。第一篇论文在推理时直接构造反事实注意力分布：先随机置换已观测的注意力权重，再搜索与原始权重差异最大、却仍给出近似相同预测的“对抗”注意力权重。第二篇论文指出，这种做法把注意力分布和输出层从计算它们的参数中分离出来，逐实例独立构造分布，因而移除了“模型被训练去关注这些词”这一联系；它认为这不能证明存在一个产生这些分布的对抗模型。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 4,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0004-c00053",
+              "quote": "To generate counterfactual attention distributions, we first consider randomly permuting observed attention weights and recording associated changes in model outputs (4.2.1). We then propose explicitly searching for “adversarial” attention weights that maximally differ from the observed attention weights (which one might show in a heatmap and use to explain a model prediction), and yet yield an effectively equivalent prediction (4.2.2)."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 3,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0003-c00033",
+              "quote": "Notably, Jain and Wallace detach the attention distribution and output layer of their pretrained network from the parameters that compute them (see Figure 1), treating each attention score as a standalone unit independent of the model. In addition, they compute an independent adversarial distribution for each instance."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 3,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0003-c00036",
+              "quote": "Jain and Wallace provide alternative distributions which may result in similar predictions, but in the process they remove the very linkage which motivates the original claim of attention distribution explainability, namely the fact that the model was trained to attend to the tokens it chose. A reliable adversary must take this consideration into account, as our setup in §4 does."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "Jain 与 Wallace 的随机操作是随机置换注意力权重：把原始注意力权重重新分配到任意随机抽取的输入特征位置，并记录模型输出的变化。第二篇论文提出的训练方案是端到端的对抗注意力训练协议，即一种模型一致的训练协议：用修改后的损失函数，在考虑与通常训练的基模型注意力分数距离的同时，学习对抗注意力分布的参数，使该参数化在所有训练实例上保持一致。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 7,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0007-c00105",
+              "quote": "First, we simply scramble the original attention weights αˆ, re-assigning each value to an arbitrary, randomly sampled index (input feature)."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 2,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0002-c00020",
+              "quote": "In §4, we introduce a  model-consistent  training protocol for finding adversarial attention weights, correcting some flaws we found in the previous approach. We train a model using a modified loss function which takes into account the distance from an ordinarily-trained base model’s attention scores in order to learn parameters for adversarial attention distributions."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 6,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0006-c00075",
+              "quote": "Having demonstrated three methods which test the meaningfulness of attention distributions as instruments of explainability with adequate control, we now propose a model-consistent training protocol for finding adversarial attention distributions through a coherent parameterization, which holds across all training instances."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G08",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.777319,
+          "prompt_tokens": 13740,
+          "completion_tokens": 638,
+          "total_tokens": 14378,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:02.700985+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 94
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不是。第一篇论文主张联合缩放，并明确限制所有层按相同比例统一缩放；其联合缩放的三个维度是深度、宽度和分辨率。",
+          "citations": [
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 1,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0001-c00005",
+              "quote": "we propose a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coefficient."
+            },
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 3,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0003-c00030",
+              "quote": "In order to further reduce the design space, we restrict that all layers must be scaled uniformly with constant ratio."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文则指出，对每个阶段等量放大并非最优，并采用非均匀缩放策略，逐步把更多层加到较后的阶段（例如第 5 和第 6 阶段），以在不显著增加运行开销的情况下提升网络容量。",
+          "citations": [
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 2,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0002-c00017",
+              "quote": "(3) equally scaling up every stage is sub-optimal."
+            },
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 4,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0004-c00052",
+              "quote": "as a heuristic, we also gradually add more layers to later stages (e.g., stage 5 and 6 in Table 4) in order to increase the network capacity without adding much runtime overhead."
+            },
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 4,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0004-c00046",
+              "quote": "In this paper, we will use a non-uniform scaling strategy to gradually add more layers to later stages."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G09",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.388131,
+          "prompt_tokens": 15756,
+          "completion_tokens": 293,
+          "total_tokens": 16049,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:04.302629+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 85
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文提出复合缩放方法，用统一的复合系数同时缩放网络的深度、宽度和分辨率，并强调三者需要平衡；文中指出任意缩放需要繁琐的手动调参且往往得到次优的精度与效率，但并未给出推理图像尺寸的上限。",
+          "citations": [
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 1,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0001-c00005",
+              "quote": "we propose a new scaling method that uniformly scales all dimensions of depth/width/resolution using a simple yet highly effective compound coefficient."
+            },
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 1,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0001-c00007",
+              "quote": "Though it is possible to scale two or three dimensions arbitrarily, arbitrary scaling requires tedious manual tuning and still often yields sub-optimal accuracy and efficiency."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文沿用类似的复合缩放，但明确限制最大推理图像尺寸为 480，因此不允许推理图像尺寸无限增大；理由是过大的图像常带来昂贵的显存开销和训练速度开销。",
+          "citations": [
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 4,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0004-c00052",
+              "quote": "we restrict the maximum inference image size to 480, as very large images often lead to expensive memory and training speed overhead"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G10",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.483809,
+          "prompt_tokens": 15480,
+          "completion_tokens": 244,
+          "total_tokens": 15724,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:06.049991+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "不符合。第一篇论文明确批评把 FLOPs 这类间接计算复杂度指标当作设计依据：它指出直接指标（如速度）还取决于内存访问成本和平台特性，因此主张在目标平台上评测直接指标，而不是只考虑 FLOPs。",
+          "citations": [
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 1,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0001-c00007",
+              "quote": "Currently, the neural network architecture design is mostly guided by the indirect metric of computation complexity, i.e., FLOPs. However, the direct metric, e.g., speed, also depends on the other factors such as memory access cost and platform characterics. Thus, this work proposes to evaluate the direct metric on the target platform, beyond only considering FLOPs."
+            },
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 3,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0003-c00023",
+              "quote": "First, the direct metric (e.g., speed) should be used instead of the indirect ones (e.g., FLOPs). Second, such metric should be evaluated on the target platform."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文对 MobileNetV2 同时测量两类指标：一类是乘加次数（MAdd）所表示的操作量，另一类是实际延迟（运行时间）。其摘要说明评测的是准确率与乘加次数、实际延迟及参数量之间的权衡；表 4 则分别列出 MAdds 与在 Google Pixel 1 手机上用 TF-Lite 测得的单核运行时间（毫秒）。",
+          "citations": [
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 1,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0001-c00008",
+              "quote": "We evaluate the trade-offs between accuracy, and number of operations measured by multiply-adds (MAdd), as well as actual latency, and the number of parameters."
+            },
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 7,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0007-c00089",
+              "quote": "As is common practice for ops, we count the total number of Multiply-Adds. In the last column we report running time in milliseconds (ms) for a single large core of the Google Pixel 1 phone (using TF-Lite)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G11",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.879872,
+          "prompt_tokens": 18425,
+          "completion_tokens": 414,
+          "total_tokens": 18839,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:08.234622+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，SoundStream 适合低延迟实现，支持可流式推理（streamable inference），并能在智能手机 CPU 上实时运行。",
+          "citations": [
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 1,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0001-c00005",
+              "quote": "In addition, the model is amenable to a low latency implementation, which supports streamable inference and runs in real time on a smartphone CPU."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文并未说 EnCodec 的所有配置都必须流式运行。作者明确区分两种变体：一种面向低延迟可流式设置，另一种是高保真、不可流式的用法；并分别描述了不可流式与可流式设置下的填充方式。",
+          "citations": [
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 3,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0003-c00034",
+              "quote": "We use two variants of the model, depending on whether we target the low-latency streamable setup, or a high fidelity non-streamable usage."
+            },
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 4,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0004-c00037",
+              "quote": "Non-streamable.  In the non-streamable setup, we use for each convolution a total padding of K − S, split equally before the first time step and after the last one (with one more before if K − S is odd)."
+            },
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 4,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0004-c00038",
+              "quote": "Streamable.  For the streamable setup, all padding is put before the first time step."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "因此，SoundStream 支持流式推理并不意味着 EnCodec 的所有配置都必须流式运行；EnCodec 同时提供可流式与不可流式两种设置，并比较了两者的表现。",
+          "citations": [
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 9,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0009-c00092",
+              "quote": "We also investigate streamable vs. non-streamable setups and report results in Table 3."
+            },
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 9,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0009-c00087",
+              "quote": "Table 3: Streamable vs. Non-streamable evaluations at 6 kbps on an equal mix of speech and music."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G12",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.477524,
+          "prompt_tokens": 18358,
+          "completion_tokens": 411,
+          "total_tokens": 18769,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:10.999529+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文报告训练了超过 400 个语言模型，原文为“over 400 language models”，这是下限式表述，并非精确计数。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "By training over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文报告训练了 47 个模型，原文为“we train 47 models”，这是精确计数。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 4,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0004-c00051",
+              "quote": "we train 47 models with the MPT architecture (MosaicML, 2023) of varying size and token ratios"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G13",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.833589,
+          "prompt_tokens": 18104,
+          "completion_tokens": 167,
+          "total_tokens": 18271,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:13.134764+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，实际训练并验证的 Chinchilla 模型有 70B 参数，对照的是使用相同计算预算的 Gopher（280B）。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "We test this hypothesis by training a predicted computeoptimal model, Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and  4×  more more data."
+            },
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "Chinchilla uniformly and significantly outperforms Gopher (280B), GPT-3 (175B), Jurassic-1 (178B), and Megatron-Turing NLG (530B) on a large range of downstream evaluation tasks."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文图 1 的替代方案是：原本要训练 13B 模型，改为训练 7B 模型并增加数据，以在推理阶段弥补训练差异；其对照对象是 13B 模型。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 2,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0002-c00017",
+              "quote": "An LLM developer seeking to train a 13B model who expects 2 trillion tokens of inference demand during the model’s lifetime can reduce their total compute by 1.7 × 10 22  FLOPs (17%) by instead training a 7B model on more data (a). The extra compute required to train the 7B model beyond its Chinchilla-optimal point to match the 13B’s quality is made up for during inference (b), (c)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G14",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.066095,
+          "prompt_tokens": 17118,
+          "completion_tokens": 337,
+          "total_tokens": 17455,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.210523,
+          "prompt_tokens": 17737,
+          "completion_tokens": 344,
+          "total_tokens": 18081,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:16.771614+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文报告，Chinchilla 是在 1.4 trillion tokens 上训练的，这属于预训练阶段。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 2,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0002-c00016",
+              "quote": "We verify this by training a more compute-optimal 70B model, called Chinchilla, on 1.4 trillion tokens."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的图 1 给出的是一个示意场景：开发者预期模型生命周期内的推理需求为 2 trillion tokens，这属于推理阶段，而非训练阶段。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 2,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0002-c00017",
+              "quote": "An LLM developer seeking to train a 13B model who expects 2 trillion tokens of inference demand during the model’s lifetime can reduce their total compute by 1.7 × 10 22  FLOPs (17%) by instead training a 7B model on more data (a)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G15",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.385084,
+          "prompt_tokens": 17501,
+          "completion_tokens": 210,
+          "total_tokens": 17711,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:18.477622+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 87
+      },
+      "error": {
+        "code": "VALIDATION_ERROR",
+        "message": "回答中的数值或单位无法回溯到引用原文：1, 7；请为该段引用含这些数值的原文，或删去无依据数字及关联陈述。"
+      },
+      "id": "G16",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.346355,
+          "prompt_tokens": 17537,
+          "completion_tokens": 278,
+          "total_tokens": 17815,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.424413,
+          "prompt_tokens": 18097,
+          "completion_tokens": 259,
+          "total_tokens": 18356,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_3",
+          "elapsed_seconds": 1.057028,
+          "prompt_tokens": 18638,
+          "completion_tokens": 259,
+          "total_tokens": 18897,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:22.620697+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文把“训练代价相当”理解为：中奖子网单独训练时，达到与原网络相当的测试准确率，且所用迭代次数与原网络相近；其假说表述为子网“reach test accuracy comparable to the original network in a similar number of iterations”，并进一步限定为“original network after training for at most the same number of iterations”。该文还以早停准则结束训练的迭代次数作为学习速度的代理指标，即训练过程中验证损失最小的迭代。",
+          "citations": [
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 1,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0001-c00011",
+              "quote": "dense, randomly-initialized, feed-forward networks contain subnetworks (winning tickets) that—when trained in isolation— reach test accuracy comparable to the original network in a similar number of iterations."
+            },
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 2,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0002-c00023",
+              "quote": "original network after training for at most the same number of iterations."
+            },
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 1,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0001-c00017",
+              "quote": "As a proxy for the speed at which a network learns, we use the iteration at which an early-stopping criterion would end training. The particular early-stopping criterion we employ throughout this paper is the iteration of minimum validation loss during training."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文指出，仅按与大型模型相同的轮数训练小型剪枝模型可能不公平，因为小型模型每轮计算量显著更少；也可按浮点运算量折算，使剪枝模型的训练计算量与训练大型模型相同。据此，Scratch-E 指小型剪枝模型训练相同轮数，Scratch-B 指训练相同计算预算；在 ImageNet 上，若剪枝模型节省超过 2× FLOPs，Scratch-B 只把轮数加倍，因此其计算预算仍少于大型模型训练，且延长轮数时学习率衰减计划也按比例延长。",
+          "citations": [
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 4,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0004-c00039",
+              "quote": "Naively training for the same number of epochs as we train the large model might be unfair, since the small pruned model requires significantly less computation for one epoch. Alternatively, we could compute the floating point operations (FLOPs) for both the pruned and large models, and choose the number of training epoch for the pruned model that would lead to the same amount of computation as training the large model."
+            },
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 4,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0004-c00040",
+              "quote": "In our experiments, we use  Scratch-E  to denote training the small pruned models for the same epochs, and  Scratch-B  to denote training for the same amount of computation budget (on ImageNet, if the pruned model saves more than 2× FLOPs, we just double the number of epochs for training Scratch-B, which amounts to less computation budget than large model training). When extending the number of epochs in Scratch-B, we also extend the learning rate decay schedules proportionally."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G17",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.698514,
+          "prompt_tokens": 16492,
+          "completion_tokens": 607,
+          "total_tokens": 17099,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:25.668546+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文为在较高学习率下找到中奖子网，探索了从 0 线性预热到初始学习率的训练技巧；作者报告，预热使在较高学习率下找到中奖子网成为可能。",
+          "citations": [
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 8,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0008-c00102",
+              "quote": "we explore the effect of linear learning rate warmup from 0 to the initial learning rate over k iterations."
+            },
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 8,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0008-c00102",
+              "quote": "Warmup makes it possible to find winning tickets, exceeding this initial accuracy when P m  ≥ 1.5%."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文在结构化剪枝的两种初始学习率 0.1 和 0.01 下比较中奖初始化与随机初始化，发现两种情况下使用中奖初始化都没有带来准确率提升，仅与随机初始化持平。",
+          "citations": [
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 11,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0011-c00104",
+              "quote": "with two initial learning rates: 0.1 and 0.01. In both cases, using winning tickets does not bring improvement on accuracy."
+            },
+            {
+              "paper": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+              "page": 12,
+              "chunk": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733-p0012-c00112",
+              "quote": "using the original initialization is only on par with random initialization for both large and small initial learning rates."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G18",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.736029,
+          "prompt_tokens": 16360,
+          "completion_tokens": 272,
+          "total_tokens": 16632,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:27.719415+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 60
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，TVD 用于衡量输出分布之间的差异，JSD 用于衡量两个注意力分布之间的差异。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 4,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0004-c00056",
+              "quote": "between output distributions, defined as follows. TVD(ˆy 1 , yˆ 2 ) = 1 P|Y| We use 2 i=1 |yˆ 1i  − yˆ 2i |. the Jensen-Shannon Divergence (JSD) to quantify the difference between two attention dis-2 KL [α 1 ||α1 + α2 ] + tributions: JSD(α 1 , α 2 ) = 1 2 1 2KL[α 2 ||α1 + α2 2 ]."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文同样将 TVD 用于比较预测分数，将 JSD 用于比较注意力权重分布。",
+          "citations": [
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 5,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0005-c00056",
+              "quote": "Distance (TVD) for comparing prediction scores yˆ and Jensen-Shannon Divergence (JSD) for comparing weighting distributions α:"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G19",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.640013,
+          "prompt_tokens": 11653,
+          "completion_tokens": 256,
+          "total_tokens": 11909,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:29.597622+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 75
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文将注意力权重与两类特征重要性度量做相关性比较：基于梯度的特征重要性度量，以及通过留一法（LOO，即“特征擦除”）得到的模型输出差异。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 4,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0004-c00058",
+              "quote": "Specifically we measure correlations between attention and: (1) gradient based measures of feature importance (τ g ), and, (2) differences in model output induced by leaving features out ( τ loo)."
+            },
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 2,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0002-c00022",
+              "quote": "1. To what extent do induced attention weights correlate with measures of feature importance – specifically, those resulting from gradients and leave-one-out (LOO) methods?"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文为校准注意力本身的自然波动，使用不同的随机种子重复多次训练序列，以量化训练模型中可预期的注意力权重方差，并将其作为“正常”方差的基线。",
+          "citations": [
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 5,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0005-c00062",
+              "quote": "We do this by repeating their analysis on eight models trained from the main setup using different initialization random seeds. The variance introduced in the attention distributions represents a baseline amount of variance that would be considered normal."
+            },
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 2,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0002-c00019",
+              "quote": "We next (§3.3) examine the  expected variance  in attention-produced weights by initializing multiple training sequences with different random seeds, allowing a better quantification of how much variance can be expected in trained models."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G20",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.502997,
+          "prompt_tokens": 13296,
+          "completion_tokens": 311,
+          "total_tokens": 13607,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:31.367684+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 33
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文指出，随机打乱注意力权重通常只会使模型输出发生很小的变化。",
+          "citations": [
+            {
+              "paper": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+              "page": 2,
+              "chunk": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322-p0002-c00025",
+              "quote": "Even more strikingly, randomly permuting attention weights often induces only minimal changes in output."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的 uniform baseline 将注意力分布冻结为隐藏状态上的均匀权重。",
+          "citations": [
+            {
+              "paper": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+              "page": 5,
+              "chunk": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47-p0005-c00059",
+              "quote": "We thus introduce a  uniform  model variant, identical to the main setup except that the attention distribution is frozen to uniform weights over the hidden states."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G21",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.735286,
+          "prompt_tokens": 7646,
+          "completion_tokens": 141,
+          "total_tokens": 7787,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:33.332956+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的摘要报告，EfficientNet-B7 在 ImageNet 上达到 84.3% 的 top-1 准确率。",
+          "citations": [
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 1,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0001-c00006",
+              "quote": "In particular, our EfficientNet-B7 achieves state-of-the-art 84.3% top-1 accuracy on ImageNet, while being  8.4x smaller  and  6.1x faster  on inference than the best existing ConvNet."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的摘要报告，EfficientNetV2 在相同的 ImageNet21k 上预训练后，在 ImageNet ILSVRC2012 上达到 87.3% 的 top-1 准确率。",
+          "citations": [
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 1,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0001-c00008",
+              "quote": "By pretraining on the same ImageNet21k, our EfficientNetV2 achieves 87.3% top-1 accuracy on ImageNet ILSVRC2012, outperforming the recent ViT by 2.0% accuracy while training 5x-11x faster using the same computing resources."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G22",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.463146,
+          "prompt_tokens": 16998,
+          "completion_tokens": 255,
+          "total_tokens": 17253,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:35.012835+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的摘要报告，EfficientNet-B7 在推理阶段比当时最佳卷积网络快 6.1x，同时小 8.4x。",
+          "citations": [
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 1,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0001-c00006",
+              "quote": "In particular, our EfficientNet-B7 achieves state-of-the-art 84.3% top-1 accuracy on ImageNet, while being  8.4x smaller  and  6.1x faster  on inference than the best existing ConvNet."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的摘要报告，在相同计算资源下，EfficientNetV2 的训练速度比 ViT 快 5x-11x，同时准确率高 2.0%。",
+          "citations": [
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 1,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0001-c00008",
+              "quote": "By pretraining on the same ImageNet21k, our EfficientNetV2 achieves 87.3% top-1 accuracy on ImageNet ILSVRC2012, outperforming the recent ViT by 2.0% accuracy while training 5x-11x faster using the same computing resources."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G23",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.194888,
+          "prompt_tokens": 18845,
+          "completion_tokens": 249,
+          "total_tokens": 19094,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:36.436453+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文用神经架构搜索设计一个新的基线网络，再将其扩展得到 EfficientNet 系列模型；第二篇论文在回顾时也说明，原版 EfficientNet 通过 NAS 搜索出基线 EfficientNet-B0，再用复合缩放策略扩展为 B1-B7。",
+          "citations": [
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 1,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0001-c00006",
+              "quote": "To go even further, we use neural architecture search to design a new baseline network and scale it up to obtain a family of models, called EfficientNets"
+            },
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 3,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0003-c00033",
+              "quote": "It leverages NAS to search for the baseline EfficientNet-B0 that has better trade-off on accuracy and FLOPs. The baseline model is then scaled up with a compound scaling strategy to obtain a family of models B1-B7."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的搜索阶段联合优化训练速度与参数效率（摘要表述），正文进一步说明其训练感知 NAS 旨在联合优化准确率、参数效率和训练效率；搜索空间在原有卷积操作之外加入了 Fused-MBConv 这一新操作。",
+          "citations": [
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 1,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0001-c00005",
+              "quote": "we use a combination of training-aware neural architecture search and scaling, to jointly optimize training speed and parameter efficiency. The models were searched from the search space enriched with new ops such as Fused-MBConv."
+            },
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 4,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0004-c00049",
+              "quote": "aims to jointly optimize accuracy, parameter efficiency, and training efficiency on modern accelerators. Specifically, we use EfficientNet as our backbone. Our search space is a stage-based factorized space similar to (Tan et al., 2019), which consists of the design choices for convolutional operation types {MBConv, Fused-MBConv}"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G24",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.348979,
+          "prompt_tokens": 14964,
+          "completion_tokens": 377,
+          "total_tokens": 15341,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:39.023361+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 86
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，复合缩放所用的常数系数由在原小模型上进行的小规模网格搜索确定。",
+          "citations": [
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 2,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0002-c00014",
+              "quote": "where α, β, γ are constant coefficients determined by a small grid search on the original small model."
+            },
+            {
+              "paper": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+              "page": 5,
+              "chunk": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70-p0005-c00057",
+              "quote": "where α, β, γ are constants that can be determined by a small grid search."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文提出改进的渐进学习：早期训练使用较小图像尺寸和较弱正则化（如 dropout 与数据增强），随后逐步增大图像尺寸并加入更强正则化，使正则化随图像尺寸自适应调整。其目的是在加快训练的同时避免准确率下降，并同时提升准确率。",
+          "citations": [
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 2,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0002-c00018",
+              "quote": "in the early training epochs, we train the network with small image size and weak regularization (e.g., dropout and data augmentation), then we gradually increase image size and add stronger regularization."
+            },
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 2,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0002-c00018",
+              "quote": "by dynamically adjusting regularization, our approach can speed up the training without causing accuracy drop."
+            },
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 2,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0002-c00022",
+              "quote": "We show that it speeds up training, and simultaneously improves accuracy."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G25",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.267317,
+          "prompt_tokens": 13560,
+          "completion_tokens": 275,
+          "total_tokens": 13835,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:40.612134+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，MAC 指内存访问成本，即内存访问操作的数量；作者在分析 1×1 卷积时将其定义为输入/输出特征图与卷积核权重的内存访问量之和，并指出实际 MAC 可能偏离理论值。",
+          "citations": [
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 4,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0004-c00037",
+              "quote": "Thus, the memory access cost (MAC), or the number of memory access operations, is MAC = hw(c 1 +c 2 )+c 1 c 2 . Note that the two terms correspond to the memory access for input/output feature maps and kernel weights, respectively."
+            },
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 5,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0005-c00042",
+              "quote": "Therefore, the real MAC may deviate from the theoretical one."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，MAdd 指乘加操作数；作者说明其按惯例统计总的 Multiply-Adds，并用它衡量计算量。",
+          "citations": [
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 1,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0001-c00008",
+              "quote": "We evaluate the trade-offs between accuracy, and number of operations measured by multiply-adds (MAdd), as well as actual latency, and the number of parameters."
+            },
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 7,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0007-c00089",
+              "quote": "As is common practice for ops, we count the total number of Multiply-Adds."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "不能将两者直接视为同一指标：MAC 统计的是内存访问操作，而 MAdd 统计的是乘加运算；第一篇论文也明确把内存访问成本与 FLOPs 区分开来，并指出它会影响实际速度。",
+          "citations": [
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 4,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0004-c00037",
+              "quote": "Thus, the memory access cost (MAC), or the number of memory access operations, is MAC = hw(c 1 +c 2 )+c 1 c 2 ."
+            },
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 1,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0001-c00008",
+              "quote": "We evaluate the trade-offs between accuracy, and number of operations measured by multiply-adds (MAdd), as well as actual latency, and the number of parameters."
+            },
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 2,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0002-c00019",
+              "quote": "One such factor is memory access cost (MAC). Such cost constitutes a large portion of runtime in certain operations like group convolution."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G26",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.927891,
+          "prompt_tokens": 18392,
+          "completion_tokens": 469,
+          "total_tokens": 18861,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:42.746166+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 119
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的通道设计约束来自其第一条指南：等通道宽度可最小化访存成本（MAC），即让逐点卷积的输入通道数与输出通道数相等。",
+          "citations": [
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 4,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0004-c00036",
+              "quote": "G1) Equal channel width minimizes memory access cost (MAC)."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的倒残差结构把捷径连接放在薄瓶颈层之间，而非经典残差块中通道数较多的层。",
+          "citations": [
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 1,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0001-c00007",
+              "quote": "is based on an inverted residual structure where the shortcut connections are between the thin bottleneck layers."
+            },
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 3,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0003-c00038",
+              "quote": "Note how classical residuals connects the layers with high number of channels, whereas the inverted residuals connect the bottlenecks."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical_with_source_overview",
+      "id": "G27",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.204313,
+          "prompt_tokens": 21643,
+          "completion_tokens": 185,
+          "total_tokens": 21828,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:44.225236+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 95
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，SoundStream 在 24 kHz 采样率、步幅因子为 320 时，每秒音频由编码器输出 75 帧；文中也把该输出描述为 75 Hz 的嵌入。",
+          "citations": [
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 4,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0004-c00051",
+              "quote": "When using a striding factor M = 320, each second of audio at sampling rate f s  = 24000 Hz is represented by S = 75 frames at the output of the encoder."
+            },
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 4,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0004-c00045",
+              "quote": "Embeddings @ 75 Hz\nWaveform @ 24 kHz"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，EnCodec 按文中编码器配置，在 24 kHz 音频上每秒输出 75 个潜在步。",
+          "citations": [
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 3,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0003-c00034",
+              "quote": "With this setup, the encoder outputs 75 latent steps per second of audio at 24 kHz, and 150 at 48 kHz."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G28",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.487736,
+          "prompt_tokens": 18280,
+          "completion_tokens": 230,
+          "total_tokens": 18510,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:46.012551+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文中，SoundStream 对量化器层施加结构化 dropout（quantizer dropout）：对每个输入样本，在 1 到 N_q 之间均匀随机采样 n_q，只使用前 n_q 个量化器，从而让单一模型覆盖不同目标码率。",
+          "citations": [
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 5,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0005-c00055",
+              "quote": "for each input example, we sample n q  uniformly at random in [1; N q ] and only use quantizers Q i  for i = 1 . . . n q . This can be seen as a form of structured dropout [43] applied to quantization layers."
+            },
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 1,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0001-c00005",
+              "quote": "By training with structured dropout applied to quantizer layers, a single model can operate across variable bitrates from 3 kbps to 18 kbps"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文中，EnCodec 在 RVQ 步骤通过选择保留的码本数量来适配不同带宽：训练时随机选取码本数（为 4 的倍数），对应 24 kHz 下的 1.5、3、6、12 或 24 kbps。",
+          "citations": [
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 6,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0006-c00058",
+              "quote": "we train the model to support the bandwidths 1.5, 3, 6, 12, and 24 kbps by selecting the appropriate number of codebooks to keep in the RVQ step"
+            },
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 4,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0004-c00042",
+              "quote": "When doing variable bandwidth training, we select randomly a number of codebooks as a multiple of 4, i.e. corresponding to a bandwidth 1.5, 3, 6, 12 or 24 kbps at 24 kHz."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G29",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.573269,
+          "prompt_tokens": 17102,
+          "completion_tokens": 382,
+          "total_tokens": 17484,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:48.010382+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 2,
+        "covered": 2,
+        "candidates": 96
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "第一篇论文的摘要指出，训练结合了对抗损失与重建损失，以从量化嵌入生成高质量音频；正文进一步说明，生成器总损失是各损失分量的加权和，其中重建部分包括特征损失与多尺度频谱重建损失。",
+          "citations": [
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 1,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0001-c00005",
+              "quote": "Training leverages recent advances in text-to-speech and speech enhancement, which combine adversarial and reconstruction losses to allow the generation of high-quality audio content from quantized embeddings."
+            },
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 6,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0006-c00073",
+              "quote": "The overall generator loss is a weighted sum of the different loss components:"
+            },
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 6,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0006-c00068",
+              "quote": "To promote fidelity of the decoded signal xˆ with respect to the original x we adopt two additional losses: i) a “feature” loss Lfeat, computed in the feature space defined by the G discriminator(s) [15]; ii) a multi-scale spectral reconstruction loss L rec  [47]. G"
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "第二篇论文的训练目标组合了重建损失、通过判别器实现的感知损失以及 RVQ 承诺损失。其 loss balancer 使每项损失的权重表示该项应占整体梯度的比例，从而把权重选择与损失本身的典型尺度解耦；当权重之和为 1 时，每个权重可解释为对应损失对模型梯度的贡献比例。",
+          "citations": [
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 5,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0005-c00050",
+              "quote": "We detail the training objective that combines a reconstruction loss term, a perceptual loss term (via discriminators), and the RVQ commitment loss."
+            },
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 1,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0001-c00015",
+              "quote": "We introduce a novel loss balancer mechanism to stabilize training: the weight of a loss now defines the fraction of the overall gradient it should represent, thus decoupling the choice of this hyper-parameter from the typical scale of the loss."
+            },
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 6,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0006-c00063",
+              "quote": "If Pi λi = 1, then each weight can be interpreted as the fraction of the model gradient that come from the corresponding loss."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G30",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.493834,
+          "prompt_tokens": 16716,
+          "completion_tokens": 437,
+          "total_tokens": 17153,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:50.834624+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文为拟合规模规律训练了超过 400 个语言模型，参数范围从 70 million 到超过 16 billion，训练数据 token 范围为 5 到 500 billion。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "By training over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens, we find that for compute-optimal training, the model size and the number of training tokens should be scaled equally"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G31",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.943498,
+          "prompt_tokens": 9497,
+          "completion_tokens": 123,
+          "total_tokens": 9620,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:52.151707+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要报告 Chinchilla 在 MMLU 上的平均准确率为 67.5%。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "As a highlight, Chinchilla reaches a state-of-the-art average accuracy of 67.5% on the MMLU benchmark, greater than a 7% improvement over Gopher."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "在相同计算预算下，Chinchilla 使用的训练数据量是 Gopher 的 4 倍。",
+          "citations": [
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 1,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0001-c00006",
+              "quote": "We test this hypothesis by training a predicted computeoptimal model, Chinchilla, that uses the same compute budget as Gopher but with 70B parameters and  4×  more more data."
+            },
+            {
+              "paper": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+              "page": 2,
+              "chunk": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4-p0002-c00016",
+              "quote": "Based on our estimated compute-optimal frontier, we predict that for the compute budget used to train Gopher, an optimal model should be 4 times smaller, while being training on 4 times more tokens."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G32",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.643581,
+          "prompt_tokens": 8782,
+          "completion_tokens": 288,
+          "total_tokens": 9070,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.196416,
+          "prompt_tokens": 9352,
+          "completion_tokens": 232,
+          "total_tokens": 9584,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:55.255958+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文摘要举例的高推理需求约为 1B 次请求（~1B requests）。实证中，150M 模型测试到的最高比例为 10,000 tokens per parameter；大于 150M 的模型受资源限制最高只测试到 1,000 tokens per parameter。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 1,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0001-c00005",
+              "quote": "LLM researchers expecting reasonably large inference demand (~1B requests) should train models smaller and longer than Chinchilla-optimal."
+            },
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 5,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0005-c00064",
+              "quote": "loss does not plateau as we scale to 10,000 tokens per parameter for our 150M model. For models larger than 150M, we only test up to a maximum of 1,000 tokens per parameter due to resource constraints"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G33",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.603648,
+          "prompt_tokens": 8842,
+          "completion_tokens": 182,
+          "total_tokens": 9024,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:57.106169+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文指出，推理时的模型 FLOPs 利用率（MFU）最低可低至约 1%，而训练时的 MFU 典型区间为 40-60%。",
+          "citations": [
+            {
+              "paper": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+              "page": 7,
+              "chunk": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db-p0007-c00106",
+              "quote": "MFU can be as low as ~1% for inference (Pope et al., 2022) but is typically 40-60% during training (Korthikanti et al., 2022)."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G34",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.564679,
+          "prompt_tokens": 8641,
+          "completion_tokens": 114,
+          "total_tokens": 8755,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:31:58.922067+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文对 VGG-19 采用线性学习率预热，从 0 升至初始学习率，持续 k = 10000 次迭代（绿色曲线），目标学习率为 0.1。",
+          "citations": [
+            {
+              "paper": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+              "page": 8,
+              "chunk": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec-p0008-c00102",
+              "quote": "we explore the effect of linear learning rate warmup from 0 to the initial learning rate over k iterations. Training VGG-19 with warmup (k = 10000, green line) at learning rate 0.1 improves the test accuracy of the unpruned network by about one percentage point."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G35",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.155454,
+          "prompt_tokens": 9664,
+          "completion_tokens": 138,
+          "total_tokens": 9802,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:32:00.320965+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "UPSTREAM_ERROR",
+        "message": "DeepSeek流式连接、超时或返回格式错误，未返回未核验答案。"
+      },
+      "id": "G36",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 120.974079,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "http_status": null,
+          "status": "failed",
+          "failure_kind": "TIMEOUT",
+          "timeout_type": "ReadTimeout"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:34:01.517256+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 10
+      },
+      "error": {
+        "code": "UPSTREAM_ERROR",
+        "message": "DeepSeek流式连接、超时或返回格式错误，未返回未核验答案。"
+      },
+      "id": "G37",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.011873,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "http_status": null,
+          "status": "failed",
+          "failure_kind": "TLS_HANDSHAKE"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:34:02.756965+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "error": {
+        "code": "UPSTREAM_ERROR",
+        "message": "DeepSeek流式连接、超时或返回格式错误，未返回未核验答案。"
+      },
+      "id": "G38",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 3.251865,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "http_status": null,
+          "status": "failed",
+          "failure_kind": "TLS_HANDSHAKE"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:34:06.283219+00:00"
+    }
+  ],
+  "attempted": 38,
+  "calls": 45
+}

@@ -1,0 +1,44 @@
+{
+  "fast": {
+    "passed": 223,
+    "matched_baseline": 223,
+    "new": 0,
+    "seconds": 29.728
+  },
+  "special": {
+    "passed": 112,
+    "matched_baseline": 112,
+    "new": 0,
+    "seconds": 34.763
+  },
+  "coverage": {
+    "passed": 26,
+    "matched_baseline": 26,
+    "new": 0,
+    "seconds": 3.406
+  },
+  "improvements": {
+    "passed": 81,
+    "matched_baseline": 81,
+    "new": 0,
+    "seconds": 3.917
+  },
+  "validation": {
+    "passed": 27,
+    "matched_baseline": 27,
+    "new": 0,
+    "seconds": 1.582
+  },
+  "focused": {
+    "passed": 57,
+    "matched_baseline": 42,
+    "new": 15,
+    "seconds": 3.852
+  },
+  "regression": 469,
+  "additional": 57,
+  "unique_passed": 526,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0
+}

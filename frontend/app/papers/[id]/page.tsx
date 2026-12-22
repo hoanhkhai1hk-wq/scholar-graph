@@ -183,10 +183,11 @@ export default async function PaperDetailPage({
       <div className="sg-page-head">
         <Diagnostics summary="技术信息（接口路径与契约字段）">GET /api/v1/papers/{id}</Diagnostics>
         <h1 className="sg-title">{paper.title ?? "（标题未提取）"}</h1>
-        <p className="sg-lede">{paper.abstract ?? "（摘要未提供）"}</p>
-        <p className="sg-back">
-          <Link href={`/read/${id}`}>打开阅读器（章节导航与引用跳转）→</Link>
-        </p>
+        <div className="sg-detail-actions">
+          <Link className="sg-btn" href={`/read/${id}`}>打开阅读器 →</Link>
+          <span>{paper.year ?? "年份待核对"} · {paper.page_count} 页</span>
+        </div>
+        <p className="sg-lede" dir="auto">{paper.abstract ?? "（摘要未提供）"}</p>
       </div>
 
       {/* 解析状态：非终态时前端轮询，到达终态即停 */}

@@ -1,3 +1,5 @@
+"use client";
+import { useState } from "react";
 import type {Anchor,PaperMeta} from "@/lib/types";
 import AnchorTag from "./AnchorTag";
 type Candidate=PaperMeta&{candidate_origin?:string};
@@ -6,9 +8,17 @@ export interface Future{notice:string;directions:{topic:string;quote:string;anch
   remaining_candidate?:{topic:string;notice:string};error?:{message:string}}[];}
 const labels:Record<string,string>={include:"暂纳入候选",exclude:"已有更新研究，建议排除",uncertain:"证据不足，待核查"};
 export default function FutureDirections({value}:{value:Future}){
+  const [filter, setFilter] = useState("all");
+  const filtered = value.directions.filter(d => filter === "all" || d.decision === filter);
   return <section aria-label="未来方向核查结果"><h3>未来方向与更新研究对照</h3><p>{value.notice}</p>
     {!value.directions.length?<p>所选原文证据中没有找到作者明确提出的未来工作。</p>:null}
-    {value.directions.map((d,i)=><article className="sg-writing-paragraph" key={i} data-decision={d.decision}>
+    {value.directions.length > 0 && <div role="group" aria-label="按核查结论筛选" className="sg-segments">
+      {[["all","全部"],["include","暂纳入"],["exclude","已有后续研究"],["uncertain","待核查"]].map(([id,label]) => {
+        const count = value.directions.filter(d => id === "all" || d.decision === id).length;
+        return <button key={id} disabled={!count} aria-pressed={filter === id} onClick={() => setFilter(id)}>{label} · {count}</button>;
+      })}
+    </div>}
+    {filtered.map((d,i)=><article className="sg-writing-paragraph" key={d.anchor.chunk_id+d.topic+i} data-decision={d.decision}>
       <h4>{d.topic} <span className="sg-tag">{labels[d.decision]}</span></h4><p>{d.reason}</p>
       <p className="sg-mono">来源年份：{d.source_year??"尚未取得"} · 对照引文年份：{[...new Set(d.matches.map(m=>m.year).filter(y=>y!=null))].join("、")||"尚未取得"} · 检索时间：{new Date(d.searched_at).toLocaleString("zh-CN")}</p>
       <blockquote>{d.quote}</blockquote><AnchorTag anchor={d.anchor}/>

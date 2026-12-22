@@ -1,0 +1,82 @@
+{
+  "frozen_utc": "2026-12-20T04:13:02.011052+00:00",
+  "first_call_run_started": "2026-12-20T04:13:14.567776+00:00",
+  "finished": "2026-12-20T04:15:46.833805+00:00",
+  "model": "deepseek-chat",
+  "papers": 9,
+  "excluded": 25,
+  "rows": 50,
+  "passed": 43,
+  "categories": {
+    "single": {
+      "passed": 32,
+      "total": 39
+    },
+    "multi": {
+      "passed": 6,
+      "total": 6
+    },
+    "unanswerable": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "final_results": 47,
+  "failures": {
+    "refused": 3,
+    "timeout": 3,
+    "incorrect": 1
+  },
+  "calls": 52,
+  "status": {
+    "succeeded": 49,
+    "failed": 3
+  },
+  "http": {
+    "200": 49,
+    "None": 3
+  },
+  "reported_tokens": 458682,
+  "missing_usage": 3,
+  "citations": 67,
+  "exact_in_chunk": 67,
+  "normalized_in_pdf": 64,
+  "all_refs_retrieved": 40,
+  "misses": [
+    {
+      "id": "C04",
+      "reason": "误拒答。BLOOM 第 16 页说明按键与查询的距离衰减注意力分数。离线词法候选原排第 42，加入其他补充片段后被挤出 48 条预算，模型只提到架构图和斜率。",
+      "verdict": "refused"
+    },
+    {
+      "id": "C07",
+      "reason": "误拒答。Whisper 第 2 页写明 30 秒切分并配对相应时段转写文本。扩展词法检索中目标短语排第 98，未进入 48 条候选。",
+      "verdict": "refused"
+    },
+    {
+      "id": "C08",
+      "reason": "误拒答。Whisper 第 2 页说明较低概率抽取无人声片段用于语音活动检测。该句与 C07 在同一低排名段落，扩展检索排第 98。",
+      "verdict": "refused"
+    },
+    {
+      "id": "C12",
+      "reason": "上游 TIMEOUT，未拿到 HTTP 状态和答案。LLaVA 第 1 页相对得分 85.1% 的短语在离线候选第 4 位，不能判断模型能否答对。",
+      "verdict": "timeout"
+    },
+    {
+      "id": "C13",
+      "reason": "上游 TIMEOUT，未拿到 HTTP 状态和答案。LLaVA 第 3 页描述文本和边界框分工，参考短语离线排第 6，无法评价模型回答。",
+      "verdict": "timeout"
+    },
+    {
+      "id": "C14",
+      "reason": "上游 TIMEOUT，未拿到 HTTP 状态和答案。LLaVA 第 5 页明确首阶段冻结视觉编码器及语言模型，参考短语离线排第 26，无法评价模型回答。",
+      "verdict": "timeout"
+    },
+    {
+      "id": "C23",
+      "reason": "数值错误。量化常数和约 0.37 bits/参数答对，但另称第二次量化的块大小为“1 256”。第 5 页原文是 256，前一行的下标 1 混入解析文本并被复述，附加数值与原文冲突。",
+      "verdict": "incorrect"
+    }
+  ]
+}

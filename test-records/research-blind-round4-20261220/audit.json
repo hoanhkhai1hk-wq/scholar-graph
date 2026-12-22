@@ -1,0 +1,136 @@
+{
+  "frozen_utc": "2026-12-20T14:08:37.532576+00:00",
+  "first_call_run_started": "2026-12-20T14:08:57.860776+00:00",
+  "finished": "2026-12-20T14:12:48.716624+00:00",
+  "model": "deepseek-chat",
+  "papers": 9,
+  "excluded": 44,
+  "domains": {
+    "计算机视觉": {
+      "passed": 14,
+      "total": 16,
+      "single_passed": 11,
+      "single_total": 13
+    },
+    "机器学习": {
+      "passed": 12,
+      "total": 15,
+      "single_passed": 11,
+      "single_total": 13
+    },
+    "机器人": {
+      "passed": 13,
+      "total": 16,
+      "single_passed": 11,
+      "single_total": 13
+    },
+    "跨领域": {
+      "passed": 1,
+      "total": 3,
+      "single_passed": 0,
+      "single_total": 0
+    }
+  },
+  "retrieval": {
+    "lexical": 46,
+    "no_final": 2,
+    "lexical_bilingual_query": 2
+  },
+  "phases": {
+    "workspace_research_1": 50,
+    "workspace_research_2": 9,
+    "workspace_research_3": 5,
+    "workspace_query_rewrite": 2
+  },
+  "rows": 50,
+  "passed": 40,
+  "categories": {
+    "single": {
+      "passed": 33,
+      "total": 39
+    },
+    "multi": {
+      "passed": 2,
+      "total": 6
+    },
+    "unanswerable": {
+      "passed": 5,
+      "total": 5
+    }
+  },
+  "final_results": 48,
+  "failures": {
+    "refused": 3,
+    "incomplete": 3,
+    "citation": 2,
+    "validation": 1,
+    "timeout": 1
+  },
+  "calls": 66,
+  "status": {
+    "succeeded": 65,
+    "failed": 1
+  },
+  "http": {
+    "200": 66
+  },
+  "reported_tokens": 617328,
+  "missing_usage": 1,
+  "citations": 115,
+  "exact_in_chunk": 115,
+  "normalized_in_pdf": 111,
+  "offline_all_reference_phrases_found": 31,
+  "connection_retries": 0,
+  "misses": [
+    {
+      "id": "E08",
+      "verdict": "refused",
+      "reason": "第 2 页明确由物体中心所在单元负责检测。规则已进入解析片段，但 48 个候选未命中该短语，系统误拒答。"
+    },
+    {
+      "id": "E13",
+      "verdict": "incomplete",
+      "reason": "答出了逐像素 sigmoid 和二值损失，漏掉平均二元交叉熵这个定义。第 6、4 页的引文不能补足。第 3 页的定义已解析，扩展词法候选中排第 111，未进入最终 48 条。"
+    },
+    {
+      "id": "E15",
+      "verdict": "citation",
+      "reason": "结论与标准答案一致，但第 9 页引自 AdaMax 算法的一阶矩初始化，第 2、3 页所引片段仅显示偏差校正，未证明 Adam 两个移动平均从零初始化及早期偏向零。第 2 页的直接解释已解析，未进入最终候选。"
+    },
+    {
+      "id": "E18",
+      "verdict": "validation",
+      "reason": "最终校验提示数值 1 无法从引用原文回溯。没有发布可核验的回答，未保存被拦截的草稿，无法确定 1 的来源。"
+    },
+    {
+      "id": "E29",
+      "verdict": "incomplete",
+      "reason": "第 1 页要求策略误差随时间累积和人类示范可能非平稳。第一点答对，但第 9 页非马尔可夫性指历史依赖，不能替代非平稳性，第二点缺失。"
+    },
+    {
+      "id": "E39",
+      "verdict": "refused",
+      "reason": "第 4 页明确输出终止动作或达到预设步数上限。该句已解析，扩展词法候选中排第 126，未进入最终 48 条，系统误拒答。"
+    },
+    {
+      "id": "E41",
+      "verdict": "incomplete",
+      "reason": "AdamW 的解耦步骤正确。Adam 只答低阶矩和梯度的 L2 范数，未明确所用的是梯度的一阶矩与二阶矩。第 1 页对应短语未进入离线候选。"
+    },
+    {
+      "id": "E42",
+      "verdict": "citation",
+      "reason": "ACT 示范与模仿学习、QT-Opt 真实抓取与自监督强化学习都答到。但对学习信号作了具体判断，所引 QT-Opt 第 1 页只给出训练范式与成功率，未证明抓取成败如何给奖励。第 2、3 页有直接依据，回答未引用，按关键结论缺证计错。"
+    },
+    {
+      "id": "E43",
+      "verdict": "timeout",
+      "reason": "收到 HTTP 200 后读取流超时，耗时 61.82 秒，未得到可核验回答。两篇参考短语离线分别排第 8 和第 3，日志无法区分服务端与链路原因。"
+    },
+    {
+      "id": "E44",
+      "verdict": "refused",
+      "reason": "两篇均有候选，返回的引文可见 YOLO 45 帧每秒与 RT-1 图中的 3 Hz。系统提示引用仅覆盖部分论文，最终拒答，未按用途和单位完成比较。现有日志无法定位内部缺失环节。"
+    }
+  ]
+}

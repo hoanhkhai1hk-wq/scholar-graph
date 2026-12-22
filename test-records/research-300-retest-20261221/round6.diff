@@ -1,0 +1,136 @@
+--- a/backend/scholar_graph/workspace_research.py
++++ b/backend/scholar_graph/workspace_research.py
+@@ -439,6 +439,15 @@
+                      'unneeded numeric names, version labels and dataset codes. Preserve requested metric names '
+                      'and conditions, with exact supporting citations. If the requested experiment lacks evidence, '
+                      'do not repeat its numeric conditions in a limitation. Describe the gap without numbers.')
++    if paper_count > 1:
++        rules.append('Compare the actual conditions before claiming a disagreement. For conceptual questions '
++                     'omit illustrative counts, indices and examples. Quote the shortest complete supporting '
++                     'clause verbatim including its spacing. Never join two fragments in one quote.')
++    if re.search(r'范围|区间|上限|优于|超过|接近|几次|每秒|多少个', question):
++        rules.append('Check the opening summary for explicit endpoints and comparisons. If the body also '
++                     'reports a different bound or comparator, give both separately with their context and '
++                     'citations. Never substitute a weaker comparison for the requested one. A measurement '
++                     'may continue in the next excerpt: cite each source fragment separately.')
+     return ' '.join(rules)
+ 
+ 
+--- a/backend/scholar_graph/research_passages.py
++++ b/backend/scholar_graph/research_passages.py
+@@ -66,6 +66,25 @@
+ # Match translated technical vocabulary in the same passage, not in the
+ # document as a whole. These patterns identify topics, not target values.
+ _TECHNICAL = (
++    ('扩展|缩放|规模', r'scal(?:e[ds]?|ing)|siz(?:e[ds]?|ing)'),
++    ('阶段', r'stages?|phases?'), ('层', r'layers?'),
++    ('结构', r'structur\w*|architectur\w*'), ('剪枝', r'prun\w*'),
++    ('流式', r'stream\w*'), ('配置', r'configur\w*|setup|settings?'),
++    ('通道', r'channels?'), ('访存', r'memory\s+access'),
++    ('常数|系数', r'constants?|coefficients?|factors?'),
++    ('确定|选择', r'determin\w*|choos\w*|chosen|select\w*'),
++    ('复合|联合', r'compound|joint\w*'),
++    ('重要性', r'importance|salien\w*'), ('特征', r'features?'),
++    ('相关性', r'correlat\w*'), ('预测', r'predict\w*|outputs?'),
++    ('分布', r'distributions?'), ('诊断', r'diagnos\w*'),
++    ('解释', r'expla\w*|interpret\w*'),
++    ('每秒', r'per\s+second|hz|fps'), ('步数|多少步|潜在步', r'steps?'),
++    ('潜在|隐空间', r'latent'), ('编码器', r'encoders?'),
++    ('模型', r'models?'), ('参数', r'parameters?'),
++    ('码率|比特率', r'bit[ -]?rates?|kbps|bps'),
++    ('重复|几次|次数', r'repeat\w*|replicat\w*|times|runs?|trials?'),
++    ('每点|数据点', r'points?'), ('重新初始|重置', r'reinitial\w*|reset\w*'),
++    ('平均', r'averag\w*|mean'), ('随机', r'random\w*'),
+     ('队列', r'queues?|enqueued?|dequeued?'), ('字典|词典', r'dictionar(?:y|ies)'),
+     ('容量', r'capacit\w*|sizes?'), ('限制', r'limit\w*|constrain\w*'),
+     ('批量|批内|批次|小批', r'(?:mini[ -]?)?batch(?:es)?'),
+@@ -106,6 +125,10 @@
+ 
+ def _technical_windows(chunks, question, budget):
+     active = [term for hint, term in _TECHNICAL if re.search(hint, question)]
++    # A numbered figure or table is a locator, not a measurement.
++    for kind, num in re.findall(r'(图|表|fig(?:ure)?\.?|table)\s*(\d+)\b(?!\.\d)', question, re.I | re.ASCII):
++        label = r'(?:fig(?:ure)?\.?|图)' if kind.lower().startswith(('f','图')) else r'(?:table|表)'
++        active.append(label + r'\s*' + num)
+     if not active:
+         return []
+     terms = list(dict.fromkeys(active + [term for hint, term in _CONCEPTS + _FACETS
+@@ -270,15 +293,43 @@
+         seen.add(key)
+         result.append(row)
+ 
++    def add_window(index, text):
++        source = bundle['chunks'][index]
++        append(dict(paper_id=source['paper_id'], source_order=index, record_type=source['type'],
++                    anchor=chunk_anchor(source), quote=text, location=evidence_location(source)))
++
+     if ranked:
+         append(ranked[0])
+-    picks = extra + (abstracts if ranked else []) + [(i, q) for _, i, q in sorted(focused, key=lambda item: -item[0])]
++    # A high-density methods section can otherwise exhaust the entire
++    # supplement. Protect a few opening windows even without an Abstract tag.
++    lead = []
++    if ranked and limit >= 24:
++        lead = abstracts[:3]
++        if not lead:
++            for idx, chunk in enumerate(bundle['chunks']):
++                if chunk['page_number'] != 1 or chunk['type'] != 'text':
++                    continue
++                if len(chunk['text']) >= 300 and re.search(r'[.!?。！？]', chunk['text']):
++                    lead = [(idx, s) for s in sentence_windows(chunk['text'])][:3]
++                    break
++    picks = lead + extra + (abstracts if ranked else []) + [
++        (i, q) for _, i, q in sorted(focused, key=lambda item: -item[0])]
+     for i, quote in picks:
+         if len(result) >= 1 + limit // 3:
+             break
+         chunk = bundle['chunks'][i]
+-        append(dict(paper_id=chunk['paper_id'], source_order=i, record_type=chunk['type'],
+-                    anchor=chunk_anchor(chunk), quote=quote, location=evidence_location(chunk)))
++        add_window(i, quote)
++        # Follow a potentially split measurement only within one page and
++        # section. Never concatenate text across anchors or repair a value.
++        if (len(result) < 1 + limit // 3 and chunk['type'] == 'text'
++                and chunk['text'].rstrip().endswith(quote) and quote[-1:] not in '.!?。！？'
++                and i + 1 < len(bundle['chunks'])):
++            nxt = bundle['chunks'][i + 1]
++            tail = nxt['text'].lstrip()
++            if (nxt['type'] == 'text' and nxt['page_number'] == chunk['page_number']
++                    and nxt['section_path'] == chunk['section_path']
++                    and re.match(r'\d[\d,.]*\s*(?:%|[a-zA-Zμ°])', tail)):
++                add_window(i + 1, next(sentence_windows(tail)))
+     # Protect distinct experimental conditions that would otherwise fall
+     # below the cutoff. A number on its own never qualifies a passage.
+     if len(result) + len(ranked) > limit:
+--- a/backend/scholar_graph/deepseek_client.py
++++ b/backend/scholar_graph/deepseek_client.py
+@@ -69,6 +69,8 @@
+         # Allow larger evidence payloads time to start streaming. Explicit
+         # caller timeouts still take precedence; never replay a partial POST.
+         self._research_timeout = 90 if timeout is None else timeout
++        # A healthy stream can keep receiving data beyond one read interval.
++        self._research_deadline = 120 if timeout is None else timeout
+         self.calls = []
+         self._stopped = threading.Event()
+         self._response = None
+@@ -125,8 +127,9 @@
+                     'response_format': {'type': 'json_object'}}
+             if tools:
+                 body.update(tools=tools, tool_choice=tool_choice)
+-            deadline = self._research_timeout if phase.startswith('workspace_research_') else self.timeout
+-            with self._http(deadline) as client:
++            research = phase.startswith('workspace_research_')
++            deadline = self._research_deadline if research else self.timeout
++            with self._http(self._research_timeout if research else self.timeout) as client:
+                 with self._open_stream(client, body, meta) as response:
+                     self._response = response
+                     meta['http_status'] = response.status_code
+@@ -138,7 +141,7 @@
+                         if self._stopped.is_set():
+                             raise StreamCancelled
+                         if time.perf_counter() - started > deadline:
+-                            raise ValueError
++                            raise httpx.ReadTimeout('Stream deadline exceeded')
+                         size += len(line.encode('utf-8'))
+                         if size > 2 * 1024 * 1024:
+                             raise ValueError

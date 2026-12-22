@@ -1,0 +1,44 @@
+{
+  "unchanged_backend_files": 114,
+  "prior_questions": 150,
+  "exact_question_duplicates": 0,
+  "first_attempt_questions": 50,
+  "calls": 66,
+  "negative_context_checks": [
+    {
+      "id": "E46",
+      "file": "1512.03385.pdf",
+      "pattern": "ImageNet[- ]A\\b",
+      "pages": 12,
+      "hits": []
+    },
+    {
+      "id": "E47",
+      "file": "1703.06870.pdf",
+      "pattern": "thermal|infrared|nighttime",
+      "pages": 12,
+      "hits": []
+    },
+    {
+      "id": "E48",
+      "file": "1502.03167.pdf",
+      "pattern": "quantiz|8[- ]bit|int8",
+      "pages": 11,
+      "hits": []
+    },
+    {
+      "id": "E49",
+      "file": "1806.10293.pdf",
+      "pattern": "underwater|submerged|aquatic",
+      "pages": 23,
+      "hits": []
+    },
+    {
+      "id": "E50",
+      "file": "2212.06817.pdf",
+      "pattern": "iceland",
+      "pages": 31,
+      "hits": []
+    }
+  ]
+}

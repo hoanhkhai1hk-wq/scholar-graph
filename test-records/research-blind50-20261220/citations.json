@@ -1,0 +1,632 @@
+[
+  {
+    "id": "B01",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1607.06450v1.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B01",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "1607.06450v1.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B01",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "1607.06450v1.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B04",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1707.06347v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B04",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "1707.06347v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B05",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1707.06347v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B05",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "1707.06347v2.pdf",
+    "page": 4,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B06",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1707.06347v2.pdf",
+    "page": 6,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B07",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1910.02054v3.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B08",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1910.02054v3.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B08",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "1910.02054v3.pdf",
+    "page": 13,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B10",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2010.11929v2.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B10",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2010.11929v2.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B11",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2010.11929v2.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B12",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2010.11929v2.pdf",
+    "page": 4,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B14",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2101.03961v3.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B14",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2101.03961v3.pdf",
+    "page": 13,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B14",
+    "paragraph": 2,
+    "citation": 2,
+    "file": "2101.03961v3.pdf",
+    "page": 14,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B16",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2203.02155v1.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B16",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2203.02155v1.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B18",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2203.02155v1.pdf",
+    "page": 9,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B18",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2203.02155v1.pdf",
+    "page": 61,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B19",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2205.14135v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B19",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2205.14135v2.pdf",
+    "page": 6,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B19",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2205.14135v2.pdf",
+    "page": 22,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B19",
+    "paragraph": 2,
+    "citation": 2,
+    "file": "2205.14135v2.pdf",
+    "page": 6,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B20",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2205.14135v2.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B20",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2205.14135v2.pdf",
+    "page": 7,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B21",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2205.14135v2.pdf",
+    "page": 9,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B21",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2205.14135v2.pdf",
+    "page": 7,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B22",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2206.07682v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B22",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2206.07682v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B22",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2206.07682v2.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B22",
+    "paragraph": 2,
+    "citation": 2,
+    "file": "2206.07682v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B23",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2206.07682v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B23",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2206.07682v2.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B24",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2206.07682v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B25",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2210.02414v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B26",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2210.02414v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B26",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2210.02414v2.pdf",
+    "page": 4,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B28",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2305.18290v3.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B28",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2305.18290v3.pdf",
+    "page": 10,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B29",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2305.18290v3.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B30",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2305.18290v3.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B30",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2305.18290v3.pdf",
+    "page": 8,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B30",
+    "paragraph": 2,
+    "citation": 2,
+    "file": "2305.18290v3.pdf",
+    "page": 9,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B31",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2307.09288v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B34",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2412.19437v1.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B35",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2412.19437v1.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B35",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2412.19437v1.pdf",
+    "page": 35,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B36",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2412.19437v1.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B36",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2412.19437v1.pdf",
+    "page": 4,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B37",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2501.12948v2.pdf",
+    "page": 6,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B38",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2501.12948v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B38",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2501.12948v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B40",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1707.06347v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B40",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "1707.06347v2.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B40",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2203.02155v1.pdf",
+    "page": 6,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B40",
+    "paragraph": 2,
+    "citation": 2,
+    "file": "2203.02155v1.pdf",
+    "page": 3,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B42",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "1910.02054v3.pdf",
+    "page": 1,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B42",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "1910.02054v3.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B42",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2205.14135v2.pdf",
+    "page": 18,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B42",
+    "paragraph": 2,
+    "citation": 2,
+    "file": "2205.14135v2.pdf",
+    "page": 4,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B43",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2305.18290v3.pdf",
+    "page": 9,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B43",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2305.18290v3.pdf",
+    "page": 7,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B43",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2307.09288v2.pdf",
+    "page": 4,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B45",
+    "paragraph": 1,
+    "citation": 1,
+    "file": "2501.12948v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B45",
+    "paragraph": 1,
+    "citation": 2,
+    "file": "2501.12948v2.pdf",
+    "page": 2,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B45",
+    "paragraph": 1,
+    "citation": 3,
+    "file": "2501.12948v2.pdf",
+    "page": 4,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  },
+  {
+    "id": "B45",
+    "paragraph": 2,
+    "citation": 1,
+    "file": "2501.12948v2.pdf",
+    "page": 14,
+    "exact_in_chunk": true,
+    "normalized_in_pdf": true
+  }
+]

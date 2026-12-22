@@ -1,0 +1,86 @@
+[
+  {
+    "question": "编码器有多少层？",
+    "page": 3,
+    "previous_rank": 1,
+    "current_rank": 1
+  },
+  {
+    "question": "解码器有几层？",
+    "page": 3,
+    "previous_rank": 2,
+    "current_rank": 2
+  },
+  {
+    "question": "预热步数是多少？",
+    "page": 7,
+    "previous_rank": 1,
+    "current_rank": 1
+  },
+  {
+    "question": "训练使用的显卡是什么？",
+    "page": 7,
+    "previous_rank": 2,
+    "current_rank": 2
+  },
+  {
+    "question": "采用了哪种子词分词？",
+    "page": 7,
+    "previous_rank": 1,
+    "current_rank": 1
+  },
+  {
+    "question": "掩码比例是多少？",
+    "page": 4,
+    "previous_rank": 1,
+    "current_rank": 1
+  },
+  {
+    "question": "预训练使用的训练语料是什么？",
+    "page": 5,
+    "previous_rank": 4,
+    "current_rank": 1
+  },
+  {
+    "question": "词表扩展到多大？",
+    "page": 4,
+    "previous_rank": 1,
+    "current_rank": 1
+  },
+  {
+    "question": "训练数据有哪些？",
+    "page": 3,
+    "previous_rank": null,
+    "current_rank": 2
+  },
+  {
+    "question": "上下文窗口长度是多少？",
+    "page": 6,
+    "previous_rank": 6,
+    "current_rank": 6
+  },
+  {
+    "question": "模型参数规模是多少？",
+    "page": 1,
+    "previous_rank": 7,
+    "current_rank": 2
+  },
+  {
+    "question": "预训练语料是什么？",
+    "page": 4,
+    "previous_rank": 2,
+    "current_rank": 2
+  },
+  {
+    "question": "最大学习率是多少？",
+    "page": 5,
+    "previous_rank": 2,
+    "current_rank": 2
+  },
+  {
+    "question": "微调批次大小是多少？",
+    "page": 5,
+    "previous_rank": 1,
+    "current_rank": 1
+  }
+]

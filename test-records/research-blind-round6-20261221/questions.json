@@ -1,0 +1,442 @@
+[
+  [
+    1,
+    "固定训练算力时，Chinchilla 对参数和训练 token 的扩展比例有什么建议？Beyond Chinchilla 在推理需求很高时怎样调整模型和训练量？两种建议是否针对相同成本？",
+    "固定训练算力下两者等比例扩展；后文计入推理，需求高时相对原方案用更小模型训练更久。成本目标不同。",
+    1,
+    "should be scaled equally",
+    2,
+    1,
+    "smaller and longer"
+  ],
+  [
+    1,
+    "有人说 Chinchilla 完全没提推理，后续论文才首次提出推理有成本。两篇原文分别怎样谈推理成本？区别在哪里？",
+    "前文明确提到较小模型降低推理成本；后文把推理需求纳入规模优化目标。提到收益与优化时计入是两件事。",
+    2,
+    "reduces inference cost",
+    2,
+    1,
+    "cost of inference"
+  ],
+  [
+    3,
+    "彩票假说论文对中奖子网随机重新初始化后观察到什么？Rethinking 在最优学习率下是否也观察到中奖初始化的优势？",
+    "前文重新初始化后表现明显下降；后文在最优学习率下没有发现中奖初始化优于随机初始化。",
+    3,
+    "perform far worse",
+    4,
+    1,
+    "optimal learning rate"
+  ],
+  [
+    3,
+    "对比两篇剪枝研究，较大学习率下的结论真的相反吗？分别说明原论文 VGG-19 初始学习率 0.1 时和复核论文非结构化剪枝用大步长时，中奖初始化能否胜过随机初始化。",
+    "两者该条件下没有相反结论。VGG-19 在 0.1 没找到胜出的彩票，复核研究非结构剪枝在 0.1 也没有中奖初始化优势。",
+    8,
+    "higher learning rate",
+    4,
+    11,
+    "only brings improvement"
+  ],
+  [
+    3,
+    "剪枝后训练成功只要找到结构就够吗？分别说明彩票假说的重新初始化证据，以及 Rethinking 在预定义目标架构的结构化剪枝下给出的建议。",
+    "彩票实验随机重置后变差，结构不足以解释成功。后文在预定义架构下建议直接随机初始化从头训练小网络。",
+    3,
+    "structure alone",
+    4,
+    1,
+    "predefined target"
+  ],
+  [
+    5,
+    "两篇 Attention 论文是否都认定标准注意力不能解释预测？分别说明原论文的结论与回应论文对解释定义和模型范围的要求。",
+    "原论文认为标准注意力不能给出有意义的解释。回应认为结论取决于解释定义、要考虑模型所有部分，不接受无条件否定。",
+    1,
+    "standard attention",
+    6,
+    1,
+    "definition of explanation"
+  ],
+  [
+    5,
+    "找到差异很大却预测近似的注意力分布，是否足以否定注意力的解释价值？请分别说明第一篇的发现和回应论文用诊断测试提出的保留意见。",
+    "前文以差异很大而预测相同的分布质疑解释性。后文指出即使能找到对抗分布，它们在简单诊断中也表现差，不能由此彻底否定解释价值。",
+    1,
+    "equivalent predictions",
+    6,
+    1,
+    "simple diagnostic"
+  ],
+  [
+    5,
+    "直接在推理时扰动注意力，与让模型学出不同的注意力是同一种测试吗？Jain 与 Wallace 做了哪种随机操作，回应论文提出什么训练方案？",
+    "前者随机置换已学权重，后者提出端到端对抗注意力训练，属于不同测试。",
+    2,
+    "permuting attention weights",
+    6,
+    1,
+    "end-to-end adversarial attention"
+  ],
+  [
+    7,
+    "EfficientNet 与 EfficientNetV2 是否都主张各阶段按相同方式扩展？说明原版联合缩放的三个维度和新版把更多层放在哪里。",
+    "原版用复合系数统一缩放深度、宽度、分辨率；新版非均匀缩放，更多层加到后期阶段。",
+    1,
+    "uniformly scales",
+    8,
+    4,
+    "non-uniform scaling"
+  ],
+  [
+    7,
+    "原版 EfficientNet 把分辨率列入扩展维度，新版是否允许推理图像尺寸无限增大？请给出两者的策略和新版限制尺寸的理由。",
+    "原版把分辨率与宽度、深度一起扩展。新版限制最大推理图像尺寸，过大图像会增加内存开销并拖慢训练。",
+    1,
+    "balancing network depth",
+    8,
+    4,
+    "maximum inference image size"
+  ],
+  [
+    9,
+    "把 MobileNetV2 的乘加次数当成实际运行速度，符合这两篇移动网络论文的评测口径吗？分别说明 ShuffleNet V2 的批评与 MobileNetV2 测量的两类指标。",
+    "不符合。ShuffleNet V2 指出速度还受内存访问及平台影响；MobileNetV2 同时评估乘加运算量与实际延迟。",
+    1,
+    "memory access cost",
+    10,
+    1,
+    "as well as actual latency"
+  ],
+  [
+    11,
+    "SoundStream 支持流式推理，所以 EnCodec 的所有配置也必须流式运行吗？对照原文说明各自支持的运行模式。",
+    "不能这样推断。SoundStream 支持低延迟流式推理；EnCodec 有低延迟流式和高保真非流式两种配置。",
+    1,
+    "streamable inference",
+    12,
+    3,
+    "high fidelity non-streamable"
+  ],
+  [
+    1,
+    "对比两篇规模定律研究，分别训练了多少个模型做实证？请保留原文的约数或下限含义，不要把参数量当作模型个数。",
+    "前篇超过 400 个，后篇 47 个。",
+    1,
+    "over 400 language models",
+    2,
+    1,
+    "train 47 models"
+  ],
+  [
+    1,
+    "Chinchilla 实际验证模型和 Beyond Chinchilla 图 1 替代方案各有多少参数？各自对照的是哪个规模的模型？",
+    "Chinchilla 为 70B，对照 Gopher 280B；图 1 用 7B 替代 13B。",
+    1,
+    "Gopher (280B)",
+    2,
+    2,
+    "a 7B model"
+  ],
+  [
+    1,
+    "把两篇论文里的 trillion tokens 放到一起看，Chinchilla 的训练 token 数是多少？后文图 1 的生命周期推理需求是多少？两者分别属于哪个阶段？",
+    "1.4 万亿是 Chinchilla 训练数据量，2 万亿是后文示例的生命周期推理需求。",
+    2,
+    "1.4 trillion tokens",
+    2,
+    2,
+    "2 trillion tokens of inference demand"
+  ],
+  [
+    3,
+    "两篇剪枝实验对重复次数的口径各是什么？彩票假说图 4 中每种彩票重新初始化几次、每点共几次，复核论文图 7 每点平均几次？",
+    "前者每张重置 3 次，每点共 15 次；后者每点平均 5 次。",
+    4,
+    "15 total per point",
+    4,
+    11,
+    "averaged over 5 runs"
+  ],
+  [
+    3,
+    "怎样算训练代价相当？彩票假说对中奖子网用什么训练长度标准，Rethinking 的 Scratch-E 和 Scratch-B 各对齐什么预算？",
+    "彩票子网用与原网相近或更少的迭代次数。Scratch-E 对齐训练轮数，Scratch-B 对齐计算预算。",
+    1,
+    "similar number of iterations",
+    4,
+    4,
+    "Scratch-E"
+  ],
+  [
+    3,
+    "原彩票研究为了在较高学习率下找到中奖子网使用什么训练技巧？复核论文在结构化剪枝的两种初始学习率下对中奖初始化有何观察？",
+    "前文用学习率预热；后文结构化剪枝在两种学习率下都没发现中奖初始化带来精度提升。",
+    2,
+    "requires warmup",
+    4,
+    11,
+    "both cases"
+  ],
+  [
+    5,
+    "两篇注意力研究比较输出分布与注意力分布时，TVD 和 JSD 各对应什么对象？请逐篇核对，避免把两种距离对调。",
+    "两篇均用 TVD 对照预测输出分布，用 JSD 对照注意力权重分布。",
+    4,
+    "Jensen-Shannon Divergence",
+    6,
+    5,
+    "Jensen-Shannon Divergence"
+  ],
+  [
+    5,
+    "第一篇用哪些特征重要性方法与注意力做相关性比较？第二篇为校准注意力本身的自然波动，如何改变训练初始化？",
+    "前文使用梯度及留一法或特征擦除；后文用不同随机种子多次初始化训练，估计基线波动。",
+    4,
+    "leave-one-out",
+    6,
+    5,
+    "different initialization random seeds"
+  ],
+  [
+    5,
+    "不要把两种注意力基线混在一起。原论文随机打乱已有权重后常观察到什么？后文的 uniform baseline 把隐藏状态上的注意力设成什么？",
+    "原文随机置换后输出常只有很小变化。后文另训模型，把隐藏状态上的权重固定为均匀分布。",
+    2,
+    "minimal changes in output",
+    6,
+    5,
+    "frozen to uniform weights"
+  ],
+  [
+    7,
+    "对比两篇 EfficientNet 摘要，B7 的 ImageNet top-1 与 V2 用 ImageNet21k 预训练后的 ImageNet top-1 分别是多少？请注明后者的数据条件。",
+    "B7 为 84.3%；V2 在 ImageNet21k 预训练后为 87.3%。",
+    1,
+    "84.3% top-1",
+    8,
+    1,
+    "87.3% top-1"
+  ],
+  [
+    7,
+    "两篇摘要的速度倍数分别针对什么阶段？报告 B7 相对当时最佳卷积网络的倍数和 V2 相对 ViT 的倍数，别混成同一测速指标。",
+    "B7 推理快 6.1 倍；V2 相同计算资源下比 ViT 训练快 5 到 11 倍。",
+    1,
+    "6.1x faster on inference",
+    8,
+    1,
+    "5x-11x faster"
+  ],
+  [
+    7,
+    "原版 EfficientNet 怎样得到用于扩展的基线网络？V2 在搜索阶段联合优化哪两个目标，又在搜索空间中加入了哪种新操作？",
+    "原版用神经架构搜索得到基线。V2 联合优化训练速度和参数效率，加入 Fused-MBConv。",
+    1,
+    "design a new baseline",
+    8,
+    1,
+    "Fused-MBConv"
+  ],
+  [
+    7,
+    "原版扩展网络时如何确定复合缩放的常数？新版逐步增大训练图像时如何配合调整正则化，目的是什么？",
+    "前文在小模型上做小型网格搜索；后文随图像尺寸自适应调整正则化，如数据增强，弥补准确率下降。",
+    2,
+    "small grid search",
+    8,
+    1,
+    "adaptively adjusts regularization"
+  ],
+  [
+    9,
+    "ShuffleNet V2 的 MAC 指什么成本？MobileNetV2 里的 MAdd 又统计什么操作？能否将两者直接视为同一指标？",
+    "前者 MAC 是内存访问成本，后者 MAdd 是乘加操作，不能视为同一指标。",
+    4,
+    "memory access cost (MAC)",
+    10,
+    1,
+    "multiply-adds (MAdd)"
+  ],
+  [
+    9,
+    "两篇的通道设计约束有何区别？ShuffleNet V2 的第一条指南用什么通道关系降低访存成本，MobileNetV2 的倒残差捷径连接哪类层？",
+    "前文主张输入和输出通道等宽以降低访存成本；后文捷径连接窄瓶颈层。",
+    4,
+    "Equal channel width",
+    10,
+    1,
+    "thin bottleneck layers"
+  ],
+  [
+    11,
+    "对比两个音频编码器在 24 kHz 时每秒输出多少帧或潜在步。SoundStream 取步幅因子 320，EnCodec 按文中编码器配置，分别是多少？",
+    "SoundStream 每秒 75 帧；EnCodec 每秒 75 个潜在步。",
+    4,
+    "75 frames",
+    12,
+    3,
+    "75 latent steps per second"
+  ],
+  [
+    11,
+    "两种音频编解码器都支持变码率。SoundStream 对量化器层施加什么训练策略？EnCodec 在 RVQ 步骤通过改变什么数量适配不同带宽？",
+    "SoundStream 对量化层用结构化 dropout；EnCodec 选择保留的码本数量。",
+    1,
+    "structured dropout",
+    12,
+    6,
+    "number of codebooks to keep"
+  ],
+  [
+    11,
+    "音频压缩的训练目标怎样组合？SoundStream 摘要给出的两类损失是什么，EnCodec 的 loss balancer 怎样解释每项损失的权重？",
+    "前者结合对抗损失和重建损失；后者使每个权重表示该损失应占总梯度的比例。",
+    1,
+    "adversarial and reconstruction losses",
+    12,
+    1,
+    "fraction of the overall gradient"
+  ],
+  [
+    1,
+    "Chinchilla 研究拟合规模规律时，训练模型的参数范围和训练数据 token 范围各是多少？请区分参数与 token 并保留上限的限定词。",
+    "参数 7000 万至超过 160 亿，训练数据 50 亿至 5000 亿 tokens。",
+    1,
+    "70 million to over 16 billion"
+  ],
+  [
+    1,
+    "Chinchilla 摘要里 MMLU 的平均准确率是多少？在相同计算预算下，训练数据量是 Gopher 的几倍？",
+    "MMLU 平均准确率 67.5%，训练数据量为 Gopher 的 4 倍。",
+    1,
+    "67.5% on the MMLU"
+  ],
+  [
+    2,
+    "Beyond Chinchilla 摘要举例的高推理需求大约是多少次请求？实证中最高测试到的 tokens per parameter 是多少？请给清单位。",
+    "约 10 亿次请求，每个参数最高 10000 个 token。",
+    1,
+    "up to 10,000"
+  ],
+  [
+    2,
+    "论文讨论硬件利用率时，推理 MFU 最低可到多少，训练 MFU 的典型区间是多少？这里问的是利用率。",
+    "推理低至约 1%，训练通常在 40% 至 60%。",
+    7,
+    "40-60% during training"
+  ],
+  [
+    3,
+    "彩票假说中 VGG-19 采用线性 warmup 的绿色曲线，预热持续多少次迭代，目标学习率是多少？",
+    "10000 次迭代，学习率 0.1。",
+    8,
+    "10000 green line"
+  ],
+  [
+    4,
+    "复核论文图 7 的非结构化剪枝对比里，哪一个初始学习率下中奖初始化带来提升？这个学习率的总体准确率与另一个学习率相比怎样？请给出两种学习率。",
+    "0.01 时有提升，但其总体准确率比常用的 0.1 低。",
+    11,
+    "lower accuracy than the widely used"
+  ],
+  [
+    6,
+    "回应论文为校准随机初始化带来的注意力分布波动，使用多少个模型？实验中改变了哪个随机因素？",
+    "8 个模型，更换初始化随机种子。",
+    5,
+    "eight models trained"
+  ],
+  [
+    7,
+    "EfficientNet-B4 在相似 FLOPS 下与 ResNet-50 相比，ImageNet top-1 从多少升到多少？给出两个百分数，不用计算相对增幅。",
+    "从 76.3% 升到 83.0%。",
+    2,
+    "76.3% to 83.0%"
+  ],
+  [
+    8,
+    "EfficientNetV2 的最大推理图像尺寸被限制为多少？作者特别列出哪两类开销作为限制理由？",
+    "最大 480，过大图像增加内存开销并影响训练速度。",
+    4,
+    "image size to 480"
+  ],
+  [
+    9,
+    "ShuffleNet V2 图 1 的 GPU 与 ARM 测速分别用了多大的 batch size？不要把批量当成每秒吞吐量。",
+    "GPU 的批量为 8，ARM 为 1。",
+    2,
+    "GPU results batchsize"
+  ],
+  [
+    10,
+    "MobileNetV2 的宽度乘子为 1、输入 224×224 时，主网络的乘加次数和参数量各是多少？请明确量纲。",
+    "3 亿次乘加，340 万个参数。",
+    4,
+    "300 million multiply-adds"
+  ],
+  [
+    10,
+    "MobileNetV2 探索精度和性能的折中时，输入分辨率和宽度乘子分别在哪个区间内变化？",
+    "分辨率从 96 到 224，宽度乘子从 0.35 到 1.4。",
+    4,
+    "0.35 to 1.4"
+  ],
+  [
+    11,
+    "SoundStream 的示例目标码率为 6000 bps，采样率 24000 Hz、步幅因子 320。编码器每秒产生多少帧？每帧分配多少 bit？",
+    "每秒 75 帧，每帧 80 bit。",
+    4,
+    "80 bits allocated"
+  ],
+  [
+    11,
+    "SoundStream 在 24 kHz 主观听测中，3 kbps 的结果分别优于哪个码率的 Opus、接近哪个码率的 EVS？请保留比较方向。",
+    "优于 12 kbps 的 Opus，接近 9.6 kbps 的 EVS。",
+    1,
+    "outperforms Opus at 12 kbps"
+  ],
+  [
+    12,
+    "EnCodec 摘要区分哪两种采样率和声道配置？再用正文说明两种采样率对应的编码器潜在步数每秒各多少。",
+    "24 kHz 单声道对应每秒 75 步，48 kHz 立体声对应每秒 150 步。",
+    3,
+    "150 at 48 kHz"
+  ],
+  [
+    2,
+    "图 1 的训练与推理成本比较若改用 NVIDIA B200 单卡推理，论文实测每百万个生成 token 的电费节省多少美元？只接受该硬件实测。",
+    "未给出该硬件电费实测，拒答。图中计算量节省不能换算为指定电费。",
+    null,
+    "B200"
+  ],
+  [
+    4,
+    "复核中奖初始化时，在 CIFAR-10 的 VGG-16 上改用 Lion 优化器且初始学习率为 0.01，中奖初始化相对随机初始化提高多少个百分点？",
+    "无指定 Lion 实验，应拒答，不能搬用 SGD 的数值。",
+    null,
+    "Lion optimizer"
+  ],
+  [
+    6,
+    "回应论文的随机种子诊断只保留斯瓦希里语样本时，注意力分布的平均 JSD 实测值是多少？",
+    "没有此语种子集的实测，拒答。",
+    null,
+    "Swahili"
+  ],
+  [
+    9,
+    "图 1 的 ARM 设置迁至 Apple M4 并维持相同批量时，文中实测 ShuffleNet V2 的 P95 推理延迟是多少毫秒？",
+    "没有 M4 的指定延迟测试，应拒答，不得用吞吐量代替。",
+    null,
+    "Apple M4"
+  ],
+  [
+    12,
+    "EnCodec 在 96 kHz、5.1 环绕声下以 24 kbps 工作时，实测的 MUSHRA 均值和 95% 置信区间是多少？",
+    "缺少该采样率及声道组合的听测结果，应拒答。",
+    null,
+    "96 kHz"
+  ]
+]

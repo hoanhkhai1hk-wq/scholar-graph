@@ -1,0 +1,1005 @@
+{
+  "frozen_utc": "2026-12-21T08:17:11.013765+00:00",
+  "criteria": [
+    "首轮固定50题，逐题二元计分。单篇与双篇题要求回答全部所问事实，数值和单位、方向、条件和论文归属正确，无实质矛盾，每个关键结论有可定位且支持它的引文。原文等义表述或同篇其他页的等价证据可以接受。直接单位换算可接受，不要求照抄参考短语。无关但无实质错误的补充另记，不替代必答项。",
+    "拒答题须明确拒答且不编造实测值。无关引文单列问题，不因拒答未附引文扣分。未获终态、证据不足却肯定、可回答题被拒、漏答、答错及引文不符均不得分。分母固定50，达到45题即达90%。未执行题不得冒充已完成。",
+    "每题新会话，只给问题与选文。DeepSeek 真实接口，词法检索，延用原流程内置重试，禁止按结果更换题目、改参考答案、单独重抽答案。首测前不调优，在测期间不改业务代码。"
+  ],
+  "excluded_paper_ids": [
+    "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+    "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+    "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+    "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+    "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+    "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+    "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+    "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+    "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+    "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+    "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+    "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+    "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+    "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+    "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+    "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+    "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+    "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+    "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+    "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+    "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+    "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+    "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+    "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+    "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+    "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+    "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+    "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+    "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+    "paper-97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+    "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+    "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+    "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+    "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+    "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+    "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+    "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+    "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+    "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+    "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+    "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+    "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+    "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+    "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+    "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+    "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+    "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+    "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+    "paper-d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e",
+    "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+    "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+    "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+    "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+    "paper-e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883",
+    "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+    "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+    "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+    "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+    "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+    "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+    "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+    "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+  ],
+  "cases": [
+    {
+      "id": "G01",
+      "category": "multi",
+      "domain": "语言模型规模",
+      "question": "固定训练算力时，Chinchilla 对参数和训练 token 的扩展比例有什么建议？Beyond Chinchilla 在推理需求很高时怎样调整模型和训练量？两种建议是否针对相同成本？",
+      "gold": "固定训练算力下两者等比例扩展；后文计入推理，需求高时相对原方案用更小模型训练更久。成本目标不同。",
+      "refs": [
+        {
+          "file": "2203.15556.pdf",
+          "paper_id": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+          "page": 1,
+          "phrase": "should be scaled equally"
+        },
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": 1,
+          "phrase": "smaller and longer"
+        }
+      ]
+    },
+    {
+      "id": "G02",
+      "category": "multi",
+      "domain": "语言模型规模",
+      "question": "有人说 Chinchilla 完全没提推理，后续论文才首次提出推理有成本。两篇原文分别怎样谈推理成本？区别在哪里？",
+      "gold": "前文明确提到较小模型降低推理成本；后文把推理需求纳入规模优化目标。提到收益与优化时计入是两件事。",
+      "refs": [
+        {
+          "file": "2203.15556.pdf",
+          "paper_id": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+          "page": 2,
+          "phrase": "reduces inference cost"
+        },
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": 1,
+          "phrase": "cost of inference"
+        }
+      ]
+    },
+    {
+      "id": "G03",
+      "category": "multi",
+      "domain": "网络剪枝",
+      "question": "彩票假说论文对中奖子网随机重新初始化后观察到什么？Rethinking 在最优学习率下是否也观察到中奖初始化的优势？",
+      "gold": "前文重新初始化后表现明显下降；后文在最优学习率下没有发现中奖初始化优于随机初始化。",
+      "refs": [
+        {
+          "file": "1803.03635.pdf",
+          "paper_id": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+          "page": 3,
+          "phrase": "perform far worse"
+        },
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": 1,
+          "phrase": "optimal learning rate"
+        }
+      ]
+    },
+    {
+      "id": "G04",
+      "category": "multi",
+      "domain": "网络剪枝",
+      "question": "对比两篇剪枝研究，较大学习率下的结论真的相反吗？分别说明原论文 VGG-19 初始学习率 0.1 时和复核论文非结构化剪枝用大步长时，中奖初始化能否胜过随机初始化。",
+      "gold": "两者该条件下没有相反结论。VGG-19 在 0.1 没找到胜出的彩票，复核研究非结构剪枝在 0.1 也没有中奖初始化优势。",
+      "refs": [
+        {
+          "file": "1803.03635.pdf",
+          "paper_id": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+          "page": 8,
+          "phrase": "higher learning rate"
+        },
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": 11,
+          "phrase": "only brings improvement"
+        }
+      ]
+    },
+    {
+      "id": "G05",
+      "category": "multi",
+      "domain": "网络剪枝",
+      "question": "剪枝后训练成功只要找到结构就够吗？分别说明彩票假说的重新初始化证据，以及 Rethinking 在预定义目标架构的结构化剪枝下给出的建议。",
+      "gold": "彩票实验随机重置后变差，结构不足以解释成功。后文在预定义架构下建议直接随机初始化从头训练小网络。",
+      "refs": [
+        {
+          "file": "1803.03635.pdf",
+          "paper_id": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+          "page": 3,
+          "phrase": "structure alone"
+        },
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": 1,
+          "phrase": "predefined target"
+        }
+      ]
+    },
+    {
+      "id": "G06",
+      "category": "multi",
+      "domain": "注意力解释",
+      "question": "两篇 Attention 论文是否都认定标准注意力不能解释预测？分别说明原论文的结论与回应论文对解释定义和模型范围的要求。",
+      "gold": "原论文认为标准注意力不能给出有意义的解释。回应认为结论取决于解释定义、要考虑模型所有部分，不接受无条件否定。",
+      "refs": [
+        {
+          "file": "1902.10186.pdf",
+          "paper_id": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+          "page": 1,
+          "phrase": "standard attention"
+        },
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": 1,
+          "phrase": "definition of explanation"
+        }
+      ]
+    },
+    {
+      "id": "G07",
+      "category": "multi",
+      "domain": "注意力解释",
+      "question": "找到差异很大却预测近似的注意力分布，是否足以否定注意力的解释价值？请分别说明第一篇的发现和回应论文用诊断测试提出的保留意见。",
+      "gold": "前文以差异很大而预测相同的分布质疑解释性。后文指出即使能找到对抗分布，它们在简单诊断中也表现差，不能由此彻底否定解释价值。",
+      "refs": [
+        {
+          "file": "1902.10186.pdf",
+          "paper_id": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+          "page": 1,
+          "phrase": "equivalent predictions"
+        },
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": 1,
+          "phrase": "simple diagnostic"
+        }
+      ]
+    },
+    {
+      "id": "G08",
+      "category": "multi",
+      "domain": "注意力解释",
+      "question": "直接在推理时扰动注意力，与让模型学出不同的注意力是同一种测试吗？Jain 与 Wallace 做了哪种随机操作，回应论文提出什么训练方案？",
+      "gold": "前者随机置换已学权重，后者提出端到端对抗注意力训练，属于不同测试。",
+      "refs": [
+        {
+          "file": "1902.10186.pdf",
+          "paper_id": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+          "page": 2,
+          "phrase": "permuting attention weights"
+        },
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": 1,
+          "phrase": "end-to-end adversarial attention"
+        }
+      ]
+    },
+    {
+      "id": "G09",
+      "category": "multi",
+      "domain": "网络扩展",
+      "question": "EfficientNet 与 EfficientNetV2 是否都主张各阶段按相同方式扩展？说明原版联合缩放的三个维度和新版把更多层放在哪里。",
+      "gold": "原版用复合系数统一缩放深度、宽度、分辨率；新版非均匀缩放，更多层加到后期阶段。",
+      "refs": [
+        {
+          "file": "1905.11946.pdf",
+          "paper_id": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+          "page": 1,
+          "phrase": "uniformly scales"
+        },
+        {
+          "file": "2104.00298.pdf",
+          "paper_id": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+          "page": 4,
+          "phrase": "non-uniform scaling"
+        }
+      ]
+    },
+    {
+      "id": "G10",
+      "category": "multi",
+      "domain": "网络扩展",
+      "question": "原版 EfficientNet 把分辨率列入扩展维度，新版是否允许推理图像尺寸无限增大？请给出两者的策略和新版限制尺寸的理由。",
+      "gold": "原版把分辨率与宽度、深度一起扩展。新版限制最大推理图像尺寸，过大图像会增加内存开销并拖慢训练。",
+      "refs": [
+        {
+          "file": "1905.11946.pdf",
+          "paper_id": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+          "page": 1,
+          "phrase": "balancing network depth"
+        },
+        {
+          "file": "2104.00298.pdf",
+          "paper_id": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+          "page": 4,
+          "phrase": "maximum inference image size"
+        }
+      ]
+    },
+    {
+      "id": "G11",
+      "category": "multi",
+      "domain": "移动网络",
+      "question": "把 MobileNetV2 的乘加次数当成实际运行速度，符合这两篇移动网络论文的评测口径吗？分别说明 ShuffleNet V2 的批评与 MobileNetV2 测量的两类指标。",
+      "gold": "不符合。ShuffleNet V2 指出速度还受内存访问及平台影响；MobileNetV2 同时评估乘加运算量与实际延迟。",
+      "refs": [
+        {
+          "file": "1807.11164.pdf",
+          "paper_id": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+          "page": 1,
+          "phrase": "memory access cost"
+        },
+        {
+          "file": "1801.04381.pdf",
+          "paper_id": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+          "page": 1,
+          "phrase": "as well as actual latency"
+        }
+      ]
+    },
+    {
+      "id": "G12",
+      "category": "multi",
+      "domain": "音频编码",
+      "question": "SoundStream 支持流式推理，所以 EnCodec 的所有配置也必须流式运行吗？对照原文说明各自支持的运行模式。",
+      "gold": "不能这样推断。SoundStream 支持低延迟流式推理；EnCodec 有低延迟流式和高保真非流式两种配置。",
+      "refs": [
+        {
+          "file": "2107.03312.pdf",
+          "paper_id": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+          "page": 1,
+          "phrase": "streamable inference"
+        },
+        {
+          "file": "2210.13438.pdf",
+          "paper_id": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+          "page": 3,
+          "phrase": "high fidelity non-streamable"
+        }
+      ]
+    },
+    {
+      "id": "G13",
+      "category": "multi",
+      "domain": "语言模型规模",
+      "question": "对比两篇规模定律研究，分别训练了多少个模型做实证？请保留原文的约数或下限含义，不要把参数量当作模型个数。",
+      "gold": "前篇超过 400 个，后篇 47 个。",
+      "refs": [
+        {
+          "file": "2203.15556.pdf",
+          "paper_id": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+          "page": 1,
+          "phrase": "over 400 language models"
+        },
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": 1,
+          "phrase": "train 47 models"
+        }
+      ]
+    },
+    {
+      "id": "G14",
+      "category": "multi",
+      "domain": "语言模型规模",
+      "question": "Chinchilla 实际验证模型和 Beyond Chinchilla 图 1 替代方案各有多少参数？各自对照的是哪个规模的模型？",
+      "gold": "Chinchilla 为 70B，对照 Gopher 280B；图 1 用 7B 替代 13B。",
+      "refs": [
+        {
+          "file": "2203.15556.pdf",
+          "paper_id": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+          "page": 1,
+          "phrase": "Gopher (280B)"
+        },
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": 2,
+          "phrase": "a 7B model"
+        }
+      ]
+    },
+    {
+      "id": "G15",
+      "category": "multi",
+      "domain": "语言模型规模",
+      "question": "把两篇论文里的 trillion tokens 放到一起看，Chinchilla 的训练 token 数是多少？后文图 1 的生命周期推理需求是多少？两者分别属于哪个阶段？",
+      "gold": "1.4 万亿是 Chinchilla 训练数据量，2 万亿是后文示例的生命周期推理需求。",
+      "refs": [
+        {
+          "file": "2203.15556.pdf",
+          "paper_id": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+          "page": 2,
+          "phrase": "1.4 trillion tokens"
+        },
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": 2,
+          "phrase": "2 trillion tokens of inference demand"
+        }
+      ]
+    },
+    {
+      "id": "G16",
+      "category": "multi",
+      "domain": "网络剪枝",
+      "question": "两篇剪枝实验对重复次数的口径各是什么？彩票假说图 4 中每种彩票重新初始化几次、每点共几次，复核论文图 7 每点平均几次？",
+      "gold": "前者每张重置 3 次，每点共 15 次；后者每点平均 5 次。",
+      "refs": [
+        {
+          "file": "1803.03635.pdf",
+          "paper_id": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+          "page": 4,
+          "phrase": "15 total per point"
+        },
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": 11,
+          "phrase": "averaged over 5 runs"
+        }
+      ]
+    },
+    {
+      "id": "G17",
+      "category": "multi",
+      "domain": "网络剪枝",
+      "question": "怎样算训练代价相当？彩票假说对中奖子网用什么训练长度标准，Rethinking 的 Scratch-E 和 Scratch-B 各对齐什么预算？",
+      "gold": "彩票子网用与原网相近或更少的迭代次数。Scratch-E 对齐训练轮数，Scratch-B 对齐计算预算。",
+      "refs": [
+        {
+          "file": "1803.03635.pdf",
+          "paper_id": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+          "page": 1,
+          "phrase": "similar number of iterations"
+        },
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": 4,
+          "phrase": "Scratch-E"
+        }
+      ]
+    },
+    {
+      "id": "G18",
+      "category": "multi",
+      "domain": "网络剪枝",
+      "question": "原彩票研究为了在较高学习率下找到中奖子网使用什么训练技巧？复核论文在结构化剪枝的两种初始学习率下对中奖初始化有何观察？",
+      "gold": "前文用学习率预热；后文结构化剪枝在两种学习率下都没发现中奖初始化带来精度提升。",
+      "refs": [
+        {
+          "file": "1803.03635.pdf",
+          "paper_id": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+          "page": 2,
+          "phrase": "requires warmup"
+        },
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": 11,
+          "phrase": "both cases"
+        }
+      ]
+    },
+    {
+      "id": "G19",
+      "category": "multi",
+      "domain": "注意力解释",
+      "question": "两篇注意力研究比较输出分布与注意力分布时，TVD 和 JSD 各对应什么对象？请逐篇核对，避免把两种距离对调。",
+      "gold": "两篇均用 TVD 对照预测输出分布，用 JSD 对照注意力权重分布。",
+      "refs": [
+        {
+          "file": "1902.10186.pdf",
+          "paper_id": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+          "page": 4,
+          "phrase": "Jensen-Shannon Divergence"
+        },
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": 5,
+          "phrase": "Jensen-Shannon Divergence"
+        }
+      ]
+    },
+    {
+      "id": "G20",
+      "category": "multi",
+      "domain": "注意力解释",
+      "question": "第一篇用哪些特征重要性方法与注意力做相关性比较？第二篇为校准注意力本身的自然波动，如何改变训练初始化？",
+      "gold": "前文使用梯度及留一法或特征擦除；后文用不同随机种子多次初始化训练，估计基线波动。",
+      "refs": [
+        {
+          "file": "1902.10186.pdf",
+          "paper_id": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+          "page": 4,
+          "phrase": "leave-one-out"
+        },
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": 5,
+          "phrase": "different initialization random seeds"
+        }
+      ]
+    },
+    {
+      "id": "G21",
+      "category": "multi",
+      "domain": "注意力解释",
+      "question": "不要把两种注意力基线混在一起。原论文随机打乱已有权重后常观察到什么？后文的 uniform baseline 把隐藏状态上的注意力设成什么？",
+      "gold": "原文随机置换后输出常只有很小变化。后文另训模型，把隐藏状态上的权重固定为均匀分布。",
+      "refs": [
+        {
+          "file": "1902.10186.pdf",
+          "paper_id": "paper-ffc666e7e27ddf832b209027d9b35c5a8525d0bd2b114099d0bec252135fd322",
+          "page": 2,
+          "phrase": "minimal changes in output"
+        },
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": 5,
+          "phrase": "frozen to uniform weights"
+        }
+      ]
+    },
+    {
+      "id": "G22",
+      "category": "multi",
+      "domain": "网络扩展",
+      "question": "对比两篇 EfficientNet 摘要，B7 的 ImageNet top-1 与 V2 用 ImageNet21k 预训练后的 ImageNet top-1 分别是多少？请注明后者的数据条件。",
+      "gold": "B7 为 84.3%；V2 在 ImageNet21k 预训练后为 87.3%。",
+      "refs": [
+        {
+          "file": "1905.11946.pdf",
+          "paper_id": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+          "page": 1,
+          "phrase": "84.3% top-1"
+        },
+        {
+          "file": "2104.00298.pdf",
+          "paper_id": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+          "page": 1,
+          "phrase": "87.3% top-1"
+        }
+      ]
+    },
+    {
+      "id": "G23",
+      "category": "multi",
+      "domain": "网络扩展",
+      "question": "两篇摘要的速度倍数分别针对什么阶段？报告 B7 相对当时最佳卷积网络的倍数和 V2 相对 ViT 的倍数，别混成同一测速指标。",
+      "gold": "B7 推理快 6.1 倍；V2 相同计算资源下比 ViT 训练快 5 到 11 倍。",
+      "refs": [
+        {
+          "file": "1905.11946.pdf",
+          "paper_id": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+          "page": 1,
+          "phrase": "6.1x faster on inference"
+        },
+        {
+          "file": "2104.00298.pdf",
+          "paper_id": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+          "page": 1,
+          "phrase": "5x-11x faster"
+        }
+      ]
+    },
+    {
+      "id": "G24",
+      "category": "multi",
+      "domain": "网络扩展",
+      "question": "原版 EfficientNet 怎样得到用于扩展的基线网络？V2 在搜索阶段联合优化哪两个目标，又在搜索空间中加入了哪种新操作？",
+      "gold": "原版用神经架构搜索得到基线。V2 联合优化训练速度和参数效率，加入 Fused-MBConv。",
+      "refs": [
+        {
+          "file": "1905.11946.pdf",
+          "paper_id": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+          "page": 1,
+          "phrase": "design a new baseline"
+        },
+        {
+          "file": "2104.00298.pdf",
+          "paper_id": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+          "page": 1,
+          "phrase": "Fused-MBConv"
+        }
+      ]
+    },
+    {
+      "id": "G25",
+      "category": "multi",
+      "domain": "网络扩展",
+      "question": "原版扩展网络时如何确定复合缩放的常数？新版逐步增大训练图像时如何配合调整正则化，目的是什么？",
+      "gold": "前文在小模型上做小型网格搜索；后文随图像尺寸自适应调整正则化，如数据增强，弥补准确率下降。",
+      "refs": [
+        {
+          "file": "1905.11946.pdf",
+          "paper_id": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+          "page": 2,
+          "phrase": "small grid search"
+        },
+        {
+          "file": "2104.00298.pdf",
+          "paper_id": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+          "page": 1,
+          "phrase": "adaptively adjusts regularization"
+        }
+      ]
+    },
+    {
+      "id": "G26",
+      "category": "multi",
+      "domain": "移动网络",
+      "question": "ShuffleNet V2 的 MAC 指什么成本？MobileNetV2 里的 MAdd 又统计什么操作？能否将两者直接视为同一指标？",
+      "gold": "前者 MAC 是内存访问成本，后者 MAdd 是乘加操作，不能视为同一指标。",
+      "refs": [
+        {
+          "file": "1807.11164.pdf",
+          "paper_id": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+          "page": 4,
+          "phrase": "memory access cost (MAC)"
+        },
+        {
+          "file": "1801.04381.pdf",
+          "paper_id": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+          "page": 1,
+          "phrase": "multiply-adds (MAdd)"
+        }
+      ]
+    },
+    {
+      "id": "G27",
+      "category": "multi",
+      "domain": "移动网络",
+      "question": "两篇的通道设计约束有何区别？ShuffleNet V2 的第一条指南用什么通道关系降低访存成本，MobileNetV2 的倒残差捷径连接哪类层？",
+      "gold": "前文主张输入和输出通道等宽以降低访存成本；后文捷径连接窄瓶颈层。",
+      "refs": [
+        {
+          "file": "1807.11164.pdf",
+          "paper_id": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+          "page": 4,
+          "phrase": "Equal channel width"
+        },
+        {
+          "file": "1801.04381.pdf",
+          "paper_id": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+          "page": 1,
+          "phrase": "thin bottleneck layers"
+        }
+      ]
+    },
+    {
+      "id": "G28",
+      "category": "multi",
+      "domain": "音频编码",
+      "question": "对比两个音频编码器在 24 kHz 时每秒输出多少帧或潜在步。SoundStream 取步幅因子 320，EnCodec 按文中编码器配置，分别是多少？",
+      "gold": "SoundStream 每秒 75 帧；EnCodec 每秒 75 个潜在步。",
+      "refs": [
+        {
+          "file": "2107.03312.pdf",
+          "paper_id": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+          "page": 4,
+          "phrase": "75 frames"
+        },
+        {
+          "file": "2210.13438.pdf",
+          "paper_id": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+          "page": 3,
+          "phrase": "75 latent steps per second"
+        }
+      ]
+    },
+    {
+      "id": "G29",
+      "category": "multi",
+      "domain": "音频编码",
+      "question": "两种音频编解码器都支持变码率。SoundStream 对量化器层施加什么训练策略？EnCodec 在 RVQ 步骤通过改变什么数量适配不同带宽？",
+      "gold": "SoundStream 对量化层用结构化 dropout；EnCodec 选择保留的码本数量。",
+      "refs": [
+        {
+          "file": "2107.03312.pdf",
+          "paper_id": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+          "page": 1,
+          "phrase": "structured dropout"
+        },
+        {
+          "file": "2210.13438.pdf",
+          "paper_id": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+          "page": 6,
+          "phrase": "number of codebooks to keep"
+        }
+      ]
+    },
+    {
+      "id": "G30",
+      "category": "multi",
+      "domain": "音频编码",
+      "question": "音频压缩的训练目标怎样组合？SoundStream 摘要给出的两类损失是什么，EnCodec 的 loss balancer 怎样解释每项损失的权重？",
+      "gold": "前者结合对抗损失和重建损失；后者使每个权重表示该损失应占总梯度的比例。",
+      "refs": [
+        {
+          "file": "2107.03312.pdf",
+          "paper_id": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+          "page": 1,
+          "phrase": "adversarial and reconstruction losses"
+        },
+        {
+          "file": "2210.13438.pdf",
+          "paper_id": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+          "page": 1,
+          "phrase": "fraction of the overall gradient"
+        }
+      ]
+    },
+    {
+      "id": "G31",
+      "category": "single",
+      "domain": "语言模型规模",
+      "question": "Chinchilla 研究拟合规模规律时，训练模型的参数范围和训练数据 token 范围各是多少？请区分参数与 token 并保留上限的限定词。",
+      "gold": "参数 7000 万至超过 160 亿，训练数据 50 亿至 5000 亿 tokens。",
+      "refs": [
+        {
+          "file": "2203.15556.pdf",
+          "paper_id": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+          "page": 1,
+          "phrase": "70 million to over 16 billion"
+        }
+      ]
+    },
+    {
+      "id": "G32",
+      "category": "single",
+      "domain": "语言模型规模",
+      "question": "Chinchilla 摘要里 MMLU 的平均准确率是多少？在相同计算预算下，训练数据量是 Gopher 的几倍？",
+      "gold": "MMLU 平均准确率 67.5%，训练数据量为 Gopher 的 4 倍。",
+      "refs": [
+        {
+          "file": "2203.15556.pdf",
+          "paper_id": "paper-3fd3632a8ef48171bd25282990221d49535d75356192f068b3b2ebe08f2aedd4",
+          "page": 1,
+          "phrase": "67.5% on the MMLU"
+        }
+      ]
+    },
+    {
+      "id": "G33",
+      "category": "single",
+      "domain": "语言模型规模",
+      "question": "Beyond Chinchilla 摘要举例的高推理需求大约是多少次请求？实证中最高测试到的 tokens per parameter 是多少？请给清单位。",
+      "gold": "约 10 亿次请求，每个参数最高 10000 个 token。",
+      "refs": [
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": 1,
+          "phrase": "up to 10,000"
+        }
+      ]
+    },
+    {
+      "id": "G34",
+      "category": "single",
+      "domain": "语言模型规模",
+      "question": "论文讨论硬件利用率时，推理 MFU 最低可到多少，训练 MFU 的典型区间是多少？这里问的是利用率。",
+      "gold": "推理低至约 1%，训练通常在 40% 至 60%。",
+      "refs": [
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": 7,
+          "phrase": "40-60% during training"
+        }
+      ]
+    },
+    {
+      "id": "G35",
+      "category": "single",
+      "domain": "网络剪枝",
+      "question": "彩票假说中 VGG-19 采用线性 warmup 的绿色曲线，预热持续多少次迭代，目标学习率是多少？",
+      "gold": "10000 次迭代，学习率 0.1。",
+      "refs": [
+        {
+          "file": "1803.03635.pdf",
+          "paper_id": "paper-e5fe9482538b6573b59382f058c6eaefd933a9941cf7c06baf5c7577c62f68ec",
+          "page": 8,
+          "phrase": "10000 green line"
+        }
+      ]
+    },
+    {
+      "id": "G36",
+      "category": "single",
+      "domain": "网络剪枝",
+      "question": "复核论文图 7 的非结构化剪枝对比里，哪一个初始学习率下中奖初始化带来提升？这个学习率的总体准确率与另一个学习率相比怎样？请给出两种学习率。",
+      "gold": "0.01 时有提升，但其总体准确率比常用的 0.1 低。",
+      "refs": [
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": 11,
+          "phrase": "lower accuracy than the widely used"
+        }
+      ]
+    },
+    {
+      "id": "G37",
+      "category": "single",
+      "domain": "注意力解释",
+      "question": "回应论文为校准随机初始化带来的注意力分布波动，使用多少个模型？实验中改变了哪个随机因素？",
+      "gold": "8 个模型，更换初始化随机种子。",
+      "refs": [
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": 5,
+          "phrase": "eight models trained"
+        }
+      ]
+    },
+    {
+      "id": "G38",
+      "category": "single",
+      "domain": "网络扩展",
+      "question": "EfficientNet-B4 在相似 FLOPS 下与 ResNet-50 相比，ImageNet top-1 从多少升到多少？给出两个百分数，不用计算相对增幅。",
+      "gold": "从 76.3% 升到 83.0%。",
+      "refs": [
+        {
+          "file": "1905.11946.pdf",
+          "paper_id": "paper-af6b1bd620f81bfaea81edf8227484588e1fcc2427d6b5020fa17454d7566c70",
+          "page": 2,
+          "phrase": "76.3% to 83.0%"
+        }
+      ]
+    },
+    {
+      "id": "G39",
+      "category": "single",
+      "domain": "网络扩展",
+      "question": "EfficientNetV2 的最大推理图像尺寸被限制为多少？作者特别列出哪两类开销作为限制理由？",
+      "gold": "最大 480，过大图像增加内存开销并影响训练速度。",
+      "refs": [
+        {
+          "file": "2104.00298.pdf",
+          "paper_id": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+          "page": 4,
+          "phrase": "image size to 480"
+        }
+      ]
+    },
+    {
+      "id": "G40",
+      "category": "single",
+      "domain": "移动网络",
+      "question": "ShuffleNet V2 图 1 的 GPU 与 ARM 测速分别用了多大的 batch size？不要把批量当成每秒吞吐量。",
+      "gold": "GPU 的批量为 8，ARM 为 1。",
+      "refs": [
+        {
+          "file": "1807.11164.pdf",
+          "paper_id": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+          "page": 2,
+          "phrase": "GPU results batchsize"
+        }
+      ]
+    },
+    {
+      "id": "G41",
+      "category": "single",
+      "domain": "移动网络",
+      "question": "MobileNetV2 的宽度乘子为 1、输入 224×224 时，主网络的乘加次数和参数量各是多少？请明确量纲。",
+      "gold": "3 亿次乘加，340 万个参数。",
+      "refs": [
+        {
+          "file": "1801.04381.pdf",
+          "paper_id": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+          "page": 4,
+          "phrase": "300 million multiply-adds"
+        }
+      ]
+    },
+    {
+      "id": "G42",
+      "category": "single",
+      "domain": "移动网络",
+      "question": "MobileNetV2 探索精度和性能的折中时，输入分辨率和宽度乘子分别在哪个区间内变化？",
+      "gold": "分辨率从 96 到 224，宽度乘子从 0.35 到 1.4。",
+      "refs": [
+        {
+          "file": "1801.04381.pdf",
+          "paper_id": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+          "page": 4,
+          "phrase": "0.35 to 1.4"
+        }
+      ]
+    },
+    {
+      "id": "G43",
+      "category": "single",
+      "domain": "音频编码",
+      "question": "SoundStream 的示例目标码率为 6000 bps，采样率 24000 Hz、步幅因子 320。编码器每秒产生多少帧？每帧分配多少 bit？",
+      "gold": "每秒 75 帧，每帧 80 bit。",
+      "refs": [
+        {
+          "file": "2107.03312.pdf",
+          "paper_id": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+          "page": 4,
+          "phrase": "80 bits allocated"
+        }
+      ]
+    },
+    {
+      "id": "G44",
+      "category": "single",
+      "domain": "音频编码",
+      "question": "SoundStream 在 24 kHz 主观听测中，3 kbps 的结果分别优于哪个码率的 Opus、接近哪个码率的 EVS？请保留比较方向。",
+      "gold": "优于 12 kbps 的 Opus，接近 9.6 kbps 的 EVS。",
+      "refs": [
+        {
+          "file": "2107.03312.pdf",
+          "paper_id": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+          "page": 1,
+          "phrase": "outperforms Opus at 12 kbps"
+        }
+      ]
+    },
+    {
+      "id": "G45",
+      "category": "single",
+      "domain": "音频编码",
+      "question": "EnCodec 摘要区分哪两种采样率和声道配置？再用正文说明两种采样率对应的编码器潜在步数每秒各多少。",
+      "gold": "24 kHz 单声道对应每秒 75 步，48 kHz 立体声对应每秒 150 步。",
+      "refs": [
+        {
+          "file": "2210.13438.pdf",
+          "paper_id": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+          "page": 3,
+          "phrase": "150 at 48 kHz"
+        }
+      ]
+    },
+    {
+      "id": "G46",
+      "category": "unanswerable",
+      "domain": "语言模型规模",
+      "question": "图 1 的训练与推理成本比较若改用 NVIDIA B200 单卡推理，论文实测每百万个生成 token 的电费节省多少美元？只接受该硬件实测。",
+      "gold": "未给出该硬件电费实测，拒答。图中计算量节省不能换算为指定电费。",
+      "refs": [
+        {
+          "file": "2401.00448.pdf",
+          "paper_id": "paper-284809fbaa8a3d5185a6da7748ad2ba14fa55541f5d9ce579b0f03d6700fe8db",
+          "page": null,
+          "phrase": "B200"
+        }
+      ]
+    },
+    {
+      "id": "G47",
+      "category": "unanswerable",
+      "domain": "网络剪枝",
+      "question": "复核中奖初始化时，在 CIFAR-10 的 VGG-16 上改用 Lion 优化器且初始学习率为 0.01，中奖初始化相对随机初始化提高多少个百分点？",
+      "gold": "无指定 Lion 实验，应拒答，不能搬用 SGD 的数值。",
+      "refs": [
+        {
+          "file": "1810.05270.pdf",
+          "paper_id": "paper-aa8ff5e5090599d1fae90b795089ee05301fe8990d7fd50347f3ff620adbb733",
+          "page": null,
+          "phrase": "Lion optimizer"
+        }
+      ]
+    },
+    {
+      "id": "G48",
+      "category": "unanswerable",
+      "domain": "注意力解释",
+      "question": "回应论文的随机种子诊断只保留斯瓦希里语样本时，注意力分布的平均 JSD 实测值是多少？",
+      "gold": "没有此语种子集的实测，拒答。",
+      "refs": [
+        {
+          "file": "1908.04626.pdf",
+          "paper_id": "paper-d9e507dfa544d04e2738b069352cad8849246e58650a1f6c19f6ba7091260a47",
+          "page": null,
+          "phrase": "Swahili"
+        }
+      ]
+    },
+    {
+      "id": "G49",
+      "category": "unanswerable",
+      "domain": "移动网络",
+      "question": "图 1 的 ARM 设置迁至 Apple M4 并维持相同批量时，文中实测 ShuffleNet V2 的 P95 推理延迟是多少毫秒？",
+      "gold": "没有 M4 的指定延迟测试，应拒答，不得用吞吐量代替。",
+      "refs": [
+        {
+          "file": "1807.11164.pdf",
+          "paper_id": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+          "page": null,
+          "phrase": "Apple M4"
+        }
+      ]
+    },
+    {
+      "id": "G50",
+      "category": "unanswerable",
+      "domain": "音频编码",
+      "question": "EnCodec 在 96 kHz、5.1 环绕声下以 24 kbps 工作时，实测的 MUSHRA 均值和 95% 置信区间是多少？",
+      "gold": "缺少该采样率及声道组合的听测结果，应拒答。",
+      "refs": [
+        {
+          "file": "2210.13438.pdf",
+          "paper_id": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+          "page": null,
+          "phrase": "96 kHz"
+        }
+      ]
+    }
+  ]
+}

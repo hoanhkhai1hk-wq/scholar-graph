@@ -1,0 +1,67 @@
+[
+  {
+    "id": "F41",
+    "pattern": "ImageNet[- ]C\\b|severity (level )?5|corruption benchmark",
+    "pages": 20,
+    "hits": []
+  },
+  {
+    "id": "F42",
+    "pattern": "int[- ]?8|8[- ]bit|quantiz",
+    "pages": 12,
+    "hits": [
+      [
+        10,
+        "th sparse coding and vector quantization. In ICML, 2011. [10] Marius C"
+      ]
+    ]
+  },
+  {
+    "id": "F43",
+    "pattern": "ternary|three[- ]level weights",
+    "pages": 35,
+    "hits": []
+  },
+  {
+    "id": "F44",
+    "pattern": "UIEB|underwater|PSNR",
+    "pages": 14,
+    "hits": []
+  },
+  {
+    "id": "F45",
+    "pattern": "Iceland|Icelandic",
+    "pages": 14,
+    "hits": []
+  },
+  {
+    "id": "F46",
+    "pattern": "MIMIC|chest X|radiograph",
+    "pages": 12,
+    "hits": []
+  },
+  {
+    "id": "F47",
+    "pattern": "Pixel 6|mAh\\b|battery",
+    "pages": 19,
+    "hits": []
+  },
+  {
+    "id": "F48",
+    "pattern": "Scottish|Scotland|accent",
+    "pages": 10,
+    "hits": []
+  },
+  {
+    "id": "F49",
+    "pattern": "P99|99th percentile|Spanish",
+    "pages": 13,
+    "hits": []
+  },
+  {
+    "id": "F50",
+    "pattern": "2023|Jan(uary)?[ .]+2023",
+    "pages": 19,
+    "hits": []
+  }
+]

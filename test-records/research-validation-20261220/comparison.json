@@ -1,0 +1,407 @@
+[
+  {
+    "left": 0,
+    "right": 1,
+    "status": "different",
+    "missing": [
+      "数据集",
+      "数据划分"
+    ],
+    "different": [
+      "指标"
+    ],
+    "datasets": [
+      null,
+      null
+    ],
+    "metrics": [
+      "PERPLEXITY",
+      "F1"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [
+          "train"
+        ],
+        "翻译方向": [],
+        "对照基线": []
+      },
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 0,
+    "right": 2,
+    "status": "different",
+    "missing": [
+      "数据集",
+      "数据划分",
+      "翻译方向"
+    ],
+    "different": [
+      "指标"
+    ],
+    "datasets": [
+      null,
+      "WMT14"
+    ],
+    "metrics": [
+      "PERPLEXITY",
+      "BLEU"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [
+          "train"
+        ],
+        "翻译方向": [],
+        "对照基线": []
+      },
+      {
+        "数据划分": [],
+        "翻译方向": [
+          "en → de",
+          "en → fr"
+        ],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 0,
+    "right": 3,
+    "status": "different",
+    "missing": [
+      "数据集",
+      "翻译方向"
+    ],
+    "different": [
+      "指标",
+      "数据划分"
+    ],
+    "datasets": [
+      null,
+      "WMT14"
+    ],
+    "metrics": [
+      "PERPLEXITY",
+      "BLEU"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [
+          "train"
+        ],
+        "翻译方向": [],
+        "对照基线": []
+      },
+      {
+        "数据划分": [
+          "test"
+        ],
+        "翻译方向": [
+          "en → fr"
+        ],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 1,
+    "right": 2,
+    "status": "different",
+    "missing": [
+      "数据集",
+      "翻译方向"
+    ],
+    "different": [
+      "指标"
+    ],
+    "datasets": [
+      null,
+      "WMT14"
+    ],
+    "metrics": [
+      "F1",
+      "BLEU"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      },
+      {
+        "数据划分": [],
+        "翻译方向": [
+          "en → de",
+          "en → fr"
+        ],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 1,
+    "right": 3,
+    "status": "different",
+    "missing": [
+      "数据集",
+      "数据划分",
+      "翻译方向"
+    ],
+    "different": [
+      "指标"
+    ],
+    "datasets": [
+      null,
+      "WMT14"
+    ],
+    "metrics": [
+      "F1",
+      "BLEU"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      },
+      {
+        "数据划分": [
+          "test"
+        ],
+        "翻译方向": [
+          "en → fr"
+        ],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 1,
+    "right": 4,
+    "status": "different",
+    "missing": [
+      "数据集"
+    ],
+    "different": [
+      "指标"
+    ],
+    "datasets": [
+      null,
+      null
+    ],
+    "metrics": [
+      "F1",
+      "PERPLEXITY"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      },
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 2,
+    "right": 4,
+    "status": "different",
+    "missing": [
+      "数据集",
+      "翻译方向"
+    ],
+    "different": [
+      "指标"
+    ],
+    "datasets": [
+      "WMT14",
+      null
+    ],
+    "metrics": [
+      "BLEU",
+      "PERPLEXITY"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [],
+        "翻译方向": [
+          "en → de",
+          "en → fr"
+        ],
+        "对照基线": []
+      },
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 3,
+    "right": 4,
+    "status": "different",
+    "missing": [
+      "数据集",
+      "数据划分",
+      "翻译方向"
+    ],
+    "different": [
+      "指标"
+    ],
+    "datasets": [
+      "WMT14",
+      null
+    ],
+    "metrics": [
+      "BLEU",
+      "PERPLEXITY"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [
+          "test"
+        ],
+        "翻译方向": [
+          "en → fr"
+        ],
+        "对照基线": []
+      },
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 0,
+    "right": 4,
+    "status": "pending",
+    "missing": [
+      "数据集",
+      "数据划分"
+    ],
+    "different": [],
+    "datasets": [
+      null,
+      null
+    ],
+    "metrics": [
+      "PERPLEXITY",
+      "PERPLEXITY"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [
+          "train"
+        ],
+        "翻译方向": [],
+        "对照基线": []
+      },
+      {
+        "数据划分": [],
+        "翻译方向": [],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  },
+  {
+    "left": 2,
+    "right": 3,
+    "status": "pending",
+    "missing": [
+      "数据划分",
+      "翻译方向"
+    ],
+    "different": [],
+    "datasets": [
+      "WMT14",
+      "WMT14"
+    ],
+    "metrics": [
+      "BLEU",
+      "BLEU"
+    ],
+    "claims": [
+      null,
+      null
+    ],
+    "conditions": [
+      {
+        "数据划分": [],
+        "翻译方向": [
+          "en → de",
+          "en → fr"
+        ],
+        "对照基线": []
+      },
+      {
+        "数据划分": [
+          "test"
+        ],
+        "翻译方向": [
+          "en → fr"
+        ],
+        "对照基线": []
+      }
+    ],
+    "subject": null
+  }
+]

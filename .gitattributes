@@ -32,3 +32,6 @@ test-records/item04-recovery-20261209/** -text -whitespace
 
 # Preserve formula accuracy, abstention and regression evidence verbatim.
 test-records/item01-formula-review-20261210/** -text -whitespace
+
+# Keep research evaluation records byte-identical to their SHA256SUMS.
+test-records/research-*/** -text -whitespace

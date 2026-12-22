@@ -1,0 +1,108 @@
+{
+  "scope": "local lexical candidates after formula text filtering, no model or vector calls",
+  "top5": {
+    "before": 1,
+    "after": 13
+  },
+  "total": 14,
+  "cases": [
+    {
+      "question": "编码器有多少层？",
+      "paper": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "page": 3,
+      "before": null,
+      "after": 1
+    },
+    {
+      "question": "解码器有几层？",
+      "paper": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "page": 3,
+      "before": null,
+      "after": 2
+    },
+    {
+      "question": "预热步数是多少？",
+      "paper": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "page": 7,
+      "before": null,
+      "after": 1
+    },
+    {
+      "question": "训练使用的显卡是什么？",
+      "paper": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "page": 7,
+      "before": 2,
+      "after": 2
+    },
+    {
+      "question": "采用了哪种子词分词？",
+      "paper": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "page": 7,
+      "before": null,
+      "after": 1
+    },
+    {
+      "question": "掩码比例是多少？",
+      "paper": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+      "page": 4,
+      "before": null,
+      "after": 1
+    },
+    {
+      "question": "预训练使用的训练语料是什么？",
+      "paper": "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+      "page": 5,
+      "before": null,
+      "after": 1
+    },
+    {
+      "question": "词表扩展到多大？",
+      "paper": "paper-d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e",
+      "page": 4,
+      "before": null,
+      "after": 1
+    },
+    {
+      "question": "训练数据有哪些？",
+      "paper": "paper-d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e",
+      "page": 3,
+      "before": null,
+      "after": 2
+    },
+    {
+      "question": "上下文窗口长度是多少？",
+      "paper": "paper-97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+      "page": 6,
+      "before": 43,
+      "after": 6
+    },
+    {
+      "question": "模型参数规模是多少？",
+      "paper": "paper-97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+      "page": 1,
+      "before": 15,
+      "after": 2
+    },
+    {
+      "question": "预训练语料是什么？",
+      "paper": "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+      "page": 4,
+      "before": 23,
+      "after": 2
+    },
+    {
+      "question": "最大学习率是多少？",
+      "paper": "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+      "page": 5,
+      "before": null,
+      "after": 2
+    },
+    {
+      "question": "微调批次大小是多少？",
+      "paper": "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+      "page": 5,
+      "before": null,
+      "after": 1
+    }
+  ]
+}

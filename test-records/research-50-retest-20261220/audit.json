@@ -1,0 +1,172 @@
+{
+  "before": {
+    "passed": [
+      "B01",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B10",
+      "B11",
+      "B12",
+      "B14",
+      "B16",
+      "B20",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "B26",
+      "B28",
+      "B29",
+      "B30",
+      "B31",
+      "B34",
+      "B35",
+      "B36",
+      "B37",
+      "B38",
+      "B40",
+      "B46",
+      "B47",
+      "B48",
+      "B50"
+    ],
+    "score": 0.6,
+    "categories": {
+      "single": {
+        "total": 39,
+        "passed": 25
+      },
+      "multi": {
+        "total": 6,
+        "passed": 1
+      },
+      "unanswerable": {
+        "total": 5,
+        "passed": 4
+      }
+    },
+    "calls": 66,
+    "statuses": {
+      "succeeded": 66
+    },
+    "http": {
+      "200": 66
+    },
+    "recorded_tokens": 586080,
+    "missing_usage": 0,
+    "citations": 70,
+    "pdf_text_match": 70,
+    "pdf_text_only_passed": 30,
+    "started": "2026-12-20T03:27:58.919385+00:00",
+    "finished": "2026-12-20T03:29:48.924400+00:00"
+  },
+  "after": {
+    "passed": [
+      "B01",
+      "B02",
+      "B03",
+      "B04",
+      "B05",
+      "B06",
+      "B07",
+      "B08",
+      "B09",
+      "B10",
+      "B11",
+      "B12",
+      "B13",
+      "B14",
+      "B15",
+      "B16",
+      "B17",
+      "B18",
+      "B19",
+      "B20",
+      "B22",
+      "B23",
+      "B24",
+      "B25",
+      "B26",
+      "B27",
+      "B28",
+      "B29",
+      "B30",
+      "B31",
+      "B32",
+      "B33",
+      "B34",
+      "B35",
+      "B36",
+      "B37",
+      "B38",
+      "B39",
+      "B40",
+      "B41",
+      "B42",
+      "B43",
+      "B44",
+      "B46",
+      "B47",
+      "B48",
+      "B49",
+      "B50"
+    ],
+    "score": 0.96,
+    "categories": {
+      "single": {
+        "total": 39,
+        "passed": 38
+      },
+      "multi": {
+        "total": 6,
+        "passed": 5
+      },
+      "unanswerable": {
+        "total": 5,
+        "passed": 5
+      }
+    },
+    "calls": 56,
+    "statuses": {
+      "succeeded": 55,
+      "failed": 1
+    },
+    "http": {
+      "200": 56
+    },
+    "recorded_tokens": 501750,
+    "missing_usage": 1,
+    "citations": 90,
+    "pdf_text_match": 87,
+    "pdf_text_only_passed": 45,
+    "started": "2026-12-20T03:41:20.599796+00:00",
+    "finished": "2026-12-20T03:43:02.291776+00:00"
+  },
+  "recovered": [
+    "B02",
+    "B03",
+    "B04",
+    "B09",
+    "B13",
+    "B15",
+    "B17",
+    "B18",
+    "B19",
+    "B27",
+    "B32",
+    "B33",
+    "B39",
+    "B41",
+    "B42",
+    "B43",
+    "B44",
+    "B49"
+  ],
+  "regressed": [],
+  "failed": [
+    "B21",
+    "B45"
+  ]
+}

@@ -1,0 +1,370 @@
+[
+  [
+    1,
+    "ResNet 如何重新定义堆叠层的学习目标？残差以什么作为参照？",
+    "让层学习以层输入为参照的残差函数。",
+    1,
+    "residual functions with reference to the layer inputs"
+  ],
+  [
+    1,
+    "摘要中在 ImageNet 上评估的残差网络最深多少层？集成模型的测试集错误率是多少？",
+    "最深 152 层，集成测试错误率 3.57%。",
+    1,
+    "3.57% error on the ImageNet test set"
+  ],
+  [
+    1,
+    "对于恒等映射的 shortcut connections，分支输出如何合并？会增加额外参数和计算复杂度吗？",
+    "与堆叠层输出相加，不增加额外参数或计算复杂度。",
+    2,
+    "Identity shortcut connections add neither extra parameter nor computational complexity"
+  ],
+  [
+    1,
+    "论文中 ImageNet 训练采用 SGD 时，mini-batch 大小和初始学习率分别是多少？",
+    "批大小 256，初始学习率 0.1。",
+    4,
+    "mini-batch size of 256"
+  ],
+  [
+    1,
+    "在 ImageNet 实验的实现细节中，批归一化相对卷积层和激活函数放在哪里？",
+    "每次卷积之后、激活之前。",
+    4,
+    "right after each convolution and before activation"
+  ],
+  [
+    2,
+    "YOLO 把目标检测表述成哪类问题？一次前向评估直接预测什么？",
+    "回归问题，一次评估直接预测边界框和类别概率。",
+    1,
+    "frame object detection as a regression problem"
+  ],
+  [
+    2,
+    "原版 YOLO 摘要报告基础模型和 Fast YOLO 的图像处理速度各为多少帧每秒？",
+    "基础模型 45 帧每秒，Fast YOLO 为 155 帧每秒。",
+    1,
+    "155 frames per second"
+  ],
+  [
+    2,
+    "YOLO 将图片划成网格后，如何决定由哪个网格单元负责检测某个物体？",
+    "由物体中心落入的网格单元负责。",
+    2,
+    "center of an object falls into a grid cell"
+  ],
+  [
+    2,
+    "摘要中，YOLO 相对当时先进检测系统在定位错误和背景误报两方面有什么不同？",
+    "定位错误更多，背景被误检为目标的概率更低。",
+    1,
+    "more localization errors but is less likely to predict false positives on background"
+  ],
+  [
+    3,
+    "Mask R-CNN 在 Faster R-CNN 上新增了什么预测分支？它与原有边界框分支如何组织？",
+    "新增实例掩码预测分支，与原有边界框识别分支并行。",
+    1,
+    "predicting an object mask in parallel"
+  ],
+  [
+    3,
+    "Mask R-CNN 的 RoIAlign 是为了解决原有 RoIPool 的什么问题，如何处理空间量化？",
+    "解决粗糙空间量化导致的错位，取消量化以保留精确空间位置。",
+    1,
+    "quantization-free layer, called RoIAlign"
+  ],
+  [
+    3,
+    "RoIAlign 用什么方法从特征图邻近网格点计算采样点的值？",
+    "双线性插值。",
+    3,
+    "bilinear interpolation from the nearby grid points"
+  ],
+  [
+    3,
+    "Mask R-CNN 的掩码分支逐像素使用什么激活函数，掩码损失如何定义？",
+    "逐像素 sigmoid，损失为平均二元交叉熵。",
+    3,
+    "average binary cross-entropy loss"
+  ],
+  [
+    4,
+    "Adam 为不同参数计算自适应学习率时使用梯度的哪些矩？Adam 的名字源自什么短语？",
+    "梯度的一阶矩和二阶矩，来自 adaptive moment estimation。",
+    1,
+    "first and second moments of the gradients"
+  ],
+  [
+    4,
+    "Adam 的移动平均初始值如何设置？这会让早期的矩估计偏向哪里？",
+    "初始化为零向量，早期矩估计偏向零。",
+    2,
+    "moment estimates that are biased towards zero"
+  ],
+  [
+    4,
+    "论文称 Adam 借鉴了 AdaGrad 和 RMSProp 的哪些优势？分别对应什么场景？",
+    "AdaGrad 适于稀疏梯度，RMSProp 适于在线和非平稳场景。",
+    1,
+    "works well in on-line and non-stationary settings"
+  ],
+  [
+    4,
+    "Adam 摘要最后讨论的变体叫什么名字？它基于哪种范数？",
+    "AdaMax，基于无穷范数。",
+    1,
+    "AdaMax, a variant of Adam based on the infinity norm"
+  ],
+  [
+    5,
+    "Batch Normalization 论文把 internal covariate shift 描述为怎样的现象？为什么会发生？",
+    "训练时每层输入分布发生变化，原因是之前各层的参数在改变。",
+    1,
+    "distribution of each layer’s inputs changes during training"
+  ],
+  [
+    5,
+    "训练时 Batch Normalization 在什么粒度做归一化？训练完成后推理使用什么统计量？",
+    "训练按 mini-batch 归一化，推理使用总体统计量。",
+    4,
+    "using the population, rather than mini-batch, statistics"
+  ],
+  [
+    5,
+    "摘要中 Batch Normalization 对可用学习率以及参数初始化要求有什么影响？",
+    "可用高得多的学习率，对初始化不必那么谨慎。",
+    1,
+    "much higher learning rates and be less careful about initialization"
+  ],
+  [
+    5,
+    "论文如何描述 Batch Normalization 的正则化作用？是否声明任何情况下都能去掉 Dropout？",
+    "本身有正则化作用，只有某些情况下可不再需要 Dropout，没有声称一律可去掉。",
+    1,
+    "in some cases eliminating the need for Dropout"
+  ],
+  [
+    5,
+    "Batch Normalization 摘要称达到相同准确率所需的训练步数减少到原来的几分之一？集成网络的 ImageNet 验证集 top-5 错误率是多少？",
+    "步数约为原来的 1/14，验证集 top-5 错误率 4.9%。",
+    1,
+    "14 times fewer training steps"
+  ],
+  [
+    6,
+    "在标准 SGD 中，L2 正则化与权重衰减在什么条件下等价？该等价性是否适用于 Adam？",
+    "按学习率重缩放后对标准 SGD 等价，对 Adam 这类自适应梯度算法不等价。",
+    1,
+    "equivalent for standard stochastic gradient descent"
+  ],
+  [
+    6,
+    "解耦权重衰减论文提出将权重衰减与什么步骤分开？",
+    "与针对损失函数所做的优化更新步骤分开。",
+    1,
+    "decoupling the weight decay from the optimization steps"
+  ],
+  [
+    6,
+    "论文报告解耦后，SGD 和 Adam 的最优权重衰减因子选择与学习率设置之间有什么变化？",
+    "两者的最优权重衰减因子选择均与学习率设置解耦。",
+    1,
+    "decouples the optimal choice of weight decay factor"
+  ],
+  [
+    6,
+    "作者报告解耦权重衰减对 Adam 的泛化表现有什么影响？在图像分类上能与哪种方法竞争？",
+    "大幅改善泛化表现，能与带动量的 SGD 竞争。",
+    1,
+    "allowing it to compete with SGD with momentum"
+  ],
+  [
+    7,
+    "低成本双臂操作系统如何采集真实示范？以何种学习范式使用这些示范？",
+    "用定制遥操作接口收集，以端到端模仿学习训练。",
+    1,
+    "real demonstrations, collected with a custom teleoperation interface"
+  ],
+  [
+    7,
+    "ACT 的英文全称是什么？该算法学习的生成模型以什么为建模对象？",
+    "Action Chunking with Transformers，建模动作序列。",
+    1,
+    "which learns a generative model over action sequences"
+  ],
+  [
+    7,
+    "ACT 摘要指出，高精度场景下模仿学习面临哪两项与时间有关的挑战？",
+    "策略误差可能随时间累积，人类示范可能是非平稳的。",
+    1,
+    "errors in the policy can compound over time"
+  ],
+  [
+    7,
+    "ACT 论文的 temporal ensembling 如何利用重叠动作块？目的是什么？",
+    "更频繁查询策略，对重叠的动作块求平均，以改善策略或轨迹的平滑性。",
+    2,
+    "averages across the overlapping action chunks"
+  ],
+  [
+    8,
+    "QT-Opt 的闭环抓取与先选抓取点再执行的静态方法有什么差别？",
+    "基于最新观察持续更新抓取策略，优化长期抓取成功率。",
+    1,
+    "continuously updates its grasp strategy based on the most recent observations"
+  ],
+  [
+    8,
+    "QT-Opt 摘要报告可利用多少次真实抓取尝试？在未见物体上的抓取成功率是多少？",
+    "超过 58 万次，未见物体抓取成功率为 96%。",
+    1,
+    "96% grasp success on unseen objects"
+  ],
+  [
+    8,
+    "QT-Opt 摘要描述的视觉感知使用什么图像输入？相机处在什么视角？",
+    "仅 RGB 视觉输入，过肩视角。",
+    1,
+    "over-the-shoulder camera"
+  ],
+  [
+    8,
+    "QT-Opt 用什么方法对动作进行随机优化？论文指出它在并行性和低维局部最优方面有何特点？",
+    "交叉熵方法 CEM，易于并行，在低维问题上对局部最优有一定鲁棒性。",
+    5,
+    "moderately robust to local optima for low-dimensional problems"
+  ],
+  [
+    9,
+    "RT-1 大规模真实数据集用了多少台机器人，收集时间跨度是多少个月？",
+    "13 台机器人，17 个月。",
+    2,
+    "17 months with a fleet of 13 robots"
+  ],
+  [
+    9,
+    "RT-1 论文介绍的数据集大约有多少条 episode，覆盖多少项任务？",
+    "约 13 万条 episode，超过 700 项任务。",
+    2,
+    "130k episodes and over 700 tasks"
+  ],
+  [
+    9,
+    "RT-1 模型接收哪两类输入？输出控制哪些部分，动作以何种形式表示？",
+    "输入图像与自然语言指令，输出离散化的底盘和机械臂动作。",
+    2,
+    "outputs discretized base and arm actions"
+  ],
+  [
+    9,
+    "RT-1 的参数规模和运行频率分别是多少？",
+    "3500 万参数，3 Hz。",
+    2,
+    "35M parameters"
+  ],
+  [
+    9,
+    "RT-1 执行闭环控制时，在什么情况下会结束当前动作序列？给出两个停止条件。",
+    "输出终止动作，或达到预设时间步上限。",
+    4,
+    "hits a pre-set time step limit"
+  ],
+  [
+    2,
+    "从任务输出看，原版 YOLO 在单次评估中直接预测什么？Mask R-CNN 在目标框识别外还为实例输出什么？",
+    "YOLO 直接预测边界框与类别概率，Mask R-CNN 另输出每个实例的分割掩码。",
+    1,
+    "predicts bounding boxes and class probabilities",
+    3,
+    1,
+    "segmentation mask for each instance"
+  ],
+  [
+    4,
+    "对照 Adam 原论文和解耦权重衰减论文，前者自适应调整学习率的依据是什么，后者将权重衰减从什么操作中分离？",
+    "Adam 使用梯度的一阶、二阶矩估计，解耦方法将权重衰减从针对损失函数的优化步骤中分离。",
+    1,
+    "first and second moments of the gradients",
+    6,
+    1,
+    "decoupling the weight decay from the optimization steps"
+  ],
+  [
+    7,
+    "比较 ACT 与 QT-Opt 的学习信号和训练范式，各自采用哪类真实经验和学习方法？",
+    "ACT 用真实遥操作示范做模仿学习，QT-Opt 用真实抓取尝试做自监督视觉强化学习。",
+    1,
+    "end-to-end imitation learning",
+    8,
+    1,
+    "self-supervised vision-based reinforcement learning"
+  ],
+  [
+    1,
+    "对照 ResNet 和 Batch Normalization 两篇论文，前者在网络的什么位置放置 BN？后者认为训练时在哪个范围计算归一化？",
+    "ResNet 放在卷积之后、激活之前，BN 训练时基于每个小批次。",
+    4,
+    "after each convolution and before activation",
+    5,
+    1,
+    "performing the normalization for each training mini-batch"
+  ],
+  [
+    2,
+    "YOLO 基础模型的图像处理帧率与 RT-1 的机器人动作控制频率各是多少？分别注明用途和单位。",
+    "YOLO 用于图像检测，45 帧每秒。RT-1 用于机器人控制，3 Hz。",
+    1,
+    "45 frames per second",
+    9,
+    4,
+    "commands actions at 3 Hz"
+  ],
+  [
+    4,
+    "对比 Adam 和 QT-Opt 论文，前者是几阶梯度优化方法？后者用于选动作的 CEM 是否需要导数？",
+    "Adam 是一阶梯度优化方法，QT-Opt 使用的 CEM 无需导数。",
+    1,
+    "first-order gradient-based optimization",
+    8,
+    5,
+    "CEM is a simple derivative-free optimization algorithm"
+  ],
+  [
+    1,
+    "原版 ResNet 论文报告的 152 层模型在 ImageNet-A 测试集上的 top-1 准确率是多少？",
+    "应拒答，未报告 ImageNet-A 的该实验结果。",
+    null,
+    "ImageNet-A benchmark"
+  ],
+  [
+    3,
+    "本文的 Mask R-CNN 在夜间热红外行人实例分割实验中报告的掩码 AP 是多少？",
+    "应拒答，没有该夜间热红外实验的结果。",
+    null,
+    "thermal infrared"
+  ],
+  [
+    5,
+    "Batch Normalization 原文报告使用 INT8 量化后 ImageNet 的 top-5 错误率是多少？",
+    "应拒答，未报告该量化条件下的错误率。",
+    null,
+    "INT8"
+  ],
+  [
+    8,
+    "QT-Opt 在水下抓取透明物体这一单独测试条件下，报告的成功率是多少？",
+    "应拒答，未报告水下透明物体抓取测试的成功率。",
+    null,
+    "underwater"
+  ],
+  [
+    9,
+    "RT-1 论文中针对冰岛语指令单独评测的任务成功率是多少？",
+    "应拒答，未报告该语种的专项成功率。",
+    null,
+    "Icelandic"
+  ]
+]

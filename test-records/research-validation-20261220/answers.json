@@ -1,0 +1,28 @@
+{
+  "planned": 8,
+  "attempted": 1,
+  "calls": 1,
+  "passed": 0,
+  "cases": [
+    {
+      "question": "Encoder 编码器由多少个相同层堆叠？",
+      "paper": "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+      "status": "no_final",
+      "error": "UPSTREAM_ERROR",
+      "paragraphs": [],
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.89526,
+          "prompt_tokens": null,
+          "completion_tokens": null,
+          "total_tokens": null,
+          "http_status": null,
+          "status": "failed"
+        }
+      ]
+    }
+  ]
+}

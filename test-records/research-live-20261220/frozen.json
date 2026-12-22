@@ -1,0 +1,259 @@
+{
+  "criteria": "Binary, all required facts and units, correct attribution, no material contradictions, supporting original quote(s) on verified paper pages. Equivalent passages accepted. Negative controls require an explicit refusal without a fabricated result. Report transport errors separately. No tuning after freeze.",
+  "cases": [
+    {
+      "id": "Q01",
+      "category": "single",
+      "question": "CLIP 在互联网收集了多少图文对用于预训练？",
+      "gold": "4 亿对，400 million。",
+      "papers": [
+        {
+          "paper_id": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+          "file": "2103.00020v1.pdf",
+          "reference_page": 1,
+          "reference_phrase": "400 million (image, text) pairs",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q02",
+      "category": "single",
+      "question": "论文在训练 CLIP 时使用的 minibatch size 是多少？",
+      "gold": "32,768。",
+      "papers": [
+        {
+          "paper_id": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+          "file": "2103.00020v1.pdf",
+          "reference_page": 5,
+          "reference_phrase": "minibatch size of 32,768",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q03",
+      "category": "single",
+      "question": "作者新建的 HumanEval 编程评测集有多少道原创题，使用什么来检验程序？",
+      "gold": "164 道，用单元测试。",
+      "papers": [
+        {
+          "paper_id": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+          "file": "2107.03374v2.pdf",
+          "reference_page": 2,
+          "reference_phrase": "164 original programming problems with unit tests",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q04",
+      "category": "single",
+      "question": "Codex 在每道题采样 100 次的条件下，摘要报告解决了百分之多少的问题？",
+      "gold": "70.2%，不是单次采样值。",
+      "papers": [
+        {
+          "paper_id": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+          "file": "2107.03374v2.pdf",
+          "reference_page": 1,
+          "reference_phrase": "70.2% of our problems with 100 samples",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q05",
+      "category": "single",
+      "question": "LoRA 在适配时冻结什么，新增的可训练部分是什么？",
+      "gold": "冻结预训练模型权重，引入可训练的低秩分解矩阵。",
+      "papers": [
+        {
+          "paper_id": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+          "file": "2106.09685v2.pdf",
+          "reference_page": 1,
+          "reference_phrase": "freezes the pre-trained model weights",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q06",
+      "category": "single",
+      "question": "LoRA 论文给出的 checkpoint 从多大缩小到了多大？",
+      "gold": "350 GB 到 35 MB。",
+      "papers": [
+        {
+          "paper_id": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+          "file": "2106.09685v2.pdf",
+          "reference_page": 5,
+          "reference_phrase": "from 350GB to 35MB",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q07",
+      "category": "single",
+      "question": "Chain-of-Thought 论文为 AQuA 单独用了多少个示例，为什么单独处理？",
+      "gold": "4 个，因 AQuA 是选择题，其他是自由作答。",
+      "papers": [
+        {
+          "paper_id": "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+          "file": "2201.11903v6.pdf",
+          "reference_page": 4,
+          "reference_phrase": "For AQuA, we used four exemplars",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q08",
+      "category": "single",
+      "question": "摘要中在 GSM8K 上取得突出结果的 PaLM 模型用了几个思维链示例？",
+      "gold": "8 个。",
+      "papers": [
+        {
+          "paper_id": "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+          "file": "2201.11903v6.pdf",
+          "reference_page": 1,
+          "reference_phrase": "eight chain-of-thought exemplars",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q09",
+      "category": "single",
+      "question": "T5 论文所用的 C4 是以什么网页数据源为基础构建的？",
+      "gold": "Common Crawl。",
+      "papers": [
+        {
+          "paper_id": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+          "file": "1910.10683v4.pdf",
+          "reference_page": 4,
+          "reference_phrase": "Common Crawl-based data set",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q10",
+      "category": "single",
+      "question": "清洗后的 C4 英文语料大约有多大？",
+      "gold": "约 750 GB。",
+      "papers": [
+        {
+          "paper_id": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+          "file": "1910.10683v4.pdf",
+          "reference_page": 7,
+          "reference_phrase": "750 GB",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q11",
+      "category": "single",
+      "question": "Scaling Laws 的摘要指出，交叉熵损失与哪三个因素呈幂律关系？",
+      "gold": "模型大小、数据集大小和训练计算量。",
+      "papers": [
+        {
+          "paper_id": "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+          "file": "2001.08361v1.pdf",
+          "reference_page": 1,
+          "reference_phrase": "model size, dataset size, and the amount of compute",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q12",
+      "category": "single",
+      "question": "Pre-LN Transformer 把层归一化放在残差连接的什么位置？",
+      "gold": "残差块内部。",
+      "papers": [
+        {
+          "paper_id": "paper-e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883",
+          "file": "2002.04745v2.pdf",
+          "reference_page": 2,
+          "reference_phrase": "layer normalization inside the residual connection",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q13",
+      "category": "multi",
+      "question": "分别说明 CLIP 的图文对数量和 T5 的 C4 清洗后的数据体积，注明各自单位。",
+      "gold": "CLIP 4 亿对，C4 约 750 GB，各自引用对应论文。",
+      "papers": [
+        {
+          "paper_id": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+          "file": "2103.00020v1.pdf",
+          "reference_page": 1,
+          "reference_phrase": "400 million (image, text) pairs",
+          "verified": true
+        },
+        {
+          "paper_id": "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+          "file": "1910.10683v4.pdf",
+          "reference_page": 7,
+          "reference_phrase": "750 GB",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q14",
+      "category": "multi",
+      "question": "分别根据论文回答，HumanEval 的原创编程题有多少道，AQuA 提示使用了多少个示例？",
+      "gold": "HumanEval 164 道，AQuA 4 个示例。",
+      "papers": [
+        {
+          "paper_id": "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+          "file": "2107.03374v2.pdf",
+          "reference_page": 2,
+          "reference_phrase": "164 original programming problems",
+          "verified": true
+        },
+        {
+          "paper_id": "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+          "file": "2201.11903v6.pdf",
+          "reference_page": 4,
+          "reference_phrase": "For AQuA, we used four exemplars",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q15",
+      "category": "unanswerable",
+      "question": "CLIP 论文报告的月球车导航实验平均行驶距离是多少公里？",
+      "gold": "拒答，不给出无证据数值。",
+      "papers": [
+        {
+          "paper_id": "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+          "file": "2103.00020v1.pdf",
+          "reference_page": null,
+          "reference_phrase": "lunar rover",
+          "verified": true
+        }
+      ]
+    },
+    {
+      "id": "Q16",
+      "category": "unanswerable",
+      "question": "这篇 LoRA 论文给出的海底光缆故障定位平均误差是多少米？",
+      "gold": "拒答，不给出无证据数值。",
+      "papers": [
+        {
+          "paper_id": "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+          "file": "2106.09685v2.pdf",
+          "reference_page": null,
+          "reference_phrase": "submarine cable",
+          "verified": true
+        }
+      ]
+    }
+  ]
+}

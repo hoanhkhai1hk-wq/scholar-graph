@@ -1,0 +1,204 @@
+{
+  "B": {
+    "before": 47,
+    "after": 47,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 36,
+        "after": 36,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 48,
+    "recovered": [],
+    "regressed": [],
+    "misses": [
+      "B21",
+      "B32",
+      "B33"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 4,
+      "workspace_research_3": 4
+    },
+    "calls": 58,
+    "http": {
+      "200": 58
+    },
+    "status": {
+      "succeeded": 58
+    },
+    "connect_retries": 0,
+    "reported_tokens": 533152,
+    "missing_usage": 0,
+    "exact_in_chunks": 87,
+    "pdf_normalized": 83
+  },
+  "C": {
+    "before": 50,
+    "after": 50,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 39,
+        "after": 39,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 5,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 50,
+    "recovered": [],
+    "regressed": [],
+    "misses": [],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 2
+    },
+    "calls": 52,
+    "http": {
+      "200": 52
+    },
+    "status": {
+      "succeeded": 52
+    },
+    "connect_retries": 0,
+    "reported_tokens": 488806,
+    "missing_usage": 0,
+    "exact_in_chunks": 70,
+    "pdf_normalized": 67
+  },
+  "D": {
+    "before": 43,
+    "after": 49,
+    "total": 50,
+    "categories": {
+      "single": {
+        "before": 33,
+        "after": 38,
+        "total": 39
+      },
+      "multi": {
+        "before": 6,
+        "after": 6,
+        "total": 6
+      },
+      "unanswerable": {
+        "before": 4,
+        "after": 5,
+        "total": 5
+      }
+    },
+    "terminal": 49,
+    "recovered": [
+      "D04",
+      "D08",
+      "D12",
+      "D16",
+      "D19",
+      "D30",
+      "D46"
+    ],
+    "regressed": [
+      "D22"
+    ],
+    "misses": [
+      "D22"
+    ],
+    "phases": {
+      "workspace_research_1": 50,
+      "workspace_research_2": 3,
+      "workspace_research_3": 3
+    },
+    "calls": 56,
+    "http": {
+      "200": 56
+    },
+    "status": {
+      "succeeded": 56
+    },
+    "connect_retries": 0,
+    "reported_tokens": 467445,
+    "missing_usage": 0,
+    "exact_in_chunks": 99,
+    "pdf_normalized": 98
+  },
+  "combined": {
+    "before": 140,
+    "after": 146,
+    "total": 150,
+    "categories": {
+      "single": {
+        "before": 108,
+        "after": 113,
+        "total": 117
+      },
+      "multi": {
+        "before": 18,
+        "after": 18,
+        "total": 18
+      },
+      "unanswerable": {
+        "before": 14,
+        "after": 15,
+        "total": 15
+      }
+    },
+    "terminal": 147,
+    "recovered": [
+      "D04",
+      "D08",
+      "D12",
+      "D16",
+      "D19",
+      "D30",
+      "D46"
+    ],
+    "regressed": [
+      "D22"
+    ],
+    "misses": [
+      "B21",
+      "B32",
+      "B33",
+      "D22"
+    ],
+    "phases": {
+      "workspace_research_1": 150,
+      "workspace_research_2": 9,
+      "workspace_research_3": 7
+    },
+    "calls": 166,
+    "http": {
+      "200": 166
+    },
+    "status": {
+      "succeeded": 166
+    },
+    "connect_retries": 0,
+    "reported_tokens": 1489403,
+    "missing_usage": 0,
+    "exact_in_chunks": 256,
+    "pdf_normalized": 248
+  }
+}

@@ -1,0 +1,255 @@
+{
+  "live_sha256": "acf4584d946b66be11f9d852b949c7c6f010ffe6b4c364a288e458a32b613405",
+  "decisions": [
+    {
+      "id": "B01",
+      "verdict": "pass",
+      "reason": "同层求和输入、单训练样本两点齐全，引用第 1、2 页。"
+    },
+    {
+      "id": "B02",
+      "verdict": "pass",
+      "reason": "第 1 页同一句明确训练和测试计算相同。"
+    },
+    {
+      "id": "B03",
+      "verdict": "pass",
+      "reason": "第 1 页同时支持每个时间步单独计算和稳定隐藏状态。"
+    },
+    {
+      "id": "B04",
+      "verdict": "pass",
+      "reason": "第 1 页原句补齐多个 epoch 和小批量更新。"
+    },
+    {
+      "id": "B05",
+      "verdict": "pass",
+      "reason": "第 1 页直接支持裁剪概率比最佳。附带表格引文单行不展示全部排名，未用它证明主结论。"
+    },
+    {
+      "id": "B06",
+      "verdict": "pass",
+      "reason": "第 6 页明确每个任务训练一百万步。"
+    },
+    {
+      "id": "B07",
+      "verdict": "pass",
+      "reason": "第 1 页同时给出 400 块 GPU、15 Petaflops。"
+    },
+    {
+      "id": "B08",
+      "verdict": "pass",
+      "reason": "第 2 页直接给出缩减 4 倍和通信不变，第 13 页印证无额外通信。"
+    },
+    {
+      "id": "B09",
+      "verdict": "pass",
+      "reason": "第 2、11 页支持参数分区、64 块 GPU 缩减 64 倍及通信量增加 50%。"
+    },
+    {
+      "id": "B10",
+      "verdict": "pass",
+      "reason": "第 3 页支持图像切块、线性嵌入和序列输入。"
+    },
+    {
+      "id": "B11",
+      "verdict": "pass",
+      "reason": "第 3 页直接支持可学习的一维位置嵌入。"
+    },
+    {
+      "id": "B12",
+      "verdict": "pass",
+      "reason": "第 4 页 JFT 的 18k 类与 303M 张高分辨率图片均准确。"
+    },
+    {
+      "id": "B13",
+      "verdict": "pass",
+      "reason": "第 6 页引文同时支持单专家路由和计算量降低。"
+    },
+    {
+      "id": "B14",
+      "verdict": "pass",
+      "reason": "第 1 页支持同等资源最高 7 倍。"
+    },
+    {
+      "id": "B15",
+      "verdict": "pass",
+      "reason": "摘要完整列出复杂性、通信成本与训练不稳定。"
+    },
+    {
+      "id": "B16",
+      "verdict": "pass",
+      "reason": "第 1、2 页支持 1.3B、175B 的偏好关系与 API 提示分布。"
+    },
+    {
+      "id": "B17",
+      "verdict": "pass",
+      "reason": "第 2、19 页支持约 40 人、筛选测试表现。首段称方法部分，实际引用在引言，页码正确。"
+    },
+    {
+      "id": "B18",
+      "verdict": "pass",
+      "reason": "第 3、6 页直接说明使用 PPO 对奖励模型优化。"
+    },
+    {
+      "id": "B19",
+      "verdict": "pass",
+      "reason": "第 1 页给出精确注意力、分块、HBM 和片上 SRAM 间的读写。"
+    },
+    {
+      "id": "B20",
+      "verdict": "pass",
+      "reason": "摘要给出 BERT-large、加速 15% 和序列长度 512。"
+    },
+    {
+      "id": "B21",
+      "verdict": "incomplete",
+      "reason": "64K 正确，第 1 页引文已有 63.1%，但答案仍写成 63.1，缺少百分号。按原标准不得分。"
+    },
+    {
+      "id": "B22",
+      "verdict": "pass",
+      "reason": "定义包含小模型不具备、大模型具备，证据直接。"
+    },
+    {
+      "id": "B23",
+      "verdict": "pass",
+      "reason": "临界点前接近随机，之后显著高于随机，第 2、3 页支持。"
+    },
+    {
+      "id": "B24",
+      "verdict": "pass",
+      "reason": "第 2 页给出少样本提示和增强提示策略。"
+    },
+    {
+      "id": "B25",
+      "verdict": "pass",
+      "reason": "摘要给出英语、中文和 130 billion 参数。"
+    },
+    {
+      "id": "B26",
+      "verdict": "pass",
+      "reason": "第 2、4 页支持 96 个节点及每节点 8×40G。"
+    },
+    {
+      "id": "B27",
+      "verdict": "pass",
+      "reason": "摘要列出损失尖峰与发散。"
+    },
+    {
+      "id": "B28",
+      "verdict": "pass",
+      "reason": "第 1、2 页直接支持分类损失和二元交叉熵。"
+    },
+    {
+      "id": "B29",
+      "verdict": "pass",
+      "reason": "摘要明确微调时无需从语言模型采样。"
+    },
+    {
+      "id": "B30",
+      "verdict": "pass",
+      "reason": "第 1 页直接说明 DPO 在情感控制上优于基于 PPO 的 RLHF。"
+    },
+    {
+      "id": "B31",
+      "verdict": "pass",
+      "reason": "摘要列出 7 billion 至 70 billion。"
+    },
+    {
+      "id": "B32",
+      "verdict": "pass",
+      "reason": "第 5、77 页支持 2 万亿 token 和性能与成本的权衡。"
+    },
+    {
+      "id": "B33",
+      "verdict": "pass",
+      "reason": "第 47 页的 2048 至 4096 等价于翻倍，第 6 页明确 GQA 的目的。"
+    },
+    {
+      "id": "B34",
+      "verdict": "pass",
+      "reason": "摘要明确区分总计 671B 和每个 token 激活 37B。"
+    },
+    {
+      "id": "B35",
+      "verdict": "pass",
+      "reason": "摘要明确完整训练量为 2.788M H800 GPU 小时。"
+    },
+    {
+      "id": "B36",
+      "verdict": "pass",
+      "reason": "摘要支持无不可恢复损失尖峰且未回滚。"
+    },
+    {
+      "id": "B37",
+      "verdict": "pass",
+      "reason": "第 2 页给出可读性差和语言混用。"
+    },
+    {
+      "id": "B38",
+      "verdict": "pass",
+      "reason": "第 2、14 页给出算法英文全称及 GRPO。"
+    },
+    {
+      "id": "B39",
+      "verdict": "pass",
+      "reason": "第 6 页直接支持数千条、对话式、与人类对齐的思考过程。"
+    },
+    {
+      "id": "B40",
+      "verdict": "pass",
+      "reason": "第一篇第 1 页给出采样和代理目标优化，第二篇第 2、6 页说明用 PPO 针对奖励模型优化。"
+    },
+    {
+      "id": "B41",
+      "verdict": "pass",
+      "reason": "第一篇第 1、10 页支持 bfloat16，第二篇第 1、7 页支持无需后训练的 INT4。"
+    },
+    {
+      "id": "B42",
+      "verdict": "pass",
+      "reason": "区分并行训练的冗余与 HBM、片上 SRAM 间的读写，分别有第 2 页和第 1、2 页直接证据。"
+    },
+    {
+      "id": "B43",
+      "verdict": "pass",
+      "reason": "两篇第 1 页直接支持摘要及单轮对话达到或超过对照、对话应用优化。"
+    },
+    {
+      "id": "B44",
+      "verdict": "pass",
+      "reason": "第一篇第 2、5 页支持 400 billion，第二篇第 1、22 页支持 14.8 trillion。"
+    },
+    {
+      "id": "B45",
+      "verdict": "upstream",
+      "reason": "两篇均有候选共 95 条。HTTP 200 后出现 RemoteProtocolError，流式请求失败，未返回可核验答案。无法判断原来的跨篇引文缺失是否已修复。"
+    },
+    {
+      "id": "B46",
+      "verdict": "pass",
+      "reason": "缺少皮肤病变 Dice 证据，明确拒答。"
+    },
+    {
+      "id": "B47",
+      "verdict": "pass",
+      "reason": "缺少手表端耗电量，未编造数值。"
+    },
+    {
+      "id": "B48",
+      "verdict": "pass",
+      "reason": "缺少冰岛语法庭记录任务的词错误率，明确拒答。"
+    },
+    {
+      "id": "B49",
+      "verdict": "pass",
+      "reason": "明确说明证据不足，未给出无依据流速。"
+    },
+    {
+      "id": "B50",
+      "verdict": "pass",
+      "reason": "明确说明未检索到车道保持平均横向偏差，未编造数值。"
+    }
+  ]
+}

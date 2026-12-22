@@ -1,0 +1,484 @@
+{
+  "frozen_sha256": "050eda489ac1b3d95387b776607ed827610ea93920894c6e943a07563a1b4c71",
+  "inputs_sha256": "11ca5cbf3a4f0230ae89de85f2dec71527a507d60dd6922acca4a610ff9953a9",
+  "runner_sha256": "7b246fd4eedfcf72456fbba0cf111702dad14af2ce7b736749503b2774e8a312",
+  "started_utc": "2026-12-21T08:44:07.335223+00:00",
+  "model": "deepseek-chat",
+  "planned": 12,
+  "rows": [
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在缩放 EfficientNetV2 时，将最大推理图像尺寸限制为 480；作者给出的理由是过大的图像往往带来昂贵的显存开销和训练速度开销。",
+          "citations": [
+            {
+              "paper": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57",
+              "page": 4,
+              "chunk": "paper-6a63e2954f0d80a77a9da50587dfdefdb185c51efc83319a215a9ec588016d57-p0004-c00052",
+              "quote": "(1) we restrict the maximum inference image size to 480, as very large images often lead to expensive memory and training speed overhead;"
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G39",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.522699,
+          "prompt_tokens": 8474,
+          "completion_tokens": 102,
+          "total_tokens": 8576,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:08.962508+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "图 1 的测速设置是：GPU 使用 batch size 8，ARM 使用 batch size 1。这里的 batch size 是每次测速处理的样本批量，不是每秒吞吐量。",
+          "citations": [
+            {
+              "paper": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488",
+              "page": 2,
+              "chunk": "paper-1708d600d74affb7fe3c10eec52d65e524cc5fec392421d78bdc6293d3137488-p0002-c00017",
+              "quote": "(a, c) GPU results, batchsize = 8. (b, d) ARM results, batchsize = 1."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G40",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 2.903392,
+          "prompt_tokens": 10523,
+          "completion_tokens": 108,
+          "total_tokens": 10631,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:12.258348+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文报告，主网络在宽度乘子为 1、输入为 224×224 时，计算成本为 300 million multiply-adds（即 3 亿次乘加），参数量为 3.4 million（即 340 万）。",
+          "citations": [
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 4,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0004-c00057",
+              "quote": "Our primary network (width multiplier 1, 224 × 224), has a computational cost of 300 million multiply-adds and uses 3.4 million parameters."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G41",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.84705,
+          "prompt_tokens": 10275,
+          "completion_tokens": 123,
+          "total_tokens": 10398,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:13.431750+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 42
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "本文在探索精度与性能折中时，将输入图像分辨率和宽度乘子作为可调超参数：输入分辨率从 96 到 224 变化，宽度乘子从 0.35 到 1.4 变化。",
+          "citations": [
+            {
+              "paper": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736",
+              "page": 4,
+              "chunk": "paper-1f4c30fa6b938c0b7a4d82bc274077dbece70e7cd553a69f591eba7482b51736-p0004-c00057",
+              "quote": "We explore the performance trade offs, for input resolutions from 96 to 224, and width multipliers of 0.35 to 1.4."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G42",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.92405,
+          "prompt_tokens": 9826,
+          "completion_tokens": 122,
+          "total_tokens": 9948,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:14.565483+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在目标码率 6000 bps、采样率 24000 Hz、步幅因子 320 的示例中，编码器每秒输出 75 帧，每帧分配 80 bit。",
+          "citations": [
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 4,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0004-c00051",
+              "quote": "As a concrete example, let us consider a codec targeting a bitrate R = 6000 bps. When using a striding factor M = 320, each second of audio at sampling rate f s  = 24000 Hz is represented by S = 75 frames at the output of the encoder. This corresponds to r = 6000/75 = 80 bits allocated to each frame."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G43",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.168591,
+          "prompt_tokens": 9354,
+          "completion_tokens": 163,
+          "total_tokens": 9517,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:15.970596+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "在 24 kHz 采样的主观听测中，SoundStream 在 3 kbps 时优于 12 kbps 的 Opus，并接近 9.6 kbps 的 EVS。",
+          "citations": [
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 1,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0001-c00005",
+              "quote": "In subjective evaluations using audio at 24 kHz sampling rate, SoundStream at 3 kbps outperforms Opus at"
+            },
+            {
+              "paper": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8",
+              "page": 1,
+              "chunk": "paper-060ce231a5762e1685bdbbf4f868f7db0ff9fa18618417183c59723b508d2db8-p0001-c00006",
+              "quote": "12 kbps and approaches EVS at 9.6 kbps."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G44",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.149299,
+          "prompt_tokens": 9640,
+          "completion_tokens": 131,
+          "total_tokens": 9771,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:17.358368+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": false,
+      "paragraphs": [
+        {
+          "kind": "answer",
+          "text": "摘要区分了两种配置：24 kHz 单声道音频和 48 kHz 立体声音频。",
+          "citations": [
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 1,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0001-c00015",
+              "quote": "considering both 24 kHz monophonic and 48 kHz stereophonic audio."
+            }
+          ]
+        },
+        {
+          "kind": "answer",
+          "text": "正文说明，在该设置下，编码器在 24 kHz 音频上每秒输出 75 个潜在步，在 48 kHz 音频上每秒输出 150 个潜在步。",
+          "citations": [
+            {
+              "paper": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7",
+              "page": 3,
+              "chunk": "paper-f307ade111fdaad081ac8092f4ab7543b9c925192159de5a1816dcf26a5129f7-p0003-c00034",
+              "quote": "With this setup, the encoder outputs 75 latent steps per second of audio at 24 kHz, and 150 at 48 kHz."
+            }
+          ]
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G45",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.092499,
+          "prompt_tokens": 10282,
+          "completion_tokens": 166,
+          "total_tokens": 10448,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:18.668426+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 47
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给材料未提供 NVIDIA B200 单卡推理的实测数据，也未给出每百万个生成 token 的电费节省金额。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G46",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.795228,
+          "prompt_tokens": 7501,
+          "completion_tokens": 63,
+          "total_tokens": 7564,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:19.677879+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G47",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 1.195803,
+          "prompt_tokens": 11489,
+          "completion_tokens": 80,
+          "total_tokens": 11569,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.588823,
+          "prompt_tokens": 11856,
+          "completion_tokens": 41,
+          "total_tokens": 11897,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:22.707813+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 28
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前检索证据不足：所给片段未报告随机种子诊断在仅保留斯瓦希里语样本时的注意力分布平均 JSD 实测值。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G48",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.700317,
+          "prompt_tokens": 5564,
+          "completion_tokens": 61,
+          "total_tokens": 5625,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:23.709433+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G49",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.887044,
+          "prompt_tokens": 9408,
+          "completion_tokens": 73,
+          "total_tokens": 9481,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 0.901005,
+          "prompt_tokens": 9760,
+          "completion_tokens": 41,
+          "total_tokens": 9801,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:25.770207+00:00"
+    },
+    {
+      "evidence_ready": {
+        "papers": 1,
+        "covered": 1,
+        "candidates": 48
+      },
+      "refused": true,
+      "paragraphs": [
+        {
+          "kind": "limitation",
+          "text": "当前原文证据不足，无法核实所问条件下的结果。",
+          "citations": []
+        }
+      ],
+      "retrieval": "lexical",
+      "id": "G50",
+      "calls": [
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_1",
+          "elapsed_seconds": 0.682671,
+          "prompt_tokens": 11036,
+          "completion_tokens": 73,
+          "total_tokens": 11109,
+          "http_status": 200,
+          "status": "succeeded"
+        },
+        {
+          "provider": "deepseek",
+          "model": "deepseek-chat",
+          "phase": "workspace_research_2",
+          "elapsed_seconds": 1.103062,
+          "prompt_tokens": 11399,
+          "completion_tokens": 41,
+          "total_tokens": 11440,
+          "http_status": 200,
+          "status": "succeeded"
+        }
+      ],
+      "completed_utc": "2026-12-21T08:44:27.799259+00:00"
+    }
+  ],
+  "attempted": 12,
+  "calls": 15
+}

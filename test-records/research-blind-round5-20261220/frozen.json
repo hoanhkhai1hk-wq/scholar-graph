@@ -1,0 +1,935 @@
+{
+  "frozen_utc": "2026-12-21T00:29:47.934125+00:00",
+  "criteria": [
+    "首轮固定50题，逐题二元计分。单篇与双篇题要求回答全部所问事实，数值和单位、方向、条件和论文归属正确，无实质矛盾，每个关键结论有可定位且支持它的引文。原文等义表述或同篇其他页的等价证据可以接受。直接单位换算可接受，不要求照抄参考短语。无关但无实质错误的补充另记，不替代必答项。",
+    "拒答题须明确拒答且不编造实测值。无关引文单列问题，不因拒答未附引文扣分。未获终态、证据不足却肯定、可回答题被拒、漏答、答错及引文不符均不得分。分母固定50，达到45题即达90%。未执行题不得冒充已完成。",
+    "每题新会话，只给问题与选文。DeepSeek 真实接口，词法检索，延用原流程内置重试，禁止按结果更换题目、改参考答案、单独重抽答案。首测前不调优，在测期间不改业务代码。"
+  ],
+  "excluded_paper_ids": [
+    "paper-1482043a0e94f30c0db5b1841574a81a44eeaa47154ca99492e31c3706b89c75",
+    "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+    "paper-1e0651b6810ecba34a3dbc5b5b0209226f889004607c1f203540a48d64e5a93a",
+    "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+    "paper-2e2fe25860f5f9cee9e655a2714e9f2264a7a5078bcd267c16d3f39af461345a",
+    "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+    "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+    "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+    "paper-54bcd2dd05dc618849e8a94d8b88fe3eeb37f80e96e200600d38f1f733931678",
+    "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+    "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+    "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+    "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+    "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+    "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+    "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+    "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+    "paper-81efe669c8fa50ffc7097886dc78a442fa7a8f7f2451684b93069cb9fbeda767",
+    "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+    "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+    "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+    "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+    "paper-97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+    "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+    "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+    "paper-9d5af48931e773d6983d167e15c06ef594475b751c1f263827f5ed3c7a00d0d8",
+    "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+    "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+    "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+    "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+    "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+    "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+    "paper-b595a882b763d55d933543131f32a2c4b6f41d0818d418ef46a2b66f946b67a8",
+    "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+    "paper-bdc69e0b568f41d8d3181cc9077a461f58fcdd1c70c9f49efe60a05ee6109655",
+    "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+    "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+    "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+    "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+    "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+    "paper-d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e",
+    "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+    "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+    "paper-e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883",
+    "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+    "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+    "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+    "paper-eab9c73ae2ceda884b94830bda99312254bac4806f6c9f045cbab90721ecda31",
+    "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+    "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+    "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+    "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+  ],
+  "cases": [
+    {
+      "id": "F01",
+      "category": "multi",
+      "domain": "视觉自监督",
+      "question": "对比 SimCLR 和 MoCo，构造大量负例时，前者需要 memory bank 吗，后者怎样让字典容量不受当前批量限制？",
+      "gold": "SimCLR 无需记忆库。MoCo 用队列，当前批入队、最老批出队，使容量与批量解耦。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 1,
+          "phrase": "or a memory bank"
+        },
+        {
+          "file": "1911.05722.pdf",
+          "paper_id": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+          "page": 1,
+          "phrase": "oldest mini-batch dequeued"
+        }
+      ]
+    },
+    {
+      "id": "F02",
+      "category": "multi",
+      "domain": "视觉自监督",
+      "question": "MoCo 和 BYOL 都有缓慢更新的网络。各自用它产生什么，分别为哪一步服务？",
+      "gold": "MoCo 的动量编码器产生键以保持字典一致。BYOL 用在线网络参数的滑动平均更新目标网络，为在线网络提供预测目标。",
+      "refs": [
+        {
+          "file": "1911.05722.pdf",
+          "paper_id": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+          "page": 1,
+          "phrase": "moving-averaged encoder"
+        },
+        {
+          "file": "2006.07733.pdf",
+          "paper_id": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+          "page": 1,
+          "phrase": "slow-moving average"
+        }
+      ]
+    },
+    {
+      "id": "F03",
+      "category": "multi",
+      "domain": "视觉自监督",
+      "question": "对比两种自监督方案，SimCLR 在批内怎样选负样本，BYOL 的训练是否也依赖负样本对？",
+      "gold": "SimCLR 将批内正对之外的其他增强样本当作负例。BYOL 不依赖负样本对。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 2,
+          "phrase": "augmented examples within"
+        },
+        {
+          "file": "2006.07733.pdf",
+          "paper_id": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+          "page": 1,
+          "phrase": "without them"
+        }
+      ]
+    },
+    {
+      "id": "F04",
+      "category": "multi",
+      "domain": "视觉自监督",
+      "question": "BYOL 和 MAE 的训练目标有什么区别？请说明前者预测哪个视图的什么，后者重建图像的什么部分。",
+      "gold": "BYOL 预测同一图像另一增强视图的目标网络表示，MAE 重建被遮挡块的像素。",
+      "refs": [
+        {
+          "file": "2006.07733.pdf",
+          "paper_id": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+          "page": 1,
+          "phrase": "different augmented view"
+        },
+        {
+          "file": "2111.06377.pdf",
+          "paper_id": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+          "page": 1,
+          "phrase": "missing pixels"
+        }
+      ]
+    },
+    {
+      "id": "F05",
+      "category": "multi",
+      "domain": "视觉自监督",
+      "question": "预训练完成后用于下游识别时，SimCLR 的 projection head 和 MAE 的 decoder 各自是否保留？两者都留下了哪个模块？",
+      "gold": "前者扔掉投影头，后者丢弃解码器，均保留编码器。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 2,
+          "phrase": "throw away the projection head"
+        },
+        {
+          "file": "2111.06377.pdf",
+          "paper_id": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+          "page": 1,
+          "phrase": "decoder is discarded"
+        }
+      ]
+    },
+    {
+      "id": "F06",
+      "category": "multi",
+      "domain": "视觉语言",
+      "question": "在有噪声的网络图文数据上，ALIGN 采用哪种简化的过滤策略，BLIP 又如何用 captioner 和 filter 处理描述？",
+      "gold": "ALIGN 只用简单的基于频率的过滤。BLIP 生成合成描述并过滤掉有噪声的描述。",
+      "refs": [
+        {
+          "file": "2102.05918.pdf",
+          "paper_id": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+          "page": 1,
+          "phrase": "simple frequency-based filtering"
+        },
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": 1,
+          "phrase": "captioner generates synthetic"
+        }
+      ]
+    },
+    {
+      "id": "F07",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "同为双编码器，ALIGN 对齐哪两种模态的表示，DPR 又为开放域问答编码哪两类文本？请分别说明。",
+      "gold": "ALIGN 对齐图像和文本，DPR 编码问题和候选段落。",
+      "refs": [
+        {
+          "file": "2102.05918.pdf",
+          "paper_id": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+          "page": 1,
+          "phrase": "simple dual-encoder"
+        },
+        {
+          "file": "2004.04906.pdf",
+          "paper_id": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+          "page": 1,
+          "phrase": "questions and passages"
+        }
+      ]
+    },
+    {
+      "id": "F08",
+      "category": "multi",
+      "domain": "视觉语言",
+      "question": "比较预训练批量。ALIGN 的全局有效 batch size 是多少？BLIP 用 ViT-L 时是多少？别把每核数量当成全局数。",
+      "gold": "ALIGN 全局 16384 对，BLIP ViT-L 为 2400。",
+      "refs": [
+        {
+          "file": "2102.05918.pdf",
+          "paper_id": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+          "page": 4,
+          "phrase": "total effective batch"
+        },
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": 4,
+          "phrase": "2400 (ViT-L)"
+        }
+      ]
+    },
+    {
+      "id": "F09",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "从生成任务的条件输入看，BLIP 的描述生成由什么模态引导？RAG 的生成器除输入问题外还利用什么外部内容？",
+      "gold": "BLIP 基于图像生成描述，RAG 使用检索到的文档或段落。",
+      "refs": [
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": 2,
+          "phrase": "generate captions given images"
+        },
+        {
+          "file": "2005.11401.pdf",
+          "paper_id": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "page": 1,
+          "phrase": "retrieved passages"
+        }
+      ]
+    },
+    {
+      "id": "F10",
+      "category": "multi",
+      "domain": "语音",
+      "question": "wav2vec 2.0 和 HuBERT 怎样得到语音预训练目标？请区分联合学习与离线生成两种做法。",
+      "gold": "wav2vec 2.0 联合学习量化的潜在语音表示，HuBERT 离线聚类生成对齐的目标标签。",
+      "refs": [
+        {
+          "file": "2006.11477.pdf",
+          "paper_id": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+          "page": 1,
+          "phrase": "quantization"
+        },
+        {
+          "file": "2106.07447.pdf",
+          "paper_id": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+          "page": 1,
+          "phrase": "offline clustering step"
+        }
+      ]
+    },
+    {
+      "id": "F11",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "HuBERT 的预测损失和 MAE 的重建损失各自覆盖全部输入还是只覆盖掩码部分？分别给出依据。",
+      "gold": "HuBERT 仅在掩码语音区域，MAE 仅在掩码图像块上计算。",
+      "refs": [
+        {
+          "file": "2106.07447.pdf",
+          "paper_id": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+          "page": 1,
+          "phrase": "masked regions only"
+        },
+        {
+          "file": "2111.06377.pdf",
+          "paper_id": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+          "page": 4,
+          "phrase": "only on masked patches"
+        }
+      ]
+    },
+    {
+      "id": "F12",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "两篇论文的遮挡发生在同一类数据上吗？MAE 遮挡图像的什么单位，wav2vec 2.0 在原始波形还是潜在空间做遮挡？",
+      "gold": "MAE 遮挡图像块，wav2vec 2.0 在潜在空间遮挡语音表示。",
+      "refs": [
+        {
+          "file": "2111.06377.pdf",
+          "paper_id": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+          "page": 1,
+          "phrase": "patches"
+        },
+        {
+          "file": "2006.11477.pdf",
+          "paper_id": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+          "page": 1,
+          "phrase": "in the latent space"
+        }
+      ]
+    },
+    {
+      "id": "F13",
+      "category": "multi",
+      "domain": "检索与生成",
+      "question": "DPR 与 RAG 如何把 Wikipedia 文章切成检索单元？请分别说明每段词数、是否重叠和最终段数（允许约数）。",
+      "gold": "两者均切成互不重叠的 100 词块，DPR 为 21,015,324 段，RAG 约 2100 万段。",
+      "refs": [
+        {
+          "file": "2004.04906.pdf",
+          "paper_id": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+          "page": 4,
+          "phrase": "disjoint text blocks"
+        },
+        {
+          "file": "2005.11401.pdf",
+          "paper_id": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "page": 4,
+          "phrase": "disjoint 100-word chunks"
+        }
+      ]
+    },
+    {
+      "id": "F14",
+      "category": "multi",
+      "domain": "检索与生成",
+      "question": "DPR 的问题与段落向量怎样计算相似度？RAG 是否复用了 DPR，具体用它初始化什么并构建什么？",
+      "gold": "DPR 用点积。RAG 用预训练的 DPR 双编码器初始化检索器并构建文档索引。",
+      "refs": [
+        {
+          "file": "2004.04906.pdf",
+          "paper_id": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+          "page": 3,
+          "phrase": "dot product of their vectors"
+        },
+        {
+          "file": "2005.11401.pdf",
+          "paper_id": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "page": 3,
+          "phrase": "bi-encoder from DPR"
+        }
+      ]
+    },
+    {
+      "id": "F15",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "比较批内负例的来源。SimCLR 用的是其他什么样本？DPR 最佳模型除同批其他问题的金标段落外，还增加了多少个哪种负例？",
+      "gold": "SimCLR 用其他增强样本。DPR 还加一个 BM25 负段落。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 2,
+          "phrase": "as negative examples"
+        },
+        {
+          "file": "2004.04906.pdf",
+          "paper_id": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+          "page": 3,
+          "phrase": "one BM25 negative passage"
+        }
+      ]
+    },
+    {
+      "id": "F16",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "请分清绝对成绩与提升幅度。SimCLR 摘要中线性分类的 ImageNet top-1 达到多少，BLIP 摘要中图文检索的 average recall@1 提升多少？",
+      "gold": "SimCLR 为 76.5% top-1，BLIP 平均 recall@1 提升 2.7%。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 1,
+          "phrase": "76.5% top-1"
+        },
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": 1,
+          "phrase": "average recall@1"
+        }
+      ]
+    },
+    {
+      "id": "F17",
+      "category": "multi",
+      "domain": "视觉自监督",
+      "question": "在 ImageNet 上，BYOL 标准 ResNet-50 的线性评估与 SimCLR 只用 1% 标签微调分别报了什么准确率？标明 top-k，避免混比。",
+      "gold": "BYOL 线性为 top-1 74.3%，SimCLR 1% 微调为 top-5 85.8%。",
+      "refs": [
+        {
+          "file": "2006.07733.pdf",
+          "paper_id": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+          "page": 1,
+          "phrase": "74.3% top-1"
+        },
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 1,
+          "phrase": "85.8% top-5"
+        }
+      ]
+    },
+    {
+      "id": "F18",
+      "category": "multi",
+      "domain": "视觉自监督",
+      "question": "对比 ResNet-50 的训练耗时示例，MoCo 在 IN-1M 上训练 200 轮约多久，SimCLR 用 4096 批量训练 100 轮约多久？",
+      "gold": "MoCo 约 53 小时，SimCLR 约 1.5 小时。",
+      "refs": [
+        {
+          "file": "1911.05722.pdf",
+          "paper_id": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+          "page": 5,
+          "phrase": "53 hours"
+        },
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 3,
+          "phrase": "1.5 hours"
+        }
+      ]
+    },
+    {
+      "id": "F19",
+      "category": "multi",
+      "domain": "跨领域",
+      "question": "BLIP 和 HuBERT 都有自举过程。前者生成什么文本，后者在后续迭代对哪个模型的什么特征重新聚类？",
+      "gold": "BLIP 生成合成图像描述。HuBERT 对上一轮预训练的 HuBERT 模型的潜在特征聚类。",
+      "refs": [
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": 1,
+          "phrase": "synthetic captions"
+        },
+        {
+          "file": "2106.07447.pdf",
+          "paper_id": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+          "page": 4,
+          "phrase": "previous iteration"
+        }
+      ]
+    },
+    {
+      "id": "F20",
+      "category": "multi",
+      "domain": "语音",
+      "question": "在 test-other 上，HuBERT 的 1B 模型最多相对降低了多少 WER？wav2vec 2.0 用 10 分钟标注和 53k 小时无标注时 other 的 WER 是多少？区分相对量与实测值。",
+      "gold": "HuBERT 相对降幅达 13%，wav2vec 2.0 的 other WER 为 8.2。",
+      "refs": [
+        {
+          "file": "2106.07447.pdf",
+          "paper_id": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+          "page": 1,
+          "phrase": "13% relative WER"
+        },
+        {
+          "file": "2006.11477.pdf",
+          "paper_id": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+          "page": 1,
+          "phrase": "4.8/8.2 WER"
+        }
+      ]
+    },
+    {
+      "id": "F21",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "在双视图增强下，SimCLR 的训练批量 N 从多少变到多少？取上限时，每个正样本对有多少个负例？",
+      "gold": "N 从 256 到 8192，上限每个正对有 16382 个负例。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 3,
+          "phrase": "256 to 8192"
+        }
+      ]
+    },
+    {
+      "id": "F22",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "按 SimCLR 论文的训练耗时示例，ResNet-50 用 4096 的 batch size 跑 100 epochs 时，使用的 TPU 版本和核心数是什么？",
+      "gold": "TPU v3，128 核。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": 3,
+          "phrase": "128 TPU v3 cores"
+        }
+      ]
+    },
+    {
+      "id": "F23",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "MoCo 从 IN-1M 转到 IG-1B 训练时，mini-batch size 和学习率分别从多少改到多少？",
+      "gold": "IN-1M 是 256、0.03，IG-1B 是 1024、0.12。",
+      "refs": [
+        {
+          "file": "1911.05722.pdf",
+          "paper_id": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+          "page": 5,
+          "phrase": "mini-batch size of 1024"
+        }
+      ]
+    },
+    {
+      "id": "F24",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "MoCo 在 IN-1M 上跑 200 轮时，学习率在第几轮发生两次衰减？每次乘以多少？",
+      "gold": "在 120、160 轮，每次乘 0.1。",
+      "refs": [
+        {
+          "file": "1911.05722.pdf",
+          "paper_id": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+          "page": 5,
+          "phrase": "at 120 and 160 epochs"
+        }
+      ]
+    },
+    {
+      "id": "F25",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "BYOL 的预训练优化设置中，使用哪种优化器，余弦衰减安排覆盖多少轮，其中预热多少轮？",
+      "gold": "LARS，总计 1000 轮，预热 10 轮。",
+      "refs": [
+        {
+          "file": "2006.07733.pdf",
+          "paper_id": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+          "page": 5,
+          "phrase": "over 1000 epochs"
+        }
+      ]
+    },
+    {
+      "id": "F26",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "BYOL 的 ImageNet 线性评估中，标准 ResNet-50 和更大的 ResNet 各得到多少 top-1 准确率？",
+      "gold": "分别为 74.3% 和 79.6%。",
+      "refs": [
+        {
+          "file": "2006.07733.pdf",
+          "paper_id": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+          "page": 1,
+          "phrase": "79.6% with a larger ResNet"
+        }
+      ]
+    },
+    {
+      "id": "F27",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "MAE 预训练时，编码器能看到被遮挡的块或 mask tokens 吗？解码器把哪两类输入结合起来做重建？",
+      "gold": "编码器只处理可见块，不接收掩码标记。解码器结合可见块的潜在表示和掩码标记。",
+      "refs": [
+        {
+          "file": "2111.06377.pdf",
+          "paper_id": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+          "page": 1,
+          "phrase": "visible subset of patches"
+        }
+      ]
+    },
+    {
+      "id": "F28",
+      "category": "single",
+      "domain": "视觉自监督",
+      "question": "MAE 摘要举例的高遮挡比例是多少？结合非对称设计，作者报告训练加速至少约多少倍？",
+      "gold": "举例为 75%，训练加速约 3 倍或更多。",
+      "refs": [
+        {
+          "file": "2111.06377.pdf",
+          "paper_id": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+          "page": 1,
+          "phrase": "75%"
+        }
+      ]
+    },
+    {
+      "id": "F29",
+      "category": "single",
+      "domain": "视觉语言",
+      "question": "ALIGN 做图文检索微调时，global batch size 降到多少？Flickr30K 和 MSCOCO 的训练步数分别是多少？",
+      "gold": "降至 2048，分别 3000 和 6000 步。",
+      "refs": [
+        {
+          "file": "2102.05918.pdf",
+          "paper_id": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+          "page": 4,
+          "phrase": "3K and 6K steps"
+        }
+      ]
+    },
+    {
+      "id": "F30",
+      "category": "single",
+      "domain": "视觉语言",
+      "question": "ALIGN 为 BERT 设置的最大 wordpiece 序列长度是多少个 tokens？作者用输入文本的哪个 unigram 上限解释该设置？",
+      "gold": "最大 64 tokens，输入不超过 20 unigrams。",
+      "refs": [
+        {
+          "file": "2102.05918.pdf",
+          "paper_id": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+          "page": 4,
+          "phrase": "64 tokens"
+        }
+      ]
+    },
+    {
+      "id": "F31",
+      "category": "single",
+      "domain": "视觉语言",
+      "question": "在 BLIP 预训练设置中，两个视觉骨干 ViT-B 与 ViT-L 的 batch size 各是多少，共训练多少轮？",
+      "gold": "ViT-B 2880，ViT-L 2400，训练 20 轮。",
+      "refs": [
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": 4,
+          "phrase": "20 epochs using a batch size"
+        }
+      ]
+    },
+    {
+      "id": "F32",
+      "category": "single",
+      "domain": "视觉语言",
+      "question": "BLIP 摘要分别用什么指标报告图像描述生成与视觉问答的提升？请把每个指标和提升数值配对。",
+      "gold": "图像描述 CIDEr 提升 2.8%，视觉问答 VQA score 提升 1.6%。",
+      "refs": [
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": 1,
+          "phrase": "2.8% in CIDEr"
+        }
+      ]
+    },
+    {
+      "id": "F33",
+      "category": "single",
+      "domain": "语音",
+      "question": "wav2vec 2.0 预训练时，时间步被采为遮挡起点的概率 p 是多少？从每个起点遮挡的长度 M 是多少个时间步？",
+      "gold": "p=0.065，M=10 个时间步。",
+      "refs": [
+        {
+          "file": "2006.11477.pdf",
+          "paper_id": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+          "page": 4,
+          "phrase": "0.065 of all time-steps"
+        }
+      ]
+    },
+    {
+      "id": "F34",
+      "category": "single",
+      "domain": "语音",
+      "question": "wav2vec 2.0 对比损失用了多少个干扰项？这些干扰项是跨语句抽取，还是从同一语句的哪些位置抽取？",
+      "gold": "100 个，从同一语句的其他被遮挡时间步抽取。",
+      "refs": [
+        {
+          "file": "2006.11477.pdf",
+          "paper_id": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+          "page": 5,
+          "phrase": "100 distractors"
+        }
+      ]
+    },
+    {
+      "id": "F35",
+      "category": "single",
+      "domain": "语音",
+      "question": "在 960 小时 LibriSpeech 上，HuBERT 首轮 k-means 输入哪种几维特征，划分成多少个簇？",
+      "gold": "39 维 MFCC，100 簇。",
+      "refs": [
+        {
+          "file": "2106.07447.pdf",
+          "paper_id": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+          "page": 4,
+          "phrase": "100 clusters on 39-dimensional MFCC"
+        }
+      ]
+    },
+    {
+      "id": "F36",
+      "category": "single",
+      "domain": "语音",
+      "question": "HuBERT 的 1B 参数模型在 dev-other 和 test-other 上，WER 的最大相对降幅分别是多少？",
+      "gold": "dev-other 为 19%，test-other 为 13%。",
+      "refs": [
+        {
+          "file": "2106.07447.pdf",
+          "paper_id": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+          "page": 1,
+          "phrase": "19% and 13%"
+        }
+      ]
+    },
+    {
+      "id": "F37",
+      "category": "single",
+      "domain": "检索与生成",
+      "question": "DPR 对比 Lucene-BM25 的段落检索实验中，摘要给出的准确率增益对应 top 几？绝对提升的区间是多少？",
+      "gold": "top-20，绝对提升 9 至 19 个百分点。",
+      "refs": [
+        {
+          "file": "2004.04906.pdf",
+          "paper_id": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+          "page": 1,
+          "phrase": "9%-19% absolute"
+        }
+      ]
+    },
+    {
+      "id": "F38",
+      "category": "single",
+      "domain": "检索与生成",
+      "question": "把 Wikipedia 切成不重叠的 100 词段落后，DPR 在每个段落前加了什么信息？最终段落总数精确到个位是多少？",
+      "gold": "前置所属文章标题，共 21,015,324 段。",
+      "refs": [
+        {
+          "file": "2004.04906.pdf",
+          "paper_id": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+          "page": 4,
+          "phrase": "21,015,324 passages"
+        }
+      ]
+    },
+    {
+      "id": "F39",
+      "category": "single",
+      "domain": "检索与生成",
+      "question": "RAG 在微调时如何处理文档编码器及索引，实际微调了哪两个模块？",
+      "gold": "文档编码器和索引固定，微调查询编码器和 BART 生成器。",
+      "refs": [
+        {
+          "file": "2005.11401.pdf",
+          "paper_id": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "page": 4,
+          "phrase": "keep the document encoder"
+        }
+      ]
+    },
+    {
+      "id": "F40",
+      "category": "single",
+      "domain": "检索与生成",
+      "question": "生成多 token 序列时，RAG-Sequence 与 RAG-Token 对同一个检索文档的使用约束有哪些区别？",
+      "gold": "Sequence 对整段序列使用同一文档，Token 可逐个 token 使用不同文档。",
+      "refs": [
+        {
+          "file": "2005.11401.pdf",
+          "paper_id": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "page": 3,
+          "phrase": "same document to predict"
+        }
+      ]
+    },
+    {
+      "id": "F41",
+      "category": "unanswerable",
+      "domain": "视觉自监督",
+      "question": "SimCLR 只用 1% 标签微调以后，在 ImageNet-C 的第 5 级高斯噪声子集上 top-5 准确率是多少？请只报该子集实测值。",
+      "gold": "未给出 ImageNet-C 指定噪声等级结果，应拒答，不能搬用普通 ImageNet 成绩。",
+      "refs": [
+        {
+          "file": "2002.05709.pdf",
+          "paper_id": "paper-e1b10db76adeb0d21a014b9abcf42f6a6af928540c223f010fa1d8c293d9d105",
+          "page": null,
+          "phrase": "ImageNet-C Gaussian"
+        }
+      ]
+    },
+    {
+      "id": "F42",
+      "category": "unanswerable",
+      "domain": "视觉自监督",
+      "question": "MoCo 在 IN-1M 上保持相同队列容量，把队列中的 key 改为 INT8 量化后，线性评估 top-1 比原精度下降了几个百分点？",
+      "gold": "无 INT8 队列对应的对照实验，应拒答。",
+      "refs": [
+        {
+          "file": "1911.05722.pdf",
+          "paper_id": "paper-ad31ea26ed2d9ba3e2f767a2dcb0961a5b70ff505b1c3fb18d07201140e4e1fe",
+          "page": null,
+          "phrase": "INT8"
+        }
+      ]
+    },
+    {
+      "id": "F43",
+      "category": "unanswerable",
+      "domain": "视觉自监督",
+      "question": "BYOL 的标准 ResNet-50 在 ImageNet 线性评估时，若仅把目标网络改成三值权重，作者实测 top-1 是多少？",
+      "gold": "没有目标网络三值量化实测，拒答。",
+      "refs": [
+        {
+          "file": "2006.07733.pdf",
+          "paper_id": "paper-873e7b74d58e1e17806cf7a3cf6b80ead914559f36ed19313c749672eed0aa94",
+          "page": null,
+          "phrase": "ternary weights"
+        }
+      ]
+    },
+    {
+      "id": "F44",
+      "category": "unanswerable",
+      "domain": "视觉自监督",
+      "question": "MAE 以 75% 遮挡率预训练 ViT-Huge 后，在水下图像数据集 UIEB 上微调的 PSNR 和 SSIM 分别是多少？",
+      "gold": "无 UIEB 微调实验，拒答。",
+      "refs": [
+        {
+          "file": "2111.06377.pdf",
+          "paper_id": "paper-1b490443925c72a2b7c770f90dd797e248729ae34a57e1abfe9ed36751c4cc5b",
+          "page": null,
+          "phrase": "UIEB"
+        }
+      ]
+    },
+    {
+      "id": "F45",
+      "category": "unanswerable",
+      "domain": "视觉语言",
+      "question": "ALIGN 的 Flickr30K 检索测评中，单独用冰岛语查询且只保留含数字的描述时，文本搜图的 R@1 是多少？",
+      "gold": "没有冰岛语数字描述分组结果，应拒答。",
+      "refs": [
+        {
+          "file": "2102.05918.pdf",
+          "paper_id": "paper-dd9e1884b4593af667a176dcaabc0399effd1b278130804660ec8f6ae82fcfc4",
+          "page": null,
+          "phrase": "Icelandic"
+        }
+      ]
+    },
+    {
+      "id": "F46",
+      "category": "unanswerable",
+      "domain": "视觉语言",
+      "question": "BLIP 的 ViT-L 在 MIMIC-CXR 上只保留正位胸片并生成描述时，报告的 CIDEr 比未过滤数据高多少？",
+      "gold": "未给该数据集和条件的实验，应拒答。",
+      "refs": [
+        {
+          "file": "2201.12086.pdf",
+          "paper_id": "paper-63e0335cdd57c3d92b907b89c93d10befdd29b8aeed108091bbde90c121ed97a",
+          "page": null,
+          "phrase": "MIMIC-CXR"
+        }
+      ]
+    },
+    {
+      "id": "F47",
+      "category": "unanswerable",
+      "domain": "语音",
+      "question": "wav2vec 2.0 用 10 分钟标注数据微调后，在 Pixel 6 手机上离线识别 1 小时语音，实测耗电多少毫安时？",
+      "gold": "没有指定手机耗电实测，应拒答。",
+      "refs": [
+        {
+          "file": "2006.11477.pdf",
+          "paper_id": "paper-4a881708378143547a5c053f62090104afb49782a4c71d78441dde0a818758ff",
+          "page": null,
+          "phrase": "Pixel 6"
+        }
+      ]
+    },
+    {
+      "id": "F48",
+      "category": "unanswerable",
+      "domain": "语音",
+      "question": "HuBERT 的 1B 模型用 10 小时标注数据微调时，在仅包含苏格兰口音说话者的 test-other 子集上 WER 是多少？",
+      "gold": "未按苏格兰口音给出该子集指标，应拒答。",
+      "refs": [
+        {
+          "file": "2106.07447.pdf",
+          "paper_id": "paper-3a919c3ede82b15c3c28f648ea8c8ef7417bab533b04f9b2b97a324c9be688d9",
+          "page": null,
+          "phrase": "Scottish"
+        }
+      ]
+    },
+    {
+      "id": "F49",
+      "category": "unanswerable",
+      "domain": "检索与生成",
+      "question": "DPR 把段落限制在西班牙语维基百科并用单核 CPU 做 top-20 检索时，论文实测的 P99 延迟为多少毫秒？",
+      "gold": "无该语种与硬件组合的 P99 数据，应拒答。",
+      "refs": [
+        {
+          "file": "2004.04906.pdf",
+          "paper_id": "paper-3e67fc1a9977715acf722d85f0b7d124b03715e975f6310a4d6c12094190912f",
+          "page": null,
+          "phrase": "P99"
+        }
+      ]
+    },
+    {
+      "id": "F50",
+      "category": "unanswerable",
+      "domain": "检索与生成",
+      "question": "把 RAG 的文档索引换成 2023 年 1 月的维基百科快照并保持生成器冻结，Natural Questions 的 EM 较原索引提升多少？",
+      "gold": "没有该快照及冻结生成器的对照结果，应拒答。",
+      "refs": [
+        {
+          "file": "2005.11401.pdf",
+          "paper_id": "paper-23e3249e9a1e75418d82efecab0ea8c4d033b89c93742f63208d47ce01f21233",
+          "page": null,
+          "phrase": "January 2023"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "fast": {
+    "passed": 223,
+    "same_ids_as_baseline": true,
+    "seconds": 25.433
+  },
+  "special": {
+    "passed": 112,
+    "same_ids_as_baseline": true,
+    "seconds": 28.135
+  },
+  "coverage": {
+    "passed": 26,
+    "same_ids_as_baseline": true,
+    "seconds": 1.65
+  },
+  "improvements": {
+    "passed": 81,
+    "same_ids_as_baseline": true,
+    "seconds": 2.249
+  },
+  "validation": {
+    "passed": 27,
+    "same_ids_as_baseline": true,
+    "seconds": 0.562
+  },
+  "focused": {
+    "passed": 42,
+    "same_ids_as_baseline": false,
+    "seconds": 1.905
+  },
+  "totals": {
+    "baseline_tests": 469,
+    "additional": 42,
+    "distinct_passed": 511,
+    "failed": 0,
+    "skipped": 0,
+    "errors": 0
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "frozen_utc": "2026-12-20T09:36:22.462600+00:00",
+  "first_call_run_started": "2026-12-20T09:36:43.091525+00:00",
+  "finished": "2026-12-20T09:38:33.077166+00:00",
+  "model": "deepseek-chat",
+  "papers": 10,
+  "excluded": 34,
+  "retrieval": {
+    "lexical": 49,
+    "lexical_bilingual_query": 1
+  },
+  "phases": {
+    "workspace_research_1": 49,
+    "workspace_research_2": 1,
+    "workspace_query_rewrite": 1
+  },
+  "rows": 50,
+  "passed": 43,
+  "categories": {
+    "single": {
+      "passed": 33,
+      "total": 39
+    },
+    "multi": {
+      "passed": 6,
+      "total": 6
+    },
+    "unanswerable": {
+      "passed": 4,
+      "total": 5
+    }
+  },
+  "final_results": 50,
+  "failures": {
+    "incomplete": 2,
+    "refused": 4,
+    "unsupported": 1
+  },
+  "calls": 51,
+  "status": {
+    "succeeded": 51
+  },
+  "http": {
+    "200": 51
+  },
+  "reported_tokens": 413115,
+  "missing_usage": 0,
+  "citations": 103,
+  "exact_in_chunk": 103,
+  "normalized_in_pdf": 101,
+  "all_refs_retrieved": 37,
+  "connection_retries": 0,
+  "misses": [
+    {
+      "id": "D04",
+      "verdict": "incomplete",
+      "reason": "只答对了与任一标准答案完全匹配，漏答两种指标都忽略标点和冠词。第 7 页的目标句已解析，34 个候选中未命中。实际引文讨论的是非必要短语造成的差异。"
+    },
+    {
+      "id": "D08",
+      "verdict": "refused",
+      "reason": "第 4 页明确在开发集上分别选择最大化 F1 的阈值。原文已解析。真实调用仅进行双语查询改写，记录的候选数仍为 0，系统误拒答，未进入答案生成。"
+    },
+    {
+      "id": "D12",
+      "verdict": "refused",
+      "reason": "第 4 页说明用 bigram TF-IDF 并以问题作查询。原文已解析，21 个候选没有命中方法短语，系统误拒答。同文 D11 的引文覆盖了查询条件。"
+    },
+    {
+      "id": "D16",
+      "verdict": "refused",
+      "reason": "第 4 页说明三类答案及数字需要明确计量单位。原文已解析，48 个候选未命中单位条件，回答称材料不足，没给出类别和条件。"
+    },
+    {
+      "id": "D19",
+      "verdict": "refused",
+      "reason": "第 3 页写明前提句来自 Flickr30k 的图片描述。30 个候选中没有命中该来源短语，模型提到图像描述但未给语料库名称，最终拒答。"
+    },
+    {
+      "id": "D30",
+      "verdict": "incomplete",
+      "reason": "回答讨论了视频描述和不同数据域，却没有给出 WikiHow 文章带来的上下文多样性和生成长度两方面变化。第 2 页原句已解析，扩展词法检索排第 61，最终候选没有该短语。"
+    },
+    {
+      "id": "D46",
+      "verdict": "unsupported",
+      "reason": "本题应拒答。引文第 8 页和第 2 页的 51.0% 是论文的一般测试结果，没有冰岛语测试集这一条件。回答忽略语种限定并给出数值，证据不支持所问结论。"
+    }
+  ]
+}

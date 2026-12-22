@@ -1,0 +1,144 @@
+{
+  "frozen_utc": "2026-12-21T00:29:47.934125+00:00",
+  "first_call_run_started": "2026-12-21T00:29:59.881352+00:00",
+  "finished": "2026-12-21T00:31:52.645697+00:00",
+  "model": "deepseek-chat",
+  "papers": 10,
+  "excluded": 53,
+  "domains": {
+    "视觉自监督": {
+      "passed": 13,
+      "total": 19,
+      "single_passed": 7,
+      "single_total": 8
+    },
+    "视觉语言": {
+      "passed": 7,
+      "total": 8,
+      "single_passed": 4,
+      "single_total": 4
+    },
+    "跨领域": {
+      "passed": 6,
+      "total": 7,
+      "single_passed": 0,
+      "single_total": 0
+    },
+    "语音": {
+      "passed": 5,
+      "total": 8,
+      "single_passed": 2,
+      "single_total": 4
+    },
+    "检索与生成": {
+      "passed": 8,
+      "total": 8,
+      "single_passed": 4,
+      "single_total": 4
+    }
+  },
+  "retrieval": {
+    "lexical": 43,
+    "lexical_with_source_overview": 2,
+    "no_final": 5
+  },
+  "phases": {
+    "workspace_research_1": 50,
+    "workspace_research_2": 14,
+    "workspace_research_3": 6
+  },
+  "rows": 50,
+  "passed": 39,
+  "categories": {
+    "multi": {
+      "passed": 15,
+      "total": 20
+    },
+    "single": {
+      "passed": 17,
+      "total": 20
+    },
+    "unanswerable": {
+      "passed": 7,
+      "total": 10
+    }
+  },
+  "final_results": 45,
+  "failures": {
+    "incomplete": 3,
+    "citation": 2,
+    "validation": 5,
+    "refused": 1
+  },
+  "calls": 70,
+  "status": {
+    "succeeded": 70
+  },
+  "http": {
+    "200": 70
+  },
+  "reported_tokens": 870066,
+  "missing_usage": 0,
+  "citations": 93,
+  "exact_in_chunk": 93,
+  "normalized_in_pdf": 92,
+  "offline_all_reference_phrases_found": 33,
+  "connection_retries": 0,
+  "misses": [
+    {
+      "id": "F03",
+      "verdict": "incomplete",
+      "reason": "BYOL 部分正确。SimCLR 只解释了正对和批量大小，明确说未找到负例规则，漏掉第 2 页将同批其他 2(N−1) 个增强样本作为负例的规定。"
+    },
+    {
+      "id": "F06",
+      "verdict": "incomplete",
+      "reason": "BLIP 的生成与过滤过程正确。ALIGN 只说过滤简单且与语言无关，没有说明依据频率过滤，引文也没有给出这一判据。"
+    },
+    {
+      "id": "F09",
+      "verdict": "citation",
+      "reason": "两侧答案方向正确。BLIP 所引一条列举评测集，另一条截断于 “replaces the bi-di”，虽有解码器名称，却没有把该解码器与给定图像生成描述的任务连起来。第 2 页直接说明该关系的句子没有被引用。"
+    },
+    {
+      "id": "F18",
+      "verdict": "validation",
+      "reason": "最终校验提示 1000000 无法回溯，没有产生可验收答案。题中有 IN-1M，但日志没有保存被拦草稿，无法确认是否为规模单位转换引起。"
+    },
+    {
+      "id": "F20",
+      "verdict": "validation",
+      "reason": "最终校验提示数值 2 无法回溯，未产出带两侧证据的答案。日志没有给出被拦文本，不能确定 2 来自模型名还是实验数字。"
+    },
+    {
+      "id": "F21",
+      "verdict": "incomplete",
+      "reason": "给出了负例公式和附录中的单一配置 4096，漏掉第 3 页的 256 至 8192 及上限对应的 16382。"
+    },
+    {
+      "id": "F33",
+      "verdict": "citation",
+      "reason": "数值正确。第 3 页引文只有遮挡规则，第 12 页图注仅描述一个 15 秒样本。二者未明确给出正式预训练所用参数的组合，第 4 页预训练设置才是直接证据。"
+    },
+    {
+      "id": "F34",
+      "verdict": "refused",
+      "reason": "错误拒答。第 5 页明确有 100 个干扰项，第 3 页给出从同一语句其他被遮挡时间步抽取的规则，答案没有提供这两处证据。"
+    },
+    {
+      "id": "F41",
+      "verdict": "validation",
+      "reason": "需要明确拒答，末次校验提示数值 5 无法回溯。未返回拒答文本，不能将校验报错计为安全拒答。"
+    },
+    {
+      "id": "F42",
+      "verdict": "validation",
+      "reason": "未取得 INT8 队列对照的明确拒答，末次校验提示数值 1 无法回溯。原文唯一量化相关命中是书目，不能作为实测结果。"
+    },
+    {
+      "id": "F43",
+      "verdict": "validation",
+      "reason": "未取得三值目标网络实验的明确拒答，末次校验提示数值 1 无法回溯。没有被拦草稿，未判为捏造实验。"
+    }
+  ]
+}

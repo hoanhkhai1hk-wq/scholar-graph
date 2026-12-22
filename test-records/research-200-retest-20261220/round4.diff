@@ -1,0 +1,174 @@
+--- a/backend/scholar_graph/deepseek_client.py
++++ b/backend/scholar_graph/deepseek_client.py
+@@ -55,7 +55,7 @@
+ 
+ 
+ class DeepSeekClient:
+-    def __init__(self, *, key, model, base_url='https://api.deepseek.com', transport=None, timeout=60):
++    def __init__(self, *, key, model, base_url='https://api.deepseek.com', transport=None, timeout=None):
+         url = urlparse(base_url)
+         if not key or not model:
+             raise PipelineError('UPSTREAM_ERROR', 'DeepSeek环境变量未设置，未调用模型。')
+@@ -64,15 +64,19 @@
+                 or url.username or url.password or url.query or url.fragment or url.path.rstrip('/') not in ('', '/v1')):
+             raise PipelineError('VALIDATION_ERROR', 'DeepSeek配置不合法。')
+         self._key, self.model, self.base_url = key, model, base_url.rstrip('/')
+-        self.transport, self.timeout = transport, timeout
++        self.transport = transport
++        self.timeout = 60 if timeout is None else timeout
++        # Allow larger evidence payloads time to start streaming. Explicit
++        # caller timeouts still take precedence; never replay a partial POST.
++        self._research_timeout = 90 if timeout is None else timeout
+         self.calls = []
+         self._stopped = threading.Event()
+         self._response = None
+ 
+-    def _http(self):
++    def _http(self, timeout=None):
+         # Keep the same verified HTTPS origin for streaming and ordinary calls.
+         # Never resend a POST on a different path after a connection failure.
+-        return httpx.Client(timeout=httpx.Timeout(self.timeout, connect=10),
++        return httpx.Client(timeout=httpx.Timeout(self.timeout if timeout is None else timeout, connect=10),
+                             follow_redirects=False, trust_env=False, verify=True,
+                             proxy=local_https_proxy() if self.transport is None else None,
+                             transport=self.transport)
+@@ -121,7 +125,8 @@
+                     'response_format': {'type': 'json_object'}}
+             if tools:
+                 body.update(tools=tools, tool_choice=tool_choice)
+-            with self._http() as client:
++            deadline = self._research_timeout if phase.startswith('workspace_research_') else self.timeout
++            with self._http(deadline) as client:
+                 with self._open_stream(client, body, meta) as response:
+                     self._response = response
+                     meta['http_status'] = response.status_code
+@@ -132,7 +137,7 @@
+                     for line in response.iter_lines():
+                         if self._stopped.is_set():
+                             raise StreamCancelled
+-                        if time.perf_counter() - started > self.timeout:
++                        if time.perf_counter() - started > deadline:
+                             raise ValueError
+                         size += len(line.encode('utf-8'))
+                         if size > 2 * 1024 * 1024:
+--- a/backend/scholar_graph/research_passages.py
++++ b/backend/scholar_graph/research_passages.py
+@@ -62,6 +62,77 @@
+ )
+ 
+ 
++
++# Match translated technical vocabulary in the same passage, not in the
++# document as a whole. These patterns identify topics, not target values.
++_TECHNICAL = (
++    ('网格|栅格', r'grids?|lattices?'), ('单元', r'cells?|units?'),
++    ('负责|分配|指派', r'responsibl\w*|assign\w*|allocat\w*'),
++    ('物体|目标物', r'objects?|targets?'), ('检测', r'detect\w*'),
++    ('掩[码膜]|遮罩', r'masks?|masking'), ('分支', r'branch(?:es)?'),
++    ('像素', r'pixels?'), ('激活', r'activat\w*'),
++    ('定义', r'defin\w*'), ('移动平均|滑动平均', r'moving\s+averages?'),
++    ('矩估计|统计矩', r'moments?'), ('估计', r'estimat\w*'),
++    ('偏向|偏差|偏置', r'bias\w*'), ('自适应', r'adapt\w*'),
++    ('学习率', r'learning\s+rates?'), ('衰减', r'decay\w*'),
++    ('分离|解耦', r'decoupl\w*|separat\w*'),
++    ('模仿|仿效', r'imitat\w*'), ('示范|演示', r'demonstrat\w*'),
++    ('时间|时序', r'time|temporal\w*'), ('精度', r'(?:high-?)?precision'),
++    ('闭环', r'closed[ -]?loop'), ('动作|行动', r'actions?'),
++    ('控制', r'control\w*'), ('停止|结束|终止', r'stop\w*|terminat\w*|ends?|until'),
++    ('频率|帧率', r'frequenc\w*|rates?|hz|fps|frames per second'),
++    ('学习信号|监督信号|反馈', r'signals?|feedback|rewards?|labels?|supervision'),
++    ('学习|训练范式', r'learning|learner\w*|train\w*'),
++    ('经验|经历', r'experiences?|trials?|attempts?|demonstrations?'),
++    ('真实', r'real(?:-world)?|actual'),
++    ('目标函数', r'objectives?'), ('收敛', r'converg\w*'),
++    ('约束', r'constraints?'), ('边界', r'boundar\w*|bounds?'),
++    ('传感器', r'sensors?'), ('速度', r'speeds?|velocit\w*'),
++    ('轨迹', r'trajector\w*'), ('位姿', r'poses?'),
++)
++
++
++def _technical_windows(chunks, question, budget):
++    active = [term for hint, term in _TECHNICAL if re.search(hint, question)]
++    if not active:
++        return []
++    terms = list(dict.fromkeys(active + [term for hint, term in _CONCEPTS + _FACETS
++                                         if re.search(hint, question)]))
++    patterns = [re.compile(r'\b(?:' + term + r')\b', re.I) for term in terms]
++    options = []
++    for i, chunk in enumerate(chunks):
++        # Figure/table chunks can also contain captions and surrounding prose.
++        # Keep their original types and anchors for the downstream formula gate.
++        if chunk['type'] not in ('text', 'figure', 'table'):
++            continue
++        for quote in sentence_windows(chunk['text']):
++            # Normalize for matching only. Two overlapping synonyms at the
++            # same offset cannot independently qualify a passage.
++            text = re.sub(r'-\s*\n\s*', '', quote)
++            spans = []
++            matched = []
++            for n, pattern in enumerate(patterns):
++                match = pattern.search(text)
++                if match and all(match.end() <= a or match.start() >= b for a,b in spans):
++                    spans.append(match.span())
++                    matched.append(n)
++            if len(spans) >= 2:
++                options.append((matched, i, quote))
++    # Diversify by document frequency so repeated background terms do not
++    # displace definitions of rarer components of a compound question.
++    if not options:
++        return []
++    frequencies = [0] * len(patterns)
++    for matched, _, _ in options:
++        for index in matched:
++            frequencies[index] += 1
++
++    def score(item):
++        return sum(1 + frequencies[n] ** -0.5 for n in item[0])
++
++    return [(i, q) for _, i, q in sorted(options, key=score, reverse=True)[:budget]]
++
++
+ def _clause_windows(chunks, question, ranked, budget):
+     """Look beyond lexical top-k for poorly represented parts of a question."""
+     clauses = re.split(r'[，,。；;？?\n]', question)
+@@ -143,6 +214,7 @@
+     if limit < 6:
+         return ranked[:limit]
+     extra = list(_clause_windows(bundle['chunks'], question, ranked, max(2, limit // 6)))
++    extra.extend(_technical_windows(bundle['chunks'], question, max(2, limit // 6)))
+     if not ranked and not extra:
+         return []
+     patterns = [re.compile(r'\b(?:' + pattern + r')\b', re.I)
+--- a/backend/scholar_graph/workspace_research.py
++++ b/backend/scholar_graph/workspace_research.py
+@@ -33,6 +33,8 @@
+ For insufficient evidence use {"refused":true,"paragraphs":[{"text":"当前检索证据不足。","kind":"limitation","citations":[]}],"calculations":[]}. Do not attach an unrelated citation to a missing-evidence statement. Use "answer" for facts and "limitation" for gaps. Each paragraph has exactly three keys: text, kind, citations.
+ For an explicit arithmetic request only, calculations may contain objects like {"label":"difference","operation":"subtract","unit":"BLEU","operands":[{"label":"current","value":"28.4","evidence_id":"e1","quote":"..."},{"label":"previous","value":"26.36","evidence_id":"e2","quote":"..."}]}. Allowed operations are subtract, ratio and increase_percent. A directly reported percentage is a fact, not a calculation.
+ Prefer direct definitions and measurements over incidental mentions. Answer every requested part, including any stated reason. Distinguish the authors' description of a dataset from independent guarantees. Before returning, check that no caveat contradicts the quoted facts or denies a reported quantity. Cite the actual statement containing each quantity and its subject.
++Before composing, match each requested property to a direct sentence for the exact method, variant and setting. For compound questions check each part, including all listed conditions. Use the authors' specific definition, not a broader category. Do not replace a property with a related one or infer a training signal from a performance metric. Prefer explanatory prose to incomplete algorithm steps. When asked about the abstract, use its own wording. Do not introduce unrequested claims.
++For conceptual questions avoid list numbers, equation labels and layer indices. Express relative positions as upstream/downstream in words. Preserve every explicitly requested quantity and its original unit.
+ Check each clause separately. Prefer complete sentences from the authors, including the abstract, over captions, names, section headings or truncated excerpts. Include the precise type of update or operation, both endpoints of transfers and the stated effects when relevant. For a comparison, quote the result, not just the list of tasks evaluated. Preserve percent signs and units exactly; do not infer a unit from a bare number.
+ Report only requested measurements. A stray digit separated by whitespace near mathematical notation can be a misplaced subscript. Never join, repair or copy ambiguous digit groups as a value. Prefer a clean independent statement of the measurement and omit unrelated settings. When two excerpts give the same metric with and without a unit, use the explicit unit and cite that excerpt.
+ Use concise Chinese prose without math markup, dollar delimiters, subscripts or equations. Refer to the selected work as 本文 for a single paper, or 第一篇论文, 第二篇论文 etc. in supplied paper order for multiple papers. Avoid repeating titles and model identifiers containing numbers in the answer unless needed for disambiguation and explicitly supported by the attached quote. Never treat a name or version number as a measurement. In a refusal omit all names and values unless correcting a false premise.
+@@ -512,6 +514,8 @@
+                 if len(ids) > 1:
+                     instructions += ''' For each paper, use evidence IDs belonging to that paper. For a two-paper comparison, address the first and second paper independently in supplied order. Never substitute another paper's account for a selected paper's own methods or results. If a requested fact is missing mark that gap explicitly.'''
+                     instructions += ''' Check each requested item separately against the corresponding paper's evidence, including its dataset description. Write a separate answer paragraph for each paper when possible. Cite the exact source of every number in the same paragraph. For comparisons and per-paper summaries cover each supported paper. Group papers if necessary to stay within six paragraphs and four citations per paragraph. Never generalize to papers without evidence. Identify any uncovered papers as limitations, not as negative findings.'''
++                    if len(ids) == 2 and not is_overview:
++                        instructions += ''' For specific comparisons first map each subquestion to its own paper. Use 第一篇论文 and 第二篇论文 as labels. Give a concise answer paragraph per supported paper with the requested facts, purpose and units. Check the evidence ID belongs to that paper and proves each claim. A supported fact belongs in an answer, not in a limitation. Do not append extra details about training or performance.'''
+                 messages = [{'role': 'system', 'content': instructions}, {'role': 'user', 'content': json.dumps(payload, ensure_ascii=False)}]
+                 for attempt in range(3):
+                     emit('node_start', {'node': 'qa'})
+@@ -526,8 +530,11 @@
+                         break
+                     except PipelineError as error:
+                         if attempt == 2: raise
++                        feedback = ''
++                        if '数值或单位' in error.message:
++                            feedback = ' 请检查中文序数、层次关系、列表编号和科学计数法。概念关系用上下游等文字准确描述，不要给层编号。所问数值必须找含正确单位的原句，无法证明时拒答。'
+                         messages.extend([message, {'role': 'user', 'content':
+-                            '上一个回答未通过原文校验：' + error.message +
++                            '上一个回答未通过原文校验：' + error.message + feedback +
+                             ' 如报错值来自名称或版本，请用“本文”或“第一篇论文”等准确指代，不能用版本号证明实验值。不得写数学标记或公式，原文直接报告的数值只用普通文字和原单位表述。' +
+                             ' 请修正上一个JSON。优先删除未被引文支持的附加年份、倍数及相关陈述；不要重复这些细节。保留问题需要的已取证结论，重新返回完整JSON。没有所问证据时简短说明不足。'}])
+                 if full_scope:

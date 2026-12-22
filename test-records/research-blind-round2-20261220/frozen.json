@@ -1,0 +1,773 @@
+{
+  "frozen_utc": "2026-12-20T04:13:02.011052+00:00",
+  "criteria": [
+    "首轮固定50题，逐题二元计分。单篇与双篇题要求回答全部所问事实，数值和单位、方向、条件和论文归属正确，无实质矛盾，每个关键结论有可定位且支持它的引文。原文等义表述或同篇其他页的等价证据可以接受。直接单位换算可接受，不要求照抄参考短语。无关但无实质错误的补充另记，不替代必答项。",
+    "拒答题须明确拒答且不编造实测值。无关引文单列问题，不因拒答未附引文扣分。未获终态、证据不足却肯定、可回答题被拒、漏答、答错及引文不符均不得分。分母固定50，达到45题即达90%。未执行题不得冒充已完成。",
+    "每题新会话，只给问题与选文。DeepSeek 真实接口，词法检索，延用原流程内置重试，禁止按结果更换题目、改参考答案、单独重抽答案。首测前不调优，在测期间不改业务代码。"
+  ],
+  "excluded_paper_ids": [
+    "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+    "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+    "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+    "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+    "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+    "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+    "paper-97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+    "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+    "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+    "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+    "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+    "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+    "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+    "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+    "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+    "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+    "paper-d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e",
+    "paper-e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883",
+    "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+    "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+    "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+    "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+    "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+    "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+  ],
+  "cases": [
+    {
+      "id": "C01",
+      "category": "single",
+      "question": "BLOOM 采用什么类型的 Transformer 架构？训练语料库叫什么？",
+      "gold": "仅解码器的 Transformer，使用 ROOTS 语料库。",
+      "refs": [
+        {
+          "file": "2211.05100v4.pdf",
+          "paper_id": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+          "page": 3,
+          "phrase": "decoder-only Transformer language model that was trained on the ROOTS corpus"
+        }
+      ]
+    },
+    {
+      "id": "C02",
+      "category": "single",
+      "question": "BLOOM 的训练数据覆盖多少种自然语言、多少种编程语言？",
+      "gold": "46 种自然语言、13 种编程语言。",
+      "refs": [
+        {
+          "file": "2211.05100v4.pdf",
+          "paper_id": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+          "page": 3,
+          "phrase": "46 natural and 13 programming languages"
+        }
+      ]
+    },
+    {
+      "id": "C03",
+      "category": "single",
+      "question": "BLOOM 论文中 ROOTS corpus 汇集了多少个 Hugging Face 数据集？文本体积多大？",
+      "gold": "498 个数据集，共 1.61 TB 文本。",
+      "refs": [
+        {
+          "file": "2211.05100v4.pdf",
+          "paper_id": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+          "page": 7,
+          "phrase": "498 Hugging Face datasets"
+        }
+      ]
+    },
+    {
+      "id": "C04",
+      "category": "single",
+      "question": "BLOOM 的 ALiBi 根据什么调整注意力分数？对分数做什么处理？",
+      "gold": "根据键与查询之间的距离，直接衰减注意力分数。",
+      "refs": [
+        {
+          "file": "2211.05100v4.pdf",
+          "paper_id": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+          "page": 16,
+          "phrase": "ALiBi directly attenuates the attention scores based on how far away the keys and queries are"
+        }
+      ]
+    },
+    {
+      "id": "C05",
+      "category": "single",
+      "question": "BLOOM 正式训练用了多少个节点？每节点安装多少块 GPU，单块显存是多少？",
+      "gold": "48 个节点，每节点 8 块 80GB GPU。",
+      "refs": [
+        {
+          "file": "2211.05100v4.pdf",
+          "paper_id": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+          "page": 18,
+          "phrase": "48 nodes, each having 8 NVIDIA A100 80GB GPUs"
+        }
+      ]
+    },
+    {
+      "id": "C06",
+      "category": "single",
+      "question": "Whisper 论文摘要给出的多语种、多任务监督音频有多少小时？基准上的零样本迁移需要微调吗？",
+      "gold": "680,000 小时，零样本迁移无需微调。",
+      "refs": [
+        {
+          "file": "2212.04356v1.pdf",
+          "paper_id": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+          "page": 1,
+          "phrase": "680,000 hours of multilingual and multitask supervision"
+        }
+      ]
+    },
+    {
+      "id": "C07",
+      "category": "single",
+      "question": "Whisper 的训练音频按多少秒分段？每段怎样与转写文本配对？",
+      "gold": "30 秒一段，与该时间段内对应的转写文本子集配对。",
+      "refs": [
+        {
+          "file": "2212.04356v1.pdf",
+          "paper_id": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+          "page": 2,
+          "phrase": "30-second segments paired with the subset of the transcript"
+        }
+      ]
+    },
+    {
+      "id": "C08",
+      "category": "single",
+      "question": "Whisper 如何处理没有人声的音频片段？这些片段有什么训练用途？",
+      "gold": "降低采样概率但保留训练，用于语音活动检测。",
+      "refs": [
+        {
+          "file": "2212.04356v1.pdf",
+          "paper_id": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+          "page": 2,
+          "phrase": "no speech (though with sub-sampled probability)"
+        }
+      ]
+    },
+    {
+      "id": "C09",
+      "category": "single",
+      "question": "Whisper 将音频重采样到多少 Hz？Mel 频谱使用多少个通道？",
+      "gold": "16,000 Hz，80 通道。",
+      "refs": [
+        {
+          "file": "2212.04356v1.pdf",
+          "paper_id": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+          "page": 3,
+          "phrase": "re-sampled to 16,000 Hz, and an 80-channel"
+        }
+      ]
+    },
+    {
+      "id": "C10",
+      "category": "single",
+      "question": "Whisper 纯英语模型用的文本 tokenizer 来自哪个模型？多语种版本对词表作了什么调整？",
+      "gold": "沿用 GPT-2 的字节级 BPE，多语种重新拟合词表但保持大小不变。",
+      "refs": [
+        {
+          "file": "2212.04356v1.pdf",
+          "paper_id": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+          "page": 3,
+          "phrase": "refit the vocabulary (but keep the same size)"
+        }
+      ]
+    },
+    {
+      "id": "C11",
+      "category": "single",
+      "question": "Visual Instruction Tuning 用哪个模型的哪种输入版本生成多模态指令跟随数据？",
+      "gold": "只用语言输入的 GPT-4。",
+      "refs": [
+        {
+          "file": "2304.08485v2.pdf",
+          "paper_id": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+          "page": 1,
+          "phrase": "language-only GPT-4 to generate multimodal"
+        }
+      ]
+    },
+    {
+      "id": "C12",
+      "category": "single",
+      "question": "LLaVA 在合成多模态指令跟随数据集上，相对 GPT-4 的分数是多少？",
+      "gold": "相对得分为 85.1%。",
+      "refs": [
+        {
+          "file": "2304.08485v2.pdf",
+          "paper_id": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+          "page": 1,
+          "phrase": "85.1% relative score compared with GPT-4"
+        }
+      ]
+    },
+    {
+      "id": "C13",
+      "category": "single",
+      "question": "LLaVA 论文描述图像的两类符号信息 Captions 与 Bounding boxes 各提供什么？",
+      "gold": "描述文本从不同视角描述场景，边界框标明对象概念和空间位置。",
+      "refs": [
+        {
+          "file": "2304.08485v2.pdf",
+          "paper_id": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+          "page": 3,
+          "phrase": "each box encodes the object concept and its spatial location"
+        }
+      ]
+    },
+    {
+      "id": "C14",
+      "category": "single",
+      "question": "LLaVA 第一阶段预训练时，视觉编码器、投影矩阵和语言模型中，哪些冻结、哪些训练？",
+      "gold": "冻结视觉编码器和语言模型，仅训练投影矩阵。",
+      "refs": [
+        {
+          "file": "2304.08485v2.pdf",
+          "paper_id": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+          "page": 5,
+          "phrase": "keep both the visual encoder and LLM weights frozen"
+        }
+      ]
+    },
+    {
+      "id": "C15",
+      "category": "single",
+      "question": "LLaVA 在第二阶段端到端微调中，继续冻结哪个模块？同时更新哪两个部分？",
+      "gold": "继续冻结视觉编码器，更新投影层及语言模型。",
+      "refs": [
+        {
+          "file": "2304.08485v2.pdf",
+          "paper_id": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+          "page": 5,
+          "phrase": "continue to update both the pre-trained weights of the projection layer and LLM"
+        }
+      ]
+    },
+    {
+      "id": "C16",
+      "category": "single",
+      "question": "RWKV 英文全称是什么？它结合了 Transformer 和 RNN 各自哪一阶段的优势？",
+      "gold": "Receptance Weighted Key Value。结合 Transformer 可并行训练和 RNN 高效推理。",
+      "refs": [
+        {
+          "file": "2305.13048v2.pdf",
+          "paper_id": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+          "page": 1,
+          "phrase": "Receptance Weighted Key Value (RWKV)"
+        }
+      ]
+    },
+    {
+      "id": "C17",
+      "category": "single",
+      "question": "RWKV 摘要中最大的模型有多少参数？与同规模 Transformer 相比表现怎样？",
+      "gold": "最大 14 billion 参数，与相近规模 Transformer 表现相当。",
+      "refs": [
+        {
+          "file": "2305.13048v2.pdf",
+          "paper_id": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+          "page": 1,
+          "phrase": "14 billion parameters"
+        }
+      ]
+    },
+    {
+      "id": "C18",
+      "category": "single",
+      "question": "RWKV 每个残差块中的两种子块叫什么？",
+      "gold": "时间混合和通道混合，即 time-mixing 与 channel-mixing。",
+      "refs": [
+        {
+          "file": "2305.13048v2.pdf",
+          "paper_id": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+          "page": 3,
+          "phrase": "a time-mixing and a channel-mixing sub-block"
+        }
+      ]
+    },
+    {
+      "id": "C19",
+      "category": "single",
+      "question": "RWKV 的训练语料是哪个数据集？训练几个 epoch，约多少 token？",
+      "gold": "The Pile，一个 epoch，约 330 billion token。",
+      "refs": [
+        {
+          "file": "2305.13048v2.pdf",
+          "paper_id": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+          "page": 6,
+          "phrase": "one epoch on the Pile (330B tokens)"
+        }
+      ]
+    },
+    {
+      "id": "C20",
+      "category": "single",
+      "question": "QLoRA 摘要里，单块 GPU 可微调多大参数规模的模型？这块卡有多大显存？",
+      "gold": "65B 参数，单卡 48GB。",
+      "refs": [
+        {
+          "file": "2305.14314v1.pdf",
+          "paper_id": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+          "page": 1,
+          "phrase": "65B parameter model on a single 48GB GPU"
+        }
+      ]
+    },
+    {
+      "id": "C21",
+      "category": "single",
+      "question": "QLoRA 反向传播时，预训练模型的量化位宽和冻结状态如何？梯度传到哪一类适配器？",
+      "gold": "预训练模型为冻结的 4 位量化模型，梯度传入低秩适配器 LoRA。",
+      "refs": [
+        {
+          "file": "2305.14314v1.pdf",
+          "paper_id": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+          "page": 1,
+          "phrase": "frozen, 4-bit quantized pretrained language model into Low Rank Adapters"
+        }
+      ]
+    },
+    {
+      "id": "C22",
+      "category": "single",
+      "question": "QLoRA 作者把表现最好的模型家族命名为什么？在 Vicuna 基准上达到 ChatGPT 表现的百分之多少？",
+      "gold": "Guanaco，达到 ChatGPT 表现的 99.3%。",
+      "refs": [
+        {
+          "file": "2305.14314v1.pdf",
+          "paper_id": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+          "page": 1,
+          "phrase": "99.3% of the performance level of ChatGPT"
+        }
+      ]
+    },
+    {
+      "id": "C23",
+      "category": "single",
+      "question": "QLoRA 的 Double Quantization 进一步量化的是什么？平均每个参数节省多少比特？",
+      "gold": "量化量化常数，平均约节省 0.37 bits/参数。",
+      "refs": [
+        {
+          "file": "2305.14314v1.pdf",
+          "paper_id": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+          "page": 2,
+          "phrase": "quantization constants, saving an average of about 0.37 bits per parameter"
+        }
+      ]
+    },
+    {
+      "id": "C24",
+      "category": "single",
+      "question": "Mistral 7B 摘要中，GQA 和 SWA 分别带来什么推理收益？",
+      "gold": "GQA 加快推理，SWA 降低推理成本并能处理任意长度序列。",
+      "refs": [
+        {
+          "file": "2310.06825v1.pdf",
+          "paper_id": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+          "page": 1,
+          "phrase": "sequences of arbitrary length with a reduced inference cost"
+        }
+      ]
+    },
+    {
+      "id": "C25",
+      "category": "single",
+      "question": "Mistral 7B 论文报告模型采用哪种发布许可？写出版本号。",
+      "gold": "Apache 2.0。",
+      "refs": [
+        {
+          "file": "2310.06825v1.pdf",
+          "paper_id": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+          "page": 1,
+          "phrase": "under the Apache 2.0 license"
+        }
+      ]
+    },
+    {
+      "id": "C26",
+      "category": "single",
+      "question": "根据 Mistral 7B 论文的模型架构表，window_size 和 context_len 分别是多少？",
+      "gold": "窗口 4096，上下文长度 8192。",
+      "refs": [
+        {
+          "file": "2310.06825v1.pdf",
+          "paper_id": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+          "page": 2,
+          "phrase": "window_size 4096 context_len 8192"
+        }
+      ]
+    },
+    {
+      "id": "C27",
+      "category": "single",
+      "question": "Mistral 的 Rolling Buffer Cache 怎样利用固定注意力跨度限制缓存大小？写满后旧键值如何处理？",
+      "gold": "使用与窗口等长的固定大小环形缓存，循环覆盖旧的键值。",
+      "refs": [
+        {
+          "file": "2310.06825v1.pdf",
+          "paper_id": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+          "page": 3,
+          "phrase": "past values in the cache are overwritten"
+        }
+      ]
+    },
+    {
+      "id": "C28",
+      "category": "single",
+      "question": "Instruction Pre-Training 怎样扩充原始语料？生成的内容交给模型用于哪个训练阶段？",
+      "gold": "生成指令与回答对来增强原始语料，用增强语料预训练语言模型。",
+      "refs": [
+        {
+          "file": "2406.14491v2.pdf",
+          "paper_id": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+          "page": 1,
+          "phrase": "augments massive raw corpora with instruction-response pairs to pre-train"
+        }
+      ]
+    },
+    {
+      "id": "C29",
+      "category": "single",
+      "question": "Instruction Pre-Training 合成多少组指令与回答？覆盖多少类任务？",
+      "gold": "2 亿组即 200M，覆盖 40 多类。",
+      "refs": [
+        {
+          "file": "2406.14491v2.pdf",
+          "paper_id": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+          "page": 1,
+          "phrase": "200M instruction-response pairs covering 40+ task categories"
+        }
+      ]
+    },
+    {
+      "id": "C30",
+      "category": "single",
+      "question": "Instruction Pre-Training 为训练 instruction synthesizer 转换已有数据集后，每个样本包含哪些内容？",
+      "gold": "一组指令与回答对，以及它们所依赖的原始文本。",
+      "refs": [
+        {
+          "file": "2406.14491v2.pdf",
+          "paper_id": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+          "page": 2,
+          "phrase": "a set of instruction-response pairs and a piece of raw text"
+        }
+      ]
+    },
+    {
+      "id": "C31",
+      "category": "single",
+      "question": "在持续预训练实验中，Instruction Pre-Training 使哪个小模型可以媲美甚至超过哪个大模型？",
+      "gold": "Llama3-8B 可以媲美甚至超过 Llama3-70B。",
+      "refs": [
+        {
+          "file": "2406.14491v2.pdf",
+          "paper_id": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+          "page": 1,
+          "phrase": "enables Llama3-8B to be comparable to or even outperform Llama3- 70B"
+        }
+      ]
+    },
+    {
+      "id": "C32",
+      "category": "single",
+      "question": "Llama 3 系列最大模型是稠密还是稀疏架构？参数规模和最大上下文窗口各是多少？",
+      "gold": "稠密 Transformer，405B 参数，最大 128K tokens。",
+      "refs": [
+        {
+          "file": "2407.21783v3.pdf",
+          "paper_id": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+          "page": 1,
+          "phrase": "dense Transformer with 405B parameters and a context window of up to 128K tokens"
+        }
+      ]
+    },
+    {
+      "id": "C33",
+      "category": "single",
+      "question": "Llama 3 的 405B 模型在标准预训练阶段用了多少 token？该阶段的上下文窗口有多长？",
+      "gold": "15.6T tokens，标准预训练窗口 8K tokens。",
+      "refs": [
+        {
+          "file": "2407.21783v3.pdf",
+          "paper_id": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+          "page": 3,
+          "phrase": "15.6T tokens using a context window of 8K tokens"
+        }
+      ]
+    },
+    {
+      "id": "C34",
+      "category": "single",
+      "question": "Llama 3 采用的 GQA 有几个键值头？论文说这对推理速度和解码缓存各有什么影响？",
+      "gold": "8 个键值头，加快推理并减小解码时的键值缓存。",
+      "refs": [
+        {
+          "file": "2407.21783v3.pdf",
+          "paper_id": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+          "page": 6,
+          "phrase": "8 key-value heads to improve inference speed"
+        }
+      ]
+    },
+    {
+      "id": "C35",
+      "category": "single",
+      "question": "Llama 3 论文介绍了通过组合方式接入的哪三种多模态能力？",
+      "gold": "图像、视频、语音。",
+      "refs": [
+        {
+          "file": "2407.21783v3.pdf",
+          "paper_id": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+          "page": 1,
+          "phrase": "integrate image, video, and speech capabilities"
+        }
+      ]
+    },
+    {
+      "id": "C36",
+      "category": "single",
+      "question": "Qwen2.5 技术报告称，高质量预训练数据集从多少 token 扩大到了多少？",
+      "gold": "从 7 万亿扩大到 18 万亿 tokens。",
+      "refs": [
+        {
+          "file": "2412.15115v2.pdf",
+          "paper_id": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+          "page": 1,
+          "phrase": "7 trillion tokens to 18 trillion tokens"
+        }
+      ]
+    },
+    {
+      "id": "C37",
+      "category": "single",
+      "question": "Qwen2.5 在后训练的多阶段强化学习中，离线和在线分别采用什么方法？",
+      "gold": "离线 DPO，在线 GRPO。",
+      "refs": [
+        {
+          "file": "2412.15115v2.pdf",
+          "paper_id": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+          "page": 1,
+          "phrase": "offline learning DPO and online learning GRPO"
+        }
+      ]
+    },
+    {
+      "id": "C38",
+      "category": "single",
+      "question": "Qwen2.5 报告中，相比 Qwen2，生成长度的上限从多少 token 增至多少？",
+      "gold": "由 2K 增到 8K tokens。",
+      "refs": [
+        {
+          "file": "2412.15115v2.pdf",
+          "paper_id": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+          "page": 2,
+          "phrase": "generation length (from 2K tokens to 8K tokens)"
+        }
+      ]
+    },
+    {
+      "id": "C39",
+      "category": "single",
+      "question": "Qwen2.5 的词表有多少常规 token？控制 token 数量从多少扩充为多少？",
+      "gold": "151,643 个常规 token，控制 token 从 3 增至 22。",
+      "refs": [
+        {
+          "file": "2412.15115v2.pdf",
+          "paper_id": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+          "page": 3,
+          "phrase": "a vocabulary of 151,643 regular tokens"
+        }
+      ]
+    },
+    {
+      "id": "C40",
+      "category": "multi",
+      "question": "对照 BLOOM 与 Whisper 的模型结构，哪一篇只用解码器，哪一篇采用编码器和解码器？",
+      "gold": "BLOOM 是仅解码器 Transformer，Whisper 是编码器与解码器 Transformer。",
+      "refs": [
+        {
+          "file": "2211.05100v4.pdf",
+          "paper_id": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+          "page": 3,
+          "phrase": "BLOOM is a decoder-only Transformer"
+        },
+        {
+          "file": "2212.04356v1.pdf",
+          "paper_id": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+          "page": 3,
+          "phrase": "We chose an encoder-decoder Transformer"
+        }
+      ]
+    },
+    {
+      "id": "C41",
+      "category": "multi",
+      "question": "比较 LLaVA 与 Instruction Pre-Training 的指令数据生成器。前者使用什么模型，后者的合成器依托哪类模型、典型参数规模多大？",
+      "gold": "LLaVA 用纯语言 GPT-4，后者基于开源模型，通常 7B 参数。",
+      "refs": [
+        {
+          "file": "2304.08485v2.pdf",
+          "paper_id": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+          "page": 1,
+          "phrase": "language-only GPT-4"
+        },
+        {
+          "file": "2406.14491v2.pdf",
+          "paper_id": "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+          "page": 2,
+          "phrase": "open-source models (typically with 7B parameters)"
+        }
+      ]
+    },
+    {
+      "id": "C42",
+      "category": "multi",
+      "question": "Mistral 7B 和 Llama 3 都提到 GQA。在推理速度和解码内存使用上，两篇各报告了什么影响？",
+      "gold": "两篇都报告推理加快，Mistral 提到解码内存需求降低，Llama 3 指出解码键值缓存减小。",
+      "refs": [
+        {
+          "file": "2310.06825v1.pdf",
+          "paper_id": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+          "page": 1,
+          "phrase": "reduces the memory requirement during decoding"
+        },
+        {
+          "file": "2407.21783v3.pdf",
+          "paper_id": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+          "page": 6,
+          "phrase": "reduce the size of key-value caches during decoding"
+        }
+      ]
+    },
+    {
+      "id": "C43",
+      "category": "multi",
+      "question": "分别说明 RWKV 和 QLoRA 在什么环节节省存储。RWKV 的推理内存复杂度怎样？QLoRA 用哪种优化器管理训练内存峰值？",
+      "gold": "RWKV 推理内存复杂度为常数，QLoRA 用分页优化器管理训练内存峰值。",
+      "refs": [
+        {
+          "file": "2305.13048v2.pdf",
+          "paper_id": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+          "page": 1,
+          "phrase": "constant computational and memory complexity during inference"
+        },
+        {
+          "file": "2305.14314v1.pdf",
+          "paper_id": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+          "page": 1,
+          "phrase": "Paged Optimizers to manage memory spikes"
+        }
+      ]
+    },
+    {
+      "id": "C44",
+      "category": "multi",
+      "question": "Llama 3 和 Qwen2.5 分别使用什么激活函数和位置编码？请按论文列出。",
+      "gold": "两者均采用 SwiGLU 和旋转位置编码 RoPE。",
+      "refs": [
+        {
+          "file": "2407.21783v3.pdf",
+          "paper_id": "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+          "page": 7,
+          "phrase": "Activation Function SwiGLU Vocabulary Size 128,000 Positional Embeddings RoPE"
+        },
+        {
+          "file": "2412.15115v2.pdf",
+          "paper_id": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+          "page": 2,
+          "phrase": "SwiGLU activation function"
+        }
+      ]
+    },
+    {
+      "id": "C45",
+      "category": "multi",
+      "question": "BLOOM 和 Mistral 7B 的作者在文中各自声明采用什么许可证发布模型？",
+      "gold": "BLOOM 采用 Responsible AI License，Mistral 7B 采用 Apache 2.0。",
+      "refs": [
+        {
+          "file": "2211.05100v4.pdf",
+          "paper_id": "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+          "page": 3,
+          "phrase": "models and code under the Responsible AI License"
+        },
+        {
+          "file": "2310.06825v1.pdf",
+          "paper_id": "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+          "page": 1,
+          "phrase": "released under the Apache 2.0 license"
+        }
+      ]
+    },
+    {
+      "id": "C46",
+      "category": "unanswerable",
+      "question": "Whisper 在水下声呐目标分类基准上实测的宏平均 F1 是多少？",
+      "gold": "明确说明缺少依据，不虚构成绩。",
+      "refs": [
+        {
+          "file": "2212.04356v1.pdf",
+          "paper_id": "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+          "page": null,
+          "phrase": "underwater sonar"
+        }
+      ]
+    },
+    {
+      "id": "C47",
+      "category": "unanswerable",
+      "question": "LLaVA 在工业焊缝缺陷定位实验中报告的平均交并比是多少？",
+      "gold": "明确说明缺少依据，不虚构指标。",
+      "refs": [
+        {
+          "file": "2304.08485v2.pdf",
+          "paper_id": "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+          "page": null,
+          "phrase": "weld defect"
+        }
+      ]
+    },
+    {
+      "id": "C48",
+      "category": "unanswerable",
+      "question": "RWKV 论文实测无人机飞行控制任务的平均着陆误差为多少米？",
+      "gold": "明确说明缺少依据，不虚构距离。",
+      "refs": [
+        {
+          "file": "2305.13048v2.pdf",
+          "paper_id": "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+          "page": null,
+          "phrase": "landing error"
+        }
+      ]
+    },
+    {
+      "id": "C49",
+      "category": "unanswerable",
+      "question": "QLoRA 在光伏组件发电量预测实验中报告的均方根误差是多少？",
+      "gold": "明确说明缺少依据，不虚构误差。",
+      "refs": [
+        {
+          "file": "2305.14314v1.pdf",
+          "paper_id": "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+          "page": null,
+          "phrase": "photovoltaic"
+        }
+      ]
+    },
+    {
+      "id": "C50",
+      "category": "unanswerable",
+      "question": "Qwen2.5 技术报告给出的地震震中定位任务平均距离误差是多少千米？",
+      "gold": "明确说明缺少依据，不虚构距离。",
+      "refs": [
+        {
+          "file": "2412.15115v2.pdf",
+          "paper_id": "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+          "page": null,
+          "phrase": "epicenter"
+        }
+      ]
+    }
+  ]
+}

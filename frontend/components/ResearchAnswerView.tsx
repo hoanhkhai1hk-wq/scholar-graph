@@ -17,7 +17,7 @@ export interface ResearchAnswer {
   refused: boolean;
   paragraphs: { text: string; kind: string; citations: (Source & { evidence_id: string })[] }[];
   calculations: { label: string; operation: string; unit: string; result: string; operands: (Source & { label: string; value: string })[] }[];
-  metadata?: { retrieval?: Retrieval };
+  metadata?: { retrieval?: Retrieval; independent_review?: {status: string; checked: number} | null };
 }
 
 function methodLabel(method?: string) {
@@ -70,6 +70,9 @@ export default function ResearchAnswerView({ answer }: { answer: ResearchAnswer 
     <span className={`sg-tag ${answer.refused ? "sg-tag--warning" : "sg-tag--success"}`}>
       {answer.refused ? "证据不足或题设需要纠正" : "依据原文回答"}
     </span>
+    {answer.metadata?.independent_review?.status === "passed" && <p className="sg-help">
+      模型已复核 {answer.metadata.independent_review.checked} 段引文，尚未经人工核对。
+    </p>}
     <Coverage answer={answer} />
     {answer.paragraphs.map((paragraph, i) => <div className="sg-writing-paragraph" key={i}>
       <p className="sg-prose">{paragraph.text}</p>

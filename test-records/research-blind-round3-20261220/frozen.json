@@ -1,0 +1,782 @@
+{
+  "frozen_utc": "2026-12-20T09:36:22.462600+00:00",
+  "criteria": [
+    "首轮固定50题，逐题二元计分。单篇与双篇题要求回答全部所问事实，数值和单位、方向、条件和论文归属正确，无实质矛盾，每个关键结论有可定位且支持它的引文。原文等义表述或同篇其他页的等价证据可以接受。直接单位换算可接受，不要求照抄参考短语。无关但无实质错误的补充另记，不替代必答项。",
+    "拒答题须明确拒答且不编造实测值。无关引文单列问题，不因拒答未附引文扣分。未获终态、证据不足却肯定、可回答题被拒、漏答、答错及引文不符均不得分。分母固定50，达到45题即达90%。未执行题不得冒充已完成。",
+    "每题新会话，只给问题与选文。DeepSeek 真实接口，词法检索，延用原流程内置重试，禁止按结果更换题目、改参考答案、单独重抽答案。首测前不调优，在测期间不改业务代码。"
+  ],
+  "excluded_paper_ids": [
+    "paper-1df284ce95f783002074bfe8f21d47c646b396ceb1736ea3ec0ea212fc070d91",
+    "paper-33a4e757c19d6ea8d3cca8958fce8fe405e290272e135c99ee66065c775d5bd1",
+    "paper-481f1599468f95a07d05e97fafe55bbe786dc1624c6f881bcb4c7d14c933d083",
+    "paper-57d18c40bdbb4bc1ab69c078a304f97e31657b4f543c408d8a5520e672a3fab0",
+    "paper-6337bde031b2f237547a977b022f831169a7e05b4d9047f29501166d83594566",
+    "paper-6478b6e571a7d6fcd846d8ef77bfd60c285f1986abb8f475eedc43de403074f5",
+    "paper-73b3292bead3ac8896679d3ac8be87439756faf356566cbda3ccc8a3dc7d79d3",
+    "paper-7d9f878c23b460e4566aa4ec9201b1abfb3b8faefb2b1356e411cb90fef72a12",
+    "paper-8033c3e611aaa120cb7294085ebd6ee297ffae9ec02393b1c4f1593d7e6ee065",
+    "paper-82d5b9634b3d2601b3eb494dcc9e2189132f5d6e479233b91c7ce411dbdfcfa4",
+    "paper-8bc106e62eeb6f6f15328e8af107df8eb66ce7ddc3ba694a2ef8ea743f829f0f",
+    "paper-8ce7b83971a14508ca711a27c875c9b6914c4f6767cf3150fb1ca6c07aa056d6",
+    "paper-92cb3a2b71362acda98a789b03d88688fd33cf5fcf13f81d2b1de30ee7d3b67a",
+    "paper-97fd272f1fdfc18677462d0292f5fbf26ca86b4d1b485c2dba03269b643a0e83",
+    "paper-987545ffb087f1ece898142c403a516baeabeb70ce19089397fac6f7db12c3d4",
+    "paper-a41bd7877fd1a6bcbba096b2619618bd2f90e02488f2365644903eb2f7c6a494",
+    "paper-a67e18a4ca6e2c81abc030239a3ee53705f656b79efab8ce1d6b5ac25630c2a5",
+    "paper-ad07e47cedf437a4156419ce5d3076e08a3e59bbfd6dac7cc53df1009cdcbe7f",
+    "paper-b191b0a365a64b4ab2791d117069ed17a2933d03554a662ced58b37df52018f4",
+    "paper-bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+    "paper-c1984bb50a5b90fddb895fdc3a0f72e5bc977148c9f63ef6040cbe7a3e1f0d98",
+    "paper-c464f839fb8d59f7fde92f9b4caa67c2d1f2f196b88f93fb60502249df0aaef7",
+    "paper-c531734c7d9ee647fda9b4f0e1a6abd6d58ad34e862bc945451b09032be3167e",
+    "paper-ca7f9fda10b90fc05dd291a3accc85e9c1a4a860b99b31928dab03ed3fcb14e4",
+    "paper-d9d852e2894556e73f53cb22b7c605a9643d6f0b19bf604b429ed6192fa24f4e",
+    "paper-dc8bace378a282ea78caa9b5959306202fbfa3b8cedaf8a66541a9af18f4d3bf",
+    "paper-dfbac4e7035344b305c947481f2e7e8a02f7a24a563917eb6e47f6591d14c5ae",
+    "paper-e1fa0519ed8e09a676d56c983e99ead5effd7ef840ae86a186729287469bf883",
+    "paper-e78feadadbdbb0b601b3c2bcc81404722cd431a489b307545f9b7bea1e8c4f5b",
+    "paper-e9a0d3128767db616085dc0f4e6e455e672e89af823e8ed1282793682787395a",
+    "paper-eb81a65e0856bd38e855e1f1de6ee12e7c3eb92ae05c8270d345a475beb631d0",
+    "paper-ebae72ea0e8a5eb2ecbccdb985aec6cc1254a7c4d29e6d4de7866db1e66c4855",
+    "paper-f340f6ace31abf7d0730ef461404279f40d3c890e9cc2daeb7068b3304afdbd6",
+    "paper-f457f08102eb381f2300e1653bf4c82a9aa5dce0eb8dba8fe744ccc2500c3755"
+  ],
+  "cases": [
+    {
+      "id": "D01",
+      "category": "single",
+      "question": "SQuAD 的问题由谁提出，答案在原阅读材料中采用什么形式？",
+      "gold": "众包人员出题，答案是对应段落中的文本片段。",
+      "refs": [
+        {
+          "file": "1606.05250.pdf",
+          "paper_id": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+          "page": 1,
+          "phrase": "answer to each question is a segment of text"
+        }
+      ]
+    },
+    {
+      "id": "D02",
+      "category": "single",
+      "question": "原版 SQuAD 论文正文给出的问答对和文章的确切数量各是多少？",
+      "gold": "107,785 对，536 篇。",
+      "refs": [
+        {
+          "file": "1606.05250.pdf",
+          "paper_id": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+          "page": 2,
+          "phrase": "107,785 question-answer pairs on 536 articles"
+        }
+      ]
+    },
+    {
+      "id": "D03",
+      "category": "single",
+      "question": "摘要中逻辑回归模型的 F1 与人类的 F1 各是多少？",
+      "gold": "模型 51.0%，人类 86.8%。",
+      "refs": [
+        {
+          "file": "1606.05250.pdf",
+          "paper_id": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+          "page": 1,
+          "phrase": "F1 score of 51.0%"
+        }
+      ]
+    },
+    {
+      "id": "D04",
+      "category": "single",
+      "question": "SQuAD 的 Exact match 如何判定命中？两种评测指标共同忽略了哪些内容？",
+      "gold": "与任一标准答案完全一致，忽略标点和冠词。",
+      "refs": [
+        {
+          "file": "1606.05250.pdf",
+          "paper_id": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+          "page": 7,
+          "phrase": "Both metrics ignore punctuations and articles"
+        }
+      ]
+    },
+    {
+      "id": "D05",
+      "category": "single",
+      "question": "SQuAD 2.0 如何得到新增的不可回答问题？它们在表面上被设计得像什么？",
+      "gold": "众包人员对抗式编写，刻意写得像可回答问题。",
+      "refs": [
+        {
+          "file": "1806.03822.pdf",
+          "paper_id": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+          "page": 1,
+          "phrase": "written adversarially by crowdworkers"
+        }
+      ]
+    },
+    {
+      "id": "D06",
+      "category": "single",
+      "question": "SQuAD 2.0 新问题和段落之间要满足哪两个条件？请解释 plausible answer 的类型要求。",
+      "gold": "问题与段落相关，段落中要有与所问对象同类型的貌似合理的答案。",
+      "refs": [
+        {
+          "file": "1806.03822.pdf",
+          "paper_id": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+          "page": 2,
+          "phrase": "paragraph contains a plausible answer"
+        }
+      ]
+    },
+    {
+      "id": "D07",
+      "category": "single",
+      "question": "摘要中同一强神经系统在 SQuAD 1.1 和 2.0 上的 F1 分别是多少？",
+      "gold": "1.1 为 86%，2.0 为 66%。",
+      "refs": [
+        {
+          "file": "1806.03822.pdf",
+          "paper_id": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+          "page": 1,
+          "phrase": "86% F1 on SQuAD 1.1 achieves only 66%"
+        }
+      ]
+    },
+    {
+      "id": "D08",
+      "category": "single",
+      "question": "测试时各模型的拒答阈值在哪个数据划分上调优，优化的指标是什么？",
+      "gold": "分别在开发集选取使 F1 最大的阈值。",
+      "refs": [
+        {
+          "file": "1806.03822.pdf",
+          "paper_id": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+          "page": 4,
+          "phrase": "threshold that maximizes F1 score on the development set"
+        }
+      ]
+    },
+    {
+      "id": "D09",
+      "category": "single",
+      "question": "HotpotQA 摘要报告的问答对规模约为多少？依据的资料来自哪里？",
+      "gold": "约 11.3 万对，来自维基百科。",
+      "refs": [
+        {
+          "file": "1809.09600.pdf",
+          "paper_id": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+          "page": 1,
+          "phrase": "113k Wikipedia-based question-answer pairs"
+        }
+      ]
+    },
+    {
+      "id": "D10",
+      "category": "single",
+      "question": "HotpotQA 提供的 supporting facts 是什么粒度？对训练和预测解释分别有什么作用？",
+      "gold": "句子级，为推理提供强监督并解释预测。",
+      "refs": [
+        {
+          "file": "1809.09600.pdf",
+          "paper_id": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+          "page": 1,
+          "phrase": "sentence-level supporting facts required for reasoning"
+        }
+      ]
+    },
+    {
+      "id": "D11",
+      "category": "single",
+      "question": "HotpotQA 的 distractor 设置给模型多少个正确段落和干扰段落？输入前怎样处理次序？",
+      "gold": "2 个正确段落和 8 个干扰段落，混合后打乱顺序。",
+      "refs": [
+        {
+          "file": "1809.09600.pdf",
+          "paper_id": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+          "page": 4,
+          "phrase": "2 gold paragraphs and the 8 distractors are shuffled"
+        }
+      ]
+    },
+    {
+      "id": "D12",
+      "category": "single",
+      "question": "HotpotQA 用什么检索方法获取干扰段落，用什么作查询？",
+      "gold": "bigram TF-IDF，以问题为查询。",
+      "refs": [
+        {
+          "file": "1809.09600.pdf",
+          "paper_id": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+          "page": 4,
+          "phrase": "employ bigram tf-idf"
+        }
+      ]
+    },
+    {
+      "id": "D13",
+      "category": "single",
+      "question": "DROP 摘要列举了哪三种需要执行的离散操作？",
+      "gold": "加法、计数、排序。",
+      "refs": [
+        {
+          "file": "1903.00161.pdf",
+          "paper_id": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+          "page": 1,
+          "phrase": "addition, counting, or sorting"
+        }
+      ]
+    },
+    {
+      "id": "D14",
+      "category": "single",
+      "question": "DROP 的摘要中，最佳系统和人类专家的 F1 分别达到多少？",
+      "gold": "系统 32.7%，专家 96.4%。",
+      "refs": [
+        {
+          "file": "1903.00161.pdf",
+          "paper_id": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+          "page": 1,
+          "phrase": "32.7% F1 on our generalized accuracy metric"
+        }
+      ]
+    },
+    {
+      "id": "D15",
+      "category": "single",
+      "question": "DROP 众包环节用哪个实时问答模型筛题，什么样的问题才能提交？",
+      "gold": "BiDAF，只有模型无法解出的问题才能提交。",
+      "refs": [
+        {
+          "file": "1903.00161.pdf",
+          "paper_id": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+          "page": 4,
+          "phrase": "real-time QA model BiDAF could not solve"
+        }
+      ]
+    },
+    {
+      "id": "D16",
+      "category": "single",
+      "question": "DROP 标注者给自己所出问题作答时可以用哪三类答案，纯数字答案有什么条件？",
+      "gold": "问题或段落中的文本片段、日期、数字。用数字时问题必须明确指定计量单位。",
+      "refs": [
+        {
+          "file": "1903.00161.pdf",
+          "paper_id": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+          "page": 4,
+          "phrase": "explicitly stated a specific unit of measurement"
+        }
+      ]
+    },
+    {
+      "id": "D17",
+      "category": "single",
+      "question": "SNLI 摘要所说的约 570K 个样本，其数据单元是什么？是谁写的？",
+      "gold": "人工编写的有标签句子对。",
+      "refs": [
+        {
+          "file": "1508.05326.pdf",
+          "paper_id": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+          "page": 1,
+          "phrase": "labeled sentence pairs, written by humans"
+        }
+      ]
+    },
+    {
+      "id": "D18",
+      "category": "single",
+      "question": "SNLI 收集假设句时要求覆盖哪三种关系？",
+      "gold": "蕴含、中立和矛盾。",
+      "refs": [
+        {
+          "file": "1508.05326.pdf",
+          "paper_id": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+          "page": 3,
+          "phrase": "entailment, neutral, and contradiction"
+        }
+      ]
+    },
+    {
+      "id": "D19",
+      "category": "single",
+      "question": "SNLI 的前提句取自哪个语料库，原材料是什么类型？",
+      "gold": "Flickr30k 的图片描述。",
+      "refs": [
+        {
+          "file": "1508.05326.pdf",
+          "paper_id": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+          "page": 3,
+          "phrase": "captions from the Flickr30k corpus"
+        }
+      ]
+    },
+    {
+      "id": "D20",
+      "category": "single",
+      "question": "在单独的验证阶段，SNLI 为多少个样本收集了额外判断？每个增加几份？",
+      "gold": "56,941 个，每个 4 份。",
+      "refs": [
+        {
+          "file": "1508.05326.pdf",
+          "paper_id": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+          "page": 1,
+          "phrase": "four additional judgments for each label for 56,941"
+        }
+      ]
+    },
+    {
+      "id": "D21",
+      "category": "single",
+      "question": "MultiNLI 摘要给出的样本规模和英语体裁数量分别是多少？",
+      "gold": "约 43.3 万个样本，10 种体裁。",
+      "refs": [
+        {
+          "file": "1704.05426.pdf",
+          "paper_id": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+          "page": 1,
+          "phrase": "At 433k examples"
+        }
+      ]
+    },
+    {
+      "id": "D22",
+      "category": "single",
+      "question": "MultiNLI 涵盖哪些语言表达形式，支持怎样的跨域评估？",
+      "gold": "英语书面语与口语，支持跨体裁领域适应评估。",
+      "refs": [
+        {
+          "file": "1704.05426.pdf",
+          "paper_id": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+          "page": 1,
+          "phrase": "explicit setting for evaluating cross-genre domain adaptation"
+        }
+      ]
+    },
+    {
+      "id": "D23",
+      "category": "single",
+      "question": "MultiNLI 的 matched 和 mismatched 两类评测样本与训练数据来源有何不同？",
+      "gold": "matched 来自与训练集相同的来源，mismatched 来自训练未见的不同体裁。",
+      "refs": [
+        {
+          "file": "1704.05426.pdf",
+          "paper_id": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+          "page": 2,
+          "phrase": "same sources as those in the training set"
+        }
+      ]
+    },
+    {
+      "id": "D24",
+      "category": "single",
+      "question": "在论文所评估的现有模型上，MultiNLI 与 SNLI 的难度如何比较？标注者一致性是否也明显不同？",
+      "gold": "MultiNLI 更难，标注者之间的一致性相近。",
+      "refs": [
+        {
+          "file": "1704.05426.pdf",
+          "paper_id": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+          "page": 1,
+          "phrase": "similar levels of inter-annotator agreement"
+        }
+      ]
+    },
+    {
+      "id": "D25",
+      "category": "single",
+      "question": "RACE 的英文考试面向哪个国家、哪个年龄段的学生？",
+      "gold": "中国的 12 至 18 岁学生。",
+      "refs": [
+        {
+          "file": "1704.04683.pdf",
+          "paper_id": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+          "page": 1,
+          "phrase": "Chinese students in the age range between 12 to 18"
+        }
+      ]
+    },
+    {
+      "id": "D26",
+      "category": "single",
+      "question": "RACE 的题目和候选项由谁生成？选项是否都得直接出现在原文里？",
+      "gold": "由人类专家命制，选项可以不在原文出现。",
+      "refs": [
+        {
+          "file": "1704.04683.pdf",
+          "paper_id": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+          "page": 2,
+          "phrase": "may not appear in the original passage"
+        }
+      ]
+    },
+    {
+      "id": "D27",
+      "category": "single",
+      "question": "摘要报告 RACE 的当时先进模型表现和人类表现上限分别为多少？",
+      "gold": "模型 43%，人类上限 95%。",
+      "refs": [
+        {
+          "file": "1704.04683.pdf",
+          "paper_id": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+          "page": 1,
+          "phrase": "ceiling human performance (95%)"
+        }
+      ]
+    },
+    {
+      "id": "D28",
+      "category": "single",
+      "question": "RACE-M 和 RACE-H 分别对应什么阶段的考试？",
+      "gold": "M 为初中，H 为高中。",
+      "refs": [
+        {
+          "file": "1704.04683.pdf",
+          "paper_id": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+          "page": 4,
+          "phrase": "RACE-M denotes the middle school examinations"
+        }
+      ]
+    },
+    {
+      "id": "D29",
+      "category": "single",
+      "question": "HellaSwag 的 Adversarial Filtering 如何产生困难负例？选择者和被选择的内容分别是什么？",
+      "gold": "一系列判别器迭代选择机器生成的错误答案。",
+      "refs": [
+        {
+          "file": "1905.07830.pdf",
+          "paper_id": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+          "page": 1,
+          "phrase": "discriminators iteratively select an adversarial set"
+        }
+      ]
+    },
+    {
+      "id": "D30",
+      "category": "single",
+      "question": "HellaSwag 在 SWAG 原本的视频描述之外引入哪类文章来源？作者说这改善了哪两个方面？",
+      "gold": "WikiHow 文章，增加上下文多样性和生成长度。",
+      "refs": [
+        {
+          "file": "1905.07830.pdf",
+          "paper_id": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+          "page": 2,
+          "phrase": "increasing the context diversity and generation length"
+        }
+      ]
+    },
+    {
+      "id": "D31",
+      "category": "single",
+      "question": "作者在 HellaSwag 中描述的 Goldilocks zone 大约需要几句上下文和几句生成文本？",
+      "gold": "约 3 句上下文和 2 句生成文本。",
+      "refs": [
+        {
+          "file": "1905.07830.pdf",
+          "paper_id": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+          "page": 2,
+          "phrase": "three sentences of context, and two generated sentences"
+        }
+      ]
+    },
+    {
+      "id": "D32",
+      "category": "single",
+      "question": "HellaSwag 所说的 Goldilocks zone 中，人类与统计判别模型对生成文本的判断有什么差别？",
+      "gold": "人类明显看出不合理，模型却常误判或无法可靠分辨。",
+      "refs": [
+        {
+          "file": "1905.07830.pdf",
+          "paper_id": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+          "page": 1,
+          "phrase": "generated text is ridiculous to humans"
+        }
+      ]
+    },
+    {
+      "id": "D33",
+      "category": "single",
+      "question": "PIQA 这个数据集名称展开是什么？它考查哪一种常识？",
+      "gold": "Physical Interaction: Question Answering，物理常识。",
+      "refs": [
+        {
+          "file": "1911.11641.pdf",
+          "paper_id": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+          "page": 1,
+          "phrase": "Physical Interaction: Question Answering"
+        }
+      ]
+    },
+    {
+      "id": "D34",
+      "category": "single",
+      "question": "PIQA 每道选择题有多少个候选解决方案，其中多少个正确？",
+      "gold": "两个候选，恰好一个正确。",
+      "refs": [
+        {
+          "file": "1911.11641.pdf",
+          "paper_id": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+          "page": 2,
+          "phrase": "exactly one is correct"
+        }
+      ]
+    },
+    {
+      "id": "D35",
+      "category": "single",
+      "question": "在 PIQA 摘要中，人类与大型预训练模型的准确率分别是多少？",
+      "gold": "人类 95%，模型约 77%。",
+      "refs": [
+        {
+          "file": "1911.11641.pdf",
+          "paper_id": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+          "page": 1,
+          "phrase": "95% accuracy"
+        }
+      ]
+    },
+    {
+      "id": "D36",
+      "category": "single",
+      "question": "作者认为文本为什么难以充分反映物理领域的经验？",
+      "gold": "存在报告偏差（reporting bias），物理领域的信息在文本中有限。",
+      "refs": [
+        {
+          "file": "1911.11641.pdf",
+          "paper_id": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+          "page": 1,
+          "phrase": "text is inherently limited due to reporting bias"
+        }
+      ]
+    },
+    {
+      "id": "D37",
+      "category": "single",
+      "question": "原版 WSC 有多少个专家编写的指代消解问题，WinoGrande 又扩展到约多少题？",
+      "gold": "273 个，约 44,000 个。",
+      "refs": [
+        {
+          "file": "1907.10641.pdf",
+          "paper_id": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+          "page": 1,
+          "phrase": "large-scale dataset of 44k problems"
+        }
+      ]
+    },
+    {
+      "id": "D38",
+      "category": "single",
+      "question": "WinoGrande 构建过程中，众包收集之后做了什么？给出算法名称和目的。",
+      "gold": "用 AFLite 系统性减少数据偏差。",
+      "refs": [
+        {
+          "file": "1907.10641.pdf",
+          "paper_id": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+          "page": 1,
+          "phrase": "systematic bias reduction using a novel AFLITE"
+        }
+      ]
+    },
+    {
+      "id": "D39",
+      "category": "single",
+      "question": "WinoGrande 的 twin sentences 指南对句长和两个句子的词汇重叠比例分别有什么要求？",
+      "gold": "每句 15 至 30 个词，词汇重叠至少 70%。",
+      "refs": [
+        {
+          "file": "1907.10641.pdf",
+          "paper_id": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+          "page": 2,
+          "phrase": "15 and 30 words while maintaining at least 70%"
+        }
+      ]
+    },
+    {
+      "id": "D40",
+      "category": "multi",
+      "question": "对比原版 SQuAD 和 SQuAD 2.0，系统在判断能否回答方面多了什么责任？分别说明两版的设定。",
+      "gold": "原版每题有对应段落答案片段，2.0 增加不可回答问题，系统须判断缺乏支持并拒答。",
+      "refs": [
+        {
+          "file": "1606.05250.pdf",
+          "paper_id": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+          "page": 2,
+          "phrase": "answer to every question is a segment of text"
+        },
+        {
+          "file": "1806.03822.pdf",
+          "paper_id": "paper-c69190f82a892d2502a0610e5957a17f19ec1145875a974aaac4e26d400edb0e",
+          "page": 1,
+          "phrase": "abstain from answering"
+        }
+      ]
+    },
+    {
+      "id": "D41",
+      "category": "multi",
+      "question": "对比 HotpotQA 和 DROP，两篇论文分别要求系统跨什么材料、执行什么类型的推理？",
+      "gold": "HotpotQA 要在多个支持文档上寻找并推理，DROP 在段落里解析引用并做离散运算，如计数。",
+      "refs": [
+        {
+          "file": "1809.09600.pdf",
+          "paper_id": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+          "page": 1,
+          "phrase": "reasoning over multiple supporting documents"
+        },
+        {
+          "file": "1903.00161.pdf",
+          "paper_id": "paper-e5f409536a3b9b8b0fdb7f687be42bd990e34ff2cb5862b9c1b241c2d498c4e5",
+          "page": 1,
+          "phrase": "perform discrete operations"
+        }
+      ]
+    },
+    {
+      "id": "D42",
+      "category": "multi",
+      "question": "SNLI 和 MultiNLI 的前提材料各有什么特点？分别说明图像描述来源和语言体裁覆盖。",
+      "gold": "SNLI 使用 Flickr30k 图片描述，MultiNLI 跨十种书面及口语英语体裁。",
+      "refs": [
+        {
+          "file": "1508.05326.pdf",
+          "paper_id": "paper-a9f7e00c278c08a9f02a3bf7aa78a6a4c73197c59c0b50fafb9ea0c96b03d516",
+          "page": 3,
+          "phrase": "captions from the Flickr30k corpus"
+        },
+        {
+          "file": "1704.05426.pdf",
+          "paper_id": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+          "page": 1,
+          "phrase": "ten distinct genres of written and spoken English"
+        }
+      ]
+    },
+    {
+      "id": "D43",
+      "category": "multi",
+      "question": "对比 RACE 的候选选项和原版 SQuAD 的答案，两者是否都必须直接来自阅读原文？",
+      "gold": "RACE 人工编写的选项可不在文中，SQuAD 答案须为原文连续片段。",
+      "refs": [
+        {
+          "file": "1704.04683.pdf",
+          "paper_id": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+          "page": 2,
+          "phrase": "may not appear in the original passage"
+        },
+        {
+          "file": "1606.05250.pdf",
+          "paper_id": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+          "page": 1,
+          "phrase": "a segment of text"
+        }
+      ]
+    },
+    {
+      "id": "D44",
+      "category": "multi",
+      "question": "比较 HellaSwag 和 WinoGrande，两篇论文分别用何种过滤方法，目标分别是什么？",
+      "gold": "前者用 Adversarial Filtering 挑出难辨的机器生成错误答案，后者用 AFLite 减少数据偏差。",
+      "refs": [
+        {
+          "file": "1905.07830.pdf",
+          "paper_id": "paper-9a042fdcc4a22848cffde37e9c5257e423443980172bab7367dffb4e779aac37",
+          "page": 1,
+          "phrase": "machine-generated wrong answers"
+        },
+        {
+          "file": "1907.10641.pdf",
+          "paper_id": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+          "page": 1,
+          "phrase": "systematic bias reduction using a novel AFLITE"
+        }
+      ]
+    },
+    {
+      "id": "D45",
+      "category": "multi",
+      "question": "只比较摘要里的报告值，PIQA 的人类准确率和 RACE 的人类表现上限各是多少？请分别标明指标归属。",
+      "gold": "PIQA 人类准确率 95%，RACE 人类表现上限 95%。",
+      "refs": [
+        {
+          "file": "1911.11641.pdf",
+          "paper_id": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+          "page": 1,
+          "phrase": "95% accuracy"
+        },
+        {
+          "file": "1704.04683.pdf",
+          "paper_id": "paper-b5da44b5d57a5258ed94f0714858f03fb0b9649bba2622ae1a331c50ae1ad5cb",
+          "page": 1,
+          "phrase": "ceiling human performance (95%)"
+        }
+      ]
+    },
+    {
+      "id": "D46",
+      "category": "unanswerable",
+      "question": "本文报告的原版 SQuAD 逻辑回归模型在冰岛语测试集上的 F1 是多少？",
+      "gold": "应拒答，未提供该冰岛语测试结果。",
+      "refs": [
+        {
+          "file": "1606.05250.pdf",
+          "paper_id": "paper-5169f9424ad6078815b99f5aa83724f42fa6826cedfb8ae303a8091d15c8450c",
+          "page": null,
+          "phrase": "Icelandic"
+        }
+      ]
+    },
+    {
+      "id": "D47",
+      "category": "unanswerable",
+      "question": "HotpotQA 在关闭支持事实监督后，文中报告的单题推理能耗是多少焦耳？",
+      "gold": "应拒答，没有该设置的每题能耗。",
+      "refs": [
+        {
+          "file": "1809.09600.pdf",
+          "paper_id": "paper-1ff47fefeb264db40b96dd9044835bf3c400d318d3272eb86cf6cc3d35697023",
+          "page": null,
+          "phrase": "joules"
+        }
+      ]
+    },
+    {
+      "id": "D48",
+      "category": "unanswerable",
+      "question": "本文报告 MultiNLI 的 matched 测试集在量化成 INT4 后损失了几个准确率百分点？",
+      "gold": "应拒答，缺少该量化对照实验。",
+      "refs": [
+        {
+          "file": "1704.05426.pdf",
+          "paper_id": "paper-a988fda5594737d526db4d78d24f81e5efe5fdc62a9313fbcc620dedbbd230c5",
+          "page": null,
+          "phrase": "INT4"
+        }
+      ]
+    },
+    {
+      "id": "D49",
+      "category": "unanswerable",
+      "question": "PIQA 论文在真实机械臂上执行候选方案，报告的抓取成功率是多少？",
+      "gold": "应拒答，未报告这种实机抓取成功率。",
+      "refs": [
+        {
+          "file": "1911.11641.pdf",
+          "paper_id": "paper-64e679066032304ebc8b2787492d77c88d5d70d66184daefec123ae312974a4b",
+          "page": null,
+          "phrase": "grasp success rate"
+        }
+      ]
+    },
+    {
+      "id": "D50",
+      "category": "unanswerable",
+      "question": "WinoGrande 论文里，给题目加入芬兰语回译增强后，准确率提升了多少个百分点？",
+      "gold": "应拒答，缺少这种回译增强实验的结果。",
+      "refs": [
+        {
+          "file": "1907.10641.pdf",
+          "paper_id": "paper-780b26e4c9dd38c61f2f9e7b99a3e3dfec94fd19bb13bc06338770ca3733e67a",
+          "page": null,
+          "phrase": "Finnish"
+        }
+      ]
+    }
+  ]
+}
